@@ -1,14 +1,93 @@
 
 $(document).ready(function() {
 
+	function validateBankForm() {
+
+		let isValid = true;
+
+		// clear previous errors
+		$('#vbankName').text('');
+		$('#vaccountNo').text('');
+		$('#vmobileNo').text('');
+		$('#vaddress').text('');
+		$('#vopeningDate').text('');
+		$('#vopeningBalance').text('');
+
+		let bankName = $("#bankName").val().trim();
+		let accountNo = $("#accountNo").val().trim();
+		let mobileNo = $("#mobileNo").val().trim();
+		let address = $("#address").val().trim();
+		let openingDate = $("#openingDate").val().trim();
+		let openingBalance = $("#openingBalance").val().trim();
+
+		// 🏦 Bank Name
+		if (bankName === "") {
+			$('#vbankName').text('* Bank name is required');
+			isValid = false;
+		}
+
+		// 💳 Account No
+		if (accountNo === "") {
+			$('#vaccountNo').text('* Account number is required');
+			isValid = false;
+		} else if (!/^[0-9]{9,18}$/.test(accountNo)) {
+			$('#vaccountNo').text('* Account no must be 9–18 digits');
+			isValid = false;
+		}
+
+		// 📱 Mobile No
+		if (mobileNo === "") {
+			$('#vmobileNo').text('* Mobile number is required');
+			isValid = false;
+		} else if (!/^[6-9][0-9]{9}$/.test(mobileNo)) {
+			$('#vmobileNo').text('* Enter valid 10 digit mobile no');
+			isValid = false;
+		}
+
+		// 🏠 Address
+		if (address === "") {
+			$('#vaddress').text('* Address is required');
+			isValid = false;
+		} else if (address.length < 5) {
+			$('#vaddress').text('* Address too short');
+			isValid = false;
+		}
+
+		// 📅 Opening Date
+		if (openingDate === "") {
+			$("#vopeningDate").text("* Opening date is required");
+			isValid = false;
+		} else {
+			$("#vopeningDate").text("");
+		}
+
+
+
+		// 💰 Opening Balance
+		if (openingBalance === "") {
+			$('#vopeningBalance').text('* Opening balance is required');
+			isValid = false;
+		} else if (isNaN(openingBalance) || Number(openingBalance) < 0) {
+			$('#vopeningBalance').text('* Enter valid opening balance');
+			isValid = false;
+		}
+
+		return isValid;
+	}
+
+
 	const today = new Date().toISOString().split('T')[0];
 	$('#openingDate').val(today);
 
 	/*Arjun Save Bank Data*/
 	$("#saveBank").click(function() {
 
+		if (!validateBankForm()) {
+			return;
+		}
+
 		let bankData = {
-			bankId: $("#bankId").val() || null,   // new save साठी null
+			bankId: $("#bankId").val() || null,
 			bankName: $("#bankName").val().trim(),
 			accountNo: $("#accountNo").val().trim(),
 			mobileNo: $("#mobileNo").val().trim(),
@@ -125,9 +204,11 @@ function editBank(id) {
 
 /* Arjun Update Bank Data*/
 function updateBank() {
+	
+	
 	let bankData = {
 		id: $("#id").val(),
-		bankId: $("#bankId").val() || null, 
+		bankId: $("#bankId").val() || null,
 		bankName: $("#bankName").val().trim(),
 		accountNo: $("#accountNo").val().trim(),
 		mobileNo: $("#mobileNo").val().trim(),
@@ -135,7 +216,7 @@ function updateBank() {
 		openingDate: $("#openingDate").val(),
 		openingBalance: $("#openingBalance").val() || 0
 	};
-	
+
 
 	console.log("Sending Bank Data:", bankData);
 

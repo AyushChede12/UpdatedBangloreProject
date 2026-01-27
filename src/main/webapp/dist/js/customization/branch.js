@@ -15,9 +15,6 @@ $(document).ready(function() {
 
 		let isValid = true;
 
-
-		$('#vbranchcode').text('');
-		$('#vbranch').text('');
 		$('#vglheadno').text('');
 		$('#vbankname').text('');
 		$('#vbankacno').text('');
@@ -35,9 +32,6 @@ $(document).ready(function() {
 
 
 		// Fetch input values
-
-		var code = $('#code').val().trim();
-		var branch = $('#branch').val().trim();
 		var glHeadNo = $('#glHeadNo').val().trim();
 		var name = $('#name').val().trim();
 		var bankAccoununtNo = $('#bankAccoununtNo').val().trim();
@@ -55,10 +49,6 @@ $(document).ready(function() {
 
 
 		// GL Head No Validation
-		// Bank Name Validation
-
-		// Bank AccoununtNo Validation
-
 		if (glHeadNo === "" || isNaN(glHeadNo)) {
 			$('#vglheadno').text('* GL Head No must be Numeric');
 			$('#glHeadNo').focus();
@@ -96,12 +86,6 @@ $(document).ready(function() {
 			$('#code').focus();
 			isValid = false;
 		}
-		if (branch === "") {
-			$('#vbranch').text('* Branch name is required');
-			$('#branch').focus();
-			isValid = false;
-		}
-
 		if (address === "") {
 			$('#vaddress').text('* Address is required');
 			$('#address').focus();
@@ -151,7 +135,6 @@ $(document).ready(function() {
 			$('#contactNo').focus();
 			isValid = false;
 		}
-		/*if (ifscCode === "") {
 		if (ifscCode === "") {
 			$('#vifsccode').text('* please enter IFSC code');
 			$('#ifscCode').focus();
@@ -160,7 +143,6 @@ $(document).ready(function() {
 			$('#vifsccode').text('* Invalid IFSC code');
 			$('#ifscCode').focus();
 			isValid = false;
-		}*/
 		}
 
 		// ❗ Stop if validation fails
@@ -170,13 +152,11 @@ $(document).ready(function() {
 
 		// 🔹 Create JSON object manually (NO FORM SUBMIT)
 		let branchData = {
-
 			glHeadNo: Number(glHeadNo),
 			name: $("#name").val().trim(),
 			bankAccoununtNo: $("#bankAccoununtNo").val().trim(),
 			branch: $("#branch").val().trim(),
 			branchCode: $("#code").val().trim(),
-			branch: $("#branch").val().trim(),
 			address: $("#address").val().trim(),
 			/*allowInterBranchTransaction: $("#selectTransactionCheckbox").eq(0).is(":checked"),
 			isForFundTransfer: $("#selectTransactionCheckbox").eq(1).is(":checked"),*/
@@ -269,6 +249,7 @@ $(document).ready(function() {
 			alert("Failed to load branch data");
 		}
 	});
+});
 
 
 /* Update Data*/
@@ -277,8 +258,6 @@ function updateBranch() {
 
 	let isValid = true;
 
-	$('#vbranchcode').text('');
-	$('#vbranch').text('');
 	$('#vglheadno').text('');
 	$('#vbankname').text('');
 	$('#vbankacno').text('');
@@ -296,8 +275,6 @@ function updateBranch() {
 
 
 	// Fetch input values
-	var code = $('#code').val().trim();
-	var branch = $('#branch').val().trim();
 	var glHeadNo = $('#glHeadNo').val().trim();
 	var name = $('#name').val().trim();
 	var bankAccoununtNo = $('#bankAccoununtNo').val().trim();
@@ -315,7 +292,6 @@ function updateBranch() {
 
 
 	// GL Head No Validation
-
 	if (glHeadNo === "" || isNaN(glHeadNo)) {
 		$('#vglheadno').text('* GL Head No must be Numeric');
 		$('#glHeadNo').focus();
@@ -353,13 +329,6 @@ function updateBranch() {
 		$('#code').focus();
 		isValid = false;
 	}
-
-	if (branch === "") {
-		$('#vbranch').text('* Branch name is required');
-		$('#branch').focus();
-		isValid = false;
-	}
-
 	if (address === "") {
 		$('#vaddress').text('* Address is required');
 		$('#address').focus();
@@ -409,7 +378,6 @@ function updateBranch() {
 		$('#contactNo').focus();
 		isValid = false;
 	}
-	/*if (ifscCode === "") {
 	if (ifscCode === "") {
 		$('#vifsccode').text('* please enter IFSC code');
 		$('#ifscCode').focus();
@@ -418,7 +386,6 @@ function updateBranch() {
 		$('#vifsccode').text('* Invalid IFSC code');
 		$('#ifscCode').focus();
 		isValid = false;
-	}*/
 	}
 
 	// ❗ Stop if validation fails
@@ -429,8 +396,6 @@ function updateBranch() {
 	// 🔹 Fetch values from form
 	let branchData = {
 		id: $("#branchId").val(), // must have the hidden field for ID
-		branchCode: $("#code").val().trim(),
-		branch: $("#branch").val().trim(),
 		glHeadNo: Number($("#glHeadNo").val().trim()),
 		name: $("#name").val().trim(),
 		bankAccoununtNo: $("#bankAccoununtNo").val().trim(),
@@ -470,6 +435,7 @@ function updateBranch() {
 			alert("Error while updating branch");
 		}
 	});
+}
 
 /* Delete Data */
 
@@ -511,8 +477,6 @@ function editData(id) {
 			if (response.status == "FOUND") {
 				const branch = response.data;
 				$("#branchId").val(branch.id);        // 🔹 Set ID for update
-				$("#code").val(branch.branchCode);
-				$("#branch").val(branch.branch);
 				$("#glHeadNo").val(branch.glHeadNo);
 				$("#name").val(branch.name);
 				$("#bankAccoununtNo").val(branch.bankAccoununtNo);

@@ -178,62 +178,59 @@
 											</select> <span id="bankNameMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;"></span>
 										</div> -->
-										<input type="hidden" id="id" name="id">
-										<input type="hidden" id="bankId" name="bankId" value="${bankId}">
+										<input type="hidden" id="id" name="id"> <input
+											type="hidden" id="bankId" name="bankId" value="${bankId}">
 
 										<div class="col-md-4">
 											<label>BANK NAME :</label> <input name="bankName" type="text"
 												id="bankName" class="form-control"
-												Placeholder="ENTER BANK NAME" autocomplete="off" /> <span
+												Placeholder="ENTER BANK NAME" autocomplete="off" style="text-transform: uppercase;"/> <span
 												id="accountNoMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
-												BANK NAME</span>
+												BANK NAME</span><small id="vbankName" style="color: red;"></small>
 										</div>
 
 										<div class="col-md-4">
 											<label>ACCOUNT NO :</label> <input name="accountNo"
 												type="text" id="accountNo" class="form-control"
-												Placeholder="ENTER ACCOUNT NO" autocomplete="off" /> <span
+												Placeholder="ENTER ACCOUNT NO" autocomplete="off" style="text-transform: uppercase;"/> <span
 												id="accountNoMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
-												ACCOUNT NO.</span>
+												ACCOUNT NO.</span><small id="vaccountNo" style="color: red;"></small>
 										</div>
 
 										<div class="col-md-4">
 											<label>MOBILE NO. :</label> <input name="mobileNo"
 												type="text" id="mobileNo" class="form-control"
-												Placeholder="ENTER MOBILE NO." autocomplete="off" />
+												Placeholder="ENTER MOBILE NO." autocomplete="off" style="text-transform: uppercase;"/> <small
+												id="vmobileNo" style="color: red;"></small>
 										</div>
 
 										<div class="col-md-4" style="margin-top: 15px;">
 											<label>ADDRESS :</label> <input name="address" type="text"
 												id="address" class="form-control"
-												Placeholder="ENTER ADDRESS" autocomplete="off" />
+												Placeholder="ENTER ADDRESS" autocomplete="off" style="text-transform: uppercase;"/> <small
+												id="vaddress" style="color: red;"></small>
 										</div>
 
 										<div class="col-md-4" style="margin-top: 15px;">
-											<label>OPENING DATE :</label>
-
-											<div class="input-group date">
-												<div class="input-group-addon">
-													<i class="fa fa-calendar"></i>
-												</div>
-												<input name="openingDate" type="date" value="01/08/2022"
-													id="openingDate" class="form-control" data-inputmask=""
-													data-mask="" />
-											</div>
-											<span id="ContentPlaceHolder1_RequiredFieldValidator1"
+											<label>OPENING DATE </label> <input name="openingDate"
+												type="date" id="openingDate" class="form-control"
+												data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
+												data-mask="" style="text-transform: uppercase;" /> <span
+												id="openingDateMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
-												OP. DATE</span>
+												OPENING DATE</span> <small id="vopeningDate" style="color: red; font-size:12px;"></small>
 										</div>
+
 
 										<div class="col-md-4" style="margin-top: 15px;">
 											<label>OP. BALANCE :</label> <input name="openingBalance"
 												type="text" id="openingBalance" class="form-control"
-												placeholder="ENTER OP. BALANCE" autocomplete="off" /> <span
+												placeholder="ENTER OP. BALANCE" autocomplete="off" style="text-transform: uppercase;"/> <span
 												id="ContentPlaceHolder1_RequiredFieldValidator2"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
-												OP. BALANCE</span>
+												OP. BALANCE</span> <small id="vopeningBalance" style="color: red;"></small>
 										</div>
 
 									</div>
@@ -243,19 +240,19 @@
 
 										<button type="button" name="save" value="Save" id="saveBank"
 											class="btn btn-success pull-right margin-r-5"
-											onclick="validateAddBank()">Save</button>
+											onclick="validateAddBank()">SAVE</button>
 
 										<button type="button" name="hide" value="hide" id="hideB"
 											class="btn btn-success pull-right margin-r-5"
-											onclick="hideBank()" style="display: none;">Hide</button>
-											
-										<button type="button" name="update" value="update" id="updateB"
-											class="btn btn-success pull-right margin-r-5"
-											onclick="updateBank()" style="display: none;">Update</button>
+											onclick="hideBank()" style="display: none;">HIDE</button>
+
+										<button type="button" name="update" value="update"
+											id="updateB" class="btn btn-success pull-right margin-r-5"
+											onclick="updateBank()" style="display: none;">UPDATE</button>
 
 										<button type="button" name="show" value="show" id="showB"
 											class="btn btn-success pull-right margin-r-5"
-											onclick="showBank()" >Show</button>
+											onclick="showBank()">SHOW</button>
 
 									</div>
 								</div>
