@@ -20,7 +20,7 @@ $(document).ready(function() {
 		console.log("Sending Bank Data:", bankData);
 
 		$.ajax({
-			url: "saveAndUpdateAllBankModule",          // 🔹 controller API URL
+			url: "api/customization/saveAndUpdateAllBankModule",          // 🔹 controller API URL
 			type: "POST",
 			contentType: "application/json",
 			data: JSON.stringify(bankData),
@@ -41,7 +41,7 @@ $(document).ready(function() {
 
 	/*Arjun Get AllData*/
 	$.ajax({
-		url: "getAllBankAccount",   // 🔹 controller API
+		url: "api/customization/getAllBankAccount",   // 🔹 controller API
 		type: "GET",
 		success: function(response) {
 
@@ -104,13 +104,14 @@ function editBank(id) {
 	$("#hideB").hide();
 
 	$.ajax({
-		url: "getBankAccountById",
+		url: "api/customization/getBankAccountById",
 		type: "GET",
 		data: { id: id },
 		success: function(response) {
 			if (response.status == "FOUND") {
 				const bank = response.data;
 				$("#id").val(bank.id);
+				$("#bankId").val(bank.bankId);
 				$("#bankName").val(bank.bankName);
 				$("#accountNo").val(bank.accountNo);
 				$("#mobileNo").val(bank.mobileNo);
@@ -126,7 +127,7 @@ function editBank(id) {
 function updateBank() {
 	let bankData = {
 		id: $("#id").val(),
-		bankId: $("#bankId").val() || null,   // new save साठी null
+		bankId: $("#bankId").val() || null, 
 		bankName: $("#bankName").val().trim(),
 		accountNo: $("#accountNo").val().trim(),
 		mobileNo: $("#mobileNo").val().trim(),
@@ -134,11 +135,12 @@ function updateBank() {
 		openingDate: $("#openingDate").val(),
 		openingBalance: $("#openingBalance").val() || 0
 	};
+	
 
 	console.log("Sending Bank Data:", bankData);
 
 	$.ajax({
-		url: "saveAndUpdateAllBankModule",          // 🔹 controller API URL
+		url: "api/customization/saveAndUpdateAllBankModule",          // 🔹 controller API URL
 		type: "POST",
 		contentType: "application/json",
 		data: JSON.stringify(bankData),
@@ -162,7 +164,7 @@ function deleteBank(id) {
 	if (confirm("Are you sure you want to delete this Bank Account?")) {
 
 		$.ajax({
-			url: "deleteBankAccountById",
+			url: "api/customization/deleteBankAccountById",
 			type: "POST",
 			data: { id: id },
 			success: function(response) {

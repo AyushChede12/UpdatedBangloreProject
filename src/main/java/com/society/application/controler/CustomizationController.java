@@ -1,6 +1,7 @@
 package com.society.application.controler;
 
 import java.util.List;
+
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,6 +11,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -19,6 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.society.application.dto.ApiResponse;
 import com.society.application.model.CompanyAdministration;
 import com.society.application.model.FinancialYear;
+import com.society.application.model.ManageBank;
 import com.society.application.service.CustomizationService;
 
 @RestController
@@ -29,7 +32,7 @@ public class CustomizationController {
 	@Autowired
 	CustomizationService customizationService;
 	
-//	Company Administration
+//	------------------Company Administration----------------
 	
 	@GetMapping("/getConmapnyDetails") // Ayush (without DTO)
 	@ResponseBody
@@ -41,7 +44,25 @@ public class CustomizationController {
 	}
 	
 	
-//	Financial Year
+	@PostMapping("/updateCompanyDetails")
+	@ResponseBody
+	public ResponseEntity<ApiResponse<String>> updateCompanyDetails(@RequestBody CompanyAdministration companyAdministration) {
+
+		int result = customizationService.updateCompanyAdministration(companyAdministration);
+
+		if (result > 0) {
+			ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK,
+					"Company Details data updated successfully.", "success");
+			return ResponseEntity.ok(response);
+		} else {
+			ApiResponse<String> response = new ApiResponse<>(HttpStatus.BAD_REQUEST,
+					"Failed to update company details data.", "failure");
+			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+		}
+	}
+	
+	
+//	------------------Financial Year------------------
 	
 	@PostMapping("/saveAndUpdateAllFinancialYear") // Ayush (without DTO)
 	public ResponseEntity<ApiResponse<FinancialYear>> saveFinancialYear(@RequestBody FinancialYear financialYear) {
@@ -92,6 +113,66 @@ public class CustomizationController {
 			ApiResponse<String> response = new ApiResponse<>(HttpStatus.NOT_FOUND, "Financial Year deletion failed",
 					"failure");
 			return ResponseEntity.badRequest().body(response);
+		}
+	}
+	
+	
+//	-----------Manage Bank-------------
+	
+	@PostMapping("/saveAndUpdateAllBankModule")
+	@ResponseBody
+	public ResponseEntity<ApiResponse<ManageBank>> saveBank(@RequestBody ManageBank manageBank) {
+		boolean isCreate = (manageBank.getId() == null); // Check BEFORE saving
+
+		ManageBank savedEntity = customizationService.saveBankModule(manageBank);
+
+		ApiResponse<ManageBank> response;
+
+		if (isCreate) {
+			response = new ApiResponse<>(HttpStatus.CREATED, "Bank created successfully", savedEntity);
+			return new ResponseEntity<>(response, HttpStatus.CREATED);
+		} else {
+			response = new ApiResponse<>(HttpStatus.OK, "Bank updated successfully", savedEntity);
+			return new ResponseEntity<>(response, HttpStatus.OK);
+		}
+	}
+	
+	
+	@GetMapping("/getAllBankAccount")
+	@ResponseBody
+	public ResponseEntity<ApiResponse<List<ManageBank>>> getAllBankAccount() {
+		List<ManageBank> list = customizationService.getAllBankAccount();
+		ApiResponse<List<ManageBank>> response = new ApiResponse<>(HttpStatus.FOUND,
+				"Bank Account Fetched Successfully", list);
+		return ResponseEntity.ok(response);
+	}
+	
+	@GetMapping("/getBankAccountById")
+	public ResponseEntity<ApiResponse<ManageBank>> findBankAccountById(@RequestParam("id") Long id) {
+		Optional<ManageBank> bank = customizationService.findBankAccountById(id);
+		if (bank.isPresent()) {
+			ApiResponse<ManageBank> response = new ApiResponse<>(HttpStatus.FOUND, "BankAccount fetched successfully",
+					bank.get());
+			return ResponseEntity.ok(response);
+		} else {
+			ApiResponse<ManageBank> response = new ApiResponse<>(HttpStatus.NOT_FOUND,
+					"BankAccount not found for ID: " + id, null);
+			return ResponseEntity.status(404).body(response);
+		}
+	}
+	
+	@PostMapping("deleteBankAccountById")
+	@ResponseBody
+	public ResponseEntity<ApiResponse<String>> deleteBankAccount(@RequestParam("id") Long id) {
+		boolean isDeleted = customizationService.deleteBankAccountById(id);
+		if (isDeleted) {
+			ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK, "Bank Account deleted successfully",
+					"success");
+			return ResponseEntity.ok(response);
+		} else {
+			ApiResponse<String> response = new ApiResponse<>(HttpStatus.NOT_FOUND,
+					"Bank Account Not found for ID: " + id, "failure");
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
 		}
 	}
 	

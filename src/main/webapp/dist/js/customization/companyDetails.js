@@ -3,7 +3,7 @@ $(document).ready(function() {
 	$.ajax({
 		type: "GET",
 		contentType: "application/json",
-		url: 'getConmapnyDetails',
+		url: 'api/customization/getConmapnyDetails',
 		asynch: false,
 		success: function(response) {
 
@@ -226,7 +226,7 @@ $(document).ready(function() {
 		};
 
 		$.ajax({
-			url: "/updateCompanyDetails",
+			url: "api/customization/updateCompanyDetails",
 			type: "POST",
 			contentType: "application/json; charset=utf-8",
 			dataType: "json",
