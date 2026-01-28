@@ -4,6 +4,35 @@
 
 $(document).ready(function() {
 
+
+	$.ajax({
+		url: "api/customization/getAllBankAccount",   // 👈 your API URL
+		type: "GET",
+		dataType: "json",
+		success: function(response) {
+
+			// If your response is like: response.data = []
+			let bankList = response.data;
+
+			$("#bankId").empty();
+			$("#bankId").append('<option value="">-- Select Bank ID --</option>');
+
+			$.each(bankList, function(index, bank) {
+				$("#bankId").append(
+					'<option value="' + bank.bankId + '">' + bank.bankId + '</option>'
+				);
+			});
+		},
+		error: function() {
+			alert("Failed to load Bank IDs");
+		}
+	});
+
+
+
+	const today = new Date().toISOString().split('T')[0];
+	$('#branchOpeningDate').val(today);
+
 	$("#branchTable").hide();
 	$("#updateBtn").hide();
 
@@ -15,11 +44,9 @@ $(document).ready(function() {
 
 		let isValid = true;
 
-		$('#vglheadno').text('');
-		$('#vbankname').text('');
-		$('#vbankacno').text('');
-		$('#vbranch').text('');
+		$('#vbankId').text('');
 		$('#vbranchcode').text('');
+		$('#vbranchName').text('');
 		$('#vaddress').text('');
 		$('#vactype').text('');
 		$('#vacopendate').text('');
@@ -29,54 +56,31 @@ $(document).ready(function() {
 		$('#vcontactperson').text('');
 		$('#vcontactno').text('');
 		$('#vifsccode').text('');
+		$('#vbalance').text('');
 
 
 		// Fetch input values
-		var glHeadNo = $('#glHeadNo').val().trim();
-		var name = $('#name').val().trim();
-		var bankAccoununtNo = $('#bankAccoununtNo').val().trim();
-		var branch = $('#branch').val().trim();
+		var bankId = $('#bankId').val().trim();
 		var code = $('#code').val().trim();
+		var branchName = $('#branchName').val().trim();
 		var address = $('#address').val().trim();
-		var accountType = $('#accountType').val();
-		var openingDate = $('#openingDate').val().trim();
+		var branchAccountType = $('#branchAccountType').val();
+		var branchOpeningDate = $('#branchOpeningDate').val().trim();
 		var status = $('#status').val();
 		var pin = $('#pin').val().trim();
 		var state = $('#state').val();
 		var contactPerson = $('#contactPerson').val().trim();
 		var contactNo = $('#contactNo').val().trim();
 		var ifscCode = $('#ifscCode').val().trim();
+		var balance = $('#balance').val().trim();
 
 
-		// GL Head No Validation
-		if (glHeadNo === "" || isNaN(glHeadNo)) {
-			$('#vglheadno').text('* GL Head No must be Numeric');
-			$('#glHeadNo').focus();
-			isValid = false;
-		}
 
-		// Bank Name Validation
-		if (name === "") {
-			$('#vbankname').text('* Bank name is required');
-			$('#name').focus();
+		if (bankId === "") {
+			$('#vbankId').text('*please select bank Id');
+			$('#bankId').focus();
 			isValid = false;
-		}
-		// Bank AccoununtNo Validation
-		if (bankAccoununtNo === "") {
-			$('#vbankacno').text('* Bank account no is required');
-			$('#bankAccoununtNo').focus();
-			isValid = false;
-		} else if (!/^[0-9]{9,18}$/.test(bankAccoununtNo)) {
-			$('#vbankacno').text('* Enter valid account number');
-			$('#bankAccoununtNo').focus();
-			isValid = false;
-		}
-
-		if (branch === "") {
-			$('#vbranch').text('* Branch name is required');
-			$('#branch').focus();
-			isValid = false;
-		}
+		} 
 		if (code === "") {
 			$('#vbranchcode').text('* Branch code is required');
 			$('#code').focus();
@@ -86,19 +90,26 @@ $(document).ready(function() {
 			$('#code').focus();
 			isValid = false;
 		}
+
+		if (branchName === "") {
+			$('#vbranchName').text('* Branch name is required');
+			$('#branchName').focus();
+			isValid = false;
+		}
+
 		if (address === "") {
 			$('#vaddress').text('* Address is required');
 			$('#address').focus();
 			isValid = false;
 		}
-		if (accountType === "") {
+		if (branchAccountType === "") {
 			$('#vactype').text('* Please select account type');
-			$('#accountType').focus();
+			$('#branchAccountType').focus();
 			isValid = false;
 		}
-		if (openingDate === "") {
+		if (branchOpeningDate === "") {
 			$('#vacopendate').text('* Please select opening date');
-			$('#openingDate').focus();
+			$('#branchOpeningDate').focus();
 			isValid = false;
 		}
 		if (status === "") {
@@ -144,6 +155,15 @@ $(document).ready(function() {
 			$('#ifscCode').focus();
 			isValid = false;
 		}
+		// 💰 Opening Balance
+		if (balance === "") {
+			$('#vbalance').text('* Opening balance is required');
+			isValid = false;
+		} else if (isNaN(balance) || Number(balance) < 0) {
+			$('#vbalance').text('* Enter valid opening balance');
+			isValid = false;
+		}
+
 
 		// ❗ Stop if validation fails
 		if (!isValid) {
@@ -152,16 +172,14 @@ $(document).ready(function() {
 
 		// 🔹 Create JSON object manually (NO FORM SUBMIT)
 		let branchData = {
-			glHeadNo: Number(glHeadNo),
-			name: $("#name").val().trim(),
-			bankAccoununtNo: $("#bankAccoununtNo").val().trim(),
-			branch: $("#branch").val().trim(),
+			bankId: $("#bankId").val(),
+			bankName: $("#bankName").val().trim(),
+			bankAccoununtNo: $("#accountNo").val().trim(),
 			branchCode: $("#code").val().trim(),
+			branchName: $("#branchName").val().trim(),
 			address: $("#address").val().trim(),
-			/*allowInterBranchTransaction: $("#selectTransactionCheckbox").eq(0).is(":checked"),
-			isForFundTransfer: $("#selectTransactionCheckbox").eq(1).is(":checked"),*/
-			accountType: $("#accountType").val(),
-			openingDate: $("#openingDate").val(),
+			branchAccountType: $("#branchAccountType").val(),
+			branchOpeningDate: $("#branchOpeningDate").val(),
 			status: $("#status").val(),
 			pin: $("#pin").val(),
 			state: $("#state").val(),
@@ -170,11 +188,10 @@ $(document).ready(function() {
 			ifscCode: $("#ifscCode").val(),
 			balance: $("#balance").val() || 0
 		};
-
 		console.log("Sending Data:", branchData);
 		// 🔹 AJAX CALL
 		$.ajax({
-			url: "saveAllBranchMaster",
+			url: "api/customization/saveAllBranchMaster",
 			type: "POST",
 			contentType: "application/json",
 			data: JSON.stringify(branchData),
@@ -194,7 +211,7 @@ $(document).ready(function() {
 	});
 
 	$.ajax({
-		url: "getAllBranchMaster",
+		url: "api/customization/getAllBranchMaster",
 		type: "GET",
 		success: function(response) {
 
@@ -211,12 +228,17 @@ $(document).ready(function() {
 	                       <tr>
 	                           <td>${index + 1}</td>
 	                           <td>${(branch.branchCode || '').toUpperCase()}</td>
-	                           <td>${(branch.branch || '').toUpperCase()}</td>
-	                           <td>${branch.openingDate || ''}</td>
+	                           <td>${(branch.branchName || '').toUpperCase()}</td>
+	                           <td>${(branch.address || '').toUpperCase()}</td>
+	                           <td>${(branch.branchAccountType || '').toUpperCase()}</td>
+	                           <td>${branch.branchOpeningDate || ''}</td>
+	                           <td>${(branch.status || '').toUpperCase()}</td>
 	                           <td>${(branch.pin || '').toUpperCase()}</td>
 	                           <td>${(branch.state || '').toUpperCase()}</td>
 	                           <td>${(branch.contactPerson || '').toUpperCase()}</td>
 	                           <td>${branch.contactNo || ''}</td>
+							   <td>${(branch.ifscCode || '').toUpperCase()}</td>
+							   <td>${branch.balance || ''}</td>
 	                           <td>
 	                               <button type="button" class="btn btn-sm btn-primary"
 	                                   onclick="editData(${branch.id})">
@@ -252,17 +274,98 @@ $(document).ready(function() {
 });
 
 
+$("#bankId").change(function() {
+	let bankId = $("#bankId").val();
+	loadBankData(bankId);
+});
+$("#bankId").change(function() {
+	let bankId = $("#bankId").val();
+
+	if (bankId) {
+		loadBankData(bankId);
+	}
+});
+
+function loadBankData(bankId) {
+
+	let bankData = {
+		bankId: bankId
+	};
+
+	$.ajax({
+		url: "api/customization/getBankAccountByBankId",
+		type: "POST",
+		contentType: "application/json",   // ✅ IMPORTANT
+		data: JSON.stringify(bankData),    // ✅ JSON BODY
+		success: function(response) {
+
+			if (response.status === "OK") {
+				let bank = response.data;
+
+				$("#bankName").val(bank.bankName);
+				$("#accountNo").val(bank.accountNo);
+			} else {
+				alert("Bank data not found");
+			}
+		},
+		error: function(xhr) {
+			console.log(xhr.responseText);
+			alert("Server error");
+		}
+	});
+}
+
+
+
+/*Edit Data*/
+
+function editData(id) {
+	$("#updateBtn").show();
+	$("#saveBtn").hide();
+	$("#hideBtn").hide();
+	$("#showBtn").hide();
+	$.ajax({
+		url: "api/customization/getBranchModuleById",
+		type: "GET",
+		data: { id: id },
+		success: function(response) {
+			if (response.status == "FOUND") {
+				const branch = response.data;
+				$("#branchId").val(branch.id);
+				$("#bankId").val(branch.bankId);
+				$("#bankName").val(branch.bankName);
+				$("#accountNo").val(branch.bankAccoununtNo);
+				$("#code").val(branch.branchCode);
+				$("#branchName").val(branch.branchName);
+				$("#address").val(branch.address);
+				$("#branchAccountType").val(branch.branchAccountType);
+				$("#branchOpeningDate").val(branch.branchOpeningDate);
+				$("#status").val(branch.status);
+				$("#pin").val(branch.pin);
+				$("#state").val(branch.state);
+				$("#contactPerson").val(branch.contactPerson);
+				$("#contactNo").val(branch.contactNo);
+				$("#ifscCode").val(branch.ifscCode);
+				$("#balance").val(branch.balance);
+			} else {
+				alert("Branch not found: " + response.message);
+			}
+		},
+		error: function(xhr) {
+			alert("Request failed: " + xhr.responseText);
+		}
+	});
+}
+
+
 /* Update Data*/
 
 function updateBranch() {
 
 	let isValid = true;
 
-	$('#vglheadno').text('');
-	$('#vbankname').text('');
-	$('#vbankacno').text('');
-	$('#vbranch').text('');
 	$('#vbranchcode').text('');
+	$('#vbranchName').text('');
 	$('#vaddress').text('');
 	$('#vactype').text('');
 	$('#vacopendate').text('');
@@ -272,54 +375,25 @@ function updateBranch() {
 	$('#vcontactperson').text('');
 	$('#vcontactno').text('');
 	$('#vifsccode').text('');
+	$('#vbalance').text('');
 
 
 	// Fetch input values
-	var glHeadNo = $('#glHeadNo').val().trim();
-	var name = $('#name').val().trim();
-	var bankAccoununtNo = $('#bankAccoununtNo').val().trim();
-	var branch = $('#branch').val().trim();
 	var code = $('#code').val().trim();
+	var branchName = $('#branchName').val().trim();
 	var address = $('#address').val().trim();
-	var accountType = $('#accountType').val();
-	var openingDate = $('#openingDate').val().trim();
+	var branchAccountType = $('#branchAccountType').val();
+	var branchOpeningDate = $('#branchOpeningDate').val().trim();
 	var status = $('#status').val();
 	var pin = $('#pin').val().trim();
 	var state = $('#state').val();
 	var contactPerson = $('#contactPerson').val().trim();
 	var contactNo = $('#contactNo').val().trim();
 	var ifscCode = $('#ifscCode').val().trim();
+	var balance = $('#balance').val().trim();
 
 
-	// GL Head No Validation
-	if (glHeadNo === "" || isNaN(glHeadNo)) {
-		$('#vglheadno').text('* GL Head No must be Numeric');
-		$('#glHeadNo').focus();
-		isValid = false;
-	}
 
-	// Bank Name Validation
-	if (name === "") {
-		$('#vbankname').text('* Bank name is required');
-		$('#name').focus();
-		isValid = false;
-	}
-	// Bank AccoununtNo Validation
-	if (bankAccoununtNo === "") {
-		$('#vbankacno').text('* Bank account no is required');
-		$('#bankAccoununtNo').focus();
-		isValid = false;
-	} else if (!/^[0-9]{9,18}$/.test(bankAccoununtNo)) {
-		$('#vbankacno').text('* Enter valid account number');
-		$('#bankAccoununtNo').focus();
-		isValid = false;
-	}
-
-	if (branch === "") {
-		$('#vbranch').text('* Branch name is required');
-		$('#branch').focus();
-		isValid = false;
-	}
 	if (code === "") {
 		$('#vbranchcode').text('* Branch code is required');
 		$('#code').focus();
@@ -329,19 +403,26 @@ function updateBranch() {
 		$('#code').focus();
 		isValid = false;
 	}
+
+	if (branchName === "") {
+		$('#vbranchName').text('* Branch name is required');
+		$('#branchName').focus();
+		isValid = false;
+	}
+
 	if (address === "") {
 		$('#vaddress').text('* Address is required');
 		$('#address').focus();
 		isValid = false;
 	}
-	if (accountType === "") {
+	if (branchAccountType === "") {
 		$('#vactype').text('* Please select account type');
-		$('#accountType').focus();
+		$('#branchAccountType').focus();
 		isValid = false;
 	}
-	if (openingDate === "") {
+	if (branchOpeningDate === "") {
 		$('#vacopendate').text('* Please select opening date');
-		$('#openingDate').focus();
+		$('#branchOpeningDate').focus();
 		isValid = false;
 	}
 	if (status === "") {
@@ -387,6 +468,15 @@ function updateBranch() {
 		$('#ifscCode').focus();
 		isValid = false;
 	}
+	// 💰 Opening Balance
+	if (balance === "") {
+		$('#vbalance').text('* Opening balance is required');
+		isValid = false;
+	} else if (isNaN(balance) || Number(balance) < 0) {
+		$('#vbalance').text('* Enter valid opening balance');
+		isValid = false;
+	}
+
 
 	// ❗ Stop if validation fails
 	if (!isValid) {
@@ -395,15 +485,12 @@ function updateBranch() {
 
 	// 🔹 Fetch values from form
 	let branchData = {
-		id: $("#branchId").val(), // must have the hidden field for ID
-		glHeadNo: Number($("#glHeadNo").val().trim()),
-		name: $("#name").val().trim(),
-		bankAccoununtNo: $("#bankAccoununtNo").val().trim(),
-		branch: $("#branch").val().trim(),
+		id: $("#branchId").val(),
 		branchCode: $("#code").val().trim(),
+		branchName: $("#branchName").val().trim(),
 		address: $("#address").val().trim(),
-		accountType: $("#accountType").val(),
-		openingDate: $("#openingDate").val(),
+		branchAccountType: $("#branchAccountType").val(),
+		branchOpeningDate: $("#branchOpeningDate").val(),
 		status: $("#status").val(),
 		pin: $("#pin").val(),
 		state: $("#state").val(),
@@ -417,7 +504,7 @@ function updateBranch() {
 
 	// 🔹 AJAX call
 	$.ajax({
-		url: "updateBranchMaster",
+		url: "api/customization/updateBranchMaster",
 		type: "POST",
 		contentType: "application/json",
 		data: JSON.stringify(branchData),
@@ -442,7 +529,7 @@ function updateBranch() {
 function deleteBranch(id) {
 	if (confirm("Are you sure you want to delete this branch?")) {
 		$.ajax({
-			url: "deleteBranchModuleById",
+			url: "api/customization/deleteBranchModuleById",
 			type: "POST",
 			data: { id: id },
 			success: function(response) {
@@ -461,47 +548,6 @@ function deleteBranch(id) {
 	}
 
 }
-
-/*Edit Data*/
-
-function editData(id) {
-	$("#updateBtn").show();
-	$("#saveBtn").hide();
-	$("#hideBtn").hide();
-	$("#showBtn").hide();
-	$.ajax({
-		url: "getBranchModuleById",
-		type: "GET",
-		data: { id: id },
-		success: function(response) {
-			if (response.status == "FOUND") {
-				const branch = response.data;
-				$("#branchId").val(branch.id);        // 🔹 Set ID for update
-				$("#glHeadNo").val(branch.glHeadNo);
-				$("#name").val(branch.name);
-				$("#bankAccoununtNo").val(branch.bankAccoununtNo);
-				$("#branch").val(branch.branch);
-				$("#code").val(branch.branchCode);
-				$("#address").val(branch.address);
-				$("#accountType").val(branch.accountType);
-				$("#openingDate").val(branch.openingDate);
-				$("#status").val(branch.status);
-				$("#pin").val(branch.pin);
-				$("#state").val(branch.state);
-				$("#contactPerson").val(branch.contactPerson);
-				$("#contactNo").val(branch.contactNo);
-				$("#ifscCode").val(branch.ifscCode);
-				$("#balance").val(branch.balance);
-			} else {
-				alert("Branch not found: " + response.message);
-			}
-		},
-		error: function(xhr) {
-			alert("Request failed: " + xhr.responseText);
-		}
-	});
-}
-
 
 function showBtnFunc() {
 	$("#branchTable").show();

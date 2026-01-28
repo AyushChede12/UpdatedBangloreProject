@@ -13,7 +13,7 @@ public class AddBranch {
 
 	private Long id;
 
-	private String bankID;
+	private String bankId;
 	private String bankName;
 	private String bankAccoununtNo;
 
@@ -38,12 +38,12 @@ public class AddBranch {
 		this.id = id;
 	}
 
-	public String getBankID() {
-		return bankID;
+	public String getBankId() {
+		return bankId;
 	}
 
-	public void setBankID(String bankID) {
-		this.bankID = bankID;
+	public void setBankId(String bankId) {
+		this.bankId = bankId;
 	}
 
 	public String getBankName() {

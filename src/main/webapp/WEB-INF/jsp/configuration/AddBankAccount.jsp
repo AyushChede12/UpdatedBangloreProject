@@ -184,7 +184,8 @@
 										<div class="col-md-4">
 											<label>BANK NAME :</label> <input name="bankName" type="text"
 												id="bankName" class="form-control"
-												Placeholder="ENTER BANK NAME" autocomplete="off" style="text-transform: uppercase;"/> <span
+												Placeholder="ENTER BANK NAME" autocomplete="off"
+												style="text-transform: uppercase;" /> <span
 												id="accountNoMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
 												BANK NAME</span><small id="vbankName" style="color: red;"></small>
@@ -193,7 +194,8 @@
 										<div class="col-md-4">
 											<label>ACCOUNT NO :</label> <input name="accountNo"
 												type="text" id="accountNo" class="form-control"
-												Placeholder="ENTER ACCOUNT NO" autocomplete="off" style="text-transform: uppercase;"/> <span
+												Placeholder="ENTER ACCOUNT NO" autocomplete="off"
+												style="text-transform: uppercase;" /> <span
 												id="accountNoMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
 												ACCOUNT NO.</span><small id="vaccountNo" style="color: red;"></small>
@@ -202,32 +204,42 @@
 										<div class="col-md-4">
 											<label>MOBILE NO. :</label> <input name="mobileNo"
 												type="text" id="mobileNo" class="form-control"
-												Placeholder="ENTER MOBILE NO." autocomplete="off" style="text-transform: uppercase;"/> <small
-												id="vmobileNo" style="color: red;"></small>
+												Placeholder="ENTER MOBILE NO." autocomplete="off"
+												style="text-transform: uppercase;" /> <small id="vmobileNo"
+												style="color: red;"></small>
 										</div>
 
 										<div class="col-md-4" style="margin-top: 15px;">
 											<label>ADDRESS :</label> <input name="address" type="text"
 												id="address" class="form-control"
-												Placeholder="ENTER ADDRESS" autocomplete="off" style="text-transform: uppercase;"/> <small
-												id="vaddress" style="color: red;"></small>
+												Placeholder="ENTER ADDRESS" autocomplete="off"
+												style="text-transform: uppercase;" /> <small id="vaddress"
+												style="color: red;"></small>
 										</div>
 
 										<div class="col-md-4" style="margin-top: 15px;">
-											<label>OPENING DATE </label> <input name="openingDate"
-												type="date" id="openingDate" class="form-control"
-												data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
-												data-mask="" style="text-transform: uppercase;" /> <span
-												id="openingDateMsg"
-												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
-												OPENING DATE</span> <small id="vopeningDate" style="color: red; font-size:12px;"></small>
+											<label>OPENING DATE </label>
+											<div class="input-group date">
+												<div class="input-group-addon">
+													<i class="fa fa-calendar"></i>
+												</div>
+												<input name="openingDate" type="date" id="openingDate"
+													class="form-control"
+													data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
+													data-mask="" style="text-transform: uppercase;" /> <span
+													id="openingDateMsg"
+													style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
+													OPENING DATE</span>
+											</div>
+											<small id="vopeningDate" style="color: red; font-size: 12px;"></small>
 										</div>
 
 
 										<div class="col-md-4" style="margin-top: 15px;">
 											<label>OP. BALANCE :</label> <input name="openingBalance"
 												type="text" id="openingBalance" class="form-control"
-												placeholder="ENTER OP. BALANCE" autocomplete="off" style="text-transform: uppercase;"/> <span
+												placeholder="ENTER OP. BALANCE" autocomplete="off"
+												style="text-transform: uppercase;" /> <span
 												id="ContentPlaceHolder1_RequiredFieldValidator2"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
 												OP. BALANCE</span> <small id="vopeningBalance" style="color: red;"></small>

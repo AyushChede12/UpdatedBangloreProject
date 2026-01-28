@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.society.application.dto.ApiResponse;
+import com.society.application.model.AddBranch;
 import com.society.application.model.CompanyAdministration;
 import com.society.application.model.FinancialYear;
 import com.society.application.model.ManageBank;
@@ -27,13 +28,12 @@ import com.society.application.service.CustomizationService;
 @RestController
 @RequestMapping("/api/customization")
 public class CustomizationController {
-	
-	
+
 	@Autowired
 	CustomizationService customizationService;
-	
+
 //	------------------Company Administration----------------
-	
+
 	@GetMapping("/getConmapnyDetails") // Ayush (without DTO)
 	@ResponseBody
 	public ResponseEntity<ApiResponse<List<CompanyAdministration>>> fetchAllCompanyDetails() {
@@ -42,11 +42,11 @@ public class CustomizationController {
 				"Company Administration fetched successfully", list);
 		return ResponseEntity.ok(response);
 	}
-	
-	
-	@PostMapping("/updateCompanyDetails")
+
+	@PostMapping("/updateCompanyDetails") // Arjun
 	@ResponseBody
-	public ResponseEntity<ApiResponse<String>> updateCompanyDetails(@RequestBody CompanyAdministration companyAdministration) {
+	public ResponseEntity<ApiResponse<String>> updateCompanyDetails(
+			@RequestBody CompanyAdministration companyAdministration) {
 
 		int result = customizationService.updateCompanyAdministration(companyAdministration);
 
@@ -60,10 +60,9 @@ public class CustomizationController {
 			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
 		}
 	}
-	
-	
+
 //	------------------Financial Year------------------
-	
+
 	@PostMapping("/saveAndUpdateAllFinancialYear") // Ayush (without DTO)
 	public ResponseEntity<ApiResponse<FinancialYear>> saveFinancialYear(@RequestBody FinancialYear financialYear) {
 		boolean isCreate = (financialYear.getId() == null); // Check BEFORE saving
@@ -77,23 +76,22 @@ public class CustomizationController {
 			return new ResponseEntity<>(response, HttpStatus.OK);
 		}
 	}
-	
-	
-	@GetMapping("/getAllFinancialYearDetails")
-		public ResponseEntity<ApiResponse<List<FinancialYear>>> getAllFinancialYearDetails(){
+
+	@GetMapping("/getAllFinancialYearDetails") // Arjun
+	public ResponseEntity<ApiResponse<List<FinancialYear>>> getAllFinancialYearDetails() {
 		List<FinancialYear> list = customizationService.getAllFinancialYearDetails();
-		
-		ApiResponse<List<FinancialYear>> response = new ApiResponse<>(HttpStatus.OK, "FinancialYear Fetched Successfully",list);
+
+		ApiResponse<List<FinancialYear>> response = new ApiResponse<>(HttpStatus.OK,
+				"FinancialYear Fetched Successfully", list);
 		return ResponseEntity.ok(response);
 	}
-	
-	
+
 	@GetMapping("/getFinancialYearById") // Ayush
 	public ResponseEntity<ApiResponse<FinancialYear>> findFinancialYearById(@RequestParam("id") Long id) {
 		Optional<FinancialYear> fyear = customizationService.findFinancialYearById(id);
 		if (fyear.isPresent()) {
-			ApiResponse<FinancialYear> response = new ApiResponse<>(HttpStatus.FOUND, "Financial Year fetched successfully",
-					fyear.get());
+			ApiResponse<FinancialYear> response = new ApiResponse<>(HttpStatus.FOUND,
+					"Financial Year fetched successfully", fyear.get());
 			return ResponseEntity.ok(response);
 		} else {
 			ApiResponse<FinancialYear> response = new ApiResponse<>(HttpStatus.NOT_FOUND,
@@ -101,7 +99,7 @@ public class CustomizationController {
 			return ResponseEntity.status(404).body(response);
 		}
 	}
-	
+
 	@PostMapping("/deleteFinancialYearById") // Ayush
 	public ResponseEntity<ApiResponse<String>> deleteFinancialYear(@RequestParam("id") Long id) {
 		boolean isDeleted = customizationService.deleteFinancialYear(id);
@@ -115,11 +113,10 @@ public class CustomizationController {
 			return ResponseEntity.badRequest().body(response);
 		}
 	}
-	
-	
+
 //	-----------Manage Bank-------------
-	
-	@PostMapping("/saveAndUpdateAllBankModule")
+
+	@PostMapping("/saveAndUpdateAllBankModule") // Arjun
 	@ResponseBody
 	public ResponseEntity<ApiResponse<ManageBank>> saveBank(@RequestBody ManageBank manageBank) {
 		boolean isCreate = (manageBank.getId() == null); // Check BEFORE saving
@@ -136,9 +133,8 @@ public class CustomizationController {
 			return new ResponseEntity<>(response, HttpStatus.OK);
 		}
 	}
-	
-	
-	@GetMapping("/getAllBankAccount")
+
+	@GetMapping("/getAllBankAccount") // Arjun
 	@ResponseBody
 	public ResponseEntity<ApiResponse<List<ManageBank>>> getAllBankAccount() {
 		List<ManageBank> list = customizationService.getAllBankAccount();
@@ -146,22 +142,26 @@ public class CustomizationController {
 				"Bank Account Fetched Successfully", list);
 		return ResponseEntity.ok(response);
 	}
-	
-	@GetMapping("/getBankAccountById")
-	public ResponseEntity<ApiResponse<ManageBank>> findBankAccountById(@RequestParam("id") Long id) {
-		Optional<ManageBank> bank = customizationService.findBankAccountById(id);
-		if (bank.isPresent()) {
-			ApiResponse<ManageBank> response = new ApiResponse<>(HttpStatus.FOUND, "BankAccount fetched successfully",
-					bank.get());
+
+	@GetMapping("/getBankAccountById") // Arjun
+	public ResponseEntity<ApiResponse<ManageBank>> findBankAccountById(@RequestParam Long id) {
+
+		Optional<ManageBank> bankOpt = customizationService.findBankAccountById(id);
+
+		if (bankOpt.isPresent()) {
+
+			ApiResponse<ManageBank> response = new ApiResponse<>(HttpStatus.OK, "Bank fetched successfully",
+					bankOpt.get());
+
 			return ResponseEntity.ok(response);
-		} else {
-			ApiResponse<ManageBank> response = new ApiResponse<>(HttpStatus.NOT_FOUND,
-					"BankAccount not found for ID: " + id, null);
-			return ResponseEntity.status(404).body(response);
 		}
+
+		ApiResponse<ManageBank> response = new ApiResponse<>(HttpStatus.NOT_FOUND, "Bank not found", null);
+
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
 	}
-	
-	@PostMapping("deleteBankAccountById")
+
+	@PostMapping("deleteBankAccountById") // Arjun
 	@ResponseBody
 	public ResponseEntity<ApiResponse<String>> deleteBankAccount(@RequestParam("id") Long id) {
 		boolean isDeleted = customizationService.deleteBankAccountById(id);
@@ -175,6 +175,100 @@ public class CustomizationController {
 			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
 		}
 	}
+
+//	--------------------- Add Branch------------------------
+
+	@PostMapping("/saveAllBranchMaster") // Arjun
+	public ResponseEntity<ApiResponse<AddBranch>> saveBranchMaster(@RequestBody AddBranch branch) {
+
+		AddBranch savedBranch = customizationService.saveBranch(branch);
+
+		ApiResponse<AddBranch> response = new ApiResponse<>(HttpStatus.CREATED, "Branch saved successfully",
+				savedBranch);
+
+		return ResponseEntity.status(HttpStatus.CREATED).body(response);
+	}
+
+	@GetMapping("/getAllBranchMaster") // Arjun
+	public ResponseEntity<ApiResponse<List<AddBranch>>> getAllBranches() {
+
+		List<AddBranch> list = customizationService.getAllBranches();
+
+		ApiResponse<List<AddBranch>> response = new ApiResponse<>(HttpStatus.OK, "Branch list fetched successfully",
+				list);
+
+		return ResponseEntity.ok(response);
+	}
+
+	@PostMapping("/getBankAccountByBankId") // Arjun
+	public ResponseEntity<ApiResponse<ManageBank>> findBankAccountById(@RequestBody ManageBank bank) {
+
+		Optional<ManageBank> bankOpt = customizationService.findBankAccountByBankId(bank.getBankId());
+
+		if (bankOpt.isPresent()) {
+
+			ApiResponse<ManageBank> response = new ApiResponse<>(HttpStatus.OK, "Bank fetched successfully",
+					bankOpt.get());
+
+			return ResponseEntity.ok(response);
+		}
+
+		ApiResponse<ManageBank> response = new ApiResponse<>(HttpStatus.NOT_FOUND, "Bank not found", null);
+
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+	}
 	
+	
+
+	@GetMapping("/getBranchModuleById") // Arjun
+	public ResponseEntity<ApiResponse<AddBranch>> findBranchModuleById(@RequestParam("id") Long id) {
+		Optional<AddBranch> branch = customizationService.findBranchDataById(id);
+		if (branch.isPresent()) {
+			ApiResponse<AddBranch> response = new ApiResponse<>(HttpStatus.FOUND, "BranchModule fetched successfully",
+					branch.get());
+			return ResponseEntity.ok(response);
+		} else {
+			ApiResponse<AddBranch> response = new ApiResponse<>(HttpStatus.NOT_FOUND,
+					"BranchModule not found for ID: " + id, null);
+			return ResponseEntity.status(404).body(response);
+		}
+	}
+
+	@PostMapping("/updateBranchMaster") // Arjun
+	public ResponseEntity<ApiResponse<AddBranch>> updateBranchMaster(@RequestBody AddBranch branch) {
+
+		Optional<AddBranch> existingBranch = customizationService.findBranchDataById(branch.getId());
+
+		if (existingBranch.isPresent()) {
+
+			AddBranch updatedBranch = customizationService.updateBranch(branch);
+
+			ApiResponse<AddBranch> response = new ApiResponse<>(HttpStatus.OK, "Branch updated successfully",
+					updatedBranch);
+
+			return ResponseEntity.ok(response);
+
+		} else {
+
+			ApiResponse<AddBranch> response = new ApiResponse<>(HttpStatus.NOT_FOUND,
+					"Branch not found for ID: " + branch.getId(), null);
+
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+		}
+	}
+
+	@PostMapping("/deleteBranchModuleById") // Arjun
+	public ResponseEntity<ApiResponse<String>> deleteBranchModule(@RequestParam("id") Long id) {
+		boolean isDeleted = customizationService.deleteBranchModule(id);
+		if (isDeleted) {
+			ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK, "Branch module deleted successfully",
+					"success");
+			return ResponseEntity.ok(response);
+		} else {
+			ApiResponse<String> response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Branch module deletion failed",
+					"failure");
+			return ResponseEntity.badRequest().body(response);
+		}
+	}
 
 }
