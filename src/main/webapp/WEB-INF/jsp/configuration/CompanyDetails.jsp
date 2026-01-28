@@ -24,25 +24,19 @@
 					<b>CUSTOMIZATION</b>
 				</h1>
 				<h5 style="margin-left: 18px;">COMPANY MANAGE</h5>
-				<ol class="breadcrumb">
-					<li><a href="Home.html"><i class="fa fa-dashboard"></i>
-							Home</a></li>
-					<li><a href="#">Dashboard</a></li>
-					<li class="active">Setting</li>
-				</ol>
 			</section>
 			<section class="content">
 				<div class="row">
 					<div class="col-md-12">
 						<div class="form-container">
 							<div class="box-header ">
-								<h3 class="box-title">Company Details</h3>
+								<h3 class="box-title">COMPANY DETAILS</h3>
 								<div class="box-tools pull-right">
 										<button type="button" name="BtnEdit" id="BtnEdit"
 											onclick="enableDisabledField()" style="background-color: green; border: none;" class="btn btn-sm btn-primary"
 											title="Edit Company Details">
 	
-											<i class="fa fa-pencil"></i>  Edit
+											<i class="fa fa-pencil"></i>  EDIT
 										</button>
 
 
@@ -56,29 +50,29 @@
 											<input type="hidden" id="id" name="id">
 											<div class="col-md-3">
 
-												<label>Company Name :</label> <input name="companyName"
+												<label>COMPANY NAME :</label> <input name="companyName"
 													type="text" placeholder="ENTER COMPANY NAME"
 													readonly="readonly" id="companyName" class="form-control"
-													autocomplete="off" /> <small id="chkcompanyname"
+													autocomplete="off" style="text-transform: uppercase;" /> <small id="chkcompanyname"
 													style="color: red"></small>
 
 											</div>
 											<div class="col-md-3">
 
-												<label>Short Name :</label> <input name="shortName"
+												<label>SHORT NAME :</label> <input name="shortName"
 													type="text" placeholder="ENTER SHORT NAME" maxlength="4"
 													readonly="readonly" id="shortName" class="form-control"
-													autocomplete="off" /> <small id="chkshortname"
+													autocomplete="off" style="text-transform: uppercase;"/> <small id="chkshortname"
 													style="color: red"></small>
 
 											</div>
 											<div class="col-md-3">
 
-												<label>Registration Date :</label> <input name="doj"
+												<label>REGISTRATION DATE :</label> <input name="doj"
 													type="date" readonly="readonly" id="doj"
 													class="form-control"
 													data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
-													data-mask="" /> <small id="chkregistrationdate"
+													data-mask="" style="text-transform: uppercase;"/> <small id="chkregistrationdate"
 													style="color: red"></small>
 
 											</div>
@@ -86,7 +80,7 @@
 
 												<label>CIN No. :</label> <input name="cin" type="text"
 													placeholder="ENTER CIN NO" readonly="readonly" id="cin"
-													class="form-control" autocomplete="off" /> <small
+													class="form-control" autocomplete="off" style="text-transform: uppercase;"/> <small
 													id="chkcinno" style="color: red"></small>
 
 											</div>
@@ -100,7 +94,7 @@
 
 												<label>PAN :</label> <input name="pan" type="text"
 													placeholder="ENTER PAN" readonly="readonly" id="pan"
-													class="form-control" autocomplete="off" /> <small
+													class="form-control" autocomplete="off" style="text-transform: uppercase;"/> <small
 													id="chkpan" style="color: red"></small>
 
 											</div>
@@ -108,7 +102,7 @@
 
 												<label>TAN :</label> <input name="tan" type="text"
 													placeholder="ENTER TAN" readonly="readonly" id="tan"
-													class="form-control" autocomplete="off" /> <small
+													class="form-control" autocomplete="off" style="text-transform: uppercase;" /> <small
 													id="chktan" style="color: red"></small>
 
 											</div>
@@ -116,17 +110,17 @@
 
 												<label>GSTIN :</label> <input name="gst" type="text"
 													readonly="readonly" id="gst" class="form-control"
-													autocomplete="off" placeholder="ENTER GSTIN" /> <small
+													autocomplete="off" placeholder="ENTER GSTIN" style="text-transform: uppercase;"/> <small
 													id="chkgstin" style="color: red"></small>
 
 											</div>
 											<div class="col-md-3">
 
-												<label>Nominal Share Value :</label> <input
+												<label>NOMINAL SHARE VALUE :</label> <input
 													name="shareValue" type="text" value="10"
 													readonly="readonly" id="shareValue" class="form-control"
 													autocomplete="off" placeholder="ENTER NOMINAL SHARE VALUE"
-													onkeypress="return isNumberKey(this, event);" /> <small
+													onkeypress="return isNumberKey(this, event);" style="text-transform: uppercase;" /> <small
 													id="chknominalsharevalue" style="color: red"></small>
 
 											</div>
@@ -137,34 +131,34 @@
 										<div class="col-md-12" style="margin-top: 15px;">
 											<div class="col-md-3">
 
-												<label>Address :</label> <input name="address" type="text"
+												<label>ADDRESS :</label> <input name="address" type="text"
 													placeholder="ENTER ADDRESS" readonly="readonly"
-													id="address" class="form-control" autocomplete="off" /> <small
+													id="address" class="form-control" autocomplete="off" style="text-transform: uppercase;"/> <small
 													id="chkaddress" style="color: red"></small>
 
 											</div>
 											<div class="col-md-3">
 
-												<label>State :</label> <input name="state" type="text"
+												<label>STATE :</label> <input name="state" type="text"
 													placeholder="ENTER STATE" readonly="readonly" id="state"
-													class="form-control" autocomplete="off" /> <small
+													class="form-control" autocomplete="off" style="text-transform: uppercase;"/> <small
 													id="chkstate" style="color: red"></small>
 
 											</div>
 											<div class="col-md-3">
 
-												<label>Pin Code :</label> <input name="pinCode" type="text"
+												<label>PIN CODE :</label> <input name="pinCode" type="text"
 													placeholder="ENTER PIN CODE" readonly="readonly"
 													id="pinCode" class="form-control" autocomplete="off"
-													onkeypress="return isNumberKey(this, event);" /> <small
+													onkeypress="return isNumberKey(this, event);" style="text-transform: uppercase;"/> <small
 													id="chkpincode" style="color: red"></small>
 
 											</div>
 											<div class="col-md-3">
 
-												<label>Email ID :</label> <input name="email" type="text"
+												<label>EMAIL ID :</label> <input name="email" type="text"
 													placeholder="ENTER EMAIL ID" readonly="readonly" id="email"
-													class="form-control" autocomplete="off" /> <small
+													class="form-control" autocomplete="off" style="text-transform: uppercase;"/> <small
 													id="chkemailid" style="color: red"></small>
 
 											</div>
@@ -175,22 +169,22 @@
 										<div class="col-md-12" style="margin-top: 15px;">
 											<div class="col-md-3">
 
-												<label>Authorized Capital :</label> <input
+												<label>AUTHORIZED CAPITAL :</label> <input
 													name="authorizedcapital" type="text"
 													placeholder="ENTER AUTHORIZED CAPITAL" readonly="readonly"
 													id="authorizedcapital" class="form-control"
 													autocomplete="off"
-													onkeypress="return isNumberKey(this, event);" /> <small
+													onkeypress="return isNumberKey(this, event);" style="text-transform: uppercase;"/> <small
 													id="chkauthorizedcapital" style="color: red"></small>
 
 											</div>
 											<div class="col-md-3">
 
-												<label>PaidUp Capital :</label> <input name="paidup"
+												<label>PAIDUP CAPITAL :</label> <input name="paidup"
 													type="text" placeholder="ENTER PAIDUP CAPITAL"
 													readonly="readonly" id="paidup" class="form-control"
 													autocomplete="off"
-													onkeypress="return isNumberKey(this, event);" /> <small
+													onkeypress="return isNumberKey(this, event);"style="text-transform: uppercase;" /> <small
 													id="chkpaidupcapital" style="color: red"></small>
 
 											</div>
@@ -198,15 +192,15 @@
 
 												<label>NOF :</label> <input name="landLine" type="text"
 													placeholder="ENTER NOF" readonly="readonly" id="landLine"
-													class="form-control" autocomplete="off" /> <small
+													class="form-control" autocomplete="off"style="text-transform: uppercase;" /> <small
 													id="chknof" style="color: red"></small>
 
 											</div>
 											<div class="col-md-3">
 
-												<label>Mobile No :</label> <input name="mobile" type="text"
+												<label>MOBILE NO :</label> <input name="mobile" type="text"
 													placeholder="ENTER MOBILE NO" readonly="readonly"
-													id="mobile" class="form-control" autocomplete="off" /> <small
+													id="mobile" class="form-control" autocomplete="off" style="text-transform: uppercase;"/> <small
 													id="chkmobileno" style="color: red"></small>
 
 											</div>
@@ -217,40 +211,40 @@
 										<div class="col-md-12" style="margin-top: 15px;">
 											<div class="col-md-3">
 
-												<label>TDS (With PAN) :</label> <input name="tDSWithPAN"
+												<label>TDS (WITH PAN) :</label> <input name="tDSWithPAN"
 													type="text" placeholder="ENTER TDS(WITH PAN)"
 													readonly="readonly" id="tDSWithPAN" class="form-control"
 													autocomplete="off"
-													onkeypress="return isNumberKey(this, event);" /> <small
+													onkeypress="return isNumberKey(this, event);" style="text-transform: uppercase;"/> <small
 													id="chktdswithpan" style="color: red"></small>
 
 											</div>
 											<div class="col-md-3">
 
-												<label>TDS (Without PAN) :</label> <input
+												<label>TDS (WITHOUT PAN) :</label> <input
 													name="tDSWithoutPAN" type="text"
 													placeholder="ENTER TDS(WITHOUT PAN)" readonly="readonly"
 													id="tDSWithoutPAN" class="form-control" autocomplete="off"
-													onkeypress="return isNumberKey(this, event);" /> <small
+													onkeypress="return isNumberKey(this, event);" style="text-transform: uppercase;" /> <small
 													id="chktdswithoutpan" style="color: red"></small>
 
 											</div>
 											<div class="col-md-3">
 
-												<label>TAX Deduction:</label> <input name="tax" type="text"
+												<label>TAX DEDUCTION:</label> <input name="tax" type="text"
 													placeholder="ENTER TAX DEDUCTION" readonly="readonly"
 													id="tax" class="form-control" autocomplete="off"
-													onkeypress="return isNumberKey(this, event);" /> <small
+													onkeypress="return isNumberKey(this, event);" style="text-transform: uppercase;"/> <small
 													id="chktaxdeduction" style="color: red"></small>
 
 											</div>
 											<div class="col-md-3">
 
-												<label>TAX Deduction(Senior) :</label> <input name="taxSr"
+												<label>TAX DEDUCTION(SENIOR) :</label> <input name="taxSr"
 													type="text" placeholder="ENTER TAX DEDUCTION(SENIOR)"
 													readonly="readonly" id="taxSr" class="form-control"
 													autocomplete="off"
-													onkeypress="return isNumberKey(this, event);" /> <small
+													onkeypress="return isNumberKey(this, event);" style="text-transform: uppercase;"/> <small
 													id="chktaxdeductionsenior" style="color: red"></small>
 
 											</div>
@@ -263,9 +257,9 @@
 												<div class="box-body">
 													<div>
 														<h4>
-															<b>Logo</b>
+															<b>LOGO</b>
 														</h4>
-														<p class="help-block">Maximum 10MB</p>
+														<p class="help-block">MAXIMUM 10MB</p>
 													</div>
 													<div class="col-md-3">
 
@@ -284,9 +278,9 @@
 												<div class="box-body">
 													<div>
 														<h4>
-															<b>Signature</b>
+															<b>SIGNATURE</b>
 														</h4>
-														<p class="help-block">Maximum 10MB</p>
+														<p class="help-block">MAXIMUM 10MB</p>
 													</div>
 													<div class="col-md-3">
 
@@ -311,7 +305,7 @@
 											<div class=" col-md-12" style="text-align: center;">
 												<button type="submit"
 													class="btn btn-info pull-right margin-r-5" id="updateBtn"
-													disabled>Update</button>
+													disabled>UPDATE</button>
 											</div>
 										</div>
 

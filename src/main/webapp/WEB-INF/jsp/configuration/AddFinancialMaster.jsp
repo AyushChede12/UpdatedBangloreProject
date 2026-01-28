@@ -26,27 +26,26 @@
 }
 
 .iconbutton {
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
+	background: none;
+	border: none;
+	padding: 0;
+	cursor: pointer;
 }
 
 .iconbutton:focus {
-    outline: none;
+	outline: none;
 }
 
 .iconbutton i {
-    font-size: 18px;
+	font-size: 18px;
 }
-
 </style>
 <body onload="getAllFYDetails()" class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
 	<form>
 		<div
-			style="height: auto; min-height: 100%;  background: url(dist/img/back.jpg);">
+			style="height: auto; min-height: 100%; background: url(dist/img/back.jpg);">
 			<!-- Header Start-->
 			<jsp:include page="../menu.jsp" />
 			<!-- Header End -->
@@ -68,35 +67,30 @@
 						<b>CUSTOMIZATION</b>
 					</h1>
 					<h5 style="margin-left: 18px">ADD FINANCIAL YEAR</h5>
-					<ol class="breadcrumb">
-						<li><a href="Home.html"><i class="fa fa-dashboard"></i>Home</a></li>
-						<li><a href="#">Dashboard</a></li>
-						<li class="active">Add FY Master</li>
-					</ol>
 				</section>
 				<section class="content">
 					<div class="row">
 						<div class="col-xs-12">
 							<div class="form-container">
 								<div class="box-header ">
-									<h3 class="box-title">Entry Details</h3>
+									<h3 class="box-title">ENTRY DETAILS</h3>
 								</div>
 								<div class="box-body">
+									<input type="hidden" id="id">
 									<div class="col-md-4">
 
-										<label>Financial Year Name : <strong
+										<label>FINANCIAL YEAR NAME : <strong
 											style="color: Red">*</strong></label> <input name="fyName"
 											type="text" id="fyName" style="text-transform: uppercase;"
 											placeholder="Enter FY Name" class="form-control" /> <span
 											id="fyNameMsg"
-											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
-											FY Name</span>
-											<small id="chkfyname" style="color: red;"></small>
+											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
+											FY NAME</span> <small id="chkfyname" style="color: red;"></small>
 
 									</div>
 									<div class="col-md-4">
 
-										<label>From Date :</label>
+										<label>FROM DATE :</label>
 										<div class="input-group date">
 											<div class="input-group-addon">
 												<i class="fa fa-calendar"></i>
@@ -109,7 +103,7 @@
 									</div>
 									<div class="col-md-4">
 
-										<label>To Date :</label>
+										<label>TO DATE :</label>
 										<div class="input-group date">
 											<div class="input-group-addon">
 												<i class="fa fa-calendar"></i>
@@ -127,7 +121,11 @@
 									<label></label>
 									<button type="button" id="addBtn"
 										class="btn btn-primary  margin-20">
-										<span class="fa fa-save"></span>&nbsp; Add
+										<span class="fa fa-save"></span>&nbsp; ADD
+									</button>
+									<button type="button" id="updateBtn"
+										class="btn btn-primary  margin-20" style="display: none;">
+										<span class="fa fa-save"></span>&nbsp; UPDATE
 									</button>
 
 								</div>
@@ -140,12 +138,12 @@
 										class="table table-bordered table-hover table-striped custom-table datatable">
 										<thead>
 											<tr>
-												<th>Sl No</th>
-												<th>FY Name</th>
-												<th>From Date</th>
-												<th>To Date</th>
-												<th>Edit</th>
-												<th>Delete</th>
+												<th>Sl NO</th>
+												<th>FY NAME</th>
+												<th>FROM DATE</th>
+												<th>TO DATE</th>
+												<th>EDIT</th>
+												<th>DELETE</th>
 											</tr>
 										</thead>
 										<tbody>

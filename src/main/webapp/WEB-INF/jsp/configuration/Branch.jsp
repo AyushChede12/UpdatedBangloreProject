@@ -94,8 +94,8 @@
 											<label>BANK ID :</label> <select name="bankId" id="bankId"
 												class="form-control">
 												<option value="">-- Select Bank ID --</option>
-												
 											</select>
+											<small id="vbankId" style="color: red;"></small>
 										</div>
 
 										<div class="col-md-4">
@@ -175,12 +175,12 @@
 
 										<div class="col-md-4">
 											<label>BRANCH NAME<strong style="color: Red">*</strong></label>
-											<input name="branch" type="text" id="branch"
+											<input name="branchName" type="text" id="branchName"
 												class="form-control" style="text-transform: uppercase;"
 												placeholder="ENTER BRANCH" autocomplete="off" /> <span
 												id="branchMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
-												BRANCH</span> <small id="vbranch" style="color: red;"></small>
+												BRANCH</span> <small id="vbranchName" style="color: red;"></small>
 										</div>
 
 										<div class="col-md-4">
@@ -204,7 +204,7 @@
 										<div class="col-md-4">
 											<label for="accountType">BRANCH ACCOUNT TYPE <strong
 												style="color: Red">*</strong>
-											</label> <select name="accountType" id="accountType"
+											</label> <select name="branchAccountType" id="branchAccountType"
 												class="form-control select2" style="width: 100%;">
 												<option selected="selected" value="">--SELECT--</option>
 												<option value="Savings">SAVING</option>
@@ -217,15 +217,23 @@
 												BRANCH ACCOUNT TYPE</span> <small id="vactype" style="color: red;"></small>
 										</div>
 
+
 										<div class="col-md-4">
 											<label>BRANCH OPEN DATE <strong style="color: Red">*</strong>
-											</label> <input name="openingDate" type="date" id="openingDate"
-												class="form-control"
-												data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
-												data-mask="" style="text-transform: uppercase;" /> <span
-												id="openingDateMsg"
-												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
-												OPENING DATE</span> <small id="vacopendate" style="color: red;"></small>
+											</label>
+											<div class="input-group date">
+												<div class="input-group-addon">
+													<i class="fa fa-calendar"></i>
+												</div>
+												<input name="branchOpeningDate" type="date"
+													id="branchOpeningDate" class="form-control"
+													data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
+													data-mask="" style="text-transform: uppercase;" /> <span
+													id="openingDateMsg"
+													style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
+													OPENING DATE</span>
+											</div>
+											<small id="vacopendate" style="color: red;"></small>
 										</div>
 
 										<div class="col-md-4">
@@ -327,23 +335,6 @@
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
 												BALANCE</span> <small id="vbalance" style="color: red;"></small>
 										</div>
-										<!-- row 2  -->
-										<div class="col-md-12" style="margin-top: 15px;">
-											<div class="checkbox-container col-md-4 ">
-												<label for="checkbox1">ALLOW INTER BRANCH
-													TRANSACTION</label> <input value="Allow Inter Branch Transaction"
-													type="checkbox" id="selectTransactionCheckbox"
-													name="selectTransactionCheckbox" style="margin-left: 5px;">
-											</div>
-											<div class="checkbox-container col-md-4">
-												<label for="checkbox2">IS FOR FUND TRANSFER</label> <input
-													value="Is For Fund Transfer" type="checkbox"
-													id="selectTransactionCheckbox"
-													name="selectTransactionCheckbox" style="margin-left: 5px;">
-											</div>
-										</div>
-
-
 									</div>
 
 									<div class=" col-md-7 " style="margin-top: 20px;">
@@ -411,11 +402,16 @@
 												<th>SL No</th>
 												<th>BRANCH CODE</th>
 												<th>BRANCH NAME</th>
+												<th>ADDRESS</th>
+												<th>ACCOUNT TYPE</th>
 												<th>OPENING DATE</th>
+												<th>STATUS</th>
 												<th>PIN</th>
 												<th>STATE</th>
 												<th>CONTACT PERSON</th>
 												<th>CONTACT NO.</th>
+												<th>IFSC CODE</th>
+												<th>BALANCE</th>
 												<th>EDIT</th>
 												<th>DELETE</th>
 											</tr>

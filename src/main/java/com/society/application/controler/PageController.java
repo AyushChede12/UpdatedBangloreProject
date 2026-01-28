@@ -2,12 +2,18 @@ package com.society.application.controler;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import com.society.application.repository.ManageBankRepo;
+
 @Controller
 public class PageController {
+	
+	@Autowired
+	ManageBankRepo manageBankRepo;
 	
 	@GetMapping("/")
 	public String login(Model model) {
@@ -47,9 +53,9 @@ public class PageController {
 
 	@GetMapping("/AddBankAccount")
 	public String AddBankAccount(Model model) {
-//		long maxId = bankMasterRepo.getMaxId();
-//		String bankId = "BK" + "000" + (maxId + 1);
-//		model.addAttribute("bankId", bankId);
+		long maxId = manageBankRepo.getMaxId();
+		String bankId = "BK" + "000" + (maxId + 1);
+		model.addAttribute("bankId", bankId);
 		return "configuration/AddBankAccount";
 	}
 

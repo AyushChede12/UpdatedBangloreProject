@@ -1,5 +1,81 @@
+function validateBankForm() {
+
+	let isValid = true;
+
+	// clear previous errors
+	$('#vbankName').text('');
+	$('#vaccountNo').text('');
+	$('#vmobileNo').text('');
+	$('#vaddress').text('');
+	$('#vopeningDate').text('');
+	$('#vopeningBalance').text('');
+
+	let bankName = $("#bankName").val().trim();
+	let accountNo = $("#accountNo").val().trim();
+	let mobileNo = $("#mobileNo").val().trim();
+	let address = $("#address").val().trim();
+	let openingDate = $("#openingDate").val().trim();
+	let openingBalance = $("#openingBalance").val().trim();
+
+	// 🏦 Bank Name
+	if (bankName === "") {
+		$('#vbankName').text('* Bank name is required');
+		isValid = false;
+	}
+
+	// 💳 Account No
+	if (accountNo === "") {
+		$('#vaccountNo').text('* Account number is required');
+		isValid = false;
+	} else if (!/^[0-9]{9,18}$/.test(accountNo)) {
+		$('#vaccountNo').text('* Account no must be 9–18 digits');
+		isValid = false;
+	}
+
+	// 📱 Mobile No
+	if (mobileNo === "") {
+		$('#vmobileNo').text('* Mobile number is required');
+		isValid = false;
+	} else if (!/^[6-9][0-9]{9}$/.test(mobileNo)) {
+		$('#vmobileNo').text('* Enter valid 10 digit mobile no');
+		isValid = false;
+	}
+
+	// 🏠 Address
+	if (address === "") {
+		$('#vaddress').text('* Address is required');
+		isValid = false;
+	} else if (address.length < 3) {
+		$('#vaddress').text('* Address too short');
+		isValid = false;
+	}
+
+	// 📅 Opening Date
+	if (openingDate === "") {
+		$("#vopeningDate").text("* Opening date is required");
+		isValid = false;
+	} else {
+		$("#vopeningDate").text("");
+	}
+
+
+
+	// 💰 Opening Balance
+	if (openingBalance === "") {
+		$('#vopeningBalance').text('* Opening balance is required');
+		isValid = false;
+	} else if (isNaN(openingBalance) || Number(openingBalance) < 0) {
+		$('#vopeningBalance').text('* Enter valid opening balance');
+		isValid = false;
+	}
+
+	return isValid;
+}
+
+
 
 $(document).ready(function() {
+
 
 	const today = new Date().toISOString().split('T')[0];
 	$('#openingDate').val(today);
@@ -7,8 +83,12 @@ $(document).ready(function() {
 	/*Arjun Save Bank Data*/
 	$("#saveBank").click(function() {
 
+		if (!validateBankForm()) {
+			return;
+		}
+
 		let bankData = {
-			bankId: $("#bankId").val() || null,   // new save साठी null
+			bankId: $("#bankId").val() || null,
 			bankName: $("#bankName").val().trim(),
 			accountNo: $("#accountNo").val().trim(),
 			mobileNo: $("#mobileNo").val().trim(),
@@ -20,7 +100,7 @@ $(document).ready(function() {
 		console.log("Sending Bank Data:", bankData);
 
 		$.ajax({
-			url: "saveAndUpdateAllBankModule",          // 🔹 controller API URL
+			url: "api/customization/saveAndUpdateAllBankModule",          // 🔹 controller API URL
 			type: "POST",
 			contentType: "application/json",
 			data: JSON.stringify(bankData),
@@ -41,7 +121,7 @@ $(document).ready(function() {
 
 	/*Arjun Get AllData*/
 	$.ajax({
-		url: "getAllBankAccount",   // 🔹 controller API
+		url: "api/customization/getAllBankAccount",
 		type: "GET",
 		success: function(response) {
 
@@ -104,13 +184,14 @@ function editBank(id) {
 	$("#hideB").hide();
 
 	$.ajax({
-		url: "getBankAccountById",
+		url: "api/customization/getBankAccountById",
 		type: "GET",
 		data: { id: id },
 		success: function(response) {
-			if (response.status == "FOUND") {
+			if (response.status == "OK") {
 				const bank = response.data;
 				$("#id").val(bank.id);
+				$("#bankId").val(bank.bankId);
 				$("#bankName").val(bank.bankName);
 				$("#accountNo").val(bank.accountNo);
 				$("#mobileNo").val(bank.mobileNo);
@@ -124,9 +205,15 @@ function editBank(id) {
 
 /* Arjun Update Bank Data*/
 function updateBank() {
+
+	if (!validateBankForm()) {
+		return;
+	}
+
+
 	let bankData = {
 		id: $("#id").val(),
-		bankId: $("#bankId").val() || null,   // new save साठी null
+		bankId: $("#bankId").val() || null,
 		bankName: $("#bankName").val().trim(),
 		accountNo: $("#accountNo").val().trim(),
 		mobileNo: $("#mobileNo").val().trim(),
@@ -135,10 +222,11 @@ function updateBank() {
 		openingBalance: $("#openingBalance").val() || 0
 	};
 
+
 	console.log("Sending Bank Data:", bankData);
 
 	$.ajax({
-		url: "saveAndUpdateAllBankModule",          // 🔹 controller API URL
+		url: "api/customization/saveAndUpdateAllBankModule",          // 🔹 controller API URL
 		type: "POST",
 		contentType: "application/json",
 		data: JSON.stringify(bankData),
@@ -162,7 +250,7 @@ function deleteBank(id) {
 	if (confirm("Are you sure you want to delete this Bank Account?")) {
 
 		$.ajax({
-			url: "deleteBankAccountById",
+			url: "api/customization/deleteBankAccountById",
 			type: "POST",
 			data: { id: id },
 			success: function(response) {
