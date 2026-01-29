@@ -104,193 +104,193 @@ public class PageController {
 
 	@GetMapping("/newCustomer")
 	public String getNewCustomer() {
-		return "member/AddMember";
+		return "customerModule/newCustomer";
 	}
 
 	@GetMapping("/customerKyc")
 	public String addMemberKyc(Model model) {
-		return "member/AddMemberKYC";
+		return "customerModule/customerKyc";
 	}
 
-	@GetMapping("/memberAllDetails")
+	@GetMapping("/viewSummary")
 	public String memberAllDetails(Model model) {
-		return "member/MemberAllDetails";
+		return "customerModule/viewSummary";
 	}
 
-	@GetMapping("/memberDetailRptt")
+	@GetMapping("/printReport")
 	public String getmemberDetailRptt() {
-		return "member/MemberDetailRpt";
+		return "customerModule/printReport";
 	}
 
-	@GetMapping("/searchMember")
+	@GetMapping("/findCustomer")
 	public String searchMember(Model model) {
-		return "member/SearchMember";
+		return "customerModule/findCustomer";
 	}
 
 //	--------------Manage Share -------------
 
-	@GetMapping("/shareIssue")
+	@GetMapping("/transferShare")
 	public String shareIssue(Model model) {
-		return "memberShare/shareTransfer";
+		return "manageShare/transferShare";
 	}
 
 	@GetMapping("/unallotedShareReport")
 	public String unallotedShareReport(Model model) {
-		return "memberShare/unallotedShareReport";
+		return "manageShare/unallotedShareReport";
 	}
 
 	@GetMapping("/shareCertificate")
 	public String shareCertificate(Model model) {
-		return "memberShare/shareCertificate";
+		return "manageShare/shareCertificate";
 	}
 
-	@GetMapping("/DNOGenerate")
+	@GetMapping("/generateDNO")
 	public String DNOGenerate() {
-		return "memberShare/DNOGenerate";
+		return "manageShare/generateDNO";
 	}
 
 //	 -------------Financial Consultant-----------------
-	@GetMapping("/addAdvisor")
+	@GetMapping("/addNewConsultant")
 	public String addAdvisor(Model model) {
-		return "advisor/addAdvisor";
+		return "financialConsultant/addNewConsultant";
 	}
 
-	@GetMapping("/advisorTree")
+	@GetMapping("/financialHierarchy")
 	public String advisorTree() {
-		return "advisor/advisorTree";
+		return "financialConsultant/financialHierarchy";
 	}
 
 	@GetMapping("/advisorDownLine")
 	public String advisorDownLine() {
-		return "advisor/advisorDownLine";
+		return "financialConsultant/advisorDownLine";
 	}
 
-	@GetMapping("/collectorPromotion")
+	@GetMapping("/promotionManagement")
 	public String collectorPromotion() {
-		return "advisor/collectorPromotion";
+		return "financialConsultant/promotionManagement";
 	}
 
 	@GetMapping("/idCardPrinting")
 	public String idCardPrinting() {
-		return "advisor/idCardPrinting";
+		return "financialConsultant/idCardPrinting";
 	}
 
 //	=---------------------MANAGE TEAM------------------
 
 	@GetMapping("/DesignationMaster")
 	public String DesignationMaster() {
-		return "employee/DesignationMaster";
+		return "manageTeam/DesignationMaster";
 	}
 
 	@GetMapping("/DepartmentMaster")
 	public String DepartmentMaster() {
-		return "employee/DepartmentMaster";
+		return "manageTeam/DepartmentMaster";
 	}
 
-	@GetMapping("/addEmployee")
+	@GetMapping("/AddNewTeamMember")
 	public String addEmployee() {
-		return "employee/AddEmployee";
+		return "manageTeam/AddNewTeamMember";
 	}
 
 	@GetMapping("/EmployeeIDCardPrinting")
 	public String EmployeeIDCardPrinting() {
-		return "employee/EmployeeIDCardPrinting";
+		return "manageTeam/EmployeeIDCardPrinting";
 	}
 
-	@GetMapping("/SearchEmployee")
+	@GetMapping("/SearchTeamMember")
 	public String SearchEmployee() {
-		return "employee/SearchEmployee";
+		return "manageTeam/SearchTeamMember";
 	}
 
-	// ------------------Accounting --------------
+	// ------------------Manage Accounting --------------
 
 	// Cashier
-	@GetMapping("/cashier")
+	@GetMapping("/newLedger")
 	public String cashier(Model model) {
-		return "accounting/Cashier";
+		return "manageAccounts/newLedger";
 	}
 
 	// Payment
-	@GetMapping("/payment")
+	@GetMapping("/outgoingPayment")
 	public String payment(Model model) {
-		return "accounting/Payment";
+		return "manageAccounts/OutgoingPayment";
 	}
 
 	// Receipt
-	@GetMapping("/receipt")
+	@GetMapping("/incomingReceipt")
 	public String receipt(Model model) {
-		return "accounting/Receipt";
+		return "manageAccounts/IncomingReceipt";
 	}
 
 	// Transfer
-	@GetMapping("/transfer")
+	@GetMapping("/cashTransfer")
 	public String transfer() {
-		return "accounting/Transfer";
+		return "manageAccounts/cashTransfer";
 	}
 
 	// Denomination Exchange
-	@GetMapping("/denominationExchange")
+	@GetMapping("/manualJournal")
 	public String denominationExchange() {
-		return "accounting/DenominationExchange";
+		return "manageAccounts/ManualJournal";
 	}
 
 	// Contra
-	@GetMapping("/contra")
+	@GetMapping("/chequeClearing")
 	public String contra(Model model) {
-		return "accounting/Contra";
+		return "manageAccounts/chequeClearing";
 	}
 
 	// Transaction List
 	@GetMapping("/transactionList")
 	public String transactionList() {
-		return "accounting/TransactionList";
+		return "manageAccounts/TransactionList";
 	}
 
 //	--------SAVING OPENING--------
 
 	@GetMapping("/savingsPlanMaster")
 	public String SavingsPlanMaster() {
-		return "savingsAccount/SavingsPlanMaster";
+		return "savingsOpening/SavingScheme";
 	}
 
 	@GetMapping("/addSaving")
 	public String AddSaving(Model model) {
-		return "savingsAccount/AddSaving";
+		return "savingsOpening/CreateAccount";
 	}
 
 	@GetMapping("/savingsTransactionEntry")
 	public String SavingsTransactionEntry(Model model) {
-		return "savingsAccount/SavingsTransactionEntry";
+		return "savingsOpening/SavingsAccountActivity";
 	}
 
 	@GetMapping("/sBInterestGenerate")
 	public String SBInterestGenerate() {
-		return "savingsAccount/SBInterestGenerate";
+		return "savingsOpening/SavingAccountInterest";
 	}
 
 	@GetMapping("/sBPassbookPrint")
 	public String SBPassbookPrint(Model model) {
-		return "savingsAccount/SBPassbookPrint";
+		return "savingsOpening/SBPassbookPrint";
 	}
 
 	@GetMapping("/savingsStatement")
 	public String savingsStatement(Model model) {
-		return "savingsAccount/SavingsStatement";
+		return "savingsOpening/SavingsStatement";
 	}
 
 	@GetMapping("/accountCloser")
 	public String AccountCloser(Model model) {
-		return "savingsAccount/AccountCloser";
+		return "savingsOpening/AccountCloser";
 	}
 
 	@GetMapping("/searchSavingsAccount")
 	public String SearchSavingsAccount() {
-		return "savingsAccount/SearchSavingsAccount";
+		return "savingsOpening/SearchSavingsAccount";
 	}
 
 	@GetMapping("/sMSChargesDeduction")
 	public String SMSChargesDeduction() {
-		return "savingsAccount/SMSChargesDeduction";
+		return "savingsOpening/SMSChargesDeduction";
 	}
 
 //	---------------------MANAGE POLICY-------------
