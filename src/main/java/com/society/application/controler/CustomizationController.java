@@ -7,11 +7,8 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -20,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.society.application.dto.ApiResponse;
 import com.society.application.model.AddBranch;
+import com.society.application.model.AddNewTaluka;
 import com.society.application.model.CompanyAdministration;
 import com.society.application.model.FinancialYear;
 import com.society.application.model.ManageBank;
@@ -217,8 +215,6 @@ public class CustomizationController {
 
 		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
 	}
-	
-	
 
 	@GetMapping("/getBranchModuleById") // Arjun
 	public ResponseEntity<ApiResponse<AddBranch>> findBranchModuleById(@RequestParam("id") Long id) {
@@ -266,6 +262,42 @@ public class CustomizationController {
 			return ResponseEntity.ok(response);
 		} else {
 			ApiResponse<String> response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Branch module deletion failed",
+					"failure");
+			return ResponseEntity.badRequest().body(response);
+		}
+	}
+
+//	     --------------------AddTaluka------------------------
+
+	@PostMapping("/saveAllNewTaluka") // Arjun
+	public ResponseEntity<ApiResponse<AddNewTaluka>> savedNewTaluka(@RequestBody AddNewTaluka addNewTaluka) {
+		AddNewTaluka saveNewTaluka = customizationService.saveNewTaluka(addNewTaluka);
+
+		ApiResponse<AddNewTaluka> response = new ApiResponse<>(HttpStatus.CREATED, "NewTaluka Saved Successfully ",
+				saveNewTaluka);
+
+		return ResponseEntity.status(HttpStatus.CREATED).body(response);
+	}
+
+	@GetMapping("getAllTaluka")  //
+	public ResponseEntity<ApiResponse<List<AddNewTaluka>>> getAllTaluka() {
+		List<AddNewTaluka> list = customizationService.getAllTaluka();
+
+		ApiResponse<List<AddNewTaluka>> response = new ApiResponse<>(HttpStatus.OK, "All Taluka Fetched Successfully",
+				list);
+		return ResponseEntity.ok(response);
+	}
+	
+	
+	@PostMapping("/deleteTaluka") // Arjun
+	public ResponseEntity<ApiResponse<String>> deleteTaluka(@RequestParam Long id) {
+		boolean isDeleted = customizationService.deleteTaluka(id);
+		if (isDeleted) {
+			ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK, id+"Id Taluka deleted successfully",
+					"success");
+			return ResponseEntity.ok(response);
+		} else {
+			ApiResponse<String> response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Taluka deletion failed",
 					"failure");
 			return ResponseEntity.badRequest().body(response);
 		}

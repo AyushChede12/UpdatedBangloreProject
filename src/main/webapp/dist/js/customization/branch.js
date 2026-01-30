@@ -210,6 +210,7 @@ $(document).ready(function() {
 		});
 	});
 
+	
 	$.ajax({
 		url: "api/customization/getAllBranchMaster",
 		type: "GET",

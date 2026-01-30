@@ -1,12 +1,11 @@
 <jsp:include page="../header.jsp" />
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<body onload="getTalukaDetails(); getSateInDropdown();"
-	class="skin-blue sidebar-mini"
+<body class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
 	<form>
 		<div
-			style="height: auto; min-height: 100%;  background: url(dist/img/back.jpg);">
+			style="height: auto; min-height: 100%; background: url(dist/img/back.jpg);">
 			<!-- Header Start-->
 			<jsp:include page="../menu.jsp" />
 			<!-- Header End -->
@@ -14,13 +13,6 @@
 			<!-- Aside Menu Start-->
 			<jsp:include page="../asideMenu.jsp" />
 			<!-- Aside Menu end -->
-			<script type="text/javascript">
-				//<![CDATA[
-				Sys.WebForms.PageRequestManager._initialize(
-						'ctl00$ScriptManager1', 'form1', [], [], [], 90,
-						'ctl00');
-				//]]>
-			</script>
 			<!-- Content Wrapper. Contains page content -->
 			<div class="content-wrapper" style="min-height: 1105.75px;">
 				<section class="content-header">
@@ -45,23 +37,20 @@
 									<div class="row" style="margin-top: 15px;">
 										<div class="col-md-4">
 
-											<label>Select State : <strong style="color: Red">*</strong></label>
-											<select name="state" id="state" class="form-control"
-												onclick="getDistrictInDropdown();">
-												<option>Select State</option>
-											</select> <span id="fyNameMsg"
+											<label>State :<strong style="color: Red">*</strong></label> <input
+												name="state" type="text" id="state" class="form-control" />
+											<span id="stateMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
-												FY Name</span>
+												State</span><small id="vstate" style="color: red;"></small>
 
 										</div>
 										<div class="col-md-4">
 
-											<label>Select District : <strong style="color: Red">*</strong></label>
-											<select name="district" id="district" class="form-control">
-												<option>Select District</option>
-											</select> <span id="fyNameMsg"
+											<label>District : <strong style="color: Red">*</strong></label>
+											<input name="district" type="text" id="district"
+												class="form-control" /> <span id="districtMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
-												FY Name</span>
+												District</span><small id="vdistrict" style="color: red;"></small>
 
 										</div>
 										<div class="col-md-4">
@@ -70,52 +59,47 @@
 											<input name="taluka" type="text" id="taluka"
 												class="form-control" /> <span id="fyNameMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
-												FY Name</span>
-
+												New Taluka</span><small id="vtaluka" style="color: red;"></small>
 										</div>
 									</div>
-									<div class="text-center"></div>
 									<div class="row">
-										<div class="col-md-12" style="text-align: center;">
-											
-												<label></label>
-												<button type="submit" id="ContentPlaceHolder1_btnSearch"
-													name="savebtn" value="Save" id="savebtn"
-													onclick="saveTalukaData();"
-													class="btn btn-success  margin-20">
-													<span class="fa fa-save"></span> Add
-												</button>
-											
+										<div class="col-md-12 text-center" style="margin-top: 20px;">
+											<button type="button" class="btn btn-success"
+												id="saveTalukaBtn">
+												<i class="fa fa-save"></i> ADD
+											</button>
 										</div>
 									</div>
 								</div>
 							</div>
-							<div class="form-container"
-								style=" overflow: auto !important;">
+							<div class="form-container table-responsive">
 								<div class="box-body">
-									<div class="clearfix margin-bottom-10"></div>
-									<div>
-										<table cellspacing="0" cellpadding="3" rules="all"
-											class="display nowrap table table-hover table-striped table-bordered"
-											border="1" style="width: 100%; border-collapse: collapse;">
-											<tr style="color: White; background-color: #008385;">
-												<th scope="col">Sr.No</th>
-												<th scope="col">Taluka</th>
-												<th scope="col">Delete</th>
+
+									<table
+										class="table table-bordered table-hover table-striped custom-table datatable">
+										<thead>
+											<tr>
+												<th>SR.NO</th>
+												<th scope="col">STATE</th>
+												<th scope="col">DISTRICT</th>
+												<th scope="col">TALUKA</th>
+												<th scope="col">EDIT</th>
+												<th scope="col">DELETE</th>
 											</tr>
-											<tbody id="tableBody">
-											</tbody>
-										</table>
-									</div>
+										</thead>
+										<tbody id="tableBody">
+											<!-- dynamic rows -->
+										</tbody>
+									</table>
 								</div>
 							</div>
 						</div>
-					</div>
 				</section>
 			</div>
 			<!-- /.content-wrapper -->
 			<div class="control-sidebar-bg"></div>
 		</div>
+		<script src="dist/js/customization/addTaluka.js"></script>
 		<script src="bower_components/jquery/dist/jquery.min.js"></script>
 		<!-- Bootstrap 3.3.7 -->
 		<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
@@ -146,7 +130,6 @@
 		<script src="dist/js/adminlte.min.js"></script>
 		<!-- AdminLTE for demo purposes -->
 		<script src="dist/js/demo.js"></script>
-		<script src="dist/js/DistrictMaster.js"></script>
 		<!-- Select2 -->
 		<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
 		<script type="text/javascript">

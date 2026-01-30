@@ -21,7 +21,7 @@
 							MANAGE BANK</a></li>
 					<li><a href="branchMaster"><i class="fa fa-circle-o"></i>
 							ADD BRANCH</a></li>
-					<li><a href="talukaMaster"><i class="fa fa-circle-o"></i>
+					<li><a href="addTaluka"><i class="fa fa-circle-o"></i>
 							ADD TALUKA</a></li>
 					<li><a href="relativeMaster"><i class="fa fa-circle-o"></i>
 							ADD RELATIVES</a></li>
