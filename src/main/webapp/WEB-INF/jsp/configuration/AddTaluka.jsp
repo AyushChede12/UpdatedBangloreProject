@@ -68,6 +68,8 @@
 												id="saveTalukaBtn">
 												<i class="fa fa-save"></i> ADD
 											</button>
+											<button type="button" class="btn btn-success" id="updateData"
+												onclick="updateTaluka()" style="display: none;">UPDATE</button>
 										</div>
 									</div>
 								</div>

@@ -547,7 +547,6 @@ function deleteBranch(id) {
 			}
 		});
 	}
-
 }
 
 function showBtnFunc() {

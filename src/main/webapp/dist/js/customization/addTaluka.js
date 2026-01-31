@@ -82,13 +82,13 @@ $(document).ready(function() {
 					     <td>${(taluka.taluka || '').toUpperCase()}</td>
 					     <td>
 					         <button type="button" class="btn btn-sm btn-primary"
-					               onclick="editData(${taluka.id})">
+					               onclick="editTaluka(${taluka.id})">
 					               <i class="fa fa-edit"></i>
 					         </button>
 					     </td>
 					     <td>
 					     	<button type="button" class="btn btn-sm btn-danger"
-					             onclick="deleteBranch(${taluka.id})">
+					             onclick="deleteTaluka(${taluka.id})">
 					             <i class="fa fa-trash"></i>
 					        </button>
 					      </td>
@@ -113,7 +113,57 @@ $(document).ready(function() {
 			alert("Failed to load branch data");
 		}
 	});
-
-
-
 });
+
+
+function editTaluka(id) {
+	$("#saveTalukaBtn").hide();
+	$("#updateData").show();
+	
+	$.ajax({
+		url: "api/customization/getNewTalukaById",
+		type: "POST",
+		data: { id: id },
+		success: function(response) {
+			if (response.status == "OK") {
+				$("#id").val(response.data.id);
+				$("#state").val(response.data.state);
+				$("#district").val(response.data.district);
+				$("#taluka").val(response.data.taluka);
+			} else {
+				alert("Taluka Not Found: " + response.message)
+			}
+		},
+		error: function(xhr) {
+			alert("Request failed: " + xhr.responseText);
+		}
+	});
+}
+
+
+function updateTaluka(){
+	alert("arjun");
+}
+
+
+function deleteTaluka(id) {
+	if (confirm("Are you sure you want to delete this branch?")) {
+		$.ajax({
+			url: "api/customization/deleteTaluka",
+			type: "POST",
+			data: { id: id },
+			success: function(response) {
+				if (response.status == "OK") {
+					alert(response.message);
+					location.reload();
+				} else {
+					alert("delete Failed: " + response.message);
+				}
+			},
+			error: function(error) {
+				alert("Failed to delete branch.");
+				console.error("Error:", error);
+			}
+		});
+	}
+}

@@ -226,4 +226,9 @@ public class CustomizationService {
 		return false;
 	}
 
+	public Optional<AddNewTaluka> findTalukaById(Long id) {
+		// TODO Auto-generated method stub
+		return addNewTalukaRepo.findById(id);
+	}
+
 }
