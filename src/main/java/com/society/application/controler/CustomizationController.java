@@ -288,12 +288,26 @@ public class CustomizationController {
 		return ResponseEntity.ok(response);
 	}
 	
+	@PostMapping("/getNewTalukaById") // Arjun
+	public ResponseEntity<ApiResponse<AddNewTaluka>> findNewTalukaById(@RequestParam Long id) {
+		Optional<AddNewTaluka> addTaluka = customizationService.findTalukaById(id);
+		if (addTaluka.isPresent()) {
+			ApiResponse<AddNewTaluka> response = new ApiResponse<>(HttpStatus.OK, "New Taluka fetched successfully",
+					addTaluka.get());
+			return ResponseEntity.ok(response);
+		} else {
+			ApiResponse<AddNewTaluka> response = new ApiResponse<>(HttpStatus.NOT_FOUND,
+					"NewTaluka not found for ID: " + id, null);
+			return ResponseEntity.status(HttpStatus.OK).body(response);
+		}
+	}
+	
 	
 	@PostMapping("/deleteTaluka") // Arjun
 	public ResponseEntity<ApiResponse<String>> deleteTaluka(@RequestParam Long id) {
 		boolean isDeleted = customizationService.deleteTaluka(id);
 		if (isDeleted) {
-			ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK, id+"Id Taluka deleted successfully",
+			ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK,"Taluka deleted successfully",
 					"success");
 			return ResponseEntity.ok(response);
 		} else {
