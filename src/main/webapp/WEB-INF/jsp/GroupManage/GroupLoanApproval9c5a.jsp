@@ -24,7 +24,10 @@
 			%>
 			<div class="content-wrapper" style="min-height: 1105.75px;">
 				<section class="content-header">
-					<h1 id="ContentPlaceHolder1_IdHeader">Group Loan Approval</h1>
+					<h1 id="ContentPlaceHolder1_IdHeader">
+						<b>GROUP MANAGEMENT</b>
+					</h1>
+					<h5 style="margin-left: 18px;">GROUP LOAN APPROVAL</h5>
 					<ol class="breadcrumb">
 						<li><a href="Home.html"> <i class="fa fa-dashboard"></i>Home
 						</a></li>
