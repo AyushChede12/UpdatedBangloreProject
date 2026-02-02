@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.society.application.model.AddBranch;
+import com.society.application.model.AddNewTaluka;
 import com.society.application.model.CasteMaster;
 import com.society.application.model.CategoryMaster;
 import com.society.application.model.CompanyAdministration;
@@ -18,6 +19,7 @@ import com.society.application.model.ManageBank;
 import com.society.application.model.RelativeRelationMaster;
 import com.society.application.model.UserMaster;
 import com.society.application.repository.AddBranchRepo;
+import com.society.application.repository.AddNewTalukaRepo;
 import com.society.application.repository.CasteMasterRepo;
 import com.society.application.repository.CategoryMasterRepo;
 import com.society.application.repository.CompanyAdministrationRepo;
@@ -39,6 +41,9 @@ public class CustomizationService {
 
 	@Autowired
 	AddBranchRepo addBranchRepo;
+
+	@Autowired
+	AddNewTalukaRepo addNewTalukaRepo;
 
 //------------------ CompanyAdministration-----------------
 
@@ -201,6 +206,29 @@ public class CustomizationService {
 
 	public Optional<ManageBank> findBankAccountByBankId(String bankId) {
 		return manageBankRepo.findByBankId(bankId);
+	}
+
+//	------------------Add New Taluka---------------------------
+
+	public AddNewTaluka saveNewTaluka(AddNewTaluka addNewTaluka) {
+		return addNewTalukaRepo.save(addNewTaluka);
+	}
+
+	public List<AddNewTaluka> getAllTaluka() {
+		return addNewTalukaRepo.findAll();
+	}
+
+	public boolean deleteTaluka(Long id) {
+		if (addNewTalukaRepo.existsById(id)) {
+			addNewTalukaRepo.deleteById(id);
+			return true;
+		}
+		return false;
+	}
+
+	public Optional<AddNewTaluka> findTalukaById(Long id) {
+		// TODO Auto-generated method stub
+		return addNewTalukaRepo.findById(id);
 	}
 
 }

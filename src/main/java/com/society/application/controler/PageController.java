@@ -64,7 +64,7 @@ public class PageController {
 		return "configuration/Branch";
 	}
 
-	@GetMapping("/talukaMaster")
+	@GetMapping("/addTaluka")
 	public String talukaMaster(Model model) {
 		return "configuration/AddTaluka";
 	}

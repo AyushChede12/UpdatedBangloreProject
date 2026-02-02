@@ -210,6 +210,7 @@ $(document).ready(function() {
 		});
 	});
 
+	
 	$.ajax({
 		url: "api/customization/getAllBranchMaster",
 		type: "GET",
@@ -546,7 +547,6 @@ function deleteBranch(id) {
 			}
 		});
 	}
-
 }
 
 function showBtnFunc() {
