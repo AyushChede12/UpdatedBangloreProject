@@ -4,12 +4,10 @@
 <body class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
-	<form method="post"
-		action=""
-		id="form1">
-<%
-				List<GroupMaster> allGroupMaster = (List<GroupMaster>) request.getAttribute("allGroupMaster");
-				%>
+	<form method="post" action="" id="form1">
+		<%
+		List<GroupMaster> allGroupMaster = (List<GroupMaster>) request.getAttribute("allGroupMaster");
+		%>
 		<div
 			style="height: auto; min-height: 100%; background: url(dist/img/back.jpg);">
 			<!-- Header Start-->
@@ -19,11 +17,14 @@
 			<!-- Aside Menu Start-->
 			<jsp:include page="../asideMenu.jsp" />
 			<!-- Aside Menu end -->
-			
+
 			<!-- Content Wrapper. Contains page content -->
 			<div class="content-wrapper" style="min-height: 1105.75px;">
 				<section class="content-header">
-					<h1 id="ContentPlaceHolder1_IdHeader">Regular EMI Statement</h1>
+					<h1 id="ContentPlaceHolder1_IdHeader">
+						<b>GROUP MANAGEMENT</b>
+					</h1>
+					<h5 style="margin-left: 18px;">GENERATE STATEMENT</h5>
 					<ol class="breadcrumb">
 						<li><a href="Home.html"><i class="fa fa-dashboard"></i>Home</a></li>
 						<li><a href="#">Dashboard</a></li>
@@ -33,79 +34,77 @@
 				<section class="content">
 					<div class="row">
 						<div class="col-md-12">
-							<div class="box box-warning">
-								<div class="box-header with-border">
+							<div class="box box-warning form-container">
+								<div class="box-header ">
 									<h3 class="box-title">Search Details for Print</h3>
 								</div>
 								<div class="form-horizontal">
 									<div class="box-body">
-										<div class="col-md-3">
-											<div class="form-group">
-												<label>Select by Loan ID <strong style="color: Red">*</strong></label>
-												<select name="searchGroupID1"
-													id="searchGroupID1"
-													onchange="displayGroupLoanApplicationDetailsShowTableinRegularLoanStatement()"
-													
-													class="form-control select2" style="width: 100%;">
-													<option selected="selected" value=""></option>
-														<%
-													if (allGroupMaster != null && !allGroupMaster.isEmpty()) {
-														for (GroupMaster group : allGroupMaster) {
-													%>
-													<option value="<%=group.getId()%>"><%=group.getId()%></option>
-													<%
-													}
-													}
-													%>
-												</select>
-											</div>
+										<div class="col-md-3" style="margin-top: 15px;">
+
+											<label>Select by Loan ID <strong style="color: Red">*</strong></label>
+											<select name="searchGroupID1" id="searchGroupID1"
+												onchange="displayGroupLoanApplicationDetailsShowTableinRegularLoanStatement()"
+												class="form-control select2" style="width: 100%;">
+												<option selected="selected" value=""></option>
+												<%
+												if (allGroupMaster != null && !allGroupMaster.isEmpty()) {
+													for (GroupMaster group : allGroupMaster) {
+												%>
+												<option value="<%=group.getId()%>"><%=group.getId()%></option>
+												<%
+												}
+												}
+												%>
+											</select>
+
 										</div>
-										
+
 									</div>
 								</div>
 							</div>
-							<div class="box box-success"
-								style="box-shadow: none; overflow: auto !important;">
-								<div class="box-header with-border">
+							<div class="box box-success form-container"
+								style="overflow: auto !important;">
+								<div class="box-header">
 									<h3 class="box-title">Search Result</h3>
 									<div class="box-tools pull-right"></div>
 								</div>
 								<div class="box-body">
-									<div class="clearfix margin-bottom-10"></div>
-<!-- 									 <table id="tableId" style="width:100%"> -->
-<!--         <tr> -->
-<!--             <th>Group Name</th> -->
-<!--             <th>Leader Name</th> -->
-<!--             <th>Mobile</th> -->
-<!--             <th>Address</th> -->
-<!--             <th>Employee</th> -->
-<!--             <th>Day</th> -->
-<!--             <th>Time</th> -->
-<!--         </tr> -->
-<!--     </table> -->
+
+									<!-- 									 <table id="tableId" style="width:100%"> -->
+									<!--         <tr> -->
+									<!--             <th>Group Name</th> -->
+									<!--             <th>Leader Name</th> -->
+									<!--             <th>Mobile</th> -->
+									<!--             <th>Address</th> -->
+									<!--             <th>Employee</th> -->
+									<!--             <th>Day</th> -->
+									<!--             <th>Time</th> -->
+									<!--         </tr> -->
+									<!--     </table> -->
 
 
-                                           <table cellspacing="0" cellpadding="3" rules="all"
-											class="display nowrap table table-hover table-striped table-bordered"
-											border="1" style="width: 100%; border-collapse: collapse;">
-											<caption></caption>
-											<tr style="color: White; background-color: #008385;">
-												<th scope="col">Id</th>
-												<th scope="col">Group Name</th>
-												<th scope="col">Op Date</th>
-												<th scope="col">Branch Name</th>
-												<th scope="col">Group Leader Name</th>
-												<th scope="col">Mobile</th>
-												<th scope="col">GRoup Adress</th>
-												
-												<th scope="col">Employee</th>
-												<th scope="col">Created Time</th>
-												<th scope="col">Created Date</th>
-												
-											</tr>
-											<tbody id="tableBody">
-											</tbody>
-										</table>
+									<table cellspacing="0" cellpadding="3" rules="all"
+										class="display nowrap table table-hover table-striped table-bordered"
+										border="1" style="width: 100%; border-collapse: collapse;">
+										<caption></caption>
+										<tr style="color: White; background-color: #008385;">
+											<th scope="col">Id</th>
+											<th scope="col">Group Name</th>
+											<th scope="col">Op Date</th>
+											<th scope="col">Branch Name</th>
+											<th scope="col">Group Leader Name</th>
+											<th scope="col">Mobile</th>
+											<th scope="col">GRoup Adress</th>
+
+											<th scope="col">Employee</th>
+											<th scope="col">Created Time</th>
+											<th scope="col">Created Date</th>
+
+										</tr>
+										<tbody id="tableBody">
+										</tbody>
+									</table>
 								</div>
 							</div>
 						</div>
@@ -150,48 +149,72 @@
 		<!-- Select2 -->
 		<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
 		<script>
-            $(function () {
-                //Initialize Select2 Elements
-                $('.select2').select2();
-                //Datemask dd/mm/yyyy
-                $('#datemask').inputmask('dd/mm/yyyy', { 'placeholder': 'dd/mm/yyyy' })
-                //Datemask2 mm/dd/yyyy
-                $('#datemask2').inputmask('mm/dd/yyyy', { 'placeholder': 'mm/dd/yyyy' })
-                //Date range picker
-                $('#reservation').daterangepicker()
-                //Date range picker with time picker
-                $('#reservationtime').daterangepicker({ timePicker: true, timePickerIncrement: 30, locale: { format: 'MM/DD/YYYY hh:mm A' } })
-                $('#daterange-btn').daterangepicker(
-                 {
-                     ranges: {
-                         'Today': [moment(), moment()],
-                         'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
-                         'Last 7 Days': [moment().subtract(6, 'days'), moment()],
-                         'Last 30 Days': [moment().subtract(29, 'days'), moment()],
-                         'This Month': [moment().startOf('month'), moment().endOf('month')],
-                         'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
-                     },
-                     startDate: moment().subtract(29, 'days'),
-                     endDate: moment()
-                 },
-                 function (start, end) {
-                     $('#daterange-btn span').html(start.format('DD/MM/YYYY') + ' - ' + end.format('DD/MM/YYYY'))
-                 }
-               )
-                //Date picker
-                $('#datepicker').datepicker({
-                    autoclose: true
-                })
-                //Money Euro
-                $('[data-mask]').inputmask()
+			$(function() {
+				//Initialize Select2 Elements
+				$('.select2').select2();
+				//Datemask dd/mm/yyyy
+				$('#datemask').inputmask('dd/mm/yyyy', {
+					'placeholder' : 'dd/mm/yyyy'
+				})
+				//Datemask2 mm/dd/yyyy
+				$('#datemask2').inputmask('mm/dd/yyyy', {
+					'placeholder' : 'mm/dd/yyyy'
+				})
+				//Date range picker
+				$('#reservation').daterangepicker()
+				//Date range picker with time picker
+				$('#reservationtime').daterangepicker({
+					timePicker : true,
+					timePickerIncrement : 30,
+					locale : {
+						format : 'MM/DD/YYYY hh:mm A'
+					}
+				})
+				$('#daterange-btn')
+						.daterangepicker(
+								{
+									ranges : {
+										'Today' : [ moment(), moment() ],
+										'Yesterday' : [
+												moment().subtract(1, 'days'),
+												moment().subtract(1, 'days') ],
+										'Last 7 Days' : [
+												moment().subtract(6, 'days'),
+												moment() ],
+										'Last 30 Days' : [
+												moment().subtract(29, 'days'),
+												moment() ],
+										'This Month' : [
+												moment().startOf('month'),
+												moment().endOf('month') ],
+										'Last Month' : [
+												moment().subtract(1, 'month')
+														.startOf('month'),
+												moment().subtract(1, 'month')
+														.endOf('month') ]
+									},
+									startDate : moment().subtract(29, 'days'),
+									endDate : moment()
+								},
+								function(start, end) {
+									$('#daterange-btn span').html(
+											start.format('DD/MM/YYYY') + ' - '
+													+ end.format('DD/MM/YYYY'))
+								})
+				//Date picker
+				$('#datepicker').datepicker({
+					autoclose : true
+				})
+				//Money Euro
+				$('[data-mask]').inputmask()
 
-                //iCheck for checkbox and radio inputs
-                $('span[type="checkbox"].minimal').iCheck({
-                    checkboxClass: 'icheckbox_minimal-blue',
-                    radioClass: 'iradio_minimal-blue'
-                })
-            })
-        </script>
+				//iCheck for checkbox and radio inputs
+				$('span[type="checkbox"].minimal').iCheck({
+					checkboxClass : 'icheckbox_minimal-blue',
+					radioClass : 'iradio_minimal-blue'
+				})
+			})
+		</script>
 	</form>
 </body>
 
