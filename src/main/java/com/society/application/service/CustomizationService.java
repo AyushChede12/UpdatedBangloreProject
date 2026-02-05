@@ -231,4 +231,26 @@ public class CustomizationService {
 		return addNewTalukaRepo.findById(id);
 	}
 
+	public AddNewTaluka updateNewTaluka(AddNewTaluka addNewTaluka) {
+		AddNewTaluka existingTaluka = addNewTalukaRepo.findById(addNewTaluka.getId()).orElseThrow(() -> new RuntimeException("Taluka Not Found"));
+		
+		existingTaluka.setState(addNewTaluka.getState());
+		existingTaluka.setDistrict(addNewTaluka.getDistrict());
+		existingTaluka.setTaluka(addNewTaluka.getTaluka());
+		
+		return addNewTalukaRepo.save(existingTaluka);
+	}
+
 }
+//public AddNewTaluka updateNewTaluka(AddNewTaluka addNewTaluka) {
+//
+//    AddNewTaluka existingTaluka =
+//            addNewTalukaRepo.findById(addNewTaluka.getId())
+//            .orElseThrow(() -> new RuntimeException("Taluka not found"));
+//
+//    existingTaluka.setState(addNewTaluka.getState());
+//    existingTaluka.setDistrict(addNewTaluka.getDistrict());
+//    existingTaluka.setTaluka(addNewTaluka.getTaluka());
+//
+//    return addNewTalukaRepo.save(existingTaluka);
+//}

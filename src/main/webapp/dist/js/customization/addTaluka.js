@@ -119,7 +119,7 @@ $(document).ready(function() {
 function editTaluka(id) {
 	$("#saveTalukaBtn").hide();
 	$("#updateData").show();
-	
+
 	$.ajax({
 		url: "api/customization/getNewTalukaById",
 		type: "POST",
@@ -141,8 +141,63 @@ function editTaluka(id) {
 }
 
 
-function updateTaluka(){
-	alert("arjun");
+function updateTaluka() {
+	let isValid = true;
+
+	$('#vstate').text('');
+	$('#vdistrict ').text('');
+	$('#vtaluka').text('');
+
+	var state = $('#state').val().trim();
+	var district = $('#district').val().trim();
+	var taluka = $('#taluka').val().trim();
+
+	if (state === "") {
+		$('#vstate').text('*state is required');
+		$('#state').focus();
+		isValid = false;
+	}
+
+	if (district === "") {
+		$('#vdistrict').text('*District  is required');
+		$('#district').focus();
+		isValid = false;
+	}
+	if (taluka === "") {
+		$('#vtaluka').text('* taluka is required');
+		$('#taluka').focus();
+		isValid = false;
+	}
+
+	// ❗ Stop if validation fails
+	if (!isValid) {
+		return;
+	}
+	let talukaData = {
+		id: $("#id").val(),
+		state: $("#state").val(),
+		district: $("#district").val(),
+		taluka: $("#taluka").val()
+	};
+	console.log("Updating Data:", talukaData);
+	$.ajax({
+		url: "api/customization/updateNewTaluka",
+		type: "POST",
+		contentType: "application/json",
+		data: JSON.stringify(talukaData),
+		success: function(response) {
+			if (response.status === "OK") {
+				alert(response.message);
+				location.reload();
+			} else {
+				alert("Update failed");
+			}
+		},
+		error: function(xhr) {
+			console.error(xhr.responseText);
+			alert("Error while updating Taluka");
+		}
+	});
 }
 
 

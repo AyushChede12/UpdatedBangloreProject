@@ -302,6 +302,19 @@ public class CustomizationController {
 		}
 	}
 	
+	@PostMapping("/updateNewTaluka") // Arjun
+	public ResponseEntity<ApiResponse<AddNewTaluka>> updateNewTaluka(
+	        @RequestBody AddNewTaluka addNewTaluka) {
+
+	    AddNewTaluka updatedTaluka = customizationService.updateNewTaluka(addNewTaluka);
+
+	    ApiResponse<AddNewTaluka> response =
+	            new ApiResponse<>(HttpStatus.OK, "NewTaluka Updated Successfully", updatedTaluka);
+
+	    return ResponseEntity.ok(response);
+	}
+
+	
 	
 	@PostMapping("/deleteTaluka") // Arjun
 	public ResponseEntity<ApiResponse<String>> deleteTaluka(@RequestParam Long id) {
