@@ -86,7 +86,7 @@
 							<table cellspacing="0" cellpadding="3" rules="all"
 								class="display nowrap table table-hover table-striped table-bordered"
 								border="1" id="ContentPlaceHolder1_gdvData"
-								style="width: 100%; border-collapse: collapse;"
+								style="width: 100%; border-collapse: collapse; "
 								id="shareCertificate">
 								<caption></caption>
 								<tr style="color: White; background-color: #008385;">

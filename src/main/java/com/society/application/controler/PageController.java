@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import com.society.application.repository.AddFinancialConsultantRepo;
 import com.society.application.repository.ManageBankRepo;
 
 @Controller
@@ -14,6 +15,9 @@ public class PageController {
 	
 	@Autowired
 	ManageBankRepo manageBankRepo;
+	
+	@Autowired
+	AddFinancialConsultantRepo  addFinancialRepo;
 	
 	@GetMapping("/")
 	public String login(Model model) {
@@ -152,6 +156,9 @@ public class PageController {
 //	 -------------Financial Consultant-----------------
 	@GetMapping("/addNewConsultant")
 	public String addAdvisor(Model model) {
+		long maxId = addFinancialRepo.getMaxId();
+		String financialCode = "FC" + "0000" + (maxId + 1);
+		model.addAttribute("financialCode", financialCode);
 		return "financialConsultant/addNewConsultant";
 	}
 

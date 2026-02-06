@@ -28,35 +28,32 @@ if (status != null && status.equals("success")) {
 		<!-- Aside Menu end -->
 		<!-- Content Wrapper. Contains page content -->
 		<div class="content-wrapper" style="min-height: 1105.75px;">
-			<section class="content-header">
-				<h1 id="ContentPlaceHolder1_IdHeader">
-					<b>FINANCIAL/CONSULTANT</b>
-				</h1>
-				<h5 style="margin-left: 18px;">ADD CONSULTANT</h5>
+			<form id="fileUploadForm" enctype="multipart/form-data">
+				<section class="content-header">
+					<h1 id="ContentPlaceHolder1_IdHeader">
+						<b>FINANCIAL/CONSULTANT</b>
+					</h1>
+					<h5 style="margin-left: 18px;">ADD CONSULTANT</h5>
 
-				<ol class="breadcrumb">
-					<li><a href="Home.html"><i class="fa fa-dashboard"></i>Home</a></li>
-					<li><a href="#">Dashboard</a></li>
-					<li class="active">Consultant</li>
-				</ol>
-			</section>
-			<div class="wizard-steps">
-				<div class="wizard-step active" id="step1">
-					<div class="step-circle">1</div>
-					<div class="step-title">CONSULTANT DETAILS</div>
-					<div class="wizard-line"></div>
-				</div>
-				<div class="wizard-step inactive" id="step2">
-					<div class="step-circle">2</div>
-					<div class="step-title">INTRODUCER DETAILS</div>
-				</div>
 
-				<div class="wizard-step inactive" id="step3">
-					<div class="step-circle">3</div>
-					<div class="step-title">PAYMENT DETAILS</div>
+				</section>
+				<div class="wizard-steps">
+					<div class="wizard-step active" id="step1">
+						<div class="step-circle">1</div>
+						<div class="step-title">CONSULTANT DETAILS</div>
+						<div class="wizard-line"></div>
+					</div>
+					<div class="wizard-step inactive" id="step2">
+						<div class="step-circle">2</div>
+						<div class="step-title">INTRODUCER DETAILS</div>
+					</div>
+
+					<div class="wizard-step inactive" id="step3">
+						<div class="step-circle">3</div>
+						<div class="step-title">PAYMENT DETAILS</div>
+					</div>
 				</div>
-			</div>
-			<style>
+				<style>
 .box-body {
 	padding: 30px 35px;
 }
@@ -77,44 +74,50 @@ if (status != null && status.equals("success")) {
 }
 </style>
 
-			<section class="content ">
+				<section class="content ">
 
-				<input type="hidden" id="memberId" name="memberId" />
+					<input type="hidden" id="memberId" name="memberId" />
 
-				<!-- ================= Advisor / Collector Details ================= -->
-				<div class="row " id="advisorDetailsSection">
-					<div class="form-container">
-						<div class="col-md-12">
+					<!-- ================= Advisor / Collector Details ================= -->
+					<div class="row " id="advisorDetailsSection">
+						<div class="form-container">
+							<div class="col-md-12">
 
 
-							<div class="box-header ">
-								<h3 class="box-title">Financial Consultant Details</h3>
-							</div>
+								<div class="box-header ">
+									<h3 class="box-title">FINANCIAL CONSULTANT DETAILS</h3>
+								</div>
 
-							<form id="fileUploadForm">
+
+
 								<div class="box-body ">
 
 									<!-- ROW 1 -->
 									<div>
 										<div class="col-md-3">
-											<label>Joining Date *</label> <input type="date"
+											<label>JOINING DATE *</label> <input type="date"
 												id="joiningDate" name="joiningDate" class="form-control">
+											<span id="vjoiningDate" class="text-danger"></span>
+
 										</div>
 
 										<div class="col-md-3">
-											<label>Financial Code *</label> <input id="FinancialCode"
-												name="FinancialCode" class="form-control">
+											<label>FINANCIAL CODE *</label> <input id="financialCode"
+												name="financialCode" class="form-control"
+												value="${financialCode}"> 
 										</div>
 
 										<div class="col-md-3">
-											<label>Financial Name *</label> <input id="memberName"
-												name="memberName" placeholder="ENTER FINANCIAL NAME"
-												class="form-control">
+											<label>FINANCIAL NAME *</label> <input id="financialName"
+												name="financialName" placeholder="ENTER FINANCIAL NAME"
+												class="form-control"> <span id="vfinancialName"
+												class="text-danger"></span>
 										</div>
 
 										<div class="col-md-3">
 											<label>DOB *</label> <input type="date" id="dob" name="dob"
 												placeholder="ENTER DATE OF BIRTH" class="form-control">
+											<span id="vdob" class="text-danger"></span>
 										</div>
 									</div>
 
@@ -123,12 +126,15 @@ if (status != null && status.equals("success")) {
 
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Age</label> <input placeholder="ENTER AGE" id="age"
-												name="age" class="form-control">
+											<label>AGE</label> <input placeholder="ENTER AGE" id="age"
+												name="age" class="form-control"> <span id="vage"
+												class="text-danger"></span>
 										</div>
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Contact No *</label> <input id="mobileNo" placeholder="ENTER CONTACT NO"
-												name="mobileNo" class="form-control">
+											<label>CONTACT NO *</label> <input id="contactNo"
+												placeholder="ENTER CONTACT NO" name="contactNo"
+												class="form-control"> <span id="vcontactNo"
+												class="text-danger"></span>
 										</div>
 
 										<!-- <div class="col-md-3" style="margin-top: 15px;">
@@ -141,14 +147,17 @@ if (status != null && status.equals("success")) {
 												name="relativeRelation" class="form-control">
 										</div> -->
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Branch Name *</label> <select id="branchName"
+											<label>BRANCH NAME *</label> <select id="branchName"
 												name="branchName" class="form-control">
-												<option>SELECT BRANCH</select>
-												
+												<option value="">SELECT BRANCH</option>
+												<option>RESHIMBAGH</option>
+											</select> <span id="vbranchName" class="text-danger"></span>
+
 										</div>
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Address *</label>
+											<label>ADDRESS *</label>
 											<textarea id="address" name="address" class="form-control"></textarea>
+											<span id="vaddress" class="text-danger"></span>
 										</div>
 									</div>
 
@@ -157,35 +166,41 @@ if (status != null && status.equals("success")) {
 
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>District *</label> <input id="district"
+											<label>DISTRICT *</label> <input id="district"
 												placeholder="ENTER DISTRICT" name="district"
-												class="form-control">
+												class="form-control"> <span id="vdistrict"
+												class="text-danger"></span>
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>State *</label> <input id="state" name="state"
-												placeholder="ENTER STATE" class="form-control">
+											<label>STATE *</label> <input id="state" name="state"
+												placeholder="ENTER STATE" class="form-control"> <span
+												id="vstate" class="text-danger"></span>
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Pin code *</label> <input id="pinCode" name="pinCode"
-												placeholder="ENTER PIN CODE" class="form-control">
+											<label>PIN CODE *</label> <input id="pinCode" name="pinCode"
+												placeholder="ENTER PIN CODE" class="form-control"> <span
+												id="vpinCode" class="text-danger"></span>
 										</div>
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Profession</label> <input id="profession"
+											<label>PROFESSION</label> <input id="profession"
 												placeholder="ENTER PROFESSION" name="profession"
-												class="form-control">
+												class="form-control"> <span id="vprofession"
+												class="text-danger"></span>
 										</div>
 									</div>
 
 									<!-- ROW 4 -->
-									<div>
+									<div >
 
 
-										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Academic Background</label> <input id="education"
-												placeholder="ENTER ACADEMIC BACKGROUND" name="education"
-												class="form-control">
+										<div class="col-md-3 pull-left" style="margin-top: 15px;">
+											<label>ACADEMIC BACKGROUND</label> <input
+												id="academicBackground"
+												placeholder="ENTER ACADEMIC BACKGROUND"
+												name="academicBackground" class="form-control">
+												<span id="vacademicBackground" class="text-danger"></span>
 										</div>
 
 										<!-- <div class="col-md-3" style="margin-top: 15px;">
@@ -215,7 +230,8 @@ if (status != null && status.equals("success")) {
 										<div class="col-md-12  text-center" style="margin-top: 25px;">
 											<div class="col-md-6">
 												<div class="box-header with-border text-center">
-													<h3 class="box-title">Photo</h3>
+													<h3 class="box-title">PHOTO</h3>
+													
 												</div>
 												<input type="file" name="aadharCard" id="aadharCard"
 													accept="image/*"
@@ -224,12 +240,13 @@ if (status != null && status.equals("success")) {
 													<img id="previewFront" src="../images/upload/upload.png"
 													style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
 												</label>
+												<span id="vaadharCard" class="text-danger"></span>
 											</div>
 
 
 											<div class="col-md-6 ">
 												<div class="box-header with-border text-center">
-													<h3 class="box-title">Signature</h3>
+													<h3 class="box-title">SIGNATURE</h3>
 												</div>
 												<input type="file" name="signature" id="signature"
 													accept="image/*"
@@ -238,6 +255,7 @@ if (status != null && status.equals("success")) {
 													<img id="previewBack" src="../images/upload/upload.png"
 													style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
 												</label>
+												<span id="vsingnature" class="text-danger"></span>
 											</div>
 										</div>
 
@@ -246,180 +264,205 @@ if (status != null && status.equals("success")) {
 
 								</div>
 
+								<div class="box-footer">
+									<button type="button" class="btn btn-success pull-right"
+										onclick="goToInducerDetails()">NEXT</button>
+								</div>
 
 
-							</form>
-							<div class="box-footer">
-								<button type="button" class="btn btn-success pull-right"
-									onclick="goToInducerDetails()">NEXT</button>
+
+
+
+
+
 							</div>
-
 						</div>
-
-
-
-
-
 					</div>
-				</div>
 
 
-				<!-- ================= Introducer Details ================= -->
-				<div class="row" id="inducerDetailsSection" style="display: none;">
-					<div class="col-md-12">
-						<div class="box form-container">
-							<div class="box-header ">
-								<h3 class="box-title">Introducer Details</h3>
-							</div>
-							<div class="box-body">
+					<!-- ================= Introducer Details ================= -->
+					<div class="row" id="inducerDetailsSection" style="display: none;">
+						<div class="col-md-12">
+							<div class="box form-container">
+								<div class="box-header ">
+									<h3 class="box-title">INTRODUCER DETAILS</h3>
+								</div>
+								<div class="box-body">
 
-								<div class="row ">
-									<div class="col-md-3">
-										<label>Select Position *</label> <select id="selectPosition"
-											name="selectPosition" class="form-control select2"></select>
-									</div>
+									<div class="row ">
+										<div class="col-md-3">
+											<label>SELECT POSITION *</label> <select id="position"
+												name="position" class="form-control select2">
+												<option value="">SELECT</option>
+												<option>INTRODUCER</option>
+											</select>
+											<span id="vposition" class="text-danger"></span>
 
-									<div class="col-md-3">
-										<label>Reference Code *</label> <input id="referenceCode" placeholder="ENTER REFERENCE CODE"
-											name="referenceCode" class="form-control">
-									</div>
 
-									<div class="col-md-3">
-										<label>Reference Name</label> <input id="referenceName" placeholder="ENTER REFERENCE NAME"
-											 class="form-control">
-									</div>
 
-									<!-- <div class="col-md-3">
+
+										</div>
+
+										<div class="col-md-3">
+											<label>REFERENCE CODE *</label> <input id="referenceCode"
+												placeholder="ENTER REFERENCE CODE" name="referenceCode"
+												class="form-control">
+												<span id="vreferenceCode" class="text-danger"></span>
+										</div>
+
+										<div class="col-md-3">
+											<label>REFERENCE NAME</label> <input id="referenceName"
+												placeholder="ENTER REFERENCE NAME" class="form-control">
+												<span id="vreferenceName" class="text-danger"></span>
+										</div>
+
+										<!-- <div class="col-md-3">
 										<label>Position *</label> <input id="position" readonly
 											class="form-control">
 									</div> -->
-								</div>
-
-							</div>
-							<!-- FOOTER -->
-							<div class="box-footer">
-								<button type="button" class="btn btn-success"
-									onclick="backToAdvisorDetails()">PREVIOUS</button>
-
-								<button type="button" class="btn btn-success pull-right"
-									onclick="goToPaymentDetails()">NEXT</button>
-							</div>
-						</div>
-
-					</div>
-				</div>
-
-				<!-- ================= Payment Details ================= -->
-				<div class="row" id="paymentDetailsSection" style="display: none;">
-					<div class="col-md-12">
-						<div class="form-container">
-							<div class="box-header ">
-								<h3 class="box-title">Payment Details</h3>
-							</div>
-
-							<div class="box-body">
-								<div class="row ">
-
-									<div class="col-md-3">
-										<label>Fees (If any)*</label> <input id="feesIfAny" name="feesIfAny" placeholder="ENTER FEES"
-											class="form-control">
-									</div>
-
-									<div class="col-md-3">
-										<label>MODE OF PAYMENT *</label> <select id="paymode"
-											name="paymode" class="form-control">
-											<option value="">Select</option>
-											<option>Cash</option>
-											<option>Online</option>
-											<option>Cheque</option>
-											<option>NEFT</option>
-										</select>
-									</div>
-
-									<div class="col-md-3">
-										<label>FINANCIAL Status *</label><br> <label class="switch">
-											<input type="checkbox" id="advisorStatus" checked> <span
-											class="slider round"></span>
-										</label>
-									</div>
-
-									<div class="col-md-3">
-										<label>SMS Send *</label><br> <label class="switch">
-											<input type="checkbox" id="smsSend" checked> <span
-											class="slider round"></span>
-										</label>
 									</div>
 
 								</div>
+								<!-- FOOTER -->
+								<div class="box-footer">
+									<button type="button" class="btn btn-success"
+										onclick="backToAdvisorDetails()">PREVIOUS</button>
 
-								<div class="row four-col-row" style="margin-top: 15px;">
-									<div class="col-md-6">
-										<label><b>Remarks</b></label>
-										<textarea id="remarks" name="remarks" class="form-control"></textarea>
-									</div>
+									<button type="button" class="btn btn-success pull-right"
+										onclick="goToPaymentDetails()">NEXT</button>
 								</div>
-
 							</div>
-
-
-
-
-
-							<div class="box-footer text-right ">
-								<button type="button" class="btn btn-success pull-left"
-									onclick="backToInducerDetails()">PREVIOUS</button>
-
-								<button id="ContentPlaceHolder1_btnSave" class="btn btn-success">Save</button>
-							</div>
-
-
 
 						</div>
 					</div>
-				</div>
+
+					<!-- ================= Payment Details ================= -->
+					<div class="row" id="paymentDetailsSection" style="display: none;">
+						<div class="col-md-12">
+							<div class="form-container">
+								<div class="box-header ">
+									<h3 class="box-title">PAYMENT DETAILS</h3>
+								</div>
+
+								<div class="box-body">
+									<div class="row ">
+
+										<div class="col-md-3">
+											<label>FEES (IF ANY)*</label> <input id="feesIfAny"
+												name="feesIfAny" placeholder="ENTER FEES"
+												class="form-control">
+												<span id="vfeesIfAny" class="text-danger"></span>
+										</div>
+
+										<div class="col-md-3">
+											<label>MODE OF PAYMENT *</label> <select id="modeOfPayment"
+												name="modeOfPayment" class="form-control">
+												<option value="">Select</option>
+												<option>CASH</option>
+												<option>ONLINE</option>
+												<option>CHEQUE</option>
+												<option>NEFT</option>
+											</select>
+											<span id="vmodeOfPayment" class="text-danger"></span>
+										</div>
+
+										<div class="col-md-3">
+											<label>FINANCIAL STATUS *</label><br> <label
+												class="switch"> <input type="checkbox"
+												name="financialStatus" value="true"><span
+												class="slider round"></span>
+											</label>
+											
+										</div>
+
+										<div class="col-md-3">
+											<label>SMS SEND *</label><br> <label class="switch">
+												<input type="checkbox" name="smsSend" value="true">
+												<span class="slider round"></span>
+											</label>
+										</div>
+
+									</div>
+
+									<div class="row four-col-row" style="margin-top: 15px;">
+										<div class="col-md-6">
+											<label><b>REMARKS</b></label>
+											<textarea id="remarks" name="remarks" class="form-control"></textarea>
+										</div>
+									</div>
+
+								</div>
 
 
-			</section>
 
+
+
+								<div class="box-footer text-right ">
+									<button type="button" class="btn btn-success pull-left"
+										onclick="backToInducerDetails()">PREVIOUS</button>
+
+									<button type="button" id="ContentPlaceHolder1_btnSave"
+										class="btn btn-success">SAVE</button>
+								</div>
+
+
+
+							</div>
+						</div>
+					</div>
+				</section>
+			</form>
 		</div>
-		<!-- /.content-wrapper -->
-		<div class="control-sidebar-bg"></div>
 	</div>
 
-	<script src="bower_components/jquery/dist/jquery.min.js"></script>
-	<!-- Bootstrap 3.3.7 -->
+
+
+
+
+
+	<!-- /.content-wrapper -->
+	<div class="control-sidebar-bg"></div>
+
+	<!-- AdminLTE App -->
+	<script src="dist/js/adminlte.min.js"></script>
+
+
+	<script src="dist/js/financialConsultant/AddNewConsultant.js"></script>
+
+
+	<!-- <script src="bower_components/jquery/dist/jquery.min.js"></script>
+	Bootstrap 3.3.7
 	<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
 
-	<!-- InputMask -->
+	InputMask
 	<script src="plugins/input-mask/jquery.inputmask.js"></script>
 	<script src="plugins/input-mask/jquery.inputmask.date.extensions.js"></script>
 	<script src="plugins/input-mask/jquery.inputmask.extensions.js"></script>
-	<!-- date-range-picker -->
+	date-range-picker
 	<script src="bower_components/moment/min/moment.min.js"></script>
 	<script
 		src="bower_components/bootstrap-daterangepicker/daterangepicker.js"></script>
-	<!-- bootstrap datepicker -->
+	bootstrap datepicker
 	<script
 		src="bower_components/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
-	<!-- bootstrap color picker -->
+	bootstrap color picker
 	<script
 		src="bower_components/bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js"></script>
-	<!-- bootstrap time picker -->
+	bootstrap time picker
 	<script src="plugins/timepicker/bootstrap-timepicker.min.js"></script>
-	<!-- SlimScroll -->
+	SlimScroll
 	<script
 		src="bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
-	<!-- iCheck 1.0.1 -->
+	iCheck 1.0.1
 	<script src="plugins/iCheck/icheck.min.js"></script>
-	<!-- FastClick -->
+	FastClick
 	<script src="bower_components/fastclick/lib/fastclick.js"></script>
-	<!-- AdminLTE App -->
-	<script src="dist/js/adminlte.min.js"></script>
-	<!-- AdminLTE for demo purposes -->
+	
+	AdminLTE for demo purposes
 	<script src="dist/js/demo.js"></script>
 	<script src="dist/js/AdvisorTeamCollection.js"></script>
 	<script src="dist/js/RelativeRelation.js"></script>
-	<!-- Select2 -->
+	Select2
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
 	<script>
 		var fileTag = document.getElementById("filetag"), preview = document
@@ -462,126 +505,8 @@ if (status != null && status.equals("success")) {
 				reader.readAsDataURL(input.files[0]);
 			}
 		}
-	</script>
+	</script> -->
 
-	<script>
-		$(document).ready(function() {
-			$('#ContentPlaceHolder1_btnSave').click(function() {
-
-				var form = $('#fileUploadForm')[0];
-				var data = new FormData(form);
-				$.ajax({
-					url : '/api/financial/saveConsultant'
-					type : 'POST',
-					enctype : 'multipart/form-data',
-					data : data,
-					processData : false,
-					contentType : false,
-					cache : false,
-					success : function(response) {
-						alert(response)
-						window.location.href = "addAdvisor";
-						//console.log(response);
-					},
-					error : function(xhr, status, error) {
-						console.log(xhr.responseText);
-					}
-				});
-			});
-		});
-	</script>
-
-	<script>
-		function loadNewPage() {
-			// Perform page redirect
-			window.location.href = "addAdvisor";
-		}
-	</script>
-
-	<script type="text/javascript">
-		function branchNameList() {
-			$.ajax({
-				type : "get",
-				contentType : "application/json",
-				url : 'getAllBranch',
-				asynch : false,
-				success : function(data) {
-
-					var appenddata1 = "";
-					//var jsonData1 = JSON.parse(data1.d);
-					for (var i = 0; i < data.length; i++) {
-						appenddata1 += "<option value ='" + data[i].name + "'>"
-								+ data[i].name + "</option>";
-					}
-					$("#branchName").append(appenddata1);
-				},
-				error : function() {
-					alert("Device control failed");
-				}
-			});
-		}
-	</script>
-	<script>
-		function goToPaymentDetails() {
-
-			/* // BASIC VALIDATION (optional)
-			if ($("#branchName").val() == "") {
-			    alert("Please select Branch");
-			    return;
-			}
-			if ($("#clientNo").val() == "") {
-			    alert("Please select Client No");
-			    return;
-			}
-			if ($("#noOfShare").val() == "") {
-			    alert("Please enter No Of Share");
-			    return;
-			} */
-
-			$("#inducerDetailsSection").hide();
-			$("#paymentDetailsSection").show();
-
-			$("#step2").removeClass("active").addClass("completed");
-			$("#step3").removeClass("inactive").addClass("active");
-		}
-		function backToInducerDetails() {
-			$("#paymentDetailsSection").hide();
-			$("#inducerDetailsSection").show();
-
-			$("#step3").removeClass("active").addClass("inactive");
-			$("#step2").removeClass("completed").addClass("active");
-		}
-
-		function goToInducerDetails() {
-
-			/* // BASIC VALIDATION (optional)
-			if ($("#branchName").val() == "") {
-			    alert("Please select Branch");
-			    return;
-			}
-			if ($("#clientNo").val() == "") {
-			    alert("Please select Client No");
-			    return;
-			}
-			if ($("#noOfShare").val() == "") {
-			    alert("Please enter No Of Share");
-			    return;
-			} */
-
-			$("#advisorDetailsSection").hide();
-			$("#inducerDetailsSection").show();
-
-			$("#step1").removeClass("active").addClass("completed");
-			$("#step2").removeClass("inactive").addClass("active");
-		}
-		function backToAdvisorDetails() {
-			$("#inducerDetailsSection").hide();
-			$("#advisorDetailsSection").show();
-
-			$("#step2").removeClass("active").addClass("inactive");
-			$("#step1").removeClass("completed").addClass("active");
-		}
-	</script>
 
 	<!-- </form> -->
 </body>
