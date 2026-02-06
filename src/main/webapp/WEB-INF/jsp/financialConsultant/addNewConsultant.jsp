@@ -43,7 +43,7 @@ if (status != null && status.equals("success")) {
 			<div class="wizard-steps">
 				<div class="wizard-step active" id="step1">
 					<div class="step-circle">1</div>
-					<div class="step-title"> CONSULTANT DETAILS</div>
+					<div class="step-title">CONSULTANT DETAILS</div>
 					<div class="wizard-line"></div>
 				</div>
 				<div class="wizard-step inactive" id="step2">
@@ -83,11 +83,12 @@ if (status != null && status.equals("success")) {
 
 				<!-- ================= Advisor / Collector Details ================= -->
 				<div class="row " id="advisorDetailsSection">
-					<div class="col-md-12">
+					<div class="form-container">
+						<div class="col-md-12">
 
-						<div class="form-container">
+
 							<div class="box-header ">
-								<h3 class="box-title">Advisor / Collector Details</h3>
+								<h3 class="box-title">Financial Consultant Details</h3>
 							</div>
 
 							<form id="fileUploadForm">
@@ -101,81 +102,93 @@ if (status != null && status.equals("success")) {
 										</div>
 
 										<div class="col-md-3">
-											<label>Select Member *</label> <select id="selectMember"
-												name="selectMember" class="form-control select2"
-												onchange="fetchBySelectedMember()"></select>
+											<label>Financial Code *</label> <input id="FinancialCode"
+												name="FinancialCode" class="form-control">
 										</div>
 
 										<div class="col-md-3">
-											<label>Member Name *</label> <input id="memberName"
-												name="memberName" readonly class="form-control">
+											<label>Financial Name *</label> <input id="memberName"
+												name="memberName" placeholder="ENTER FINANCIAL NAME"
+												class="form-control">
 										</div>
 
 										<div class="col-md-3">
-											<label>Mobile No *</label> <input id="mobileNo"
-												name="mobileNo" readonly class="form-control">
+											<label>DOB *</label> <input type="date" id="dob" name="dob"
+												placeholder="ENTER DATE OF BIRTH" class="form-control">
 										</div>
 									</div>
 
 									<!-- ROW 2 -->
 									<div>
-										<div class="col-md-3" style="margin-top: 15px;">
-											<label>DOB *</label> <input id="dob" name="dob" readonly
-												class="form-control">
-										</div>
+
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Age</label> <input id="age" name="age" readonly
-												class="form-control">
+											<label>Age</label> <input placeholder="ENTER AGE" id="age"
+												name="age" class="form-control">
+										</div>
+										<div class="col-md-3" style="margin-top: 15px;">
+											<label>Contact No *</label> <input id="mobileNo" placeholder="ENTER CONTACT NO"
+												name="mobileNo" class="form-control">
 										</div>
 
-										<div class="col-md-3" style="margin-top: 15px;">
+										<!-- <div class="col-md-3" style="margin-top: 15px;">
 											<label>Relative Name</label> <input id="relativeName"
-												name="relativeName" readonly class="form-control">
+												name="relativeName"  class="form-control">
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label>Relation</label> <input id="relativeRelation"
-												name="relativeRelation" readonly class="form-control">
+												name="relativeRelation" class="form-control">
+										</div> -->
+										<div class="col-md-3" style="margin-top: 15px;">
+											<label>Branch Name *</label> <select id="branchName"
+												name="branchName" class="form-control">
+												<option>SELECT BRANCH</select>
+												
+										</div>
+										<div class="col-md-3" style="margin-top: 15px;">
+											<label>Address *</label>
+											<textarea id="address" name="address" class="form-control"></textarea>
 										</div>
 									</div>
 
 									<!-- ROW 3 -->
 									<div>
-										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Branch *</label> <select id="branchName"
-												name="branchName" class="form-control"></select>
-										</div>
+
 
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label>District *</label> <input id="district"
-												name="district" readonly class="form-control">
+												placeholder="ENTER DISTRICT" name="district"
+												class="form-control">
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label>State *</label> <input id="state" name="state"
-												readonly class="form-control">
+												placeholder="ENTER STATE" class="form-control">
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Pincode *</label> <input id="pinCode" name="pinCode"
-												readonly class="form-control">
+											<label>Pin code *</label> <input id="pinCode" name="pinCode"
+												placeholder="ENTER PIN CODE" class="form-control">
+										</div>
+										<div class="col-md-3" style="margin-top: 15px;">
+											<label>Profession</label> <input id="profession"
+												placeholder="ENTER PROFESSION" name="profession"
+												class="form-control">
 										</div>
 									</div>
 
 									<!-- ROW 4 -->
 									<div>
-										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Occupation</label> <input id="occupation"
-												name="occupation" readonly class="form-control">
-										</div>
+
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Education</label> <input id="education"
-												name="education" readonly class="form-control">
+											<label>Academic Background</label> <input id="education"
+												placeholder="ENTER ACADEMIC BACKGROUND" name="education"
+												class="form-control">
 										</div>
 
-										<div class="col-md-3" style="margin-top: 15px;">
+										<!-- <div class="col-md-3" style="margin-top: 15px;">
 											<label>Nominee Name</label> <input id="nomineeName"
 												name="nomineeName" class="form-control">
 										</div>
@@ -183,63 +196,66 @@ if (status != null && status.equals("success")) {
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label>Nominee Age</label> <input id="nomineeAge"
 												name="nomineeAge" class="form-control">
-										</div>
+										</div> -->
 									</div>
 
 									<!-- ROW 5 -->
 									<div>
-										<div class="col-md-6" style="margin-top: 15px;">
-											<label>Address *</label>
-											<textarea id="address" name="address" readonly
-												class="form-control"></textarea>
-										</div>
 
-										<div class="col-md-3" style="margin-top: 15px;">
+
+										<!-- div class="col-md-3" style="margin-top: 15px;">
 											<label>Nominee Relation</label> <select id="relation"
 												name="relation" class="form-control"></select>
-										</div>
+										</div> -->
 									</div>
 
+									<!-- ================= PHOTO & SIGNATURE ================= -->
+									<div class="documents">
+
+										<div class="col-md-12  text-center" style="margin-top: 25px;">
+											<div class="col-md-6">
+												<div class="box-header with-border text-center">
+													<h3 class="box-title">Photo</h3>
+												</div>
+												<input type="file" name="aadharCard" id="aadharCard"
+													accept="image/*"
+													onchange="previewImage(this,'previewFront')"
+													style="display: none;"> <label for="aadharCard">
+													<img id="previewFront" src="../images/upload/upload.png"
+													style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
+												</label>
+											</div>
+
+
+											<div class="col-md-6 ">
+												<div class="box-header with-border text-center">
+													<h3 class="box-title">Signature</h3>
+												</div>
+												<input type="file" name="signature" id="signature"
+													accept="image/*"
+													onchange="previewImage(this,'previewBack')"
+													style="display: none;"> <label for="signature">
+													<img id="previewBack" src="../images/upload/upload.png"
+													style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
+												</label>
+											</div>
+										</div>
+
+									</div>
+
+
 								</div>
+
+
 
 							</form>
-							<!-- ================= PHOTO & SIGNATURE ================= -->
-							<div class="documents" style="margin-top: 15px;">
-
-
-								<div class="col-md-6 text-center">
-									<div class="box-header with-border text-center">
-										<h3 class="box-title">Photo</h3>
-									</div>
-									<input type="file" name="aadharCard" id="aadharCard"
-										accept="image/*" onchange="previewImage(this,'previewFront')"
-										style="display: none;"> <label for="aadharFront">
-										<img id="previewFront" src="../images/upload/upload.png"
-										style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
-									</label>
-								</div>
-
-
-								<div class="col-sm-3 text-center">
-									<div class="box-header with-border text-center">
-										<h3 class="box-title">Signature</h3>
-									</div>
-									<input type="file" name="signature" id="signature"
-										accept="image/*" onchange="previewImage(this,'previewBack')"
-										style="display: none;"> <label for="aadharBack">
-										<img id="previewBack" src="../images/upload/upload.png"
-										style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
-									</label>
-								</div>
-
-							</div>
 							<div class="box-footer">
 								<button type="button" class="btn btn-success pull-right"
 									onclick="goToInducerDetails()">NEXT</button>
 							</div>
 
-
 						</div>
+
 
 
 
@@ -264,19 +280,19 @@ if (status != null && status.equals("success")) {
 									</div>
 
 									<div class="col-md-3">
-										<label>Introducer Code *</label> <input id="introducerCode"
-											name="introducerCode" class="form-control">
+										<label>Reference Code *</label> <input id="referenceCode" placeholder="ENTER REFERENCE CODE"
+											name="referenceCode" class="form-control">
 									</div>
 
 									<div class="col-md-3">
-										<label>Introducer Name</label> <input id="introducerName"
-											readonly class="form-control">
+										<label>Reference Name</label> <input id="referenceName" placeholder="ENTER REFERENCE NAME"
+											 class="form-control">
 									</div>
 
-									<div class="col-md-3">
+									<!-- <div class="col-md-3">
 										<label>Position *</label> <input id="position" readonly
 											class="form-control">
-									</div>
+									</div> -->
 								</div>
 
 							</div>
@@ -305,12 +321,12 @@ if (status != null && status.equals("success")) {
 								<div class="row ">
 
 									<div class="col-md-3">
-										<label>Fees *</label> <input id="feesIfAny" name="feesIfAny"
+										<label>Fees (If any)*</label> <input id="feesIfAny" name="feesIfAny" placeholder="ENTER FEES"
 											class="form-control">
 									</div>
 
 									<div class="col-md-3">
-										<label>Payment By *</label> <select id="paymode"
+										<label>MODE OF PAYMENT *</label> <select id="paymode"
 											name="paymode" class="form-control">
 											<option value="">Select</option>
 											<option>Cash</option>
@@ -321,7 +337,7 @@ if (status != null && status.equals("success")) {
 									</div>
 
 									<div class="col-md-3">
-										<label>Advisor Status *</label><br> <label class="switch">
+										<label>FINANCIAL Status *</label><br> <label class="switch">
 											<input type="checkbox" id="advisorStatus" checked> <span
 											class="slider round"></span>
 										</label>
@@ -336,9 +352,9 @@ if (status != null && status.equals("success")) {
 
 								</div>
 
-								<div class="row four-col-row">
+								<div class="row four-col-row" style="margin-top: 15px;">
 									<div class="col-md-6">
-										<label>Remarks</label>
+										<label><b>Remarks</b></label>
 										<textarea id="remarks" name="remarks" class="form-control"></textarea>
 									</div>
 								</div>
@@ -352,9 +368,8 @@ if (status != null && status.equals("success")) {
 							<div class="box-footer text-right ">
 								<button type="button" class="btn btn-success pull-left"
 									onclick="backToInducerDetails()">PREVIOUS</button>
-								<button class="btn btn-info margin-r-5" onclick="loadNewPage()">New
-								</button>
-								<button class="btn btn-success">Save</button>
+
+								<button id="ContentPlaceHolder1_btnSave" class="btn btn-success">Save</button>
 							</div>
 
 
@@ -456,7 +471,7 @@ if (status != null && status.equals("success")) {
 				var form = $('#fileUploadForm')[0];
 				var data = new FormData(form);
 				$.ajax({
-					url : 'saveOperationForAddAdvisor',
+					url : '/api/financial/saveConsultant'
 					type : 'POST',
 					enctype : 'multipart/form-data',
 					data : data,
