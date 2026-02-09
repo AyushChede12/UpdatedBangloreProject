@@ -6,13 +6,16 @@ if (status != null && status.equals("success")) {
 <script>
 	alert("Saved Successfully");
 </script>
+
+
 <%
 }
 %>
+
 <body class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true"
-	onload=" appendSelectMember(); RelativeRelationDropdown(); selectPosition(); branchNameList();">
+	onload=" <!-- appendSelectMember(); --> RelativeRelationDropdown(); selectPosition(); branchNameList();">
 	<!-- <form method="post" action="saveAdvisor" id="form1"
 		modelAttribute="user"> -->
 
@@ -28,7 +31,10 @@ if (status != null && status.equals("success")) {
 		<!-- Aside Menu end -->
 		<!-- Content Wrapper. Contains page content -->
 		<div class="content-wrapper" style="min-height: 1105.75px;">
-			<form id="fileUploadForm" enctype="multipart/form-data">
+			<form id="fileUploadForm" method="post"
+				action="${pageContext.request.contextPath}/api/financial/saveConsultant"
+				enctype="multipart/form-data">
+
 				<section class="content-header">
 					<h1 id="ContentPlaceHolder1_IdHeader">
 						<b>FINANCIAL/CONSULTANT</b>
@@ -80,9 +86,8 @@ if (status != null && status.equals("success")) {
 
 					<!-- ================= Advisor / Collector Details ================= -->
 					<div class="row " id="advisorDetailsSection">
-						<div class="form-container">
-							<div class="col-md-12">
-
+						<div class="col-md-12">
+							<div class="form-container">
 
 								<div class="box-header ">
 									<h3 class="box-title">FINANCIAL CONSULTANT DETAILS</h3>
@@ -104,14 +109,14 @@ if (status != null && status.equals("success")) {
 										<div class="col-md-3">
 											<label>FINANCIAL CODE *</label> <input id="financialCode"
 												name="financialCode" class="form-control"
-												value="${financialCode}"> 
+												value="${financialCode}">
 										</div>
 
 										<div class="col-md-3">
 											<label>FINANCIAL NAME *</label> <input id="financialName"
 												name="financialName" placeholder="ENTER FINANCIAL NAME"
-												class="form-control"> <span id="vfinancialName"
-												class="text-danger"></span>
+												class="form-control" style="text-transform: uppercase;">
+											<span id="vfinancialName" class="text-danger"></span>
 										</div>
 
 										<div class="col-md-3">
@@ -127,8 +132,8 @@ if (status != null && status.equals("success")) {
 
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label>AGE</label> <input placeholder="ENTER AGE" id="age"
-												name="age" class="form-control"> <span id="vage"
-												class="text-danger"></span>
+												name="age" class="form-control" readonly> <span
+												id="vage" class="text-danger"></span>
 										</div>
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label>CONTACT NO *</label> <input id="contactNo"
@@ -156,7 +161,8 @@ if (status != null && status.equals("success")) {
 										</div>
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label>ADDRESS *</label>
-											<textarea id="address" name="address" class="form-control"></textarea>
+											<textarea id="address" name="address" class="form-control"
+												style="text-transform: uppercase;"></textarea>
 											<span id="vaddress" class="text-danger"></span>
 										</div>
 									</div>
@@ -168,13 +174,14 @@ if (status != null && status.equals("success")) {
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label>DISTRICT *</label> <input id="district"
 												placeholder="ENTER DISTRICT" name="district"
-												class="form-control"> <span id="vdistrict"
-												class="text-danger"></span>
+												class="form-control" style="text-transform: uppercase;">
+											<span id="vdistrict" class="text-danger"></span>
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label>STATE *</label> <input id="state" name="state"
-												placeholder="ENTER STATE" class="form-control"> <span
+												placeholder="ENTER STATE" class="form-control"
+												style="text-transform: uppercase;"> <span
 												id="vstate" class="text-danger"></span>
 										</div>
 
@@ -186,21 +193,22 @@ if (status != null && status.equals("success")) {
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label>PROFESSION</label> <input id="profession"
 												placeholder="ENTER PROFESSION" name="profession"
-												class="form-control"> <span id="vprofession"
-												class="text-danger"></span>
+												class="form-control" style="text-transform: uppercase;">
+											<span id="vprofession" class="text-danger"></span>
 										</div>
 									</div>
 
 									<!-- ROW 4 -->
-									<div >
+									<div>
 
 
 										<div class="col-md-3 pull-left" style="margin-top: 15px;">
 											<label>ACADEMIC BACKGROUND</label> <input
 												id="academicBackground"
 												placeholder="ENTER ACADEMIC BACKGROUND"
-												name="academicBackground" class="form-control">
-												<span id="vacademicBackground" class="text-danger"></span>
+												name="academicBackground" class="form-control"
+												style="text-transform: uppercase;"> <span
+												id="vacademicBackground" class="text-danger"></span>
 										</div>
 
 										<!-- <div class="col-md-3" style="margin-top: 15px;">
@@ -231,7 +239,7 @@ if (status != null && status.equals("success")) {
 											<div class="col-md-6">
 												<div class="box-header with-border text-center">
 													<h3 class="box-title">PHOTO</h3>
-													
+
 												</div>
 												<input type="file" name="aadharCard" id="aadharCard"
 													accept="image/*"
@@ -239,8 +247,7 @@ if (status != null && status.equals("success")) {
 													style="display: none;"> <label for="aadharCard">
 													<img id="previewFront" src="../images/upload/upload.png"
 													style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
-												</label>
-												<span id="vaadharCard" class="text-danger"></span>
+												</label> <span id="vaadharCard" class="text-danger"></span>
 											</div>
 
 
@@ -254,8 +261,7 @@ if (status != null && status.equals("success")) {
 													style="display: none;"> <label for="signature">
 													<img id="previewBack" src="../images/upload/upload.png"
 													style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
-												</label>
-												<span id="vsingnature" class="text-danger"></span>
+												</label> <span id="vsingnature" class="text-danger"></span>
 											</div>
 										</div>
 
@@ -295,8 +301,7 @@ if (status != null && status.equals("success")) {
 												name="position" class="form-control select2">
 												<option value="">SELECT</option>
 												<option>INTRODUCER</option>
-											</select>
-											<span id="vposition" class="text-danger"></span>
+											</select> <span id="vposition" class="text-danger"></span>
 
 
 
@@ -306,14 +311,15 @@ if (status != null && status.equals("success")) {
 										<div class="col-md-3">
 											<label>REFERENCE CODE *</label> <input id="referenceCode"
 												placeholder="ENTER REFERENCE CODE" name="referenceCode"
-												class="form-control">
-												<span id="vreferenceCode" class="text-danger"></span>
+												class="form-control"> <span id="vreferenceCode"
+												class="text-danger"></span>
 										</div>
 
 										<div class="col-md-3">
 											<label>REFERENCE NAME</label> <input id="referenceName"
-												placeholder="ENTER REFERENCE NAME" class="form-control">
-												<span id="vreferenceName" class="text-danger"></span>
+												placeholder="ENTER REFERENCE NAME" class="form-control"
+												style="text-transform: uppercase;"> <span
+												id="vreferenceName" class="text-danger"></span>
 										</div>
 
 										<!-- <div class="col-md-3">
@@ -350,8 +356,8 @@ if (status != null && status.equals("success")) {
 										<div class="col-md-3">
 											<label>FEES (IF ANY)*</label> <input id="feesIfAny"
 												name="feesIfAny" placeholder="ENTER FEES"
-												class="form-control">
-												<span id="vfeesIfAny" class="text-danger"></span>
+												class="form-control"> <span id="vfeesIfAny"
+												class="text-danger"></span>
 										</div>
 
 										<div class="col-md-3">
@@ -362,23 +368,24 @@ if (status != null && status.equals("success")) {
 												<option>ONLINE</option>
 												<option>CHEQUE</option>
 												<option>NEFT</option>
-											</select>
-											<span id="vmodeOfPayment" class="text-danger"></span>
+											</select> <span id="vmodeOfPayment" class="text-danger"></span>
 										</div>
 
 										<div class="col-md-3">
 											<label>FINANCIAL STATUS *</label><br> <label
-												class="switch"> <input type="checkbox"
-												name="financialStatus" value="true"><span
-												class="slider round"></span>
+												class="switch"> <input type="hidden"
+												name="financialStatus" value="false"> <input
+												type="checkbox" name="financialStatus" value="true"><span
+												class="slider round" id="financialStatus"></span>
 											</label>
-											
+
 										</div>
 
 										<div class="col-md-3">
 											<label>SMS SEND *</label><br> <label class="switch">
-												<input type="checkbox" name="smsSend" value="true">
-												<span class="slider round"></span>
+												<input type="hidden" name="smsSend" value="false"> <input
+												type="checkbox" name="smsSend" value="true"> <span
+												class="slider round"></span>
 											</label>
 										</div>
 
@@ -387,7 +394,8 @@ if (status != null && status.equals("success")) {
 									<div class="row four-col-row" style="margin-top: 15px;">
 										<div class="col-md-6">
 											<label><b>REMARKS</b></label>
-											<textarea id="remarks" name="remarks" class="form-control"></textarea>
+											<textarea id="remarks" name="remarks" class="form-control"
+												style="text-transform: uppercase;"></textarea>
 										</div>
 									</div>
 
@@ -410,6 +418,38 @@ if (status != null && status.equals("success")) {
 							</div>
 						</div>
 					</div>
+					<div class="row">
+						<div class="col-md-12">
+							<div class="form-container" style="overflow: auto !important;">
+								<!-- <div class="box-body">
+
+									 <a href="#ContentPlaceHolder1_tvChain_SkipLink"><img alt="Skip Navigation Links." src="../WebResource36b9.gif?d=n6roid9SKBH96J-M01DIwXu8AFTlJ0NKCwSCBAM-p8e2lSHer2vgGuJjw3jVuvLHAQmmzlIaZuZsC-ewAFbHN546Bjo9RqSioCmd2B2TAq01&amp;t=637290976998988531" width="0" height="0" style="border-width:0px;" /></a><div id="ContentPlaceHolder1_tvChain" style="font-size:Medium;">
+								</div> -->
+								<a id="ContentPlaceHolder1_tvChain_SkipLink"></a>
+								<table cellspacing="0" cellpadding="3" rules="all"
+									class="display nowrap table table-hover table-striped table-bordered"
+									border="1" id="ContentPlaceHolder1_gdvData"
+									style="width: 100%; border-collapse: collapse;"
+									id="shareCertificate">
+									<caption></caption>
+									<tr style="color: White; background-color: #008385;">
+										<th scope="col">SLNO</th>
+										<th scope="col">FINANCIAL CODE</th>
+										<th scope="col">FINANCIAL NAME</th>
+										<th scope="col">CONTACT NO</th>
+										<th scope="col">JOINING DATE</th>
+										<th scope="col">ADDRESS</th>
+										<th scope="col">BRANCH</th>
+										<th scope="col">FINANCIAL STATUS</th>
+									</tr>
+									<tbody id="tableBodyAdvisor">
+
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+
 				</section>
 			</form>
 		</div>
@@ -426,7 +466,9 @@ if (status != null && status.equals("success")) {
 	<!-- AdminLTE App -->
 	<script src="dist/js/adminlte.min.js"></script>
 
-
+	<script>
+      var contextPath = "${pageContext.request.contextPath}";
+    </script>
 	<script src="dist/js/financialConsultant/AddNewConsultant.js"></script>
 
 

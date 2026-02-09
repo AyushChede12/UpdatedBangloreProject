@@ -1,3 +1,40 @@
+/*table load*/
+function loadConsultantTable() {
+	$.ajax({
+		url: "/api/financial/getAllConsultants",
+		type: "GET",
+		success: function(data) {
+
+			let rows = "";
+
+			if (data.length === 0) {
+				rows = "<tr><td colspan='8' class='text-center'>No Data Found</td></tr>";
+			}
+
+			for (let i = 0; i < data.length; i++) {
+				rows += "<tr>";
+				rows += "<td>" + (i + 1) + "</td>";
+				rows += "<td>" + data[i].financialCode + "</td>";
+				rows += "<td>" + data[i].financialName + "</td>";
+				rows += "<td>" + data[i].contactNo + "</td>";
+				rows += "<td>" + data[i].joiningDate + "</td>";
+				rows += "<td>" + data[i].address + "</td>";
+				rows += "<td>" + data[i].branchName + "</td>";
+				rows += "<td>" + (data[i].financialStatus ? "Active" : "Inactive") + "</td>";
+				rows += "</tr>";
+			}
+
+			$("#tableBodyAdvisor").html(rows);
+		},
+		error: function(xhr) {
+			console.error(xhr.responseText);
+			alert("Failed to load consultant data");
+		}
+	});
+}
+
+
+
 /*Validation*/
 function validateConsultantForm() {
 
@@ -119,6 +156,7 @@ function validateConsultantForm() {
 
 $(document).ready(
 	function() {
+		loadConsultantTable();
 		$('#ContentPlaceHolder1_btnSave').click(
 			function(e) {
 				if (!validateConsultantForm()) {
@@ -130,7 +168,7 @@ $(document).ready(
 				var data = new FormData(form);
 
 				data.append("financialStatus", $(
-					"#advisorStatus").is(":checked"));
+					"#financialStatus").is(":checked"));
 				data.append("smsSend", $("#smsSend").is(
 					":checked"));
 
@@ -143,6 +181,8 @@ $(document).ready(
 					timeout: 600000,
 					success: function(response) {
 						alert(response);
+						window.location.reload();
+
 					},
 					error: function(xhr) {
 						alert("Upload Failed");
@@ -152,6 +192,28 @@ $(document).ready(
 			});
 
 	});
+
+$("#dob").on("change", function() {
+
+	let dob = new Date($(this).val());
+	let today = new Date();
+
+	if (dob > today) {
+		alert("DOB cannot be future date");
+		$(this).val("");
+		$("#age").val("");
+		return;
+	}
+
+	let age = today.getFullYear() - dob.getFullYear();
+	let monthDiff = today.getMonth() - dob.getMonth();
+
+	if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+		age--;
+	}
+
+	$("#age").val(age);
+});
 
 function loadNewPage() {
 	// Perform page redirect

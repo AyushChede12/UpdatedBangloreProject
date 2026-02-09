@@ -4,7 +4,7 @@
 	cz-shortcut-listen="true">
 
 	<div
-		style="height: auto; min-height: 100%;  background: url(dist/img/back.jpg);">
+		style="height: auto; min-height: 100%; background: url(dist/img/back.jpg);">
 
 		<!-- Header Start-->
 		<jsp:include page="../menu.jsp" />
@@ -20,48 +20,46 @@
 					<b>FINANCIAL/CONSULTANT</b>
 				</h1>
 				<h5 style="margin-left: 18px;">FINANCIAL HIERARCHY</h5>
-				<ol class="breadcrumb">
-					<li><a href="Home.html"><i class="fa fa-dashboard"></i>
-							Home</a></li>
-					<li><a href="#">Dashboard</a></li>
-					<li class="active">Tree</li>
-				</ol>
+
 			</section>
 			<section class="content">
 				<div class="row">
 					<div class="col-md-12">
 						<div class="form-container">
 							<div class="box-header ">
-								<h3 class="box-title">Search Box</h3>
+								<h3 class="box-title">SEARCH BOX</h3>
 							</div>
 							<div class="box-body">
 								<!-- <div class="clearfix"></div> -->
 								<div class="col-md-12" style="margin-top: 15px;">
 									<div class="col-md-4">
 
-										<label>Advishor Code :</label> <input
-											name="advisorSearchbyCode" type="text"
-											onkeyup="FetchDetail();" id="advisorSearchbyCode"
-											class="form-control" Placeholder="Enter Advisor Code"
-											autocomplete="off" />
+										<label>FINANCIAL CODE :</label> <input
+											name="financialSearchbyCode" type="text"
+											onkeyup="FetchDetail();" id="financialSearchbyCode"
+											class="form-control" Placeholder="ENTER FINANCIAL CODE"
+											autocomplete="off" style="text-transform: uppercase;"/>
+											<span id="vfinancialSearchbyCode" class="text-danger"></span>
 
 									</div>
 									<div class="col-md-4">
 
-										<label>Advisor Name :</label> <input name="advisorName"
-											type="text" readonly="readonly" id="advisorName"
-											class="form-control" autocomplete="off" />
+										<label>FINANCIAL NAME :</label> <input name="financialName"
+											type="text" readonly="readonly" id="financialName"
+											class="form-control" autocomplete="off"
+											style="text-transform: uppercase;" />
 
 									</div>
 									<div class="col-md-4">
 
-										<label>Position :</label> <input name="position" type="text"
+										<label>POSITION :</label> <input name="position" type="text"
 											readonly="readonly" id="position" class="form-control"
-											autocomplete="off" />
+											autocomplete="off" style="text-transform: uppercase;" />
 
 									</div>
 								</div>
-								<div class="col-md-12" style="text-align: center; margin-top: 15px;">
+								<div class="col-md-12"
+									style="text-align: center; margin-top: 15px;">
 									<div class="col-md-12">
 
 										<label></label>
@@ -70,7 +68,7 @@
 										<!--                                     		href="javascript:getByAdvisorCode();gettableAdvisor()"> -->
 										<!--                                     		<span class="fa fa-search"></span> SEARCH</a> -->
 										<button id="ContentPlaceHolder1_btnSearch"
-											class="btn btn-success margin-20" onclick="ShowDetails();">SEARCH</button>
+											class="btn btn-success margin-20" onclick="searchFinancial()">SEARCH</button>
 
 									</div>
 								</div>
@@ -86,14 +84,18 @@
 							<table cellspacing="0" cellpadding="3" rules="all"
 								class="display nowrap table table-hover table-striped table-bordered"
 								border="1" id="ContentPlaceHolder1_gdvData"
-								style="width: 100%; border-collapse: collapse; "
+								style="width: 100%; border-collapse: collapse;"
 								id="shareCertificate">
 								<caption></caption>
 								<tr style="color: White; background-color: #008385;">
-									<th scope="col">SlNo</th>
-									<th scope="col">Advisor Code</th>
-									<th scope="col">Advisor Name</th>
-									<th scope="col">Position</th>
+									<th scope="col">SLNO</th>
+									<th scope="col">FINANCIAL CODE</th>
+									<th scope="col">FINANCIAL NAME</th>
+									<th scope="col">CONTACT NO</th>
+									<th scope="col">JOINING DATE</th>
+									<th scope="col">ADDRESS</th>
+									<th scope="col">BRANCH</th>
+									<th scope="col">FINANCIAL STATUS</th>
 								</tr>
 								<tbody id="tableBodyAdvisor">
 
@@ -107,41 +109,47 @@
 		<!-- /.content-wrapper -->
 		<div class="control-sidebar-bg"></div>
 	</div>
-
-	<script src="bower_components/jquery/dist/jquery.min.js"></script>
-	<!-- Bootstrap 3.3.7 -->
+	<!-- AdminLTE App -->
+	<script src="dist/js/adminlte.min.js"></script>
+	<!--Bootstrap 3.3.7  -->
 	<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
 
-	<!-- InputMask -->
+
+	<!-- <script src="bower_components/jquery/dist/jquery.min.js"></script>
+ 	 	 	 	
 	<script src="plugins/input-mask/jquery.inputmask.js"></script>
 	<script src="plugins/input-mask/jquery.inputmask.date.extensions.js"></script>
 	<script src="plugins/input-mask/jquery.inputmask.extensions.js"></script>
-	<!-- date-range-picker -->
+	date-range-picker
 	<script src="bower_components/moment/min/moment.min.js"></script>
 	<script
 		src="bower_components/bootstrap-daterangepicker/daterangepicker.js"></script>
-	<!-- bootstrap datepicker -->
+	bootstrap datepicker
 	<script
 		src="bower_components/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
-	<!-- bootstrap color picker -->
+	bootstrap color picker
 	<script
 		src="bower_components/bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js"></script>
-	<!-- bootstrap time picker -->
+	bootstrap time picker
 	<script src="plugins/timepicker/bootstrap-timepicker.min.js"></script>
-	<!-- SlimScroll -->
+	SlimScroll
 	<script
 		src="bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
-	<!-- iCheck 1.0.1 -->
+	iCheck 1.0.1
 	<script src="plugins/iCheck/icheck.min.js"></script>
-	<!-- FastClick -->
+	FastClick
 	<script src="bower_components/fastclick/lib/fastclick.js"></script>
-	<!-- AdminLTE App -->
-	<script src="dist/js/adminlte.min.js"></script>
-	<!-- AdminLTE for demo purposes -->
+
+	AdminLTE for demo purposes
 	<script src="dist/js/demo.js"></script>
-	<!-- Select2 -->
+	Select2
 	<script src="dist/js/AdvisorTreejs.js"></script>
-	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
+	<script src="bower_components/select2/dist/js/select2.full.min.js"></script> -->
+	<script src="dist/js/financialConsultant/financialHierarchy.js"></script>
+	<script>
+		var contextPath = "${pageContext.request.contextPath}";
+	</script>
+
 
 </body>
 </html>

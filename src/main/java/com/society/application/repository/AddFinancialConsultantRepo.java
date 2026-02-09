@@ -8,6 +8,11 @@ import com.society.application.model.AddFinancialConsultant;
 
 @Repository
 public interface AddFinancialConsultantRepo extends JpaRepository<AddFinancialConsultant, Long> {
-	@Query("Select coalesce(max(id),0) from ManageBank")
+	@Query("Select coalesce(max(id),0) from AddFinancialConsultant")
 	long getMaxId();
+
+	AddFinancialConsultant findByFinancialCode(String financialCode);
+
+	
+
 }
