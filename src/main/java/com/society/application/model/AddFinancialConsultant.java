@@ -2,6 +2,7 @@ package com.society.application.model;
 
 import java.time.LocalDate;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -19,8 +20,10 @@ public class AddFinancialConsultant {
 
 	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private LocalDate joiningDate;
-
+	@Column(name = "financial_code")
 	private String financialCode;
+
+	@Column(name = "financial_name")
 	private String financialName;
 
 	@DateTimeFormat(pattern = "yyyy-MM-dd")

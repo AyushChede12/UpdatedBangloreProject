@@ -84,19 +84,25 @@
 							<table cellspacing="0" cellpadding="3" rules="all"
 								class="display nowrap table table-hover table-striped table-bordered"
 								border="1" id="ContentPlaceHolder1_gdvData"
-								style="width: 100%; border-collapse: collapse;"
-								id="shareCertificate">
+								id="shareCertificate"style="min-width: 2000px;border-radius: 8px;border-collapse: collapse;">
 								<caption></caption>
-								<tr style="color: White; background-color: #008385;">
-									<th scope="col">SLNO</th>
-									<th scope="col">FINANCIAL CODE</th>
-									<th scope="col">FINANCIAL NAME</th>
-									<th scope="col">CONTACT NO</th>
-									<th scope="col">JOINING DATE</th>
-									<th scope="col">ADDRESS</th>
-									<th scope="col">BRANCH</th>
-									<th scope="col">FINANCIAL STATUS</th>
-								</tr>
+								<tr style="color: White; background-color: #FF5349; ">
+										<th style="border-radius: 8px 0 0 ">SLNO</th>
+										<th>FINANCIAL CODE</th>
+										<th>FINANCIAL NAME</th>
+										<th>JOINING DATE</th>
+										<th>DOB</th>
+										<th>CONTACT NO</th>
+										<th>BRANCH</th>
+										<th>ADDRESS</th>
+										<th>DISTRICT</th>
+										<th>STATE</th>
+										<th>PIN CODE</th>
+										<th>PROFESSION</th>
+										<th>ACADEMIC BACKGROUND</th>
+										<th style="border-radius: 0 8px 0 0">STATUS</th>
+										
+									</tr>
 								<tbody id="tableBodyAdvisor">
 
 								</tbody>

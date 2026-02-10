@@ -17,6 +17,14 @@ public class FinancialConsultantService {
 	public AddFinancialConsultant saveConsultant(AddFinancialConsultant consultant) {
 		return repo.save(consultant);
 	}
+	
+	public AddFinancialConsultant getById(Long id){ 
+		return repo.findById(id).orElse(null); 
+		} 
+	//delete 
+	public void deleteConsultant(Long id){ 
+		repo.deleteById(id);
+		}
 
 	
 	//Get All data
@@ -25,13 +33,6 @@ public class FinancialConsultantService {
 	}
 	
 	
-	// Get by financial code
-	public AddFinancialConsultant getByCode(String code) {
-
-		if (code == null || code.trim().isEmpty()) {
-			return null;
-		}
-
-		return repo.findByFinancialCode(code.trim());
+	
 	}
-}
+

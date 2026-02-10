@@ -19,76 +19,63 @@ import com.society.application.service.FinancialConsultantService;
 @RequestMapping("/api/financial")
 public class FinancialController {
 
-    @Autowired
-    private FinancialConsultantService service;
+	@Autowired
+	private FinancialConsultantService service;
 
-    // ✅ Add new consultant --- Ananta
-    @PostMapping("/saveConsultant")
-    public ResponseEntity<?> saveConsultant(
-            @ModelAttribute AddFinancialConsultant consultant,
-            @RequestParam("aadharCard") MultipartFile photo,
-            @RequestParam("signature") MultipartFile signature,
-            HttpServletRequest request) throws IOException {
+	// ✅ Add new consultant --- Ananta
+	@PostMapping("/saveConsultant")
+	public ResponseEntity<?> saveConsultant(@ModelAttribute AddFinancialConsultant consultant,
+			@RequestParam("aadharCard") MultipartFile photo, @RequestParam("signature") MultipartFile signature,
+			HttpServletRequest request) throws IOException {
 
-        String uploadDir = request.getServletContext().getRealPath("/upload/");
+		String uploadDir = request.getServletContext().getRealPath("/upload/");
 
-        File uploadFolder = new File(uploadDir);
-        if (!uploadFolder.exists()) {
-            uploadFolder.mkdirs();
-        }
+		File uploadFolder = new File(uploadDir);
+		if (!uploadFolder.exists()) {
+			uploadFolder.mkdirs();
+		}
 
-        // Save Photo
-        if (!photo.isEmpty()) {
+		// Save Photo
+		if (!photo.isEmpty()) {
 
-            String photoName = System.currentTimeMillis() + "_" + photo.getOriginalFilename();
+			String photoName = System.currentTimeMillis() + "_" + photo.getOriginalFilename();
 
-            photo.transferTo(new File(uploadDir + File.separator + photoName));
+			photo.transferTo(new File(uploadDir + File.separator + photoName));
 
-            consultant.setPhotoPath(photoName);
-        }
+			consultant.setPhotoPath(photoName);
+		}
 
-        // Save Signature
-        if (!signature.isEmpty()) {
+		// Save Signature
+		if (!signature.isEmpty()) {
 
-            String signName = System.currentTimeMillis() + "_" + signature.getOriginalFilename();
+			String signName = System.currentTimeMillis() + "_" + signature.getOriginalFilename();
 
-            signature.transferTo(new File(uploadDir + File.separator + signName));
+			signature.transferTo(new File(uploadDir + File.separator + signName));
 
-            consultant.setSignaturePath(signName);
-        }
+			consultant.setSignaturePath(signName);
+		}
 
-        service.saveConsultant(consultant);
+		service.saveConsultant(consultant);
 
-        return ResponseEntity.ok("Saved Successfully");
-    }
-    
-    @GetMapping("/getAllConsultants")
-    public ResponseEntity<?> getAllConsultant(){
-    	return ResponseEntity.ok(service.getAllConsultant());
-    }
+		return ResponseEntity.ok("Saved Successfully");
+	}
 
-    
-    
-    // ✅ Fetch financial by code with validation --- Ananta
-    @GetMapping("/getByCode")
-    public ResponseEntity<?> getByCode(@RequestParam String code) {
+	@GetMapping("/getAllConsultants")
+	public ResponseEntity<?> getAllConsultant() {
+		return ResponseEntity.ok(service.getAllConsultant());
+	}
 
-        // Empty validation
-        if (code == null || code.trim().isEmpty()) {
-            return ResponseEntity
-                    .badRequest()
-                    .body("Financial Code is required");
-        }
+	// Get consultant by ID (Edit )
+	@GetMapping("/getById/{id}")
+	public ResponseEntity<?> getById(@PathVariable Long id) {
+		return ResponseEntity.ok(service.getById(id));
+	}
 
-        AddFinancialConsultant consultant = service.getByCode(code);
+	// Delete consultant
+	@DeleteMapping("/delete/{id}")
+	public ResponseEntity<?> deleteConsultant(@PathVariable Long id) {
+		service.deleteConsultant(id);
+		return ResponseEntity.ok("Deleted Successfully");
+	}
 
-        // Wrong code validation
-        if (consultant == null) {
-            return ResponseEntity
-                    .status(HttpStatus.NOT_FOUND)
-                    .body("Invalid Financial Code");
-        }
-
-        return ResponseEntity.ok(consultant);
-    }
 }

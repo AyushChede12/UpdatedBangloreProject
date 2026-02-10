@@ -1,5 +1,6 @@
 /*table load*/
 function loadConsultantTable() {
+
 	$.ajax({
 		url: "/api/financial/getAllConsultants",
 		type: "GET",
@@ -7,32 +8,105 @@ function loadConsultantTable() {
 
 			let rows = "";
 
-			if (data.length === 0) {
-				rows = "<tr><td colspan='8' class='text-center'>No Data Found</td></tr>";
-			}
-
 			for (let i = 0; i < data.length; i++) {
-				rows += "<tr>";
-				rows += "<td>" + (i + 1) + "</td>";
-				rows += "<td>" + data[i].financialCode + "</td>";
-				rows += "<td>" + data[i].financialName + "</td>";
-				rows += "<td>" + data[i].contactNo + "</td>";
-				rows += "<td>" + data[i].joiningDate + "</td>";
-				rows += "<td>" + data[i].address + "</td>";
-				rows += "<td>" + data[i].branchName + "</td>";
-				rows += "<td>" + (data[i].financialStatus ? "Active" : "Inactive") + "</td>";
-				rows += "</tr>";
+
+				rows += `<tr>
+                    <td>${i + 1}</td>
+                    <td>${data[i].financialCode || ''}</td>
+                    <td>${data[i].financialName || ''}</td>
+                    <td>${data[i].joiningDate || ''}</td>
+                    <td>${data[i].dob || ''}</td>
+                    <td>${data[i].contactNo || ''}</td>
+                    <td>${data[i].branchName || ''}</td>
+                    <td>${data[i].address || ''}</td>
+                    <td>${data[i].district || ''}</td>
+                    <td>${data[i].state || ''}</td>
+                    <td>${data[i].pinCode || ''}</td>
+                    <td>${data[i].profession || ''}</td>
+                    <td>${data[i].academicBackground || ''}</td>
+                    <td>${data[i].financialStatus ? "Active" : "Inactive"}</td>
+
+					<td>
+					   <button  type="button" class="btn btn-sm btn-primary"
+					   onclick="editConsultant(${data[i].id})"> <i class="fa fa-edit"></i></button>
+					</td>
+
+					<td>
+					   <button type="button" class='btn btn-danger btn-sm'
+					   onclick="deleteConsultant(${data[i].id})"><i class="fa fa-trash"></i></button>
+					</td>
+
+                </tr>`;
 			}
 
 			$("#tableBodyAdvisor").html(rows);
-		},
-		error: function(xhr) {
-			console.error(xhr.responseText);
-			alert("Failed to load consultant data");
 		}
 	});
 }
 
+function editConsultant(id) {
+
+	$.ajax({
+		url: "/api/financial/getById/" + id,
+		type: "GET",
+		success: function(data) {
+
+			$("#memberId").val(data.id);
+
+			$("#joiningDate").val(data.joiningDate);
+			$("#financialCode").val(data.financialCode);
+			$("#financialName").val(data.financialName);
+			$("#dob").val(data.dob);
+			$("#age").val(data.age);
+			$("#contactNo").val(data.contactNo);
+			$("#branchName").val(data.branchName);
+			$("#address").val(data.address);
+			$("#district").val(data.district);
+			$("#state").val(data.state);
+			$("#pinCode").val(data.pinCode);
+			$("#profession").val(data.profession);
+			$("#academicBackground").val(data.academicBackground);
+
+			$("#position").val(data.position);
+			$("#referenceCode").val(data.referenceCode);
+			$("#referenceName").val(data.referenceName);
+
+			$("#feesIfAny").val(data.feesIfAny);
+			$("#modeOfPayment").val(data.modeOfPayment);
+
+			$("input[name='financialStatus']").prop("checked", data.financialStatus);
+			$("input[name='smsSend']").prop("checked", data.smsSend);
+
+			$("#remarks").val(data.remarks);
+
+
+			// ✅ OLD PHOTO SHOW
+			if (data.photoPath) {
+				$("#previewFront").attr("src", contextPath + "/upload/" + data.photoPath);
+			}
+
+			// ✅ OLD SIGNATURE SHOW
+			if (data.signaturePath) {
+				$("#previewBack").attr("src", contextPath + "/upload/" + data.signaturePath);
+			}
+		}
+	});
+}
+
+function deleteConsultant(id) {
+
+	if (!confirm("Are you sure to delete?")) return;
+
+	$.ajax({
+		url: "/api/financial/delete/" + id,
+		type: "DELETE",
+		success: function(res) {
+			alert(res);
+			window.location.reload();
+			loadConsultantTable();
+		}
+	});
+}
 
 
 /*Validation*/
