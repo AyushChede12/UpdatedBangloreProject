@@ -54,8 +54,9 @@ public class AddFinancialConsultant {
 	}
 
 	public void setFinancialCode(String financialCode) {
-		this.financialCode = financialCode;
+	    this.financialCode = financialCode.trim();
 	}
+
 
 	public String getFinancialName() {
 		return financialName;

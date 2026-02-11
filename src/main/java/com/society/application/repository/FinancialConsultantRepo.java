@@ -5,9 +5,10 @@ import org.springframework.stereotype.Repository;
 import com.society.application.model.AddFinancialConsultant;
 
 @Repository
-public interface AddFinancialConsultantRepo extends JpaRepository<AddFinancialConsultant, Long> {
+public interface FinancialConsultantRepo extends JpaRepository<AddFinancialConsultant, Long> {
 	@Query("Select coalesce(max(id),0) from AddFinancialConsultant")
 	long getMaxId();
 
-	AddFinancialConsultant findByFinancialCodeIgnoreCase(String financialCode);
+	AddFinancialConsultant findByFinancialCode(String financialCode);
+
 }

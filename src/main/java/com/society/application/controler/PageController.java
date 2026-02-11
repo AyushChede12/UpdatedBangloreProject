@@ -7,7 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-import com.society.application.repository.AddFinancialConsultantRepo;
+import com.society.application.repository.FinancialConsultantRepo;
 import com.society.application.repository.ManageBankRepo;
 
 @Controller
@@ -17,7 +17,7 @@ public class PageController {
 	ManageBankRepo manageBankRepo;
 	
 	@Autowired
-	AddFinancialConsultantRepo  addFinancialRepo;
+	FinancialConsultantRepo  addFinancialRepo;
 	
 	@GetMapping("/")
 	public String login(Model model) {

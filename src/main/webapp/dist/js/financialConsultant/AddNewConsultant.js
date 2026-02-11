@@ -4,42 +4,51 @@ function loadConsultantTable() {
 	$.ajax({
 		url: "/api/financial/getAllConsultants",
 		type: "GET",
-		success: function(data) {
+		success: function(response) {
 
-			let rows = "";
+			if (response.status === "OK") {
+				let rows = "";
+				let consultants = response.data;
+				
 
-			for (let i = 0; i < data.length; i++) {
+				for (let i = 0; i < consultants.length; i++) {
+					let c=consultants[i];
+					rows += `<tr>
+				                    <td>${i + 1}</td>
+				                    <td>${c.financialCode || ''}</td>
+				                    <td>${c.financialName || ''}</td>
+				                    <td>${c.joiningDate || ''}</td>
+				                    <td>${c.dob || ''}</td>
+				                    <td>${c.contactNo || ''}</td>
+				                    <td>${c.branchName || ''}</td>
+				                    <td>${c.address || ''}</td>
+				                    <td>${c.district || ''}</td>
+				                    <td>${c.state || ''}</td>
+				                    <td>${c.pinCode || ''}</td>
+				                    <td>${c.profession || ''}</td>
+				                    <td>${c.academicBackground || ''}</td>
+				                    <td>${c.financialStatus ? "Active" : "Inactive"}</td>
 
-				rows += `<tr>
-                    <td>${i + 1}</td>
-                    <td>${data[i].financialCode || ''}</td>
-                    <td>${data[i].financialName || ''}</td>
-                    <td>${data[i].joiningDate || ''}</td>
-                    <td>${data[i].dob || ''}</td>
-                    <td>${data[i].contactNo || ''}</td>
-                    <td>${data[i].branchName || ''}</td>
-                    <td>${data[i].address || ''}</td>
-                    <td>${data[i].district || ''}</td>
-                    <td>${data[i].state || ''}</td>
-                    <td>${data[i].pinCode || ''}</td>
-                    <td>${data[i].profession || ''}</td>
-                    <td>${data[i].academicBackground || ''}</td>
-                    <td>${data[i].financialStatus ? "Active" : "Inactive"}</td>
+									<td>
+									   <button  type="button" class="btn btn-sm btn-primary"
+									   onclick="editConsultant(${c.id})"> <i class="fa fa-edit"></i></button>
+									</td>
 
-					<td>
-					   <button  type="button" class="btn btn-sm btn-primary"
-					   onclick="editConsultant(${data[i].id})"> <i class="fa fa-edit"></i></button>
-					</td>
+									<td>
+									   <button type="button" class='btn btn-danger btn-sm'
+									   onclick="deleteConsultant(${c.id})"><i class="fa fa-trash"></i></button>
+									</td>
 
-					<td>
-					   <button type="button" class='btn btn-danger btn-sm'
-					   onclick="deleteConsultant(${data[i].id})"><i class="fa fa-trash"></i></button>
-					</td>
+				                </tr>`;
+				}
 
-                </tr>`;
+				$("#tableBodyAdvisor").html(rows);
+			}
+			else {
+				alert("Data not found ");
 			}
 
-			$("#tableBodyAdvisor").html(rows);
+
 		}
 	});
 }

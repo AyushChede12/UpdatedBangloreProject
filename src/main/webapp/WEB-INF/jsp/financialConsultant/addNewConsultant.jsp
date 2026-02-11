@@ -418,46 +418,7 @@ if (status != null && status.equals("success")) {
 							</div>
 						</div>
 					</div>
-					<div class="row">
-						<div class="col-md-12">
-							<div class="form-container" style="overflow: auto !important;">
-								<!-- <div class="box-body">
-
-									 <a href="#ContentPlaceHolder1_tvChain_SkipLink"><img alt="Skip Navigation Links." src="../WebResource36b9.gif?d=n6roid9SKBH96J-M01DIwXu8AFTlJ0NKCwSCBAM-p8e2lSHer2vgGuJjw3jVuvLHAQmmzlIaZuZsC-ewAFbHN546Bjo9RqSioCmd2B2TAq01&amp;t=637290976998988531" width="0" height="0" style="border-width:0px;" /></a><div id="ContentPlaceHolder1_tvChain" style="font-size:Medium;">
-								</div> -->
-								<a id="ContentPlaceHolder1_tvChain_SkipLink"></a>
-								<table cellspacing="0" cellpadding="3" rules="all"
-									class="display nowrap table table-hover table-striped table-bordered"
-									border="1" id="ContentPlaceHolder1_gdvData"
-									class="display nowrap table table-hover table-striped table-bordered"
-									id="shareCertificate" style="min-width: 2000px;border-radius: 8px;">
-									<caption></caption>
-									<tr style="color: White; background-color: #FF5349; ">
-										<th style="border-radius: 8px 0 0 ">SLNO</th>
-										<th>FINANCIAL CODE</th>
-										<th>FINANCIAL NAME</th>
-										<th>JOINING DATE</th>
-										<th>DOB</th>
-										<th>CONTACT NO</th>
-										<th>BRANCH</th>
-										<th>ADDRESS</th>
-										<th>DISTRICT</th>
-										<th>STATE</th>
-										<th>PIN CODE</th>
-										<th>PROFESSION</th>
-										<th>ACADEMIC BACKGROUND</th>
-										<th>STATUS</th>
-										<th>EDIT</th>
-										<th style="border-radius: 0 8px 0 0">DELETE</th>
-									</tr>
-
-									<tbody id="tableBodyAdvisor">
-
-									</tbody>
-								</table>
-							</div>
-						</div>
-					</div>
+					
 
 				</section>
 			</form>
