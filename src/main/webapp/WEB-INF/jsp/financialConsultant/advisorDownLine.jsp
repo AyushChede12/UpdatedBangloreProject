@@ -2,9 +2,7 @@
 <body class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
-	<form method="post"
-		action="http://admin:eqfi%23123@eqfinidhi.eadmin.in/Admin/AdvisorTree.aspx"
-		id="form1">
+	<form method="post" action="" id="form1">
 		<div
 			style="height: auto; min-height: 100%; background: url(dist/img/back.jpg);">
 			<!-- Header Start-->
@@ -45,9 +43,17 @@
 												name="advisorSearchbyCode" type="text"
 												onkeyup="FetchDetail();" id="advisorSearchbyCode"
 												class="form-control" Placeholder="Enter Advisor Code"
-												autocomplete="off" />
+												autocomplete="off" style="text-transform: uppercase;" />
 
 										</div>
+										<div style="margin-top: 25px;">
+											<button type="button" id="ContentPlaceHolder1_btnSearch"
+												class="btn btn-success " onclick="ShowDetails();">SEARCH</button>
+										</div>
+
+
+
+
 										<!-- <div class="col-md-4">
 
 											<label>Advisor Name :</label> <input name="advisorName"
@@ -63,20 +69,18 @@
 
 										</div> -->
 									</div>
-									<div class="col-md-12"
-										style="text-align: center; margin-top: 15px;">
+									<!-- <div class="col-md-12">
 										<div class="col-md-12">
 
 											<label></label>
-											<!--                                     <a id="ContentPlaceHolder1_btnSearch"  -->
-											<!--                                     	class="btn btn-success margin-20"  -->
-											<!--                                     		href="javascript:getByAdvisorCode();gettableAdvisor()"> -->
-											<!--                                     		<span class="fa fa-search"></span> SEARCH</a> -->
-											<button id="ContentPlaceHolder1_btnSearch"
-												class="btn btn-success margin-20" onclick="ShowDetails();">SEARCH</button>
+											                                    <a id="ContentPlaceHolder1_btnSearch" 
+											                                    	class="btn btn-success margin-20" 
+											                                    		href="javascript:getByAdvisorCode();gettableAdvisor()">
+											                                    		<span class="fa fa-search"></span> SEARCH</a>
+
 
 										</div>
-									</div>
+									</div> -->
 								</div>
 
 							</div>
@@ -128,9 +132,13 @@
 			<!-- /.content-wrapper -->
 			<div class="control-sidebar-bg"></div>
 		</div>
+		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 		<!-- AdminLTE App -->
 		<script src="dist/js/adminlte.min.js"></script>
 		<script src="dist/js/financialConsultant/AddNewConsultant.js"></script>
+
+
+
 		<!-- <script src="bower_components/jquery/dist/jquery.min.js"></script>
 		Bootstrap 3.3.7
 		<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>

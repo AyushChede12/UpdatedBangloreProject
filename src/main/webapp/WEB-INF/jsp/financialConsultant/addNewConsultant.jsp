@@ -82,7 +82,7 @@ if (status != null && status.equals("success")) {
 
 				<section class="content ">
 
-					<input type="hidden" id="memberId" name="id" />
+					<input type="hidden" id="memberId" name="id" value="<%= request.getParameter("id") %>" />
 
 					<!-- ================= Advisor / Collector Details ================= -->
 					<div class="row " id="advisorDetailsSection">
@@ -109,7 +109,7 @@ if (status != null && status.equals("success")) {
 										<div class="col-md-3">
 											<label>FINANCIAL CODE *</label> <input id="financialCode"
 												name="financialCode" class="form-control"
-												value="${financialCode} "readonly>
+												value="${financialCode} " readonly>
 										</div>
 
 										<div class="col-md-3">
@@ -418,7 +418,7 @@ if (status != null && status.equals("success")) {
 							</div>
 						</div>
 					</div>
-					
+
 
 				</section>
 			</form>

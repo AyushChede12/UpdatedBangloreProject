@@ -53,69 +53,7 @@ function loadConsultantTable() {
 	});
 }
 
-function editConsultant(id) {
 
-	$.ajax({
-		url: "/api/financial/getById/" + id,
-		type: "GET",
-		success: function(data) {
-
-			$("#memberId").val(data.id);
-
-			$("#joiningDate").val(data.joiningDate);
-			$("#financialCode").val(data.financialCode);
-			$("#financialName").val(data.financialName);
-			$("#dob").val(data.dob);
-			$("#age").val(data.age);
-			$("#contactNo").val(data.contactNo);
-			$("#branchName").val(data.branchName);
-			$("#address").val(data.address);
-			$("#district").val(data.district);
-			$("#state").val(data.state);
-			$("#pinCode").val(data.pinCode);
-			$("#profession").val(data.profession);
-			$("#academicBackground").val(data.academicBackground);
-
-			$("#position").val(data.position);
-			$("#referenceCode").val(data.referenceCode);
-			$("#referenceName").val(data.referenceName);
-
-			$("#feesIfAny").val(data.feesIfAny);
-			$("#modeOfPayment").val(data.modeOfPayment);
-
-			$("input[name='financialStatus']").prop("checked", data.financialStatus);
-			$("input[name='smsSend']").prop("checked", data.smsSend);
-
-			$("#remarks").val(data.remarks);
-
-
-			// ✅ OLD PHOTO SHOW
-			if (data.photoPath) {
-				$("#previewFront").attr("src", contextPath + "/upload/" + data.photoPath);
-			}
-
-			// ✅ OLD SIGNATURE SHOW
-			if (data.signaturePath) {
-				$("#previewBack").attr("src", contextPath + "/upload/" + data.signaturePath);
-			}
-		}
-	});
-}
-
-function deleteConsultant(id) {
-
-	if (!confirm("Are you sure to delete?")) return;
-
-	$.ajax({
-		url: "/api/financial/delete/" + id,
-		type: "DELETE",
-		success: function(res) {
-			alert(res);
-			window.location.reload();
-			loadConsultantTable();
-		}
-	});
-}
 
 
 /*Validation*/
@@ -298,6 +236,7 @@ $("#dob").on("change", function() {
 	$("#age").val(age);
 });
 
+
 function loadNewPage() {
 	// Perform page redirect
 	window.location.href = "addAdvisor";
@@ -376,3 +315,171 @@ function previewImage(input, previewId) {
 	}
 }
 
+
+
+//viewDownline
+function ShowDetails() {
+
+	var code = $("#advisorSearchbyCode").val();
+
+	if (code == "") {
+		alert("Please Enter Financial Code");
+		return;
+	}
+
+	$.ajax({
+		url: "/api/financial/getByFinancialCode",
+		type: "POST",
+		contentType: "application/json",
+		data: JSON.stringify({
+			financialCode: code
+		}),
+
+		success: function(response) {
+
+			var data = response.data;
+			var row = "";
+
+			if (data != null) {
+
+				row += "<tr>";
+				row += "<td>1</td>";
+				row += "<td>" + data.financialCode + "</td>";
+				row += "<td>" + data.financialName + "</td>";
+				row += "<td>" + data.joiningDate + "</td>";
+				row += "<td>" + data.dob + "</td>";
+				row += "<td>" + data.contactNo + "</td>";
+				row += "<td>" + data.branch + "</td>";
+				row += "<td>" + data.address + "</td>";
+				row += "<td>" + data.district + "</td>";
+				row += "<td>" + data.state + "</td>";
+				row += "<td>" + data.pinCode + "</td>";
+				row += "<td>" + data.profession + "</td>";
+				row += "<td>" + data.academicBackground + "</td>";
+				row += "<td>" + data.status + "</td>";
+
+				row += "<td>\
+		        <button type='button' class='btn btn-sm btn-primary' \
+		        onclick='editConsultant(" + data.id + ")'>\
+		        <i class='fa fa-edit'></i></button>\
+		        </td>";
+
+				row += "<td>\
+		        <button type='button' class='btn btn-danger btn-sm' \
+		        onclick='deleteConsultant(" + data.id + ")'>\
+		        <i class='fa fa-trash'></i></button>\
+		        </td>";
+
+				row += "</tr>";
+
+			} else {
+
+				row += "<tr>";
+				row += "<td colspan='16' style='text-align:center;'>Data Not Found</td>";
+				row += "</tr>";
+			}
+
+			$("#tableBodyAdvisor").html(row);
+		}
+
+	});
+
+}
+function editConsultant(id) {
+	window.location.href = "addNewConsultant?id=" + id;
+}
+
+function deleteConsultant(id) {
+
+	if (!confirm("Are you sure to delete?")) return;
+
+	$.ajax({
+		url: "/api/financial/delete/" + id,
+		type: "DELETE",
+		success: function(res) {
+			alert(res);
+			window.location.reload();
+			loadConsultantTable();
+		}
+	});
+}
+
+
+
+
+function loadConsultantById(id) {
+
+	console.log("Calling API with ID =", id);
+
+	$.ajax({
+		url: contextPath + "/api/financial/getById/" + id,
+
+		type: "GET",
+
+		success: function(data) {
+
+			console.log("API Response =", data);
+
+			$("#memberId").val(data.id);
+
+			$("#joiningDate").val(data.joiningDate);
+			$("#financialCode").val(data.financialCode);
+			$("#financialName").val(data.financialName);
+			$("#dob").val(data.dob);
+			$("#age").val(data.age);
+			$("#contactNo").val(data.contactNo);
+			$("#branchName").val(data.branchName);
+			$("#address").val(data.address);
+			$("#district").val(data.district);
+			$("#state").val(data.state);
+			$("#pinCode").val(data.pinCode);
+			$("#profession").val(data.profession);
+			$("#academicBackground").val(data.academicBackground);
+
+			$("#position").val(data.position);
+			$("#referenceCode").val(data.referenceCode);
+			$("#referenceName").val(data.referenceName);
+
+			$("#feesIfAny").val(data.feesIfAny);
+			$("#modeOfPayment").val(data.modeOfPayment);
+
+			$("input[name='financialStatus']").prop("checked", data.financialStatus);
+			$("input[name='smsSend']").prop("checked", data.smsSend);
+
+			$("#remarks").val(data.remarks);
+
+			// PHOTO
+			if (data.photoPath) {
+				$("#previewFront").attr("src", contextPath + "/upload/" + data.photoPath);
+			}
+
+			// SIGNATURE
+			if (data.signaturePath) {
+				$("#previewBack").attr("src", contextPath + "/upload/" + data.signaturePath);
+			}
+		}
+	});
+}
+
+$("#advisorSearchbyCode").keydown(function(e){
+
+    if(e.key === "Enter"){
+        e.preventDefault();
+        ShowDetails();
+    }
+
+});
+
+
+$(document).ready(function() {
+
+	const urlParams = new URLSearchParams(window.location.search);
+	const id = urlParams.get("id");
+
+	console.log("ID =", id);
+
+	if (id) {
+		$("#memberId").val(id);
+		loadConsultantById(id);
+	}
+});

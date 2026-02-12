@@ -65,35 +65,36 @@ public class FinancialController {
 	@GetMapping("/getAllConsultants")
 	public ResponseEntity<ApiResponse<List<AddFinancialConsultant>>> getAllConsultant() {
 		List<AddFinancialConsultant> consultant = service.getAllConsultant();
-		ApiResponse<List<AddFinancialConsultant>> response = new ApiResponse<>(HttpStatus.OK, "Consultant fetched successfully",
-				consultant);
+		ApiResponse<List<AddFinancialConsultant>> response = new ApiResponse<>(HttpStatus.OK,
+				"Consultant fetched successfully", consultant);
 
 		return ResponseEntity.ok(response);
 	}
 
-	// Get consultant by ID (Edit )
+	// Get consultant by ID (Edit ) ---Ananta
 	@GetMapping("/getById/{id}")
 	public ResponseEntity<?> getById(@PathVariable Long id) {
 		return ResponseEntity.ok(service.getById(id));
-		
+
 	}
 
-	// Delete consultant
+	// Delete consultant ---Ananta
 	@DeleteMapping("/delete/{id}")
 	public ResponseEntity<?> deleteConsultant(@PathVariable Long id) {
 		service.deleteConsultant(id);
 		return ResponseEntity.ok("Deleted Successfully");
 	}
 
-	// Get by financial code
+	// Get by financial code----Ananta
 
 	@PostMapping("/getByFinancialCode")
-	public ResponseEntity<ApiResponse<AddFinancialConsultant>> getByMyFinancialCode(@RequestBody AddFinancialConsultant addfinancialconsultant) {
+	public ResponseEntity<ApiResponse<AddFinancialConsultant>> getByMyFinancialCode(
+			@RequestBody AddFinancialConsultant addfinancialconsultant) {
 		AddFinancialConsultant consultant = service.getByFinancialCode(addfinancialconsultant);
 		/* System.out.println("Data : "+consultant); */
-	
-		ApiResponse<AddFinancialConsultant> response = new ApiResponse<>(HttpStatus.OK, "Consultant fetched successfully",
-				consultant);
+
+		ApiResponse<AddFinancialConsultant> response = new ApiResponse<>(HttpStatus.OK,
+				"Consultant fetched successfully", consultant);
 
 		return ResponseEntity.ok(response);
 	}
