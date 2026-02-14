@@ -7,22 +7,22 @@ String status = (String) request.getAttribute("status");
 if (status != null && status.equals("saved")) {
 %>
 <script>
-   alert("Added Successfully");
+	alert("Added Successfully");
 </script>
 
 <script>
-function check()
-{
-    var mobile = document.getElementById('introMCode');
-    var message = document.getElementById('message');
-   	var goodColor = "#0C6";
-    var badColor = "#FF9B37";
-  
-    if(mobile.value.length!=10){
-        mobile.style.backgroundColor = badColor;
-        message.style.color = badColor;
-        message.innerHTML = "required 10 digits, match requested format!"
-    }}
+	function check() {
+		var mobile = document.getElementById('introMCode');
+		var message = document.getElementById('message');
+		var goodColor = "#0C6";
+		var badColor = "#FF9B37";
+
+		if (mobile.value.length != 10) {
+			mobile.style.backgroundColor = badColor;
+			message.style.color = badColor;
+			message.innerHTML = "required 10 digits, match requested format!"
+		}
+	}
 </script>
 <%
 }
@@ -32,15 +32,11 @@ function check()
 	cz-shortcut-listen="true"
 	onload="getSateInDropdown(); getDistrictInDropdown(); AddMemberAjax(); RelativeRelationDropdown(); NomineeRelationDropdown(); shareAllFromList(); CasteDataFetchinDropDown(); CategoryDataFetchinDropDown(); getDropDownSharealloateFrom(); GetBranchNameInTheDropDown(); branchNameList()">
 
-	<script type="text/javascript">
-      function calculateAge() {
-       const dob = new Date(document.getElementById("dob").value); // get DOB from the date input field
-       const age = Math.floor((Date.now() - dob) / (365.25 * 24 * 60 * 60 * 1000)); // calculate age
-       document.getElementById("ageId").value = age; // set the calculated age in the age input field
-      } 
-   </script>
 
-	<div style="height: auto; min-height: 100%; background: url(dist/img/back.jpg);">
+
+
+	<div
+		style="height: auto; min-height: 100%; background: url(dist/img/back.jpg);">
 		<!-- Header Start-->
 		<jsp:include page="../menu.jsp" />
 		<!-- Header End -->
@@ -655,7 +651,7 @@ function check()
 
 				<div class="row">
 					<div class="col-md-12">
-						<form id="fileUploadForm" enctype="multipart/form-data">
+						<form id="customerForm" enctype="multipart/form-data">
 
 							<div id="clientSection" class="form-container">
 								<h3 class="box-title">
@@ -666,59 +662,35 @@ function check()
 								<div class="box-body form-horizontal">
 
 									<!-- Row 1 -->
+
 									<div class="row four-field-row">
-
-										<div class="col-md-3">
-
-											<label class="col-sm-4 control-label">CUSTOMER NO *</label>
+                                         
+                                         <input type="hidden" id="id" name="id">
+                                         
+                                          <div class="col-md-3">
+											<label class="col-sm-4 control-label">AUTHENTICATE FOR* </label>
 											<div class="col-sm-8">
-												<input type="text" name="clientNo" id="clientNo"
-													value="${count}" class="form-control" readonly>
-											</div>
-										</div>
-
-										<div class="col-md-3">
-
-											<label class="col-sm-4 control-label">CUSTOMER ID *</label>
-											<div class="col-sm-8">
-												<input type="text" name="clientId" id="clientId"
-													value="${clientId}" class="form-control" readonly>
-											</div>
-										</div>
-
-										<div class="col-md-3">
-
-											<label class="col-sm-4 control-label">BRANCH NAME *</label>
-											<div class="col-sm-8">
-												<select name="branchName" id="branchName"
-													class="form-control">
-													<option value="" style="text-transform: uppercase;">SELECT
-														BRANCH</option>
+												<select name="authenticateFor" id="authenticateFor" class="form-control">
+												    <option>--SELECT--</option>
+													<option>AADHAR</option>
+													<option>WITHOUT AADHAR</option>
 												</select>
 											</div>
-										</div>
+                                           </div>
 
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label">REGISTRATION
-												DATE *</label>
+
+											<label class="col-sm-4 control-label">CUSTOMER ID*</label>
 											<div class="col-sm-8">
-												<input type="date" name="registrationDate"
-													id="registrationDate" class="form-control"
-													style="text-transform: uppercase;">
+												<input type="text" name="customerId" id="customerId"
+													value="${customerId}" class="form-control" readonly>
 											</div>
 										</div>
 
-									</div>
-
-
-
-									<!-- Row 2 -->
-									<div class="row four-field-row">
-
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label">PREFIX *</label>
+											<label class="col-sm-4 control-label">PREFIX * </label>
 											<div class="col-sm-8">
-												<select name="memberNamePrefix" class="form-control">
+												<select name="customerNamePrefix" id="customerNamePrefix" class="form-control">
 													<option>MR.</option>
 													<option>MS.</option>
 													<option>MRS.</option>
@@ -730,43 +702,34 @@ function check()
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">CUSTOMER NAME *</label>
 											<div class="col-sm-8">
-												<input type="text" name="memberName" class="form-control"
-													placeholder="CUSTOMER Full Name"
+												<input type="text" id = "customerName" name="customerName" class="form-control"
+													placeholder="Enter CUSTOMER FULL NAME"
 													style="text-transform: uppercase;">
 											</div>
 										</div>
 
-										<div class="col-md-3">
-											<label class="col-sm-4 control-label">RELATIVE NAME</label>
-											<div class="col-sm-8">
-												<input type="text" name="relativeName" class="form-control"
-													style="text-transform: uppercase;">
-											</div>
-										</div>
+			
 
-										<div class="col-md-3">
-											<label class="col-sm-4 control-label">RELATION</label>
-											<div class="col-sm-8">
-												<select name="relativeRelation" id="relativeRelation"
-													class="form-control">
-													<option style="text-transform: uppercase;">SELECT
-														RELATION</option>
-												</select>
-											</div>
-										</div>
-
-									</div>
-
-
-
-									<!-- Row 3 -->
+                               </div>
+                               
+									<!-- Row 2 -->
 									<div class="row four-field-row">
+									
+									<div class="col-md-3">
+											<label class="col-sm-4 control-label">REGISTRATION
+												DATE *</label>
+											<div class="col-sm-8">
+												<input type="date" name="registrationDate"
+													id="registrationDate" class="form-control"
+													style="text-transform: uppercase;" readonly>
+											</div>
+										</div>
 
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">GENDER</label>
 											<div class="col-sm-8">
-												<select name="gender" class="form-control">
-													<option value="">SELECT</option>
+												<select name="gender" id = "gender" class="form-control">
+													<option value="">--SELECT GENDER--</option>
 													<option>MALE</option>
 													<option>FEMALE</option>
 													<option>OTHER</option>
@@ -778,7 +741,7 @@ function check()
 											<label class="col-sm-4 control-label">DOB *</label>
 											<div class="col-sm-8">
 												<input type="date" name="dob" id="dob"
-													onchange="calculateAge()" class="form-control"
+													onchange="calculateAge('dob','age')" class="form-control"
 													style="text-transform: uppercase;">
 											</div>
 										</div>
@@ -786,16 +749,22 @@ function check()
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">AGE</label>
 											<div class="col-sm-8">
-												<input type="text" name="age" id="ageId"
-													class="form-control">
+												<input type="text" name="age" id="age" class="form-control"
+													readonly>
 											</div>
 										</div>
+									</div>
 
-										<div class="col-md-3">
+
+
+									<!-- Row 3 -->
+									<div class="row four-field-row">
+									
+									<div class="col-md-3">
 											<label class="col-sm-4 control-label">MARITAL STATUS</label>
 											<div class="col-sm-8">
-												<select name="maritalStatus" class="form-control">
-													<option value="">SELECT</option>
+												<select name="maritalStatus" id="maritalStatus" class="form-control">
+													<option value="">--SELECT MARITAL STATUS--</option>
 													<option>MARRIED</option>
 													<option>UNMARRIED</option>
 													<option>WIDOW</option>
@@ -803,25 +772,23 @@ function check()
 												</select>
 											</div>
 										</div>
-									</div>
-
-
-									<!-- Row 4 -->
-									<div class="row four-field-row">
-
+									
+									
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">ADDRESS *</label>
 											<div class="col-sm-8">
-												<textarea name="address" rows="2" class="form-control"
+												<textarea name="address" id="address" rows="2" class="form-control"
+													placeholder="ENTER ADDRESS"
 													style="text-transform: uppercase;"></textarea>
 											</div>
 										</div>
+
 
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">STATE *</label>
 											<div class="col-sm-8">
 												<select name="state" id="state" class="form-control">
-													<option value="">--SELECT--</option>
+													<option value="">--SELECT STATE--</option>
 													<option>MAHARASHTRA</option>
 													<option>GUJARAT</option>
 													<option>DELHI</option>
@@ -834,25 +801,41 @@ function check()
 											<div class="col-sm-8">
 												<select name="district" id="district" class="form-control"
 													onclick="getTalukaInDropdown();">
+
 													<option value="" style="text-transform: uppercase;">--SELECT
 														DISTRICT--</option>
+													<option>NAGPUR</option>
+													<option>WARDHA</option>
+													<option>BHANDARA</option>
+
 												</select>
 											</div>
 										</div>
 
-										<div class="col-md-3">
-											<label class="col-sm-4 control-label">TALUKA *</label>
-											<div class="col-sm-8">
-												<select name="taluka" id="taluka" class="form-control"></select>
-											</div>
-										</div>
-
+									
 									</div>
 
 
-									<!-- Row 5 -->
-									<div class="row four-field-row">
 
+									<!-- Row 4 -->
+									<div class="row four-field-row">
+									
+										<div class="col-md-3">
+											<label class="col-sm-4 control-label">TALUKA *</label>
+											<div class="col-sm-8">
+												<select name="taluka" id="taluka" class="form-control">
+													<option value="">--SELECT TALUKA--</option>
+													<option>Umred</option>
+													<option>Kuhi</option>
+													<option>Bhiwapur</option>
+													<option>Ramtek</option>
+													<option>Katol</option>
+
+												</select>
+											</div>
+										</div>
+									
+									
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">VILLAGE</label>
 											<div class="col-sm-8">
@@ -873,13 +856,38 @@ function check()
 											</div>
 										</div>
 
+										<div class="col-md-3">
+											<label class="col-sm-4 control-label">RELATIVE NAME</label>
+											<div class="col-sm-8">
+												<input type="text" name="relativeName" id="relativeName" class="form-control"
+													placeholder="ENTER RELATIVE NAME"
+													style="text-transform: uppercase;">
+											</div>
+										</div>
+
 									</div>
 
 
 
-									<!-- Row 6 -->
+									<!-- Row 5 -->
 									<div class="row four-field-row">
-
+									
+									<div class="col-md-3">
+											<label class="col-sm-4 control-label">RELATION</label>
+											<div class="col-sm-8">
+												<select name="relativeRelation" id="relativeRelation"
+													class="form-control">
+													<option style="text-transform: uppercase;">--SELECT
+														RELATION--</option>
+													<option>Father</option>
+													<option>Mother</option>
+													<option>Son</option>
+													<option>Daughter</option>
+												</select>
+											</div>
+										</div>
+									
+									
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">AADHAR NO *</label>
 											<div class="col-sm-8">
@@ -897,7 +905,7 @@ function check()
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">PAN No.</label>
 											<div class="col-sm-6">
-												<input name="pan" type="text" maxlength="10" id="pan"
+												<input name="panNo" type="text" maxlength="10" id="panNo"
 													class="form-control" placeholder="ENTER PAN No."
 													style="text-transform: uppercase;" />
 											</div>
@@ -921,36 +929,41 @@ function check()
 											</div>
 										</div>
 
+									</div>
+
+
+
+									<!-- Row 6 -->
+									<div class="row four-field-row">
+									
+									<div class="col-md-3">
+											<label class="col-sm-4 control-label">BRANCH NAME *</label>
+											<div class="col-sm-8">
+												<select name="branchName" id="branchName"
+													class="form-control">
+													<option value="" style="text-transform: uppercase;">--SELECT
+														BRANCH--</option>
+													<option>01</option>
+													<option>02</option>
+												</select>
+											</div>
+										</div>
+
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">MOBILE NO *</label>
 											<div class="col-sm-8">
-												<input name="phoneno" type="text" maxlength="10"
-													id="phoneno" class="form-control"
+												<input name="mobileNo" type="text" maxlength="10"
+													id="mobileNo" class="form-control"
 													placeholder="ENTER MOBILE NO"
 													onkeypress="return isNumberOnlyKey(this, event);" />
 											</div>
 										</div>
 
-									</div>
-
-
-									<!-- Row 7 -->
-									<div class="row four-field-row">
-
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">EMAIL ID</label>
 											<div class="col-sm-8">
-												<input name="emailid" type="text" id="emailid"
+												<input name="emailId" type="text" id="emailId"
 													class="form-control" placeholder="ENTER EMAIL ID"
-													style="text-transform: uppercase;" />
-											</div>
-										</div>
-
-										<div class="col-md-3">
-											<label class="col-sm-4 control-label">OCCUPATION</label>
-											<div class="col-sm-8">
-												<input name="occupation" id="occupation"
-													class="form-control" placeholder="ENTER OCCUPATION"
 													style="text-transform: uppercase;" />
 											</div>
 										</div>
@@ -964,32 +977,30 @@ function check()
 											</div>
 										</div>
 
-										<div class="col-md-3">
-											<label class="col-sm-4 control-label">CUSTOMER
-												PURPOSE *</label>
-											<div class="col-sm-8">
-												<select name="clientPurpose" id="clientPurpose"
-													class="form-control">
-													<option value="">--- SELECT CUSTOMER PURPOSE ---</option>
-													<option value="Membership">MEMBERSHIP</option>
-													<option value="Loan">LOAN</option>
-													<option value="Other">OTHER</option>
-												</select>
-											</div>
-										</div>
-
 									</div>
 
 
-									<!-- Row 8 -->
+									<!-- Row 7 -->
 									<div class="row four-field-row">
+									
+									<div class="col-md-3">
+											<label class="col-sm-4 control-label">OCCUPATION</label>
+											<div class="col-sm-8">
+												<input name="occupation" id="occupation"
+													class="form-control" placeholder="ENTER OCCUPATION"
+													style="text-transform: uppercase;" />
+											</div>
+										</div>
 
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">RELIGION *</label>
 											<div class="col-sm-8">
-												<select name="religionName" id="religionName"
-													class="form-control">
-													<option value="">SELECT RELIGION NAME</option>
+												<select name="religion" id="religion" class="form-control">
+													<option value="">--SELECT RELIGION--</option>
+													<option>Hindu</option>
+													<option>Muslim</option>
+													<option>Buddhism</option>
+													<option>Islam</option>
 												</select>
 											</div>
 										</div>
@@ -997,9 +1008,13 @@ function check()
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">CATEGORY *</label>
 											<div class="col-sm-8">
-												<select name="categoryName" id="categoryName"
-													class="form-control">
-													<option value="">SELECT CATEGORY NAME</option>
+												<select name="category" id="category" class="form-control">
+													<option value="">--SELECT CATEGORY--</option>
+													<option>General</option>
+													<option>OBC</option>
+													<option>SC</option>
+													<option>ST</option>
+													<option>NT</option>
 												</select>
 											</div>
 										</div>
@@ -1008,12 +1023,12 @@ function check()
 											<label class="col-sm-4 control-label">CASTE</label>
 											<div class="col-sm-8">
 												<input name="caste" id="caste" class="form-control"
-													placeholder="ENTER CASTE NAME"
+													placeholder="ENTER CASTE"
 													style="text-transform: uppercase;" />
 											</div>
 										</div>
 
-										<div class="col-md-3">
+										<!-- 	<div class="col-md-3">
 											<label class="col-sm-4 control-label">RISK CATEGORY *</label>
 											<div class="col-sm-8">
 												<select name="riskCategory" id="riskCategory"
@@ -1025,24 +1040,38 @@ function check()
 													<option>HIGH</option>
 												</select>
 											</div>
-										</div>
+										</div> -->
 
 									</div>
 
 
-									<!-- Row 9  -->
+									<!-- Row 8 -->
 									<div class="row four-field-row">
+
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">NATIONALITY *</label>
 											<div class="col-sm-8">
 												<select name="nationality" id="nationality"
 													class="form-control">
-													<option value="">SELECT NATIONALITY</option>
+													<option value="">-- SELECT NATIONALITY --</option>
 													<option>INDIAN</option>
 												</select>
 											</div>
+
+										</div>
+
+										<div class="col-md-3">
+											<label class="col-sm-4 control-label">CUSTOMER
+												PURPOSE*</label>
+											<div class="col-sm-8">
+												<input name="customerPurpose" type="text"
+													id="customerPurpose" class="form-control"
+													placeholder="ENTER CUSTSOMER PURPOSE" />
+											</div>
 										</div>
 									</div>
+
+
 								</div>
 
 								<!-- Button -->
@@ -1050,8 +1079,52 @@ function check()
 									<button type="button" class="btn btn-primary pull-right"
 										onclick="goKyc()">NEXT</button>
 								</div>
-							</div>
+							
 
+
+      <div class="box box-success" style="box-shadow:none;">
+    <div class="box-body">
+
+        <div style="width:100%; overflow-x:auto;">
+            <table class="table table-bordered table-striped table-hover"
+                   style="white-space:normal; table-layout:auto;">
+
+                <thead style="background-color:#008385; color:white;">
+                    <tr>
+                        <!--<th style="min-width:80px;">Select</th>-->                
+                        <th style="min-width:60px;">ID</th>
+                        <th style="min-width:140px;">Authenticate For</th>
+                        <th style="min-width:120px;">Customer ID</th>
+                        <th style="min-width:160px;">Customer Name</th>
+                        <th style="min-width:150px;">Registration Date</th>
+                        <th style="min-width:90px;">Gender</th>
+                        <th style="min-width:120px;">DOB</th>
+                        <th style="min-width:80px;">Age</th>
+                        <th style="min-width:200px;">Address</th>
+                        <th style="min-width:140px;">Aadhar No</th>
+                        <th style="min-width:120px;">PAN No</th>
+                        <th style="min-width:120px;">Voter No</th>
+                        <th style="min-width:130px;">Mobile No</th>
+                        <th style="min-width:160px;">Email ID</th>
+                        <th style="min-width:180px;">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="customerDataTableBody"
+                       style="white-space:normal;">
+                    <!-- rows here -->
+                </tbody>
+
+            </table>
+        </div>
+
+       
+
+    </div>
+</div>
+						
+						</div>
+								
 
 							<!-- ================= AADHAR IMAGES ================= -->
 							<div id="kycSection" class="form-container"
@@ -1065,11 +1138,11 @@ function check()
 								<div class="box-body">
 									<div class="row">
 										<div class="col-sm-3 text-center">
-											<label>PHOTO</label> <input type="file" name="aadharCard"
-												id="aadharCard" accept="image/*"
-												onchange="previewImage(this,'previewFront')"
-												style="display: none;"> <label for="aadharFront">
-												<img id="previewFront" src="../images/upload/upload.png"
+											<label>PHOTO</label> <input type="file" name="photo"
+												id="photo" accept="image/*"
+												onchange="previewImage(this,'previewPhoto')"
+												style="display: none;"> <label for="photo">
+												<img id="previewPhoto" src="../images/upload/upload.png"
 												style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
 											</label>
 										</div>
@@ -1077,29 +1150,29 @@ function check()
 										<div class="col-sm-3 text-center">
 											<label>SIGNATURE</label> <input type="file" name="signature"
 												id="signature" accept="image/*"
-												onchange="previewImage(this,'previewBack')"
-												style="display: none;"> <label for="aadharBack">
-												<img id="previewBack" src="../images/upload/upload.png"
+												onchange="previewImage(this,'previewSignature')"
+												style="display: none;"> <label for="signature">
+												<img id="previewSignature" src="../images/upload/upload.png"
 												style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
 											</label>
 										</div>
 
 										<div class="col-sm-3 text-center">
 											<label>AADHAR CARD</label> <input type="file"
-												name="signature" id="signature" accept="image/*"
-												onchange="previewImage(this,'previewBack')"
-												style="display: none;"> <label for="aadharBack">
-												<img id="previewBack" src="../images/upload/upload.png"
+												name="aadharCardImage" id="aadharCardImage" accept="image/*"
+												onchange="previewImage(this,'previewAadhar')"
+												style="display: none;"> <label for="aadharCardImage">
+												<img id="previewAadhar" src="../images/upload/upload.png"
 												style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
 											</label>
 										</div>
 
 										<div class="col-sm-3 text-center">
-											<label>PAN CARD</label> <input type="file" name="signature"
-												id="signature" accept="image/*"
-												onchange="previewImage(this,'previewBack')"
-												style="display: none;"> <label for="aadharBack">
-												<img id="previewBack" src="../images/upload/upload.png"
+											<label>PAN CARD</label> <input type="file"
+												name="panCardImage" id="panCardImage" accept="image/*"
+												onchange="previewImage(this,'previewPanCard')"
+												style="display: none;"> <label for="panCardImage">
+												<img id="previewPanCard" src="../images/upload/upload.png"
 												style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
 											</label>
 										</div>
@@ -1132,7 +1205,7 @@ function check()
 									<div class="row four-field-row">
 
 										<div class="col-md-3">
-											<label for="txtNomineeName" class="col-sm-4 control-label">NOMINEE
+											<label for="txtnomineeName" class="col-sm-4 control-label">NOMINEE
 												NAME <strong style="color: Red">*</strong>
 											</label>
 											<div class="col-sm-8">
@@ -1147,11 +1220,11 @@ function check()
 
 										<div class="col-md-3">
 											<label for="drpNomineeRelation"
-												class="col-sm-4 control-label">NOMINEE RALATION</label>
+												class="col-sm-4 control-label">NOMINEE RELATION</label>
 											<div class="col-sm-8">
-												<select name="nRelation" id="nRelation" class="form-control"
-													style="width: 100%;">
-													<option>SELECT NOMINEE RELATION</option>
+												<select name="nomineeRelation" id="nomineeRelation"
+													class="form-control" style="width: 100%;">
+													<option>--SELECT NOMINEE RELATION--</option>
 													<option value="SISTER">SISTER</option>
 													<option value="BROTHER">BROTHER</option>
 													<option value="FATHER">FATHER</option>
@@ -1161,6 +1234,31 @@ function check()
 												</select>
 											</div>
 										</div>
+
+										<div class="col-md-3">
+											<label for="txtNomineeAddress" class="col-sm-4 control-label">NOMINEE
+												DOB</label>
+											<div class="col-sm-8">
+												<input name="nomineeDOB" type="date" id="nomineeDOB"
+													onchange="calculateAge('nomineeDOB','nomineeAge')"
+													class="form-control" Placeholder="ENTER NOMINEE DOB" />
+											</div>
+										</div>
+
+										<div class="col-md-3">
+											<label for="txtNomineeAge" class="col-sm-4 control-label">NOMINEE
+												AGE.</label>
+											<div class="col-sm-8">
+												<input name="nomineeAge" type="text" maxlength="2"
+													id="nomineeAge" class="form-control" readonly />
+											</div>
+
+
+										</div>
+									</div>
+
+									<!-- Row 2 -->
+									<div class="row four-field-row">
 
 										<div class="col-md-3">
 											<label for="txtNomineeAddress" class="col-sm-4 control-label">NOMINEE
@@ -1183,28 +1281,13 @@ function check()
 											</div>
 										</div>
 
-									</div>
-
-									<!-- Row 2 -->
-									<div class="row four-field-row">
-
 										<div class="col-md-3">
-											<label for="txtNomineeMobileNo"
+											<label for="txtNomineeMonileNo"
 												class="col-sm-4 control-label">NOMINEE MOBILE NO.</label>
 											<div class="col-sm-8">
-												<input name="nomineeMobileNo" type="text" maxlength="10"
+												<input name="nomineeMobileNo" type="text"
 													id="nomineeMobileNo" class="form-control"
-													Placeholder="ENTER NOMINEE MOBILE NO" />
-											</div>
-										</div>
-
-										<div class="col-md-3">
-											<label for="txtNomineeAge" class="col-sm-4 control-label">NOMINEE
-												AGE.</label>
-											<div class="col-sm-8">
-												<input name="nomineeAge" type="text" maxlength="2"
-													id="nomineeAge" class="form-control"
-													Placeholder="ENTER NOMINEE AGE" />
+													Placeholder="ENTER NOMINEE MOBILE NO." />
 											</div>
 										</div>
 
@@ -1219,21 +1302,27 @@ function check()
 											</div>
 										</div>
 
+									</div>
+
+
+									<!-- ROW 3 -->
+									<div class="row four-field-row">
+
 										<div class="col-md-3">
 											<label for="drpNomineeKycType" class="col-sm-4 control-label">NOMINEE
 												KYC TYPE</label>
 											<div class="col-sm-8">
 												<select name="nomineeKycType" id="nomineeKycType"
 													class="form-control" style="width: 100%;">
-													<option value="">SELECT NOMINEE KYC TYPE</option>
+													<option value="">--SELECT NOMINEE KYC TYPE--</option>
 													<option value="Online">ONLINE</option>
 													<option value="Offline">OFFLINE</option>
 												</select>
 											</div>
 										</div>
 
-									</div>
 
+									</div>
 
 									<!-- Button -->
 									<div class="clearfix">
@@ -1244,9 +1333,10 @@ function check()
 									</div>
 
 								</div>
+
 							</div>
 
-
+							<!-- FEES SECTION -->
 							<div id="feesSection" class="form-container"
 								style="display: none;">
 								<div>
@@ -1262,14 +1352,12 @@ function check()
 									<div class="row four-field-row">
 										<!-- Client Fees -->
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label"> CLIENT FEES
+											<label class="col-sm-4 control-label"> CUSTOMER FEES
 												(IF ANY)<strong style="color: red">*</strong>
 											</label>
 											<div class="col-sm-8">
-												<input type="text" name="memberJoiningFess"
-													id="memberJoiningFess" class="form-control"
-													placeholder="ENTER CLIENT FEES"
-													style="text-transform: uppercase;">
+												<input type="text" name="customerFees" id="customerFees"
+													class="form-control" placeholder="ENTER CUSTOMER FEES">
 											</div>
 										</div>
 
@@ -1280,9 +1368,12 @@ function check()
 												FROM<strong style="color: red">*</strong>
 											</label>
 											<div class="col-sm-8">
-												<select name="shareAllotedfrm" id="shareAllotedfrm"
+												<select name="shareAllotedfrom" id="shareAllotedfrom"
 													class="form-control">
-													<option value="">SELECT SHARE ALLOTTED FROM</option>
+													<option value="">--SELECT SHARE ALLOTTED FROM--</option>
+													<option>Direct allotment</option>
+													<option>Additional allotment</option>
+													<option>Bonus shares</option>
 												</select>
 											</div>
 										</div>
@@ -1294,7 +1385,7 @@ function check()
 												style="color: red">*</strong>
 											</label>
 											<div class="col-sm-8">
-												<input type="text" name="noOfShared" id="noOfShared"
+												<input type="text" name="noOfShares" id="noOfShares"
 													class="form-control" placeholder="ENTER NO. OF SHARES"
 													style="text-transform: uppercase;">
 											</div>
@@ -1306,9 +1397,8 @@ function check()
 												style="color: red">*</strong>
 											</label>
 											<div class="col-sm-8">
-												<input type="text" name="enterShareAmount"
-													id="enterShareAmount" class="form-control"
-													placeholder="ENTER SHARE AMOUNT"
+												<input type="text" name="shareAmount" id="shareAmount"
+													class="form-control" placeholder="ENTER SHARE AMOUNT"
 													style="text-transform: uppercase;">
 											</div>
 										</div>
@@ -1323,8 +1413,9 @@ function check()
 												style="color: red">*</strong>
 											</label>
 											<div class="col-sm-8">
-												<select name="paymode" id="paymode" class="form-control">
-													<option value="">SELECT PAYMENT MODE</option>
+												<select name="paymentMode" id="paymentMode"
+													class="form-control">
+													<option value="">--SELECT PAYMENT MODE--</option>
 													<option value="Cash">CASH</option>
 													<option value="Online">ONLINE</option>
 												</select>
@@ -1336,7 +1427,7 @@ function check()
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">REMARK</label>
 											<div class="col-sm-8">
-												<textarea name="remarks" id="remarks" rows="2"
+												<textarea name="remark" id="remark" rows="2"
 													class="form-control" placeholder="ENTER REMARKS IF ANY"
 													style="text-transform: uppercase;"></textarea>
 											</div>
@@ -1354,7 +1445,7 @@ function check()
 											<label class="col-sm-4 control-label">CLIENT STATUS</label>
 											<div class="col-sm-8">
 												<label class="switch"> <input type="checkbox"
-													name="memberStatusIsActive" id="memberStatusIsActive">
+													name="clientStatusIsActive" id="clientStatusIsActive">
 													<span class="slider round"></span>
 												</label>
 											</div>
@@ -1365,7 +1456,7 @@ function check()
 											<label class="col-sm-4 control-label">MOBILE BANKING</label>
 											<div class="col-sm-8">
 												<label class="switch"> <input type="checkbox"
-													name="chkmobile" id="chkmobile"> <span
+													name="chkmobileBanking" id="chkmobileBanking"> <span
 													class="slider round"></span>
 												</label>
 											</div>
@@ -1376,7 +1467,7 @@ function check()
 											<label class="col-sm-4 control-label">NET BANKING</label>
 											<div class="col-sm-8">
 												<label class="switch"> <input type="checkbox"
-													name="chknetBanking" id="chknetBanking"> <span
+													name="chkNetBanking" id="chkNetBanking"> <span
 													class="slider round"></span>
 												</label>
 											</div>
@@ -1387,7 +1478,7 @@ function check()
 											<label class="col-sm-4 control-label">SMS SEND</label>
 											<div class="col-sm-8">
 												<label class="switch"> <input type="checkbox"
-													name="chkisSms" id="chkisSms"> <span
+													name="chkSmsSend" id="chkSmsSend"> <span
 													class="slider round"></span>
 												</label>
 											</div>
@@ -1413,7 +1504,8 @@ function check()
 									<div class="clearfix">
 										<button type="button" class="btn btn-default"
 											onclick="backNominee()">PREVIOUS</button>
-										<button class="btn btn-primary pull-right" onclick="saveData">SAVE</button>
+										<button class="btn btn-primary pull-right" id="saveBtn"
+											onclick="saveData">SAVE</button>
 									</div>
 
 								</div>
@@ -1456,50 +1548,6 @@ function check()
 			</section>
 		</div>
 	</div>
-	<!-- /.content-wrapper -->
-	<script src="bower_components/jquery/dist/jquery.min.js"></script>
-	<!-- Bootstrap 3.3.7 -->
-	<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
-	<!-- InputMask -->
-	<script src="plugins/input-mask/jquery.inputmask.js"></script>
-	<script src="plugins/input-mask/jquery.inputmask.date.extensions.js"></script>
-	<script src="plugins/input-mask/jquery.inputmask.extensions.js"></script>
-	<!-- date-range-picker -->
-	<script src="bower_components/moment/min/moment.min.js"></script>
-	<script
-		src="bower_components/bootstrap-daterangepicker/daterangepicker.js"></script>
-	<!-- bootstrap datepicker -->
-	<script
-		src="bower_components/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
-	<!-- bootstrap color picker -->
-	<script
-		src="bower_components/bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js"></script>
-	<!-- bootstrap time picker -->
-	<script src="plugins/timepicker/bootstrap-timepicker.min.js"></script>
-	<!-- SlimScroll -->
-	<script
-		src="bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
-	<!-- iCheck 1.0.1 -->
-	<script src="plugins/iCheck/icheck.min.js"></script>
-	<!-- FastClick -->
-	<script src="bower_components/fastclick/lib/fastclick.js"></script>
-	<!-- AdminLTE App -->
-	<script src="dist/js/adminlte.min.js"></script>
-	<!-- AdminLTE for demo purposes -->
-	<script src="dist/js/demo.js"></script>
-	<!-- Select2 -->
-	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
-	<script src="dist/js/AddMember.js"></script>
-	<script src="dist/js/memberSection.js"></script>
-	<script src="dist/js/RelativeRelation.js"></script>
-	<script src="dist/js/GetAllBranch.js"></script>
-	<script src="dist/js/DistrictMaster.js"></script>
-	<script
-		src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
-		integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
-		crossorigin="anonymous"></script>
-	<%-- <jsp:include page="../footer.jsp" />  --%>
-
 
 <script>
 function goKyc() {
@@ -1552,6 +1600,69 @@ function backNominee() {
 	$("#step3").removeClass("completed").addClass("active");
 }
 </script>
+
+
+	<script>
+		function previewImage(input, previewId) {
+			if (input.files && input.files[0]) {
+				const reader = new FileReader();
+				reader.onload = function(e) {
+					document.getElementById(previewId).src = e.target.result;
+				};
+				reader.readAsDataURL(input.files[0]);
+			}
+		}
+	</script>
+	<script src="dist/js/adminlte.min.js"></script>
+	<script src="dist/js/customer_module/newCustomer.js"></script>
+
+	<!-- /.content-wrapper -->
+	<%-- <script src="bower_components/jquery/dist/jquery.min.js"></script>
+	<!-- Bootstrap 3.3.7 -->
+	<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
+	<!-- InputMask -->
+	<script src="plugins/input-mask/jquery.inputmask.js"></script>
+	<script src="plugins/input-mask/jquery.inputmask.date.extensions.js"></script>
+	<script src="plugins/input-mask/jquery.inputmask.extensions.js"></script>
+	<!-- date-range-picker -->
+	<script src="bower_components/moment/min/moment.min.js"></script>
+	<script
+		src="bower_components/bootstrap-daterangepicker/daterangepicker.js"></script>
+	<!-- bootstrap datepicker -->
+	<script
+		src="bower_components/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
+	<!-- bootstrap color picker -->
+	<script
+		src="bower_components/bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js"></script>
+	<!-- bootstrap time picker -->
+	<script src="plugins/timepicker/bootstrap-timepicker.min.js"></script>
+	<!-- SlimScroll -->
+	<script
+		src="bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
+	<!-- iCheck 1.0.1 -->
+	<script src="plugins/iCheck/icheck.min.js"></script>
+	<!-- FastClick -->
+	<script src="bower_components/fastclick/lib/fastclick.js"></script>
+	<!-- AdminLTE App -->
+	<script src="dist/js/adminlte.min.js"></script>
+	<!-- AdminLTE for demo purposes -->
+	<script src="dist/js/demo.js"></script>
+	<!-- Select2 -->
+	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
+	<script src="dist/js/AddMember.js"></script>
+	<script src="dist/js/memberSection.js"></script>
+	<script src="dist/js/RelativeRelation.js"></script>
+	<script src="dist/js/GetAllBranch.js"></script>
+	<script src="dist/js/DistrictMaster.js"></script>
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
+		integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+		crossorigin="anonymous"></script>
+	<jsp:include page="../footer.jsp" /> 
+
+
+
+
 <!-- 	<script>
 
 function resetSteps() {
@@ -1738,9 +1849,10 @@ function resetSteps() {
     } */
     </script>
 
-	<script>
+	<!-- <script>
 		$(document).ready(function() {
-			$('#ContentPlaceHolder1_btnSave').click(function() {
+			$('#ContentPlaceHolder1_btnSave').click(function() 
+					{
 				
 				if ($("#registrationDate").val() == "") {
 		             alert("Write Registration Date.");
@@ -1856,7 +1968,7 @@ function resetSteps() {
 				});
 			});
 		});
-	</script>
+	</script> -->
 
 	<script>
 		$(document).ready(function() {
@@ -1898,15 +2010,4 @@ function resetSteps() {
 				});
 			});
 		});
-	</script>
-	<script>
-function previewImage(input, previewId) {
-    if (input.files && input.files[0]) {
-        const reader = new FileReader();
-        reader.onload = function (e) {
-            document.getElementById(previewId).src = e.target.result;
-        };
-        reader.readAsDataURL(input.files[0]);
-    }
-}
-</script>
+	</script> --%>
