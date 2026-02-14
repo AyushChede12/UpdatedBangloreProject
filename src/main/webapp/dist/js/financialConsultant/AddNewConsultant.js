@@ -349,14 +349,15 @@ function ShowDetails() {
 				row += "<td>" + data.joiningDate + "</td>";
 				row += "<td>" + data.dob + "</td>";
 				row += "<td>" + data.contactNo + "</td>";
-				row += "<td>" + data.branch + "</td>";
+				row += "<td>" + data.branchName + "</td>";
 				row += "<td>" + data.address + "</td>";
 				row += "<td>" + data.district + "</td>";
 				row += "<td>" + data.state + "</td>";
 				row += "<td>" + data.pinCode + "</td>";
 				row += "<td>" + data.profession + "</td>";
 				row += "<td>" + data.academicBackground + "</td>";
-				row += "<td>" + data.status + "</td>";
+				row += "<td>" + (data.financialStatus ? "Active" : "Inactive") + "</td>";
+
 
 				row += "<td>\
 		        <button type='button' class='btn btn-sm btn-primary' \
