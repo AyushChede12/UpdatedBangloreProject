@@ -21,7 +21,7 @@
 							MANAGE BANK</a></li>
 					<li><a href="branchMaster"><i class="fa fa-circle-o"></i>
 							ADD BRANCH</a></li>
-					<li><a href="talukaMaster"><i class="fa fa-circle-o"></i>
+					<li><a href="addTaluka"><i class="fa fa-circle-o"></i>
 							ADD TALUKA</a></li>
 					<li><a href="relativeMaster"><i class="fa fa-circle-o"></i>
 							ADD RELATIVES</a></li>
@@ -47,11 +47,11 @@
 							New Customer</a></li>
 					<li><a href="customerKyc"><i class="fa fa-circle-o"></i>
 							Customer KYC</a></li>
-					<li><a href="memberAllDetails"><i class="fa fa-circle-o"></i>
+					<li><a href="viewSummary"><i class="fa fa-circle-o"></i>
 							View Summary</a></li>
-					<li><a href="memberDetailRptt"><i class="fa fa-circle-o"></i>
+					<li><a href="printReport"><i class="fa fa-circle-o"></i>
 							Print Report</a></li>
-					<li><a href="searchMember"><i class="fa fa-circle-o"></i>
+					<li><a href="findCustomer"><i class="fa fa-circle-o"></i>
 							Find Customer</a></li>
 				</ul></li>
 			<li class="treeview"><a href="#"> <i class="fa fa-share-alt"></i>
@@ -60,13 +60,13 @@
 				</span>
 			</a>
 				<ul class="treeview-menu">
-					<li><a href="shareIssue"><i class="fa fa-circle-o"></i>
+					<li><a href="transferShare"><i class="fa fa-circle-o"></i>
 							TRANSFER SHARE</a></li>
 					<li><a href="unallotedShareReport"><i
 							class="fa fa-circle-o"></i> UNALLOTED SHARES</a></li>
 					<li><a href="shareCertificate"><i class="fa fa-circle-o"></i>
 							SHARE CERTIFICATE</a></li>
-					<li><a href="DNOGenerate"><i class="fa fa-circle-o"></i>
+					<li><a href="generateDNO"><i class="fa fa-circle-o"></i>
 							GENERATE DNO</a></li>
 
 				</ul></li>
@@ -77,13 +77,13 @@
 				</span>
 			</a>
 				<ul class="treeview-menu">
-					<li><a href="addAdvisor"><i class="fa fa-circle-o"></i>
+					<li><a href="addNewConsultant"><i class="fa fa-circle-o"></i>
 							ADD NEW CONSULTANT </a></li>
-					<li><a href="advisorTree"><i class="fa fa-circle-o"></i>
+					<li><a href="financialHierarchy"><i class="fa fa-circle-o"></i>
 							FINANCIAL HIERARCHY</a></li>
 					<li><a href="advisorDownLine"><i class="fa fa-circle-o"></i>
 							VIEW DOWNLINE</a></li>
-					<li><a href="collectorPromotion"><i class="fa fa-circle-o"></i>
+					<li><a href="promotionManagement"><i class="fa fa-circle-o"></i>
 							PROMOTION MANAGEMENT</a></li>
 					<li><a href="idCardPrinting"><i class="fa fa-circle-o"></i>
 							IDENTITY CARD</a></li>
@@ -99,11 +99,11 @@
 							MANAGE DESIGNATIONS </a></li>
 					<li><a href="DepartmentMaster"><i class="fa fa-circle-o"></i>
 							MANAGE DEPARTMENTS</a></li>
-					<li><a href="addEmployee"><i class="fa fa-circle-o"></i>
+					<li><a href="AddNewTeamMember"><i class="fa fa-circle-o"></i>
 							ADD NEW TEAM MEMBER</a></li>
 					<li><a href="EmployeeIDCardPrinting"><i
 							class="fa fa-circle-o"></i> IDENTITY CARD</a></li>
-					<li><a href="SearchEmployee"><i class="fa fa-circle-o"></i>
+					<li><a href="SearchTeamMember"><i class="fa fa-circle-o"></i>
 							SEARCH TEAM MEMBER</a></li>
 
 				</ul></li>
@@ -113,27 +113,27 @@
 				</span>
 			</a>
 				<ul class="treeview-menu">
-					<li><a href="cashier"><i class="fa fa-circle-o"></i> NEW
+					<li><a href="newLedger"><i class="fa fa-circle-o"></i> NEW
 							LEDGER </a></li>
-					<li><a href="payment"><i class="fa fa-circle-o"></i>
+					<li><a href="outgoingPayment"><i class="fa fa-circle-o"></i>
 							OUTGOING PAYMENT</a></li>
-					<li><a href="receipt"><i class="fa fa-circle-o"></i>
+					<li><a href="incomingReceipt"><i class="fa fa-circle-o"></i>
 							INCOMING RECEIPT</a></li>
-					<li><a href="transfer"><i class="fa fa-circle-o"></i>
+					<li><a href="cashTransfer"><i class="fa fa-circle-o"></i>
 							BANK/CASH TRANSFER</a></li>
-					<li><a href="denominationExchange"><i
+					<li><a href="manualJournal"><i
 							class="fa fa-circle-o"></i> MANUAL JOURNAL</a></li>
-					<li><a href="payment"><i class="fa fa-circle-o"></i>
+					<li><a href="outgoingPayment"><i class="fa fa-circle-o"></i>
 							INCENTIVE PAYMENT </a></li>
-					<li><a href="payment"><i class="fa fa-circle-o"></i> MIS
+					<li><a href="outgoingPayment"><i class="fa fa-circle-o"></i> MIS
 							INTEREST PAYMENT</a></li>
-					<li><a href="contra"><i class="fa fa-circle-o"></i> CHEQUE
+					<li><a href="chequeClearing"><i class="fa fa-circle-o"></i> CHEQUE
 							CLEARING PROCESSING</a></li>
 					<li><a href="transactionList"><i class="fa fa-circle-o"></i>
 							MANDATE DEPOSIT TO BANK</a></li>
 					<li><a href="transfer"><i class="fa fa-circle-o"></i> BANK
 							STATEMENT</a></li>
-					<li><a href="cashier"><i class="fa fa-circle-o"></i> CASH
+					<li><a href="newLedger"><i class="fa fa-circle-o"></i> CASH
 							BOOK </a></li>
 					<li><a href="transactionList"><i class="fa fa-circle-o"></i>
 							FUNDS TRANSFER REGISTER</a></li>
@@ -141,7 +141,7 @@
 							TRANSACTION BOOK</a></li>
 					<li><a href="denominationExchange"><i
 							class="fa fa-circle-o"></i> LEDGER SUMMARY REPORT</a></li>
-					<li><a href="payment"><i class="fa fa-circle-o"></i>
+					<li><a href="outgoingPayment"><i class="fa fa-circle-o"></i>
 							JOURNAL ENTRY REPORT</a></li>
 
 				</ul></li>

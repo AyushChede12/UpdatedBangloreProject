@@ -2,8 +2,6 @@ package com.society.application.service;
 
 import java.math.BigDecimal;
 
-
-
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -11,30 +9,84 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.society.application.model.AddBranch;
+import com.society.application.model.AddNewTaluka;
 import com.society.application.model.CasteMaster;
 import com.society.application.model.CategoryMaster;
 import com.society.application.model.CompanyAdministration;
 import com.society.application.model.FinancialYear;
+import com.society.application.model.ManageBank;
 import com.society.application.model.RelativeRelationMaster;
-import com.society.application.model.CompanyAdministration;
 import com.society.application.model.UserMaster;
+import com.society.application.repository.AddBranchRepo;
+import com.society.application.repository.AddNewTalukaRepo;
 import com.society.application.repository.CasteMasterRepo;
 import com.society.application.repository.CategoryMasterRepo;
 import com.society.application.repository.CompanyAdministrationRepo;
 import com.society.application.repository.FinancialYearRepo;
+import com.society.application.repository.ManageBankRepo;
 import com.society.application.repository.UserMasterRepo;
 
 @Service
 public class CustomizationService {
 
-@Autowired
-FinancialYearRepo financialYearRepo;
+	@Autowired
+	CompanyAdministrationRepo CompanyAdministrationRepo;
 
-@Autowired
-CompanyAdministrationRepo CompanyAdministrationRepo;
+	@Autowired
+	FinancialYearRepo financialYearRepo;
 
+	@Autowired
+	ManageBankRepo manageBankRepo;
 
-//   FinancialYear 
+	@Autowired
+	AddBranchRepo addBranchRepo;
+
+	@Autowired
+	AddNewTalukaRepo addNewTalukaRepo;
+
+//------------------ CompanyAdministration-----------------
+
+	public List<CompanyAdministration> fetchAllCompanyDetails() {
+		return CompanyAdministrationRepo.findAll();
+	}
+
+	public int updateCompanyAdministration(CompanyAdministration companyAdministration) {
+		Optional<CompanyAdministration> optional = CompanyAdministrationRepo.findById(companyAdministration.getId());
+
+		if (optional.isPresent()) {
+			CompanyAdministration company = optional.get();
+
+			company.setCompanyName(companyAdministration.getCompanyName());
+			company.setShortName(companyAdministration.getShortName());
+			company.setDoj(companyAdministration.getDoj());
+			company.setCin(companyAdministration.getCin());
+			company.setPan(companyAdministration.getPan());
+			company.setTan(companyAdministration.getTan());
+			company.setGst(companyAdministration.getGst());
+			company.setShareValue(companyAdministration.getShareValue());
+			company.setAddress(companyAdministration.getAddress());
+			company.setState(companyAdministration.getState());
+			company.setPinCode(companyAdministration.getPinCode());
+			company.setEmail(companyAdministration.getEmail());
+			company.setAuthorizedcapital(companyAdministration.getAuthorizedcapital());
+			company.setPaidup(companyAdministration.getPaidup());
+			company.setLandLine(companyAdministration.getLandLine());
+			company.setMobile(companyAdministration.getMobile());
+			company.settDSWithPAN(companyAdministration.gettDSWithPAN());
+			company.settDSWithoutPAN(companyAdministration.gettDSWithoutPAN());
+			company.setTax(companyAdministration.getTax());
+			company.setTaxSr(companyAdministration.getTaxSr());
+			company.setCreatedBy(companyAdministration.getCreatedBy());
+			CompanyAdministrationRepo.save(company);
+			return 1;
+		} else {
+			return 0;
+		}
+	}
+
+//   --------------------FinancialYear---------------------
+
 	public FinancialYear saveFinancialYear(FinancialYear financialYear) {
 		// TODO Auto-generated method stub
 		if (financialYear.getId() != null) {
@@ -50,17 +102,14 @@ CompanyAdministrationRepo CompanyAdministrationRepo;
 			return financialYearRepo.save(financialYear);
 		}
 	}
-	
 
 	public List<FinancialYear> getAllFinancialYearDetails() {
 		return financialYearRepo.findAll();
 	}
 
-
 	public Optional<FinancialYear> findFinancialYearById(Long id) {
 		return financialYearRepo.findById(id);
 	}
-
 
 	public boolean deleteFinancialYear(Long id) {
 		if (financialYearRepo.existsById(id)) {
@@ -70,209 +119,116 @@ CompanyAdministrationRepo CompanyAdministrationRepo;
 		return false;
 	}
 
+//	-------------------Manage Bank Account-------------------- 
+//	Arjun
 
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-//	public RelativeRelationMaster saveRelativeModule(RelativeRelationMaster relativeModule) {
-//		// TODO Auto-generated method stub
-//		if (relativeModule.getId() != null) {
-//			RelativeRelationMaster existing = relativeRepo.findById(relativeModule.getId())
-//					.orElseThrow(() -> new RuntimeException("Relative not found with ID: " + relativeModule.getId()));
-//
-//			existing.setName(relativeModule.getName());
-//
-//			return relativeRepo.save(existing);
-//		} else {
-//			return relativeRepo.save(relativeModule);
-//		}
-//	}
-//
-//	public CasteMaster saveCasteModule(CasteMaster casteMaster) {
-//		// TODO Auto-generated method stub
-//		if (casteMaster.getId() != null) {
-//			CasteMaster existing = casteRepo.findById(casteMaster.getId())
-//					.orElseThrow(() -> new RuntimeException("Caste not found with ID: " + casteMaster.getId()));
-//
-//			existing.setCaste(casteMaster.getCaste());
-//
-//			return casteRepo.save(existing);
-//		} else {
-//			return casteRepo.save(casteMaster);
-//		}
-//	}
-//
-//	public CategoryMaster saveCategoryModule(CategoryMaster categoryModule) {
-//		// TODO Auto-generated method stub
-//		if (categoryModule.getId() != null) {
-//			CategoryMaster existing = categoryMasterRepo.findById(categoryModule.getId())
-//					.orElseThrow(() -> new RuntimeException("Category not found with ID: " + categoryModule.getId()));
-//
-//			existing.setCategoryName(categoryModule.getCategoryName());
-//
-//			return categoryMasterRepo.save(existing);
-//		} else {
-//			return categoryMasterRepo.save(categoryModule);
-//		}
-//	}
-//
-//	public Optional<BranchMaster> findBranchDataById(Long id) {
-//		// TODO Auto-generated method stub
-//		return branchMasterRepo.findById(id);
-//	}
-//
-//	public BranchMaster saveBranchModule(BranchMaster branchModule) {
-//		// TODO Auto-generated method stub
-//		if (branchModule.getId() != null) {
-//			BranchMaster existing = branchMasterRepo.findById(branchModule.getId())
-//					.orElseThrow(() -> new RuntimeException("Branch not found with ID: " + branchModule.getId()));
-//
-//			existing.setBankID(branchModule.getBankID());
-//			existing.setName(branchModule.getName());
-//			existing.setBranchCode(branchModule.getBranchCode());
-//			existing.setOpening_date(branchModule.getOpening_date());
-//			existing.setAddress(branchModule.getAddress());
-//			existing.setPin(branchModule.getPin());
-//			existing.setState(branchModule.getState());
-//			existing.setContactPerson(branchModule.getContactPerson());
-//			existing.setContactNo(branchModule.getContactNo());
-//			existing.setBankAccoununtNo(branchModule.getBankAccoununtNo());
-//			existing.setBranch(branchModule.getBranch());
-//			existing.setStatus(branchModule.getStatus());
-//			;
-//			existing.setIfscCode(branchModule.getIfscCode());
-//			;
-//			existing.setBalance(branchModule.getBalance());
-//
-//			return branchMasterRepo.save(existing);
-//		} else {
-//			return branchMasterRepo.save(branchModule);
-//		}
-//	}
-//
-//	public BankMaster saveBankModule(BankMaster bankMaster) {
-//		// TODO Auto-generated method stub
-//		if (bankMaster.getId() != null) {
-//			BankMaster existing = bankMasterRepo.findById(bankMaster.getId())
-//					.orElseThrow(() -> new RuntimeException("Branch not found with ID: " + bankMaster.getId()));
-//
-//			existing.setBankId(bankMaster.getBankId());
-//			existing.setBankName(bankMaster.getBankName());
-//			existing.setAccountNo(bankMaster.getAccountNo());
-//			existing.setMobileNo(bankMaster.getMobileNo());
-//			existing.setAddress(bankMaster.getAddress());
-//			existing.setOpeningDate(bankMaster.getOpeningDate());
-//			existing.setOpeningBalance(bankMaster.getOpeningBalance());
-//			existing.setMappedBranch(bankMaster.getMappedBranch());
-//
-//			return bankMasterRepo.save(existing);
-//		} else {
-//			return bankMasterRepo.save(bankMaster);
-//		}
-//	}
-//
-//	public Optional<FYMaster> findFinancialYearById(Long id) {
-//		// TODO Auto-generated method stub
-//		return fyMasterRepo.findById(id);
-//	}
-//
-//	public boolean deleteFinancialYear(Long id) {
-//		// TODO Auto-generated method stub
-//		if (fyMasterRepo.existsById(id)) {
-//			fyMasterRepo.deleteById(id);
-//			return true;
-//		}
-//		return false;
-//	}
-//
-//	public BranchMaster saveBranch(BranchMaster branch) {
-//
-//		if (branchMasterRepo.existsByBranchCode(branch.getBranchCode())) {
-//			throw new RuntimeException("Branch Code already exists");
-//		}
-//
-//
-//		return branchMasterRepo.save(branch);
-//	}
-//
-//	public List<BranchMaster> getAllBranches() {
-//		// TODO Auto-generated method stub
-//		return branchMasterRepo.findAll();
-//	}
-//
-//	public boolean deleteBranchModule(Long id) {
-//		// TODO Auto-generated method stub
-//		if (branchMasterRepo.existsById(id)) {
-//			branchMasterRepo.deleteById(id);
-//			return true;
-//		}
-//		return false;
-//	}
-//	
-//	public BranchMaster updateBranch(BranchMaster branch) {
-//
-//	    BranchMaster existing =
-//	            branchMasterRepo.findById(branch.getId())
-//	                    .orElseThrow(() -> new RuntimeException("Branch not found"));
-//
-//	    existing.setName(branch.getName());
-//	    existing.setBankAccoununtNo(branch.getBankAccoununtNo());
-//	    existing.setBranch(branch.getBranch());
-//	    existing.setBranchCode(branch.getBranchCode());
-//	    existing.setAddress(branch.getAddress());
-//	    existing.setAccountType(branch.getAccountType());
-//	    existing.setStatus(branch.getStatus());
-//	    existing.setPin(branch.getPin());
-//	    existing.setState(branch.getState());
-//	    existing.setContactPerson(branch.getContactPerson());
-//	    existing.setContactNo(branch.getContactNo());
-//	    existing.setIfscCode(branch.getIfscCode());
-//	    existing.setBalance(branch.getBalance());
-//
-//	    return branchMasterRepo.save(existing);
-//	}
-//
-//	public List<BankMaster> getAllBankAccount() {
-//		return bankMasterRepo.findAll();
-//	}
-//
-//	public Optional<BankMaster> findBankAccountById(Long id) {
-//		// TODO Auto-generated method stub
-//		return bankMasterRepo.findById(id);
-//	}
-//
-//	public boolean deleteBankAccountById(Long id) {
-//	    if (bankMasterRepo.existsById(id)) {
-//	        bankMasterRepo.deleteById(id);
-//	        return true;
-//	    }
-//	    return false;
-//	}
+	public ManageBank saveBankModule(ManageBank manageBank) {
+		if (manageBank.getId() != null) {
+			ManageBank existing = manageBankRepo.findById(manageBank.getId())
+					.orElseThrow(() -> new RuntimeException("Branch not found with ID: " + manageBank.getId()));
 
+			existing.setBankId(manageBank.getBankId());
+			existing.setBankName(manageBank.getBankName());
+			existing.setAccountNo(manageBank.getAccountNo());
+			existing.setMobileNo(manageBank.getMobileNo());
+			existing.setAddress(manageBank.getAddress());
+			existing.setOpeningDate(manageBank.getOpeningDate());
+			existing.setOpeningBalance(manageBank.getOpeningBalance());
+
+			return manageBankRepo.save(existing);
+		} else {
+			return manageBankRepo.save(manageBank);
+		}
+	}
+
+	public List<ManageBank> getAllBankAccount() {
+		return manageBankRepo.findAll();
+	}
+
+	public Optional<ManageBank> findBankAccountById(Long id) {
+		return manageBankRepo.findById(id);
+	}
+
+	public boolean deleteBankAccountById(Long id) {
+		if (manageBankRepo.existsById(id)) {
+			manageBankRepo.deleteById(id);
+			return true;
+		}
+		return false;
+	}
+
+//	---------------------Add Branch----------------- Arjun
+
+	public AddBranch saveBranch(AddBranch addbranch) {
+		if (addBranchRepo.existsByBranchCode(addbranch.getBranchCode())) {
+			throw new RuntimeException("Branch Code already exists");
+		}
+
+		return addBranchRepo.save(addbranch);
+	}
+
+	public List<AddBranch> getAllBranches() {
+		return addBranchRepo.findAll();
+	}
+
+	public Optional<AddBranch> findBranchDataById(Long id) {
+		return addBranchRepo.findById(id);
+	}
+
+	public AddBranch updateBranch(AddBranch addbranch) {
+
+		AddBranch existing = addBranchRepo.findById(addbranch.getId())
+				.orElseThrow(() -> new RuntimeException("Branch not found"));
+
+		existing.setBranchCode(addbranch.getBranchCode());
+		existing.setBranchName(addbranch.getBranchName());
+		existing.setAddress(addbranch.getAddress());
+		existing.setBranchAccountType(addbranch.getBranchAccountType());
+		existing.setBranchOpeningDate(addbranch.getBranchOpeningDate());
+		existing.setStatus(addbranch.getStatus());
+		existing.setPin(addbranch.getPin());
+		existing.setState(addbranch.getState());
+		existing.setContactPerson(addbranch.getContactPerson());
+		existing.setContactNo(addbranch.getContactNo());
+		existing.setIfscCode(addbranch.getIfscCode());
+		existing.setBalance(addbranch.getBalance());
+
+		return addBranchRepo.save(existing);
+	}
+
+	public boolean deleteBranchModule(Long id) {
+		if (addBranchRepo.existsById(id)) {
+			addBranchRepo.deleteById(id);
+			return true;
+		}
+		return false;
+	}
+
+	public Optional<ManageBank> findBankAccountByBankId(String bankId) {
+		return manageBankRepo.findByBankId(bankId);
+	}
+
+//	------------------Add New Taluka---------------------------
+
+	public AddNewTaluka saveNewTaluka(AddNewTaluka addNewTaluka) {
+		return addNewTalukaRepo.save(addNewTaluka);
+	}
+
+	public List<AddNewTaluka> getAllTaluka() {
+		return addNewTalukaRepo.findAll();
+	}
+
+	public boolean deleteTaluka(Long id) {
+		if (addNewTalukaRepo.existsById(id)) {
+			addNewTalukaRepo.deleteById(id);
+			return true;
+		}
+		return false;
+	}
+
+	public Optional<AddNewTaluka> findTalukaById(Long id) {
+		// TODO Auto-generated method stub
+		return addNewTalukaRepo.findById(id);
+	}
 
 }
-

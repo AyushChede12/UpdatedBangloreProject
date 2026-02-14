@@ -7,13 +7,20 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+<<<<<<< HEAD:src/main/java/com/society/application/controller/PageController.java
 import com.society.application.repository.ClientMasterRepo;
+=======
+import com.society.application.repository.ManageBankRepo;
+>>>>>>> a8c90ad7ad9c2f91fd42b45ba556cde9a02bbcde:src/main/java/com/society/application/controler/PageController.java
 
 @Controller
 public class PageController 
 {
     @Autowired
     ClientMasterRepo clientMasterRepo;
+	
+	@Autowired
+	ManageBankRepo manageBankRepo;
 	
 	@GetMapping("/")
 	public String login(Model model) {
@@ -53,9 +60,9 @@ public class PageController
 
 	@GetMapping("/AddBankAccount")
 	public String AddBankAccount(Model model) {
-//		long maxId = bankMasterRepo.getMaxId();
-//		String bankId = "BK" + "000" + (maxId + 1);
-//		model.addAttribute("bankId", bankId);
+		long maxId = manageBankRepo.getMaxId();
+		String bankId = "BK" + "000" + (maxId + 1);
+		model.addAttribute("bankId", bankId);
 		return "configuration/AddBankAccount";
 	}
 
@@ -64,7 +71,7 @@ public class PageController
 		return "configuration/Branch";
 	}
 
-	@GetMapping("/talukaMaster")
+	@GetMapping("/addTaluka")
 	public String talukaMaster(Model model) {
 		return "configuration/AddTaluka";
 	}
@@ -103,6 +110,7 @@ public class PageController
 //	---------------CUSTOMER MODULE ----------------
 
 	@GetMapping("/newCustomer")
+<<<<<<< HEAD:src/main/java/com/society/application/controller/PageController.java
 	public String getNewCustomer(Model model ) 
 	{
 		long maxId = clientMasterRepo.getMaxId();
@@ -110,427 +118,431 @@ public class PageController
 		model.addAttribute("customerId", customerId);
 
 		return "member/AddMember";
+=======
+	public String getNewCustomer() {
+		return "customerModule/newCustomer";
+>>>>>>> a8c90ad7ad9c2f91fd42b45ba556cde9a02bbcde:src/main/java/com/society/application/controler/PageController.java
 	}
 
 	@GetMapping("/customerKyc")
 	public String addMemberKyc(Model model) {
-		return "member/AddMemberKYC";
+		return "customerModule/customerKyc";
 	}
 
-	@GetMapping("/memberAllDetails")
+	@GetMapping("/viewSummary")
 	public String memberAllDetails(Model model) {
-		return "member/MemberAllDetails";
+		return "customerModule/viewSummary";
 	}
 
-	@GetMapping("/memberDetailRptt")
+	@GetMapping("/printReport")
 	public String getmemberDetailRptt() {
-		return "member/MemberDetailRpt";
+		return "customerModule/printReport";
 	}
 
-	@GetMapping("/searchMember")
+	@GetMapping("/findCustomer")
 	public String searchMember(Model model) {
-		return "member/SearchMember";
+		return "customerModule/findCustomer";
 	}
 
 //	--------------Manage Share -------------
 
-	@GetMapping("/shareIssue")
+	@GetMapping("/transferShare")
 	public String shareIssue(Model model) {
-		return "memberShare/shareTransfer";
+		return "manageShare/transferShare";
 	}
 
 	@GetMapping("/unallotedShareReport")
 	public String unallotedShareReport(Model model) {
-		return "memberShare/unallotedShareReport";
+		return "manageShare/unallotedShareReport";
 	}
 
 	@GetMapping("/shareCertificate")
 	public String shareCertificate(Model model) {
-		return "memberShare/shareCertificate";
+		return "manageShare/shareCertificate";
 	}
 
-	@GetMapping("/DNOGenerate")
+	@GetMapping("/generateDNO")
 	public String DNOGenerate() {
-		return "memberShare/DNOGenerate";
+		return "manageShare/generateDNO";
 	}
 
 //	 -------------Financial Consultant-----------------
-	@GetMapping("/addAdvisor")
+	@GetMapping("/addNewConsultant")
 	public String addAdvisor(Model model) {
-		return "advisor/addAdvisor";
+		return "financialConsultant/addNewConsultant";
 	}
 
-	@GetMapping("/advisorTree")
+	@GetMapping("/financialHierarchy")
 	public String advisorTree() {
-		return "advisor/advisorTree";
+		return "financialConsultant/financialHierarchy";
 	}
 
 	@GetMapping("/advisorDownLine")
 	public String advisorDownLine() {
-		return "advisor/advisorDownLine";
+		return "financialConsultant/advisorDownLine";
 	}
 
-	@GetMapping("/collectorPromotion")
+	@GetMapping("/promotionManagement")
 	public String collectorPromotion() {
-		return "advisor/collectorPromotion";
+		return "financialConsultant/promotionManagement";
 	}
 
 	@GetMapping("/idCardPrinting")
 	public String idCardPrinting() {
-		return "advisor/idCardPrinting";
+		return "financialConsultant/idCardPrinting";
 	}
 
 //	=---------------------MANAGE TEAM------------------
 
 	@GetMapping("/DesignationMaster")
 	public String DesignationMaster() {
-		return "employee/DesignationMaster";
+		return "manageTeam/DesignationMaster";
 	}
 
 	@GetMapping("/DepartmentMaster")
 	public String DepartmentMaster() {
-		return "employee/DepartmentMaster";
+		return "manageTeam/DepartmentMaster";
 	}
 
-	@GetMapping("/addEmployee")
+	@GetMapping("/AddNewTeamMember")
 	public String addEmployee() {
-		return "employee/AddEmployee";
+		return "manageTeam/AddNewTeamMember";
 	}
 
 	@GetMapping("/EmployeeIDCardPrinting")
 	public String EmployeeIDCardPrinting() {
-		return "employee/EmployeeIDCardPrinting";
+		return "manageTeam/EmployeeIDCardPrinting";
 	}
 
-	@GetMapping("/SearchEmployee")
+	@GetMapping("/SearchTeamMember")
 	public String SearchEmployee() {
-		return "employee/SearchEmployee";
+		return "manageTeam/SearchTeamMember";
 	}
 
-	// ------------------Accounting --------------
+	// ------------------Manage Accounting --------------
 
 	// Cashier
-	@GetMapping("/cashier")
+	@GetMapping("/newLedger")
 	public String cashier(Model model) {
-		return "accounting/Cashier";
+		return "manageAccounts/newLedger";
 	}
 
 	// Payment
-	@GetMapping("/payment")
+	@GetMapping("/outgoingPayment")
 	public String payment(Model model) {
-		return "accounting/Payment";
+		return "manageAccounts/OutgoingPayment";
 	}
 
 	// Receipt
-	@GetMapping("/receipt")
+	@GetMapping("/incomingReceipt")
 	public String receipt(Model model) {
-		return "accounting/Receipt";
+		return "manageAccounts/IncomingReceipt";
 	}
 
 	// Transfer
-	@GetMapping("/transfer")
+	@GetMapping("/cashTransfer")
 	public String transfer() {
-		return "accounting/Transfer";
+		return "manageAccounts/cashTransfer";
 	}
 
 	// Denomination Exchange
-	@GetMapping("/denominationExchange")
+	@GetMapping("/manualJournal")
 	public String denominationExchange() {
-		return "accounting/DenominationExchange";
+		return "manageAccounts/ManualJournal";
 	}
 
 	// Contra
-	@GetMapping("/contra")
+	@GetMapping("/chequeClearing")
 	public String contra(Model model) {
-		return "accounting/Contra";
+		return "manageAccounts/chequeClearing";
 	}
 
 	// Transaction List
 	@GetMapping("/transactionList")
 	public String transactionList() {
-		return "accounting/TransactionList";
+		return "manageAccounts/TransactionList";
 	}
 
 //	--------SAVING OPENING--------
 
 	@GetMapping("/savingsPlanMaster")
 	public String SavingsPlanMaster() {
-		return "savingsAccount/SavingsPlanMaster";
+		return "savingsOpening/SavingScheme";
 	}
 
 	@GetMapping("/addSaving")
 	public String AddSaving(Model model) {
-		return "savingsAccount/AddSaving";
+		return "savingsOpening/CreateAccount";
 	}
 
 	@GetMapping("/savingsTransactionEntry")
 	public String SavingsTransactionEntry(Model model) {
-		return "savingsAccount/SavingsTransactionEntry";
+		return "savingsOpening/SavingsAccountActivity";
 	}
 
 	@GetMapping("/sBInterestGenerate")
 	public String SBInterestGenerate() {
-		return "savingsAccount/SBInterestGenerate";
+		return "savingsOpening/SavingAccountInterest";
 	}
 
 	@GetMapping("/sBPassbookPrint")
 	public String SBPassbookPrint(Model model) {
-		return "savingsAccount/SBPassbookPrint";
+		return "savingsOpening/SBPassbookPrint";
 	}
 
 	@GetMapping("/savingsStatement")
 	public String savingsStatement(Model model) {
-		return "savingsAccount/SavingsStatement";
+		return "savingsOpening/SavingsStatement";
 	}
 
 	@GetMapping("/accountCloser")
 	public String AccountCloser(Model model) {
-		return "savingsAccount/AccountCloser";
+		return "savingsOpening/AccountCloser";
 	}
 
 	@GetMapping("/searchSavingsAccount")
 	public String SearchSavingsAccount() {
-		return "savingsAccount/SearchSavingsAccount";
+		return "savingsOpening/SearchSavingsAccount";
 	}
 
 	@GetMapping("/sMSChargesDeduction")
 	public String SMSChargesDeduction() {
-		return "savingsAccount/SMSChargesDeduction";
+		return "savingsOpening/SMSChargesDeduction";
 	}
 
 //	---------------------MANAGE POLICY-------------
 
 	@GetMapping("/planMaster")
 	public String planMaster(Model model) {
-		return "investmentSection/PlanMaster";
+		return "managePolicy/PlanMaster";
 	}
 
 	@GetMapping("/addInvestment")
 	public String addInvestment() {
-		return "investmentSection/AddInvestment";
+		return "managePolicy/AddInvestment";
 	}
 
 	@GetMapping("/rDRenewal")
 	public String rDRenewal() {
-		return "investmentSection/RDRenewal";
+		return "managePolicy/RDRenewal";
 	}
 
 	@GetMapping("/dailyRenewalPayment")
 	public String dailyRenewalPayment() {
-		return "investmentSection/DailyRenewalPayment";
+		return "managePolicy/DailyRenewalPayment";
 	}
 
 	@GetMapping("/flexirenewal9828")
 	public String flexirenewal9828() {
-		return "investmentSection/Flexirenewal9828";
+		return "managePolicy/Flexirenewal9828";
 	}
 
 	@GetMapping("/renewalPassbook")
 	public String renewalPassbook() {
-		return "investmentSection/RenewalPassbook";
+		return "managePolicy/RenewalPassbook";
 	}
 
 	@GetMapping("/policyRenewalReceiptf0be")
 	public String policyRenewalReceiptf0be() {
-		return "investmentSection/PolicyRenewalReceiptf0be";
+		return "managePolicy/PolicyRenewalReceiptf0be";
 	}
 
 	@GetMapping("/policyRenewalReceiptb376")
 	public String PolicyRenewalReceiptb376() {
-		return "investmentSection/PolicyRenewalReceiptb376";
+		return "managePolicy/PolicyRenewalReceiptb376";
 	}
 
 	@GetMapping("/certificateIssue")
 	public String CertificateIssue() {
-		return "investmentSection/CertificateIssue";
+		return "managePolicy/CertificateIssue";
 	}
 
 	@GetMapping("/investmentSearch")
 	public String InvestmentSearch() {
-		return "investmentSection/InvestmentSearch";
+		return "managePolicy/InvestmentSearch";
 	}
 
 //	-----------------ADMINISTRATION-------------------
 
 	@GetMapping("/LoanPlan")
 	public String LoanPlan(Model model) {
-		return "Loan_Section/LoanPlan";
+		return "LoanAdministration/LoanPlan";
 	}
 
 	@GetMapping("/LoanCalculator")
 	public String LoanCalculator() {
-		return "Loan_Section/LoanCalculator";
+		return "LoanAdministration/LoanCalculator";
 	}
 
 	@GetMapping("/LoanApplication")
 	public String LoanApplication(Model model) {
-		return "Loan_Section/LoanApplication";
+		return "LoanAdministration/LoanApplication";
 	}
 
 	@GetMapping("/loanApplication9c5a")
 	public String loanApplication9c5a(Model model) {
-		return "Loan_Section/LoanApplication9c5a";
+		return "LoanAdministration/LoanApplication9c5a";
 	}
 
 	@GetMapping("/loanRepaymentf159")
 	public String loanRepaymentf159(Model model) {
-		return "Loan_Section/LoanRepaymentf159";
+		return "LoanAdministration/LoanRepaymentf159";
 	}
 
 	@GetMapping("/irregularEMIPaymentEntryf159")
 	public String irregularEMIPaymentEntryf159(Model model) {
-		return "Loan_Section/IrregularEMIPaymentEntryf159";
+		return "LoanAdministration/IrregularEMIPaymentEntryf159";
 	}
 
 	@GetMapping("/regularLoanStatementf159")
 	public String regularLoanStatementf159(Model model) {
-		return "Loan_Section/RegularLoanStatementf159";
+		return "LoanAdministration/RegularLoanStatementf159";
 	}
 
 	@GetMapping("/irregularLoanStatementf159")
 	public String irregularLoanStatementf159(Model model) {
-		return "Loan_Section/IrregularLoanStatementf159";
+		return "LoanAdministration/IrregularLoanStatementf159";
 	}
 
 	@GetMapping("/regularLoanDocumentPrint")
 	public String regularLoanDocumentPrint(Model model) {
-		return "Loan_Section/RegularLoanDocumentPrint";
+		return "LoanAdministration/RegularLoanDocumentPrint";
 	}
 
 	@GetMapping("/closedLoanReportf159")
 	public String closedLoanReportf159(Model model) {
-		return "Loan_Section/ClosedLoanReportf159";
+		return "LoanAdministration/ClosedLoanReportf159";
 	}
 
 	@GetMapping("/loanPreSettlementf159")
 	public String loanPreSettlementf159(Model model) {
-		return "Loan_Section/LoanPreSettlementf159";
+		return "LoanAdministration/LoanPreSettlementf159";
 	}
 
 	@GetMapping("/loanNocf159")
 	public String loanNocf159(Model model) {
-		return "Loan_Section/LoanNocf159";
+		return "LoanAdministration/LoanNocf159";
 	}
 
 	@GetMapping("/loanSearch")
 	public String loanSearch(Model model) {
-		return "Loan_Section/LoanSearch";
+		return "LoanAdministration/LoanSearch";
 	}
 
 //	GOLD OPERATIONS-------------------
 
 	@GetMapping("/goldLoanPlan")
 	public String goldLoanPlan() {
-		return "Gold_Loan/Gold_LoanPlan";
+		return "GoldOperation/Gold_LoanPlan";
 	}
 
 	@GetMapping("/LoanPlan9d5e")
 	public String AllLoanId(Model model) {
-		return "Gold_Loan/LoanPlan9d5e";
+		return "GoldOperation/LoanPlan9d5e";
 	}
 
 	// GoldLoanApplication7475
 	@GetMapping("/goldLoanApplication7475")
 	public String goldLoanApplication7475(Model model) {
-		return "Gold_Loan/GoldLoanApplication7475";
+		return "GoldOperation/GoldLoanApplication7475";
 	}
 
 	// GoldLoanApplication9c5a
 	@GetMapping("/goldLoanApplication9c5a")
 	public String goldLoanApplication9c5a(Model model) {
-		return "Gold_Loan/GoldLoanApplication9c5a";
+		return "GoldOperation/GoldLoanApplication9c5a";
 	}
 
 	@GetMapping("/goldLoanApplicationf780")
 	public String goldLoanApplicationf780(Model model) {
-		return "Gold_Loan/GoldLoanApplicationf780";
+		return "GoldOperation/GoldLoanApplicationf780";
 	}
 
 	@GetMapping("/loanRepayment9d5e")
 	public String loanRepayment9d5e(Model model) {
-		return "Gold_Loan/LoanRepayment9d5e";
+		return "GoldOperation/LoanRepayment9d5e";
 	}
 
 	// GoldLoanDocumentPrint
 	@GetMapping("/goldLoanDocumentPrint")
 	public String goldLoanDocumentPrint(Model model) {
-		return "Gold_Loan/GoldLoanDocumentPrint";
+		return "GoldOperation/GoldLoanDocumentPrint";
 	}
 
 	// LoanPreSettlement9d5e.html
 	@GetMapping("/loanPreSettlement9d5e")
 	public String loanPreSettlement9d5e(Model model) {
-		return "Gold_Loan/LoanPreSettlement9d5e";
+		return "GoldOperation/LoanPreSettlement9d5e";
 	}
 
 	// ClosedLoanReport9d5e.html
 	@GetMapping("/closedLoanReport9d5e")
 	public String closedLoanReport9d5e(Model model) {
-		return "Gold_Loan/ClosedLoanReport9d5e";
+		return "GoldOperation/ClosedLoanReport9d5e";
 	}
 
 	// LoanNoc9d5e
 	@GetMapping("/loanNoc9d5e")
 	public String loanNoc9d5e(Model model) {
-		return "Gold_Loan/LoanNoc9d5e";
+		return "GoldOperation/LoanNoc9d5e";
 	}
 
 	// GoldLoanSearch.jsp
 	@GetMapping("/goldLoanSearch")
 	public String goldLoanSearch(Model model) {
-		return "Gold_Loan/GoldLoanSearch";
+		return "GoldOperation/GoldLoanSearch";
 	}
 
 //---------------GROUP MANAGEMENT-----------------
 
 	@GetMapping("/LoanPlan5c22")
 	public String LoanPlan5c22(Model model) {
-		return "group_loan/LoanPlan5c22";
+		return "GroupManage/LoanPlan5c22";
 	}
 
 	@GetMapping("/LoanGroupMaster")
 	public String LoanGroupMaster(Model model) {
-		return "group_loan/LoanGroupMaster";
+		return "GroupManage/LoanGroupMaster";
 	}
 
 	@GetMapping("/GroupLoanApplication")
 	public String GroupLoanApplication(Model model) {
-		return "group_loan/GroupLoanApplication";
+		return "GroupManage/GroupLoanApplication";
 	}
 
 	@GetMapping("/GroupLoanApproval9c5a")
 	public String GroupLoanApproval9c5a(Model model) {
-		return "group_loan/GroupLoanApproval9c5a";
+		return "GroupManage/GroupLoanApproval9c5a";
 	}
 
 	@GetMapping("/GroupLoanApprovalf780")
 	public String GroupLoanApprovalf780(Model model) {
-		return "group_loan/GroupLoanApprovalf780";
+		return "GroupManage/GroupLoanApprovalf780";
 	}
 
 	@GetMapping("/LoanRepayment5c22")
 	public String LoanRepayment5c22(Model model) {
-		return "group_loan/LoanRepayment5c22";
+		return "GroupManage/LoanRepayment5c22";
 	}
 
 	@GetMapping("/RegularLoanStatement5c22")
 	public String RegularLoanStatement5c22(Model model) {
-		return "group_loan/RegularLoanStatement5c22";
+		return "GroupManage/RegularLoanStatement5c22";
 	}
 
 	@GetMapping("/ClosedLoanReportf159")
 	public String ClosedLoanReportf159(Model model) {
-		return "group_loan/ClosedLoanReportf159";
+		return "GroupManage/ClosedLoanReportf159";
 	}
 
 	@GetMapping("/LoanPreSettlement5c22")
 	public String LoanPreSettlement5c22(Model model) {
-		return "group_loan/LoanPreSettlement5c22";
+		return "GroupManage/LoanPreSettlement5c22";
 	}
 
 	@GetMapping("/GroupLoanSearch")
 	public String GroupLoanSearch(Model model) {
-		return "group_loan/GroupLoanSearch";
+		return "GroupManage/GroupLoanSearch";
 	}
 
 //	-------------APPROVALS--------
@@ -604,198 +616,198 @@ public class PageController
 
 	@GetMapping("/getMemberRectification")
 	public String getMemberRectification() {
-		return "rectificationSection/MemberRectification";
+		return "reviewAndFix/MemberRectification";
 	}
 
 	@GetMapping("/ShareRectification")
 	public String getShareRectification() {
-		return "rectificationSection/ShareRectification";
+		return "reviewAndFix/ShareRectification";
 	}
 
 	@GetMapping("/advisorRectification")
 	public String getAdvisorRectification() {
-		return "rectificationSection/AdvisorRectification";
+		return "reviewAndFix/AdvisorRectification";
 	}
 
 	@GetMapping("InvestmentRectification")
 	public String showInvestmentRectificationPage() {
-		return "rectificationSection/InvestmentRectification";
+		return "reviewAndFix/InvestmentRectification";
 	}
 
 	@GetMapping("/renewalRectification")
 	public String getrenewalRectification() {
-		return "rectificationSection/RenewalRectification";
+		return "reviewAndFix/RenewalRectification";
 	}
 
 	@GetMapping("/DailyRenewalPaymentbbb6")
 	public String DailyRenewalPaymentbbb6() {
-		return "rectificationSection/DailyRenewalPaymentbbb6";
+		return "reviewAndFix/DailyRenewalPaymentbbb6";
 	}
 
 	@GetMapping("/FlexiRenewalbbb6")
 	public String FlexiRenewalbbb6() {
-		return "rectificationSection/FlexiRenewalbbb6";
+		return "reviewAndFix/FlexiRenewalbbb6";
 	}
 
 	@GetMapping("/AddSavingbbb6")
 	public String AddSavingbbb6() {
-		return "rectificationSection/AddSavingbbb6";
+		return "reviewAndFix/AddSavingbbb6";
 	}
 
 	@GetMapping("/SavingTransactionDelete")
 	public String getSavingTransactionDelete() {
-		return "rectificationSection/SavingTransactionDelete";
+		return "reviewAndFix/SavingTransactionDelete";
 	}
 
 	@GetMapping("/loanRectification")
 	public String getloanRectification() {
-		return "rectificationSection/LoanApplication";
+		return "reviewAndFix/LoanApplication";
 	}
 
 	@GetMapping("/getGoldLoanRectification")
 	public String getGoldLoanRectification() {
-		return "rectificationSection/GoldLoanRectification";
+		return "reviewAndFix/GoldLoanRectification";
 	}
 
 	@GetMapping("GroupLoanRectification")
 	public String showGroupLoanRectificationPage() {
-		return "rectificationSection/GroupLoanRectification";
+		return "reviewAndFix/GroupLoanRectification";
 	}
 
 //	--------------------PAYOFF SECTION-------------------
 
 	@GetMapping("/maturityMaster")
 	public String getMaturityMaster() {
-		return "maturitySection/MaturityMaster";
+		return "payoffSection/MaturityMaster";
 	}
 
 	@GetMapping("/addMaturityApplication")
 	public String addMaturityApplication(Model model) {
-		return "maturitySection/MaturityApplication";
+		return "payoffSection/MaturityApplication";
 	}
 
 	@GetMapping("/addMaturityPayment")
 	public String addMaturityPayment(Model model) {
-		return "maturitySection/MaturityPayment";
+		return "payoffSection/MaturityPayment";
 	}
 
 	@GetMapping("/maturityPartPayment")
 	public String maturityPartPayment() {
-		return "maturitySection/MaturityPartPayment";
+		return "payoffSection/MaturityPartPayment";
 	}
 
 	@GetMapping("/MatApplicationStatus")
 	public String getMatApplicationStatus() {
-		return "maturitySection/MatApplicationStatus";
+		return "payoffSection/MatApplicationStatus";
 	}
 
 	@GetMapping("/matPaymentStatusPartly")
 	public String matPaymentStatusPartly() {
-		return "maturitySection/MatPaymentStatusPartly";
+		return "payoffSection/MatPaymentStatusPartly";
 	}
 
 	@GetMapping("/MaturityTrackingView")
 	public String showMatpaymentststus(Model model) {
-		return "maturitySection/MaturityTrackingPage";
+		return "payoffSection/MaturityTrackingPage";
 	}
 
 	@GetMapping("/approvedStatus")
 	public String getApprovedStatus() {
-		return "maturitySection/ApprovedStatus";
+		return "payoffSection/ApprovedStatus";
 	}
 
 //	---------------------BONUS MANAGEMENT-----------
 
 	@GetMapping("/incentiveMaster")
 	public String incentiveMaster(Model model) {
-		return "incentiveSection/IncentiveMaster";
+		return "bonusManage/IncentiveMaster";
 	}
 
 	@GetMapping("/incentiveGeneration")
 	public String incentiveGeneration(Model model) {
-		return "incentiveSection/IncentiveGeneration";
+		return "bonusManage/IncentiveGeneration";
 	}
 
 	@GetMapping("/incentiveDetailsPrint")
 	public String incentiveDetailsPrint(Model model) {
-		return "incentiveSection/IncentiveDetailsPrint";
+		return "bonusManage/IncentiveDetailsPrint";
 	}
 
 	@GetMapping("/incentiveListPrint")
 	public String incentiveListPrint(Model model) {
-		return "incentiveSection/IncentiveListPrint";
+		return "bonusManage/IncentiveListPrint";
 	}
 
 //	---------------GENERATE REPORT------------
 
 	@GetMapping("/InvestmentReport")
 	public String getInvestmentReport() {
-		return "reportSection/InvestmentReport";
+		return "generateReport/InvestmentReport";
 	}
 
 	@GetMapping("/addEmployeeCollection")
 	public String addLedgerMaster(Model model) {
-		return "reportSection/EmployeeCollection";
+		return "generateReport/EmployeeCollection";
 	}
 
 	@GetMapping("/Chequeclearancestatus")
 	public String getChequeClear() {
-		return "reportSection/ChequeClear";
+		return "generateReport/ChequeClear";
 	}
 
 	@GetMapping("/IncentivePaymentReport")
 	public String getIncentivePaymentReport() {
-		return "reportSection/IncentivePaymentReport";
+		return "generateReport/IncentivePaymentReport";
 	}
 
 	@GetMapping("/RecurringDueReportView")
 	public String ShowRecuringPage(Model model) {
-		return "reportSection/RecurringDueReportPage";
+		return "generateReport/RecurringDueReportPage";
 	}
 
 	@GetMapping("/approvedLoan")
 	public String approvedLoan() {
-		return "reportSection/ApprovedLoan";
+		return "generateReport/ApprovedLoan";
 	}
 
 	@GetMapping("/LoanPaymentReport")
 	public String getLoanPaymentReport() {
-		return "reportSection/LoanPaymentReport";
+		return "generateReport/LoanPaymentReport";
 	}
 
 	@GetMapping("/DueEmiReport")
 	public String getDueEmiReport() {
-		return "reportSection/DueEmiReport";
+		return "generateReport/DueEmiReport";
 	}
 
 	@GetMapping("/EMIOverDueReportView")
 	public String showPage(Model model) {
-		return "reportSection/EmiOverDuePage";
+		return "generateReport/EmiOverDuePage";
 	}
 
 	@GetMapping("/regularEmiReport")
 	public String regularEmiReport() {
-		return "reportSection/RegularEmiReport";
+		return "generateReport/RegularEmiReport";
 	}
 
 	@GetMapping("/LoanSheetPrint")
 	public String getLoanSheetPrint() {
-		return "reportSection/LoanSheetPrint";
+		return "generateReport/LoanSheetPrint";
 	}
 
 	@GetMapping("/policystatement")
 	public String policystatement() {
-		return "reportSection/PolicyStatement";
+		return "generateReport/PolicyStatement";
 	}
 
 	@GetMapping("/addProjectionReport")
 	public String addProjectionReport(Model model) {
-		return "reportSection/ProjectionReport";
+		return "generateReport/ProjectionReport";
 	}
 
 	@GetMapping("/MaturityStatusReportView")
 	public String showmaturityPage(Model model) {
-		return "reportSection/MaturityStatusReportPage";
+		return "generateReport/MaturityStatusReportPage";
 	}
 
 //	-----------------PAYROLL MANAGEMENT------------
