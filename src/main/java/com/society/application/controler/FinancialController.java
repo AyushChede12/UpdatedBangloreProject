@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.society.application.dto.ApiResponse;
+import com.society.application.dto.FinancialConsultantDTO;
 import com.society.application.model.AddFinancialConsultant;
 import com.society.application.service.FinancialConsultantService;
 
@@ -26,34 +27,66 @@ public class FinancialController {
 
 	// ✅ Add new consultant --- Ananta
 	@PostMapping("/saveConsultant")
-	public ResponseEntity<?> saveConsultant(@ModelAttribute AddFinancialConsultant consultant,
-			@RequestParam("aadharCard") MultipartFile photo, @RequestParam("signature") MultipartFile signature,
-			HttpServletRequest request) throws IOException {
+	public ResponseEntity<?> saveConsultant(@ModelAttribute FinancialConsultantDTO dto,
+			@RequestParam(value = "aadharCard", required = false) MultipartFile photo,
+			@RequestParam(value = "signature", required = false) MultipartFile signature, HttpServletRequest request)
+			throws IOException {
 
+		// 🔹 Create Entity
+		AddFinancialConsultant consultant = new AddFinancialConsultant();
+
+		// 🔹 If Edit Case
+
+		if (dto.getId() != null) {
+			consultant = service.getById(dto.getId());
+			if (consultant == null) {
+				return ResponseEntity.badRequest().body("Consultant not found");
+			}
+		} else {
+			consultant = new AddFinancialConsultant();
+		}
+
+		// 🔹 Map DTO → Entity
+		consultant.setJoiningDate(dto.getJoiningDate());
+		consultant.setFinancialCode(dto.getFinancialCode());
+		consultant.setFinancialName(dto.getFinancialName());
+		consultant.setDob(dto.getDob());
+		consultant.setAge(dto.getAge());
+		consultant.setContactNo(dto.getContactNo());
+		consultant.setBranchName(dto.getBranchName());
+		consultant.setAddress(dto.getAddress());
+		consultant.setDistrict(dto.getDistrict());
+		consultant.setState(dto.getState());
+		consultant.setPinCode(dto.getPinCode());
+		consultant.setProfession(dto.getProfession());
+		consultant.setAcademicBackground(dto.getAcademicBackground());
+		consultant.setPosition(dto.getPosition());
+		consultant.setReferenceCode(dto.getReferenceCode());
+		consultant.setReferenceName(dto.getReferenceName());
+		consultant.setFeesIfAny(dto.getFeesIfAny());
+		consultant.setModeOfPayment(dto.getModeOfPayment());
+		consultant.setFinancialStatus(dto.getFinancialStatus());
+		consultant.setSmsSend(dto.getSmsSend());
+		consultant.setRemarks(dto.getRemarks());
+
+		// 🔹 File Upload Directory
 		String uploadDir = request.getServletContext().getRealPath("/upload/");
-
 		File uploadFolder = new File(uploadDir);
 		if (!uploadFolder.exists()) {
 			uploadFolder.mkdirs();
 		}
 
-		// Save Photo
-		if (!photo.isEmpty()) {
-
+		// 🔹 Save Photo
+		if (photo != null && !photo.isEmpty()) {
 			String photoName = System.currentTimeMillis() + "_" + photo.getOriginalFilename();
-
 			photo.transferTo(new File(uploadDir + File.separator + photoName));
-
 			consultant.setPhotoPath(photoName);
 		}
 
-		// Save Signature
-		if (!signature.isEmpty()) {
-
+		// 🔹 Save Signature
+		if (signature != null && !signature.isEmpty()) {
 			String signName = System.currentTimeMillis() + "_" + signature.getOriginalFilename();
-
 			signature.transferTo(new File(uploadDir + File.separator + signName));
-
 			consultant.setSignaturePath(signName);
 		}
 

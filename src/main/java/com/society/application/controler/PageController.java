@@ -9,16 +9,19 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import com.society.application.repository.FinancialConsultantRepo;
 import com.society.application.repository.ManageBankRepo;
+import com.society.application.repository.ClientMasterRepo;
 
 @Controller
 public class PageController {
-	
+	@Autowired
+	ClientMasterRepo clientMasterRepo;
+
 	@Autowired
 	ManageBankRepo manageBankRepo;
-	
+
 	@Autowired
-	FinancialConsultantRepo  addFinancialRepo;
-	
+	FinancialConsultantRepo addFinancialRepo;
+
 	@GetMapping("/")
 	public String login(Model model) {
 		model.addAttribute("msg", "");
@@ -29,20 +32,19 @@ public class PageController {
 	public String logout() {
 		return "index";
 	}
-	
+
 	@GetMapping("/getHomePage")
 	public String getHomePage() {
 		return "dashboard/home";
 	}
-	
+
 //	--------Dashboard--------
-	
+
 	@GetMapping("/dashboard")
 	public String addMember() {
 		return "dashboard/home";
 	}
 
-	
 //	----------------Costmization-----------------------------
 
 	@GetMapping("/CompanyDetails")
@@ -107,6 +109,14 @@ public class PageController {
 //	---------------CUSTOMER MODULE ----------------
 
 	@GetMapping("/newCustomer")
+	public String getNewCustomer(Model model) {
+		long maxId = clientMasterRepo.getMaxId();
+		String customerId = "M" + "0000" + (maxId + 1);
+		model.addAttribute("customerId", customerId);
+
+		return "member/AddMember";
+	}
+
 	public String getNewCustomer() {
 		return "customerModule/newCustomer";
 	}
@@ -556,7 +566,7 @@ public class PageController {
 	public String investmentApproval(Model model) {
 		return "approvalSection/InvestmentApproval";
 	}
-	
+
 	@GetMapping("/Approvedd")
 	public String Approvedd(Model model) {
 		return "approvalSection/Approvedd";
@@ -566,7 +576,7 @@ public class PageController {
 	public String recurringApproval(Model model) {
 		return "approvalSection/RecurringApproval";
 	}
-	
+
 	@GetMapping("/Approvefd")
 	public String Approvefd(Model model) {
 		return "approvalSection/Approvefd";

@@ -82,7 +82,8 @@ if (status != null && status.equals("success")) {
 
 				<section class="content ">
 
-					<input type="hidden" id="memberId" name="id" value="<%= request.getParameter("id") %>" />
+					<input type="hidden" id="memberId" name="id" />
+
 
 					<!-- ================= Advisor / Collector Details ================= -->
 					<div class="row " id="advisorDetailsSection">
@@ -375,8 +376,8 @@ if (status != null && status.equals("success")) {
 											<label>FINANCIAL STATUS *</label><br> <label
 												class="switch"> <input type="hidden"
 												name="financialStatus" value="false"> <input
-												type="checkbox" name="financialStatus" value="true"><span
-												class="slider round" id="financialStatus"></span>
+												type="checkbox" id="financialStatus" name="financialStatus"
+												value="true"> <span class="slider round"></span>
 											</label>
 
 										</div>
@@ -384,8 +385,8 @@ if (status != null && status.equals("success")) {
 										<div class="col-md-3">
 											<label>SMS SEND *</label><br> <label class="switch">
 												<input type="hidden" name="smsSend" value="false"> <input
-												type="checkbox" name="smsSend" value="true"> <span
-												class="slider round"></span>
+												type="checkbox" " id="smsSend" name="smsSend" value="true">
+												<span class="slider round"></span>
 											</label>
 										</div>
 

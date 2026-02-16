@@ -136,7 +136,7 @@
 														for (/* Member member : memberList */
 																ClientMaster  member : memberList) {
 													%>
-													<option value="<%=member.getId()%>"><%=member.getMemberName()%></option>
+													<option value="<%=member.getId()%>"><%=member.getCustomerName()%></option>
 													<%
 													}
 													}

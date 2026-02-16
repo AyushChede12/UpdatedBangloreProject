@@ -9,10 +9,10 @@ function loadConsultantTable() {
 			if (response.status === "OK") {
 				let rows = "";
 				let consultants = response.data;
-				
+
 
 				for (let i = 0; i < consultants.length; i++) {
-					let c=consultants[i];
+					let c = consultants[i];
 					rows += `<tr>
 				                    <td>${i + 1}</td>
 				                    <td>${c.financialCode || ''}</td>
@@ -180,18 +180,16 @@ $(document).ready(
 		loadConsultantTable();
 		$('#ContentPlaceHolder1_btnSave').click(
 			function(e) {
-				if (!validateConsultantForm()) {
+				/*if (!validateConsultantForm()) {
 					return;
-				}
+				}*/
 				e.preventDefault();
+
 
 				var form = $('#fileUploadForm')[0];
 				var data = new FormData(form);
 
-				data.append("financialStatus", $(
-					"#financialStatus").is(":checked"));
-				data.append("smsSend", $("#smsSend").is(
-					":checked"));
+
 
 				$.ajax({
 					url: '/api/financial/saveConsultant',
@@ -462,12 +460,12 @@ function loadConsultantById(id) {
 	});
 }
 
-$("#advisorSearchbyCode").keydown(function(e){
+$("#advisorSearchbyCode").keydown(function(e) {
 
-    if(e.key === "Enter"){
-        e.preventDefault();
-        ShowDetails();
-    }
+	if (e.key === "Enter") {
+		e.preventDefault();
+		ShowDetails();
+	}
 
 });
 
