@@ -13,8 +13,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 public class SocietyWithFrontendApplication {
 
-	public static void main(String[] args) {
+	public static void main(String[] args)
+	{
 		SpringApplication.run(SocietyWithFrontendApplication.class, args);
+	     System.out.println("SUCCESS");	
 	}
 
 }

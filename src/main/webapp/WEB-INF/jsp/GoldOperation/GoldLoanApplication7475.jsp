@@ -87,7 +87,7 @@
 													<%if(memberList!=null && !memberList.isEmpty()){ 
 														for(ClientMaster member: memberList){
 													%>
-													<option value="<%=member.getId()%>"><%=member.getMemberName() %></option>
+													<option value="<%=member.getId()%>"><%=member.getCustomerName() %></option>
 													<%} 
 													}%>
 												</select> <span id="searchMemberCodeMsg"

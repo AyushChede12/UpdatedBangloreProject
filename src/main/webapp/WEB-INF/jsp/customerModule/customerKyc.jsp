@@ -1,6 +1,24 @@
 <%@page import="com.society.application.model.ClientMaster"%>
 <%@ page import="java.util.List"%>
 <%@ page import="com.society.application.model.Member"%>
+<style>
+#completeVerify:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+#completeVerify.btn-success {
+    background-color: #28a745 !important;
+    border-color: #28a745 !important;
+    color: #fff;
+}
+
+#completeVerify.btn-danger {
+    background-color: #dc3545 !important;
+    border-color: #dc3545 !important;
+    color: #fff;
+}
+</style>
 <jsp:include page="../header.jsp" />
 <body class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
@@ -17,7 +35,7 @@
 	<%
 	}
 	%>
-	<script type="text/javascript">
+	<!-- <script type="text/javascript">
 		var theForm = document.forms['form1'];
 		if (!theForm) {
 			theForm = document.form1;
@@ -76,7 +94,7 @@
 					});
 		}
 	</script>
-
+ -->
 	<div
 		style="height: auto; min-height: 100%; background: url(dist/img/back.jpg);">
 		<!-- Header Start-->
@@ -92,8 +110,8 @@
 					'form1', [], [], [], 90, 'ctl00');
 			//]]>
 		</script>
-		<form method="get" action="updateMember" modelAttribute="user"
-			onsubmit="javascript:return WebForm_OnSubmit();" id="form1">
+		<form method="get" action="updateMember" id="form1">
+		
 			<!-- Content Wrapper. Contains page content -->
 			<div class="content-wrapper" style="min-height: 1105.75px;">
 				<section class="content-header">
@@ -118,16 +136,12 @@
 									<div class="box-body">
 										<div class="col-md-6">
 											<div class="row">
-												<label class="col-sm-4 control-label">SELECT BY CODE<strong
+												<label for= "customerId" id = "customerSelection" class="col-sm-4 control-label">SELECT BY CODE<strong
 													style="color: Red">*</strong></label>
 												<div class="col-sm-8">
-													<select
-														name="ctl00$ContentPlaceHolder1$ddlSearchMemberCode"
-														onchange="callback(this.value)"
-														id="ContentPlaceHolder1_ddlSearchMemberCode"
+													<select name="selectByCode" id="selectByCode"
 														class="form-control select2" style="width: 100%;">
-														<option selected="selected" value="">SELECT
-															CRITERIA</option>
+														<option selected="selected" value="">--SELECT CUSTOMER CODE--</option>
 													</select>
 												</div>
 											</div>
@@ -137,7 +151,7 @@
 											<div class="row">
 												<label class="col-sm-4 control-label">KYC VERIFY BY</label>
 												<div class="col-sm-8">
-													<span id="ContentPlaceHolder1_lblVerifyby"
+													<span id="kycVerifyby"
 														style="color: Red; font-weight: bold;"></span>
 												</div>
 											</div>
@@ -159,35 +173,34 @@
 									<div class="row four-field-row">
 
 										<div class="col-md-3">
-
-											<label class="col-sm-4 control-label">CUSTOMER NAME :</label>
+                             <input type="hidden" id="isVerified" name="isVerified" >
+                             
+											<label class="col-sm-4 control-label">CUSTOMER NAME </label>
 											<div class="col-sm-8">
-												<input name="memberName" type="text" value=""
-													readonly="readonly" id="ContentPlaceHolder1_txtMemberName"
-													class="form-control" Placeholder="ENTER CUSTOMER NAME"
-													autocomplete="off" />
+												<input name="customerName" type="text" value=""
+													readonly="readonly" id="customerName"
+													class="form-control" placeholder="ENTER CUSTOMER NAME" />
 											</div>
 										</div>
 
 										<div class="col-md-3">
 
-											<label class="col-sm-4 control-label">CUSTOMER CODE :</label>
+											<label class="col-sm-4 control-label">CUSTOMER ID</label>
 											<div class="col-sm-8">
-												<input name="id" type="text" value="" readonly="readonly"
-													id="idMemberCode" class="form-control"
-													Placeholder="ENTER CUSTOMER CODE" autocomplete="off" /> <span
-													id="idMemberCode"
-													style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
+												<input name="customerId" type="text" value="" readonly="readonly"
+													id="customerId" class="form-control"
+													Placeholder="ENTER CUSTOMER ID"/> <span
+													id="customerId" style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
 													MEMBER CODE</span>
 											</div>
 										</div>
 
 										<div class="col-md-3">
 
-											<label class="col-sm-4 control-label">MOBILE NO. :</label>
+											<label class="col-sm-4 control-label">MOBILE NO. </label>
 											<div class="col-sm-8">
-												<input name="phoneno" type="text" value=""
-													readonly="readonly" id="ContentPlaceHolder1_txtMobile"
+												<input name="mobileNo" type="text" value=""
+													readonly="readonly" id="mobileNo"
 													class="form-control" Placeholder="ENTER MOBILE NO."
 													autocomplete="off" />
 											</div>
@@ -219,85 +232,97 @@
 
 										<div class="col-md-3">
 
-											<label class="col-sm-4 control-label">AADHAR NO. :</label>
+											<label class="col-sm-4 control-label">EMAIL ID </label>
 											<div class="col-sm-8">
-												<input name="aadharNo" type="text" value=""
-													readonly="readonly" id="ContentPlaceHolder1_txtAadharNo"
-													class="form-control" Placeholder="ENTER AADHAR NO."
+												<input name="emailId" type="text" value=""
+													readonly="readonly" id="emailId"
+													class="form-control" Placeholder="ENTER EMAIL ID"
 													autocomplete="off" />
 											</div>
 										</div>
 
 										<div class="col-md-3">
 
-											<label class="col-sm-4 control-label">PAN NO. :</label>
+											<label class="col-sm-4 control-label">AADHAR NO</label>
 											<div class="col-sm-8">
-												<input name="pan" type="text" value="" readonly="readonly"
-													id="ContentPlaceHolder1_txtPAN" class="form-control"
+												<input name="aadharNo" type="text" value="" readonly="readonly"
+													id="aadharNo" class="form-control"
+													Placeholder="ENTER AADHAR NO." autocomplete="off" />
+											</div>
+										</div>
+
+										<div class="col-md-3">
+
+											<label class="col-sm-4 control-label">PAN NO. </label>
+											<div class="col-sm-8">
+												<input name="panNo" type="text" readonly="readonly"
+													id="panNo" class="form-control"
 													Placeholder="ENTER PAN NO." autocomplete="off" />
 											</div>
 										</div>
 
 										<div class="col-md-3">
-
-											<label class="col-sm-4 control-label">VOTOR NO. :</label>
+											<label class="col-sm-4 control-label">VOTER NO. </label>
 											<div class="col-sm-8">
-												<input name="voterNo" type="text" readonly="readonly"
-													id="ContentPlaceHolder1_txtVoterNo" class="form-control"
-													Placeholder="ENTER VOTOR NO." autocomplete="off" />
-											</div>
-										</div>
-
-										<div class="col-md-3">
-											<label class="col-sm-4 control-label">RATION CARD NO.
-												:</label>
-											<div class="col-sm-8">
-												<input name="rationNo" type="text"
-													id="ContentPlaceHolder1_txtRationNo" class="form-control"
-													Placeholder="ENTER RATION CARD NO." autocomplete="off"
+												<input name="voterNo" type="text"
+													id="voterNo" class="form-control" readonly="readonly" Placeholder="ENTER VOTER NO." autocomplete="off"
 													style="text-transform: uppercase;" />
 											</div>
 										</div>
 
 									</div>
-
-
-									<!-- Row 3 -->
-									<div class="row four-field-row">
-
-										<div class="col-md-3">
-
-											<label class="col-sm-4 control-label">DL NO. :</label>
-											<div class="col-sm-8">
-												<input name="aadharNo" type="text" value=""
-													readonly="readonly" id="ContentPlaceHolder1_txtAadharNo"
-													class="form-control" Placeholder="ENTER AADHAR NO."
-													autocomplete="off" />
-											</div>
-										</div>
-									</div>
-
 									<div class="col-md-6">
 
-										<a id="ContentPlaceHolder1_lnkAverify"
-											class="btn btn-success margin-20">ONLINE AADHAR VERIFY</a> <a
-											id="ContentPlaceHolder1_lnkVoterVerify"
-											class="btn btn-warning margin-20">ONLINE VOTER VERIFY</a> <a
-											id="ContentPlaceHolder1_lnkPANVerify"
-											class="btn btn-info margin-20">ONLINE PAN VERIFY</a> <a
-											id="ContentPlaceHolder1_lnkVerifyComplete"
-											class="btn btn-danger margin-20">CLICK HERE TO VERIFY
-											COMPLETE</a>
+										<a id="onlineAadharVerify"
+											class="btn btn-success margin-20">ONLINE AADHAR VERIFY</a>
+											
+										 <a id="onlineVoterVerify"
+											class="btn btn-warning margin-20">ONLINE VOTER VERIFY</a> 
+											
+										<a  id="onlinePANVerify"
+											class="btn btn-info margin-20">ONLINE PAN VERIFY</a> 
+											
+										<button id="completeVerify" class="btn margin-20 btn-danger"
+                                          type="button"> CLICK HERE TO VERIFY COMPLETE
+</button>
 
 									</div>
+									
+									
 								</div>
+								<div class="box-body">
+									<div class="row">
+										<div class="col-sm-3 text-center">
+											<label>PHOTO</label> 
+											<input type="file" disabled name="photo"
+												id="photo" accept="image/*"
+												onchange="previewImage(this,'previewPhoto')"
+												style="display: none;"> <label for="photo">
+												<img id="previewPhoto" src="../images/upload/upload.png"
+												style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
+											</label>
+										</div>
+
+										<div class="col-sm-3 text-center">
+											<label>SIGNATURE</label> <input type="file" disabled name="signature"
+												id="signature" accept="image/*"
+												onchange="previewImage(this,'previewSignature')"
+												style="display: none;"> <label for="signature">
+												<img id="previewSignature" src="../images/upload/upload.png"
+												style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
+											</label>
+										</div>
+									</div>
+									</div>
 							</div>
 						</div>
 					</div>
-					<div class="row">
+				<!--	<div class="row">
 						<div class="col-md-12">
 							<div class="form-container">
-								<div class="box-header">
+
+						
+								 <div class="box-header">
 									<h3 class="box-title">BANK DETAILS</h3>
 								</div>
 								<div class="box-body form-horizontal">
@@ -354,12 +379,26 @@
 									<button type="button" class="btn btn-primary pull-right"
 										onclick="showKyc()">SAVE</button>
 								</div>
-							</div>
+ 					
+ 
+ 
+                                 	</div>
 						</div>
-					</div>
+					</div>-->
 				</section>
 			</div>
 	</div>
+	<script>
+		function previewImage(input, previewId) {
+			if (input.files && input.files[0]) {
+				const reader = new FileReader();
+				reader.onload = function(e) {
+					document.getElementById(previewId).src = e.target.result;
+				};
+				reader.readAsDataURL(input.files[0]);
+			}
+		}
+	</script>
 	<script src="bower_components/jquery/dist/jquery.min.js"></script>
 	<!-- Bootstrap 3.3.7 -->
 	<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
@@ -392,6 +431,10 @@
 	<script src="dist/js/demo.js"></script>
 	<!-- Select2 -->
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
+	
+	<script src="dist/js/customer_module/newCustomerKYC.js"></script>
 	</form>
 </body>
 </html>
+
+
