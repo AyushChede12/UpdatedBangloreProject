@@ -1,9 +1,15 @@
 package com.society.application.model;
 
+import java.time.LocalDate;
+
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Lob;
+
+import org.springframework.format.annotation.DateTimeFormat;
 
 @Entity
 public class AddFinancialConsultant {
@@ -12,21 +18,20 @@ public class AddFinancialConsultant {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	private String joiningDate;
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
+	private LocalDate joiningDate;
+	@Column(name = "financial_code")
 	private String financialCode;
+
+	@Column(name = "financial_name")
 	private String financialName;
 
-	private String dob;
-	private String age;
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
+	private LocalDate dob;
+	private Integer age;
 	private String contactNo;
 
 	private String branchName;
-	private String address;
-	private String district;
-	private String state;
-	private String pinCode;
-	private String profession;
-	private String academicBackground;
 
 	public Long getId() {
 		return id;
@@ -36,11 +41,11 @@ public class AddFinancialConsultant {
 		this.id = id;
 	}
 
-	public String getJoiningDate() {
+	public LocalDate getJoiningDate() {
 		return joiningDate;
 	}
 
-	public void setJoiningDate(String joiningDate) {
+	public void setJoiningDate(LocalDate joiningDate) {
 		this.joiningDate = joiningDate;
 	}
 
@@ -49,8 +54,10 @@ public class AddFinancialConsultant {
 	}
 
 	public void setFinancialCode(String financialCode) {
-		this.financialCode = financialCode;
+	    this.financialCode = financialCode != null ? financialCode.trim() : null;
 	}
+
+
 
 	public String getFinancialName() {
 		return financialName;
@@ -60,19 +67,19 @@ public class AddFinancialConsultant {
 		this.financialName = financialName;
 	}
 
-	public String getDob() {
+	public LocalDate getDob() {
 		return dob;
 	}
 
-	public void setDob(String dob) {
+	public void setDob(LocalDate dob) {
 		this.dob = dob;
 	}
 
-	public String getAge() {
+	public Integer getAge() {
 		return age;
 	}
 
-	public void setAge(String age) {
+	public void setAge(Integer age) {
 		this.age = age;
 	}
 
@@ -140,21 +147,6 @@ public class AddFinancialConsultant {
 		this.academicBackground = academicBackground;
 	}
 
-//	Introducer details and payment details
-	private String position;
-
-	private String referenceCode;
-	private String referenceName;
-	
-	private String feesIfAny;
-	private String modeOfPyament;
-	private Boolean financialStatus;
-	private Boolean smsSend;
-	private String remarks;
-
-	private String photoPath;
-	private String signaturePath;
-
 	public String getPosition() {
 		return position;
 	}
@@ -179,20 +171,20 @@ public class AddFinancialConsultant {
 		this.referenceName = referenceName;
 	}
 
-	public String getFeesIfAny() {
+	public Double getFeesIfAny() {
 		return feesIfAny;
 	}
 
-	public void setFeesIfAny(String feesIfAny) {
+	public void setFeesIfAny(Double feesIfAny) {
 		this.feesIfAny = feesIfAny;
 	}
 
-	public String getModeOfPyament() {
-		return modeOfPyament;
+	public String getModeOfPayment() {
+		return modeOfPayment;
 	}
 
-	public void setModeOfPyament(String modeOfPyament) {
-		this.modeOfPyament = modeOfPyament;
+	public void setModeOfPayment(String modeOfPayment) {
+		this.modeOfPayment = modeOfPayment;
 	}
 
 	public Boolean getFinancialStatus() {
@@ -235,5 +227,30 @@ public class AddFinancialConsultant {
 		this.signaturePath = signaturePath;
 	}
 
-	
+	@Lob
+	private String address;
+
+	private String district;
+	private String state;
+	private String pinCode;
+	private String profession;
+	private String academicBackground;
+
+	private String position;
+	private String referenceCode;
+	private String referenceName;
+
+	private Double feesIfAny;
+	private String modeOfPayment;
+
+	private Boolean financialStatus;
+	private Boolean smsSend;
+
+	@Lob
+	private String remarks;
+
+	private String photoPath;
+	private String signaturePath;
+
+	// getters setters
 }

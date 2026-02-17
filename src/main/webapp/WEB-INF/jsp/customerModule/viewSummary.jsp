@@ -6,7 +6,7 @@
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
 	<form method="post" action="" id="form1">
-		<script type="text/javascript">
+	<!-- 	<script type="text/javascript">
 			//<![CDATA[       
 			function callback(ids) {
 				var input = {
@@ -44,7 +44,7 @@
 				this.disabled = true
 			}
 			//]]>
-		</script>
+		</script> -->
 		<div
 			style="height: auto; min-height: 100%;   background: url(dist/img/back.jpg);">
 			<!-- Header Start-->
@@ -54,36 +54,7 @@
 			<!-- Aside Menu Start-->
 			<jsp:include page="../asideMenu.jsp" />
 			<!-- Aside Menu end -->
-			<script type="text/javascript">
-				//<![CDATA[
-				Sys.WebForms.PageRequestManager
-						._initialize(
-								'ctl00$ScriptManager1',
-								'form1',
-								[
-										'tctl00$ContentPlaceHolder1$UpdatePanel3',
-										'ContentPlaceHolder1_UpdatePanel3',
-										'tctl00$ContentPlaceHolder1$gdvData$ctl02$UpdatePanel3',
-										'ContentPlaceHolder1_gdvData_UpdatePanel3_0',
-										'tctl00$ContentPlaceHolder1$gdvData$ctl03$UpdatePanel3',
-										'ContentPlaceHolder1_gdvData_UpdatePanel3_1',
-										'tctl00$ContentPlaceHolder1$gdvData$ctl04$UpdatePanel3',
-										'ContentPlaceHolder1_gdvData_UpdatePanel3_2',
-										'tctl00$ContentPlaceHolder1$gdvData$ctl05$UpdatePanel3',
-										'ContentPlaceHolder1_gdvData_UpdatePanel3_3',
-										'tctl00$ContentPlaceHolder1$gdvData$ctl06$UpdatePanel3',
-										'ContentPlaceHolder1_gdvData_UpdatePanel3_4',
-										'tctl00$ContentPlaceHolder1$gdvData$ctl07$UpdatePanel3',
-										'ContentPlaceHolder1_gdvData_UpdatePanel3_5',
-										'tctl00$ContentPlaceHolder1$gdvData$ctl08$UpdatePanel3',
-										'ContentPlaceHolder1_gdvData_UpdatePanel3_6',
-										'tctl00$ContentPlaceHolder1$gdvData$ctl09$UpdatePanel3',
-										'ContentPlaceHolder1_gdvData_UpdatePanel3_7',
-										'tctl00$ContentPlaceHolder1$gdvData$ctl10$UpdatePanel3',
-										'ContentPlaceHolder1_gdvData_UpdatePanel3_8' ],
-								[], [], 90, 'ctl00');
-				//]]>
-			</script>
+	
 			<!-- Content Wrapper. Contains page content -->
 			<div class="content-wrapper" style="min-height: 1105.75px;">
 				<section class="content-header">
@@ -113,12 +84,10 @@
 													style="color: Red">*</strong></label>
 												<div class="col-sm-8">
 													<select
-														name="ctl00$ContentPlaceHolder1$ddlSearchMemberCode"
-														onchange="SearchTHePolicyNumber();"
-														id="ContentPlaceHolder1_ddlSearchMemberCode"
+														name="selectByCode"
+														id="selectByCode"
 														class="form-control select2">
-														<option selected="selected" value="">SELECT
-															CRITERIA</option>
+														<option selected="selected" value="">SELECT CUSTOMER CODE</option>
 													</select>
 												</div>
 											</div>
@@ -139,17 +108,17 @@
 									<div class="row four-field-row">
 
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label">CUSTOMER CODE :</label>
+											<label class="col-sm-4 control-label">CUSTOMER CODE </label>
 											<div class="col-sm-8">
-												<input name="id" type="text" disabled="disabled" id="id"
+												<input name="customerId" type="text" disabled="disabled" id="id"
 													class="form-control" autocomplete="off" />
 											</div>
 										</div>
 
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label">CUSTOMER NAME :</label>
+											<label class="col-sm-4 control-label">CUSTOMER NAME </label>
 											<div class="col-sm-8">
-												<input name="memberName" type="text" maxlength="4"
+												<input name="customerName" type="text" maxlength="4"
 													disabled="disabled" id="memberName" class="form-control"
 													autocomplete="off" />
 											</div>
@@ -173,7 +142,7 @@
 										</div>
 
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label">Relative Name :</label>
+											<label class="col-sm-4 control-label">Relative Name </label>
 											<div class="col-sm-8">
 												<input name="relativeName" type="text" disabled="disabled"
 													id="relativeName" class="form-control" autocomplete="off" />
@@ -185,7 +154,7 @@
 									<div class="row four-field-row">
 
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label">Address :</label>
+											<label class="col-sm-4 control-label">Address </label>
 											<div class="col-sm-8">
 												<input name="address" type="text" disabled="disabled"
 													id="address" class="form-control" autocomplete="off" />
@@ -193,7 +162,7 @@
 										</div>
 
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label">Pincode :</label>
+											<label class="col-sm-4 control-label">Pincode </label>
 											<div class="col-sm-8">
 												<input name="pinCode" type="text" disabled="disabled"
 													id="pinCode" class="form-control" autocomplete="off" />
@@ -201,18 +170,18 @@
 										</div>
 
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label">State :</label>
+											<label class="col-sm-4 control-label">State </label>
 											<div class="col-sm-8">
 												<input name="state" type="text" disabled="disabled"
 													id="state" class="form-control" autocomplete="off" />
-											</div>
+											</div>s
 										</div>
 
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label">Mobile :</label>
+											<label class="col-sm-4 control-label">Mobile </label>
 											<div class="col-sm-8">
-												<input name="phoneno" type="text" disabled="disabled"
-													id="phoneno" class="form-control" autocomplete="off" />
+												<input name="mobileNo" type="text" disabled="disabled"
+													id="mobileNo" class="form-control" autocomplete="off" />
 											</div>
 										</div>
 									</div>
@@ -221,7 +190,7 @@
 									<div class="row four-field-row">
 
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label">Aadhar No. :</label>
+											<label class="col-sm-4 control-label">Aadhar No.</label>
 											<div class="col-sm-8">
 												<input name="aadharNo" type="text" disabled="disabled"
 													id="aadharNo" class="form-control" autocomplete="off" />
@@ -229,9 +198,9 @@
 										</div>
 
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label">PAN :</label>
+											<label class="col-sm-4 control-label">PAN </label>
 											<div class="col-sm-8">
-												<input name="pan" type="text" disabled="disabled" id="pan"
+												<input name="panNo" type="text" disabled="disabled" id="pan"
 													class="form-control" autocomplete="off" />
 											</div>
 										</div>
@@ -246,10 +215,10 @@
 
 										<div class="col-md-3">
 
-											<label class="col-sm-4 control-label">Email ID :</label>
+											<label class="col-sm-4 control-label">Email ID </label>
 											<div class="col-sm-8">
-												<input name="emailid" type="text" disabled="disabled"
-													id="emailid" class="form-control" autocomplete="off" />
+												<input name="emailId" type="text" disabled="disabled"
+													id="emailId" class="form-control" autocomplete="off" />
 											</div>
 										</div>
 									</div>
@@ -258,7 +227,7 @@
 									<div class="row four-field-row">
 
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label">DOB :</label>
+											<label class="col-sm-4 control-label">DOB</label>
 											<div class="col-sm-8">
 												<input name="dob" type="text" disabled="disabled" id="dob"
 													class="form-control" autocomplete="off" />
@@ -266,7 +235,7 @@
 										</div>
 
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label">Age :</label>
+											<label class="col-sm-4 control-label">Age</label>
 											<div class="col-sm-8">
 												<input name="age" type="text" disabled="disabled" id="age"
 													class="form-control" autocomplete="off"
@@ -275,7 +244,7 @@
 										</div>
 
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label">Branch Code :</label>
+											<label class="col-sm-4 control-label">Branch Code </label>
 											<div class="col-sm-8">
 												<input name="bankCode" type="text" disabled="disabled"
 													id="bankCode" class="form-control" autocomplete="off" />
@@ -284,7 +253,7 @@
 
 										<div class="col-md-3">
 
-											<label class="col-sm-4 control-label">Gender :</label>
+											<label class="col-sm-4 control-label">Gender </label>
 											<div class="col-sm-8">
 												<input name="gender" type="text" disabled="disabled"
 													id="gender" class="form-control" autocomplete="off" />
@@ -296,7 +265,7 @@
 						</div>
 					</div>
 					<div class="row" style="margin-top: 20px;">
-						<div class="col-md-4">
+						<div class="col-md-12">
 							<div id="kycSection" class="form-container">
 						<div>
 							<h3 class="box-title">
@@ -304,23 +273,40 @@
 							</h3>
 						</div>
 
-						<div class="box-body form-horizontal">
-							<div class="row"  style="margin-top: 20px;">
-								<div class="col-sm-2 text-center">
-									<label>PHOTO</label> <input type="file" name="aadharCard"
-										id="aadharCard" accept="image/*"
-										onchange="previewImage(this,'previewFront')"
-										style="display: none;"> <label for="aadharFront">
-										<img id="previewFront" src="../images/upload/upload.png"
+
+						<div class="box-body form-horizontal col-sm-12" style="display: flex;">
+						
+								<div class="col-sm-6 text-center">
+									<label>PHOTO</label> <input type="file" name="photo"
+										id="photo" accept="image/*"
+										onchange="previewImage(this,'previewPhoto')"
+										style="display: none;"> <label for="photo">
+										<img id="previewPhoto" src="../images/upload/upload.png"
+										style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
+									</label>
+								</div>
+							
+
+						
+						
+			
+							<div class="col-sm-6 text-center "s>
+									<label>SIGNATURE</label> <input type="file" name="signature"
+										id="signature" accept="image/*"
+										onchange="previewImage(this,'previewPhoto')"
+										style="display: none;"> <label for="signature">
+										<img id="previewPhoto" src="../images/upload/upload.png"
 										style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
 									</label>
 								</div>
 							</div>
+						
+					</div>
+					
+					
 						</div>
 					</div>
-						</div>
-					</div>
-
+</div>
 					<!-- <div class="row">
 						<div class="col-md-12">
 							<div class="box box-success"
@@ -374,6 +360,20 @@
 			<!-- /.content-wrapper -->
 			<div class="control-sidebar-bg"></div>
 		</div>
+		
+		<script>
+		function previewImage(input, previewId) {
+			if (input.files && input.files[0]) {
+				const reader = new FileReader();
+				reader.onload = function(e) {
+					document.getElementById(previewId).src = e.target.result;
+				};
+				reader.readAsDataURL(input.files[0]);
+			}
+		}
+	</script>
+	
+	
 		<script src="bower_components/jquery/dist/jquery.min.js"></script>
 		<!-- Bootstrap 3.3.7 -->
 		<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
@@ -408,6 +408,8 @@
 		<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
 
 		<script src="dist/js/memberSection.js"></script>
+		
+		<script src="dist/js/viewSummary.js"></script>
 
 	</form>
 </body>
