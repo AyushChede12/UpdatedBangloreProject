@@ -1,4 +1,4 @@
-package com.society.application.controler;
+package com.society.application.controller;
 
 import java.net.MalformedURLException;
 import java.nio.file.Path;

@@ -1,4 +1,4 @@
-package com.society.application.controler;
+package com.society.application.controller;
 
 import java.util.HashMap;
 import java.util.List;
