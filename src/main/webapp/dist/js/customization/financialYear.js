@@ -118,12 +118,11 @@ $(document).ready(function() {
 		                        <button type="button" style="background: none;" class="iconbutton" onclick="viewData(${item.id})" title="View">
 		                            <i class="fa-solid fa-pen-to-square text-success"></i>
 		                        </button>
-		                    </td>
-							<td>
 								<button type="button" class="iconbutton" onclick="deleteData(${item.id})" title="Delete">
 									<i class="fa-solid fa-trash text-light"></i>
 								</button>
-							</td>
+		                    </td>
+							
 		                </tr>`;
 				tableBody.append(row);
 			});
@@ -138,8 +137,8 @@ $(document).ready(function() {
 
 
 $("#updateBtn").click(function() {
-	
-	
+
+
 	let financialData = {
 
 		id: $("#id").val().trim(),

@@ -35,6 +35,7 @@
 								</div>
 								<div class="box-body">
 									<div class="row" style="margin-top: 15px;">
+										<input type="hidden" id="id">
 										<div class="col-md-4">
 
 											<label>State :<strong style="color: Red">*</strong></label> <input
