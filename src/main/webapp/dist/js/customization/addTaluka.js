@@ -202,7 +202,7 @@ function updateTaluka() {
 
 
 function deleteTaluka(id) {
-	if (confirm("Are you sure you want to delete this branch?")) {
+	if (confirm("Are you sure you want to delete this taluka?")) {
 		$.ajax({
 			url: "api/customization/deleteTaluka",
 			type: "POST",
@@ -216,7 +216,7 @@ function deleteTaluka(id) {
 				}
 			},
 			error: function(error) {
-				alert("Failed to delete branch.");
+				alert("Failed to delete taluka.");
 				console.error("Error:", error);
 			}
 		});

@@ -5,7 +5,7 @@
 	<form method="post" action="SaveRelation"
 		modelAttribute="Relationrelative" name="Relationrelative" id="form1">
 		<div
-			style="height: auto; min-height: 100%;  background: url(dist/img/back.jpg);">
+			style="height: auto; min-height: 100%; background: url(dist/img/back.jpg);">
 			<!-- Header Start-->
 			<jsp:include page="../menu.jsp" />
 			<!-- Header End -->
@@ -27,65 +27,39 @@
 						<b>CUSTOMIZATION</b>
 					</h1>
 					<h5 style="margin-left: 18px;">ADD RELATIVES</h5>
-					<ol class="breadcrumb">
-						<li><a href="Home.html"><i class="fa fa-dashboard"></i>Home</a></li>
-						<li><a href="#">Dashboard</a></li>
-						<li class="active">Add Relation</li>
-					</ol>
 				</section>
 				<section class="content">
 					<div class="row">
 						<div class="col-xs-12">
 							<div class="form-container">
 								<div class="box-header ">
-									<h3 class="box-title">ADD NEW RELATIVE</h3>
+									<h3 class="box-title">Add New Relation</h3>
 								</div>
 								<div class="box-body">
-									<div class="col-md-3" style="margin-top: 15px;">
+									<div class="row" style="margin-top: 15px;">
+										<input type="hidden" id="id">
+										<div class="col-md-5">
 
-										<label>NEW RELATION : <strong style="color: Red">*</strong></label>
-										<input name="name" type="text" id="name" class="form-control" />
-										<span id="fyNameMsg"
-											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
-											FY NAME</span>
+											<label>NEW RELATION :<strong style="color: Red">*</strong></label>
+											<input name="relation" type="text" id="relationName"
+												class="form-control" /> <span id="relationmsg"
+												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
+												Relation Name</span> <small id="vrelation" style="color: red;"></small>
 
+										</div>
 									</div>
-									<!--                            <div class="col-md-3"> -->
-									<!--                               <div class="form-group"> -->
-									<!--                                  <label>From Date :</label> -->
-									<!--                                  <div class="input-group date"> -->
-									<!--                                     <div class="input-group-addon"> -->
-									<!--                                        <i class="fa fa-calendar"></i> -->
-									<!--                                     </div> -->
-									<!--                                     <input name="fDate" type="text" value="01/08/2022" id="fDate" class="form-control" data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;" data-mask="" /> -->
-									<!--                                  </div> -->
-									<!--                               </div> -->
-									<!--                            </div> -->
-									<!--                            <div class="col-md-3"> -->
-									<!--                               <div class="form-group"> -->
-									<!--                                  <label>To Date :</label> -->
-									<!--                                  <div class="input-group date"> -->
-									<!--                                     <div class="input-group-addon"> -->
-									<!--                                        <i class="fa fa-calendar"></i> -->
-									<!--                                     </div> -->
-									<!--                                     <input name="tDate" type="text" value="01/08/2022" id="tDate" class="form-control" data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;" data-mask="" /> -->
-									<!--                                  </div> -->
-									<!--                               </div> -->
-									<!--                            </div> -->
-									<div class="col-md-2" style="margin-top: 15px;">
-
-										<label></label>
-										<button type="button" id="ContentPlaceHolder1_btnSearch"
-											onclick="valdiateRelativeMaster()"
-											class="btn btn-success  margin-20">
-											<span class="fa fa-save"></span> ADD
-										</button>
-
+									<div class="row">
+										<div class="col-md-12 text-center" style="margin-top: 20px;">
+											<button type="button" class="btn btn-success"
+												id="saveRelation" onclick="addRelation()">ADD</button>
+											<button type="button" class="btn btn-success"
+												id="updateRelations" onclick="updateRelation()"
+												style="display: none;">UPDATE</button>
+										</div>
 									</div>
-									<div class="text-center"></div>
 								</div>
 							</div>
-							<div class="form-container" style=overflow:auto !important;">
+							<div class="form-container" style="overflow: auto"!important;">
 								<div class="box-body">
 									<div class="clearfix margin-bottom-10"></div>
 									<div>
@@ -96,9 +70,10 @@
 											<tr style="color: White; background-color: #008385;">
 												<th scope="col">SLNO</th>
 												<th scope="col">RELATIONS</th>
+												<th scope="col">Edit</th>
 												<th scope="col">DELETE</th>
 											</tr>
-											<tbody id="ContentPlaceHolder1_gdvData_fymaster">
+											<tbody id="RelationTable">
 
 											</tbody>
 										</table>
@@ -113,6 +88,7 @@
 			<div class="control-sidebar-bg"></div>
 		</div>
 
+		<script src="dist/js/customization/AddRelation.js"></script>
 		<script src="bower_components/jquery/dist/jquery.min.js"></script>
 		<!-- Bootstrap 3.3.7 -->
 		<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>

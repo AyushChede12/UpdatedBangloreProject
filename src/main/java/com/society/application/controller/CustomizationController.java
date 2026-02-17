@@ -1,4 +1,4 @@
-package com.society.application.controler;
+package com.society.application.controller;
 
 import java.util.List;
 
@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.society.application.dto.ApiResponse;
 import com.society.application.model.AddBranch;
 import com.society.application.model.AddNewTaluka;
+import com.society.application.model.AddRelation;
 import com.society.application.model.CompanyAdministration;
 import com.society.application.model.FinancialYear;
 import com.society.application.model.ManageBank;
@@ -279,7 +280,7 @@ public class CustomizationController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(response);
 	}
 
-	@GetMapping("getAllTaluka")  //
+	@GetMapping("getAllTaluka") //
 	public ResponseEntity<ApiResponse<List<AddNewTaluka>>> getAllTaluka() {
 		List<AddNewTaluka> list = customizationService.getAllTaluka();
 
@@ -287,7 +288,7 @@ public class CustomizationController {
 				list);
 		return ResponseEntity.ok(response);
 	}
-	
+
 	@PostMapping("/getNewTalukaById") // Arjun
 	public ResponseEntity<ApiResponse<AddNewTaluka>> findNewTalukaById(@RequestParam Long id) {
 		Optional<AddNewTaluka> addTaluka = customizationService.findTalukaById(id);
@@ -301,27 +302,23 @@ public class CustomizationController {
 			return ResponseEntity.status(HttpStatus.OK).body(response);
 		}
 	}
-	
+
 	@PostMapping("/updateNewTaluka") // Arjun
-	public ResponseEntity<ApiResponse<AddNewTaluka>> updateNewTaluka(
-	        @RequestBody AddNewTaluka addNewTaluka) {
+	public ResponseEntity<ApiResponse<AddNewTaluka>> updateNewTaluka(@RequestBody AddNewTaluka addNewTaluka) {
 
-	    AddNewTaluka updatedTaluka = customizationService.updateNewTaluka(addNewTaluka);
+		AddNewTaluka updatedTaluka = customizationService.updateNewTaluka(addNewTaluka);
 
-	    ApiResponse<AddNewTaluka> response =
-	            new ApiResponse<>(HttpStatus.OK, "NewTaluka Updated Successfully", updatedTaluka);
+		ApiResponse<AddNewTaluka> response = new ApiResponse<>(HttpStatus.OK, "NewTaluka Updated Successfully",
+				updatedTaluka);
 
-	    return ResponseEntity.ok(response);
+		return ResponseEntity.ok(response);
 	}
 
-	
-	
 	@PostMapping("/deleteTaluka") // Arjun
 	public ResponseEntity<ApiResponse<String>> deleteTaluka(@RequestParam Long id) {
 		boolean isDeleted = customizationService.deleteTaluka(id);
 		if (isDeleted) {
-			ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK,"Taluka deleted successfully",
-					"success");
+			ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK, "Taluka deleted successfully", "success");
 			return ResponseEntity.ok(response);
 		} else {
 			ApiResponse<String> response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Taluka deletion failed",
@@ -330,4 +327,64 @@ public class CustomizationController {
 		}
 	}
 
+//------------------ Add Relation---------------------
+
+	@PostMapping("/addRelation") // Arjun
+	public ResponseEntity<ApiResponse<AddRelation>> saveRelation(@RequestBody AddRelation addRelation) {
+		AddRelation saveNewRelation = customizationService.saveNewRelation(addRelation);
+
+		ApiResponse<AddRelation> response = new ApiResponse<>(HttpStatus.CREATED, "Relation Saved Successfully ",
+				saveNewRelation);
+
+		return ResponseEntity.status(HttpStatus.CREATED).body(response);
+	}
+
+	
+	@GetMapping("/getAllRelation") //Arjun
+	public ResponseEntity<ApiResponse<List<AddRelation>>> getAllRelation() {
+		List<AddRelation> allRelation = customizationService.getAllRelation();
+
+		ApiResponse<List<AddRelation>> response = new ApiResponse<>(HttpStatus.OK, "Relation Fetched Successfully",
+				allRelation);
+		return ResponseEntity.ok(response);
+	}
+	
+	
+	@PostMapping("getByIdRelation") //Arjun
+	public ResponseEntity<ApiResponse<AddRelation>> getByIdRelation(@RequestParam Long id) {
+		Optional<AddRelation> addRelation = customizationService.getRelation(id);
+		if (addRelation.isPresent()) {
+			ApiResponse<AddRelation> response = new ApiResponse<>(HttpStatus.OK, "Relation fetched successfully",
+					addRelation.get());
+			return ResponseEntity.ok(response);
+		} else {
+			ApiResponse<AddRelation> response = new ApiResponse<>(HttpStatus.NOT_FOUND,
+					"Relation not found for ID: " + id, null);
+			return ResponseEntity.status(HttpStatus.OK).body(response);
+		}
+	}
+	
+	@PostMapping("updateRelation")
+	public ResponseEntity<ApiResponse<AddRelation>> updateRelation(@RequestBody AddRelation addRelation) {
+
+		AddRelation updateRelation = customizationService.updateRelation(addRelation);
+
+		ApiResponse<AddRelation> response = new ApiResponse<>(HttpStatus.OK, "Relation Updated Successfully",
+				updateRelation);
+
+		return ResponseEntity.ok(response);
+	}
+	
+	@PostMapping("deleteRelation")
+	public ResponseEntity<ApiResponse<String>> deleteRelation(@RequestParam Long id) {
+		boolean isDeleted = customizationService.deleteRelation(id);
+		if (isDeleted) {
+			ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK, "Relation deleted successfully", "success");
+			return ResponseEntity.ok(response);
+		} else {
+			ApiResponse<String> response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Relation deletion failed",
+					"failure");
+			return ResponseEntity.badRequest().body(response);
+		}
+	}
 }

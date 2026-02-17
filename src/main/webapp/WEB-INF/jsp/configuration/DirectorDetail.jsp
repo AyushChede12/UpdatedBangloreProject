@@ -29,7 +29,7 @@
 	cz-shortcut-listen="true">
 	<!-- <form method="post" action="saveDirectorMaster" modelAttribute="saveDirectorMaster"  id="form1" name="addDirector"  enctype="multipart/form-data"> -->
 	<div
-		style="height: auto; min-height: 100%;  background: url(dist/img/back.jpg);">
+		style="height: auto; min-height: 100%; background: url(dist/img/back.jpg);">
 		<!-- Header Start-->
 		<jsp:include page="../menu.jsp" />
 		<!-- Header End -->
@@ -75,7 +75,7 @@
 								<div class="box-body">
 									<!-- row 1 -->
 									<div class="col-md-12" style="margin-top: 15px;">
-										<div class="col-md-3" >
+										<div class="col-md-3">
 
 											<label>Type <strong style="color: Red">*</strong></label> <select
 												name="type" id="type" class="form-control"
@@ -292,7 +292,7 @@
 									<!-- row 5  -->
 									<div class="col-md-12" style="margin-top: 15px;">
 										<div class="col-md-3">
-											 <label for="txtEmailId">Email ID</label> <input
+											<label for="txtEmailId">Email ID</label> <input
 												name="emailId" type="text" id="emailId" class="form-control"
 												Placeholder="Enter Email ID" />
 
@@ -385,31 +385,8 @@
 									<button type="button" class="btn btn-success pull-right"
 										onclick="goToPaymentDetails()">NEXT</button>
 								</div>
-
-								<%-- <div class="col-md-2">
-									<div class="row">
-										<div class="col-sm-12">
-											<img id="preview" src="data:image/png;base64,${directorLogo}"
-												style="height: 110px; width: 110px;" /> <input type="file"
-												onchange="uploadFile('logo','Director')" name="filetag"
-												id="filetag" />
-										</div>
-									</div>
-									<div class="row margin">
-										<div class="col-sm-12">
-											<img id="secondpreview"
-												src="data:image/png;base64,${directorSignature}"
-												style="height: 70px; width: 115px;" /> <input type="file"
-												onchange="uploadFile('signature','Director')"
-												name="secondfiletag" id="secondfiletag" />
-										</div>
-									</div>
-								</div> --%>
-
 							</div>
-
 						</div>
-
 					</div>
 					<div class="row" id="paymentDetailsSection" style="display: none;">
 						<div class="col-md-12 ">
@@ -437,7 +414,7 @@
 									</div>
 
 									<div class="col-md-6" style="margin-top: 15px;">
-										<label >Cheque Date</label>
+										<label>Cheque Date</label>
 
 										<div class="input-group date">
 											<div class="input-group-addon">
@@ -472,120 +449,57 @@
 											class="btn btn-success pull-right margin-r-5">Show</button>
 									</div>
 								</div>
+
+							</div>
+							<div class="form-container"
+								style="box-shadow: none; overflow: auto !important;">
+								<div class="box-body">
+									<div class="clearfix margin-bottom-10"></div>
+									<div>
+										<section id="hideshowtable">
+											<table cellspacing="0" cellpadding="3" rules="all"
+												class="display nowrap table table-hover table-striped table-bordered"
+												border="1" style="width: 100%; border-collapse: collapse;">
+												<caption></caption>
+												<tr style="color: White; background-color: #008385;">
+													<th scope="col">Director ID</th>
+													<th scope="col">Type</th>
+													<th scope="col">Full Name</th>
+													<th scope="col">DIN No.</th>
+													<th scope="col">AppDate</th>
+													<th scope="col">Share Amount</th>
+													<th scope="col">No. Of Share</th>
+													<!-- <th scope="col">DNO From</th> -->
+													<!-- <th scope="col">DNO To</th> -->
+													<!-- <th scope="col">Member Code</th> -->
+													<th scope="col">Payment By</th>
+													<th scope="col">Edit</th>
+													<th scope="col">Delete</th>
+												</tr>
+												<tbody id="ContentPlaceHolder1_gdvData_Director">
+												</tbody>
+											</table>
+										</section>
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
-		</div>
-		</section>
-		</form>
-	</div>
-
-
-
-
-
-	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-	<script>
-      	$(document).ready(function() {
-     	$("#myForm").submit(function(e) {
-        e.preventDefault(); // prevent default form submit action
-         
-      	// Validate the form inputs
-         if($("#type").val() == ""){
-      	   alert("Chose The Type.")
-         }
-         if($("#branchName").val() == ""){
-      	   alert("Chose Branch Name.")
-         }
-         if ($("#directorName").val() == "") {
-             alert("Write Full Name.");
-             return;
-         }w
-         if($("#appointmentDate").val() == ""){
-      	   alert("Write Appointment Date.")
-         }
-         if($("#mobileNo").val() == ""){
-      	   alert("Wite Mobile No.")
-         }
-         if($("#shareAmount").val() == ""){
-      	   alert("Write Share Amount.")
-         }
-         if ($("#filetag").val() == "") {
-             alert("Chose The Photo.");
-             return;
-         }
-         if ($("#secondfiletag").val() == "") {
-             alert("Chose The Signature.");
-             return;
-         }
-         if ($("#paymode").val() == "") {
-             alert("Pamode.");
-             return;
-         }emailId
-         
-         if ($("#emailId").val() == "") {
-             alert("emailId.");
-             return;
-         }
-         
-         var formData = new FormData($(this)[0]); // create new FormData object from form data
-         //console.log(formData);
-         
-         $.ajax({
-             url: "saveDirectorMaster",
-             type: "POST",
-             data: formData,
-             processData: false,
-             contentType: false,
-             success: function(data) {
-             	 window.location.href = "DirectorDetail";
-             },
-             error: function(error) {
-                 console.log(error);
-             }
-         });
-      });
-      });
-   	  </script>
-	<div class="box box-success"
-		style="box-shadow: none; overflow: auto !important;">
-		<div class="box-body">
-			<div class="clearfix margin-bottom-10"></div>
-			<div>
-				<section id="hideshowtable">
-					<table cellspacing="0" cellpadding="3" rules="all"
-						class="display nowrap table table-hover table-striped table-bordered"
-						border="1" style="width: 100%; border-collapse: collapse;">
-						<caption></caption>
-						<tr style="color: White; background-color: #008385;">
-							<th scope="col">Director ID</th>
-							<th scope="col">Type</th>
-							<th scope="col">Full Name</th>
-							<th scope="col">DIN No.</th>
-							<th scope="col">AppDate</th>
-							<th scope="col">Share Amount</th>
-							<th scope="col">No. Of Share</th>
-							<!-- <th scope="col">DNO From</th> -->
-							<!-- <th scope="col">DNO To</th> -->
-							<!-- <th scope="col">Member Code</th> -->
-							<th scope="col">Payment By</th>
-							<th scope="col">Delete</th>
-						</tr>
-						<tbody id="ContentPlaceHolder1_gdvData_Director">
-						</tbody>
-					</table>
 				</section>
-			</div>
+			</form>
 		</div>
 	</div>
-	</div>
-	</div>
-	</section>
-	</div>
+
+
+
+
+
+
+
+
 	<!-- /.content-wrapper -->
 	<div class="control-sidebar-bg"></div>
-	</div>
-
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 	<script src="bower_components/jquery/dist/jquery.min.js"></script>
 	<!-- Bootstrap 3.3.7 -->
 	<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>

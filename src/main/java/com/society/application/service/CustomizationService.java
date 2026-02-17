@@ -16,10 +16,11 @@ import com.society.application.model.CategoryMaster;
 import com.society.application.model.CompanyAdministration;
 import com.society.application.model.FinancialYear;
 import com.society.application.model.ManageBank;
-import com.society.application.model.RelativeRelationMaster;
+import com.society.application.model.AddRelation;
 import com.society.application.model.UserMaster;
 import com.society.application.repository.AddBranchRepo;
 import com.society.application.repository.AddNewTalukaRepo;
+import com.society.application.repository.AddRelationRepo;
 import com.society.application.repository.CasteMasterRepo;
 import com.society.application.repository.CategoryMasterRepo;
 import com.society.application.repository.CompanyAdministrationRepo;
@@ -44,6 +45,9 @@ public class CustomizationService {
 
 	@Autowired
 	AddNewTalukaRepo addNewTalukaRepo;
+
+	@Autowired
+	AddRelationRepo addRelationRepo;
 
 //------------------ CompanyAdministration-----------------
 
@@ -232,25 +236,46 @@ public class CustomizationService {
 	}
 
 	public AddNewTaluka updateNewTaluka(AddNewTaluka addNewTaluka) {
-		AddNewTaluka existingTaluka = addNewTalukaRepo.findById(addNewTaluka.getId()).orElseThrow(() -> new RuntimeException("Taluka Not Found"));
-		
+		AddNewTaluka existingTaluka = addNewTalukaRepo.findById(addNewTaluka.getId())
+				.orElseThrow(() -> new RuntimeException("Taluka Not Found"));
+
 		existingTaluka.setState(addNewTaluka.getState());
 		existingTaluka.setDistrict(addNewTaluka.getDistrict());
 		existingTaluka.setTaluka(addNewTaluka.getTaluka());
-		
+
 		return addNewTalukaRepo.save(existingTaluka);
 	}
 
+//	------------------ Add Ralation--------------------------
+
+	public AddRelation saveNewRelation(AddRelation addRelation) {
+		return addRelationRepo.save(addRelation);
+	}
+
+	public List<AddRelation> getAllRelation() {
+		return addRelationRepo.findAll();
+	}
+
+	public Optional<AddRelation> getRelation(Long id) {
+		return addRelationRepo.findById(id);
+	}
+
+	public AddRelation updateRelation(AddRelation addRelation) {
+		AddRelation existingRelation = addRelationRepo.findById(addRelation.getId())
+				.orElseThrow(() -> new RuntimeException("Relation Not Found"));
+
+		existingRelation.setRelationName(addRelation.getRelationName());
+		
+		return addRelationRepo.save(existingRelation);
+	}
+
+	public boolean deleteRelation(Long id) {
+		// TODO Auto-generated method stub
+		if (addRelationRepo.existsById(id)) {
+			addRelationRepo.deleteById(id);
+			return true;
+		}
+		return false;
+	}
+
 }
-//public AddNewTaluka updateNewTaluka(AddNewTaluka addNewTaluka) {
-//
-//    AddNewTaluka existingTaluka =
-//            addNewTalukaRepo.findById(addNewTaluka.getId())
-//            .orElseThrow(() -> new RuntimeException("Taluka not found"));
-//
-//    existingTaluka.setState(addNewTaluka.getState());
-//    existingTaluka.setDistrict(addNewTaluka.getDistrict());
-//    existingTaluka.setTaluka(addNewTaluka.getTaluka());
-//
-//    return addNewTalukaRepo.save(existingTaluka);
-//}

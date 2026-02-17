@@ -1,10 +1,10 @@
-package com.society.application.controler;
+package com.society.application.controller;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/group")
-public class GroupController {
+@RequestMapping("/api/policy")
+public class PolicyController {
 
 }
