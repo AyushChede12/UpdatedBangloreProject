@@ -105,15 +105,7 @@
 												<select name="cspName" id="cspName" class="form-control"
 													style="width: 100%;">
 													<option value="">Select Branch</option>
-													<%
-													if (branchList != null && !branchList.isEmpty()) {
-														for (BranchMaster branch : branchList) {
-													%>
-													<option value="<%=branch.getId()%>"><%=branch.getName()%></option>
-													<%
-													}
-													}
-													%>
+							
 												</select> <span id="cspNameMsg"
 													style="color: Red; font-size: X-Small; font-weight: bold; display: none;"></span>
 											</div>
