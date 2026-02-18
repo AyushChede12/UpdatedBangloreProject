@@ -102,7 +102,7 @@ $(document).ready(function() {
 				tbody.append(`
 				      <tr>
 				        <td colspan="10" class="text-center text-danger">
-				                 No branch records found
+				                 No Taluka records found
 				         </td>
 				      </tr>
 				`);
@@ -110,7 +110,7 @@ $(document).ready(function() {
 		},
 		error: function(xhr) {
 			console.error(xhr);
-			alert("Failed to load branch data");
+			alert("Failed to load Taluka data");
 		}
 	});
 });

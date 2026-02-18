@@ -1,7 +1,6 @@
 package com.society.application.controller;
 
 import java.util.List;
-
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,11 +13,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import com.society.application.dto.ApiResponse;
 import com.society.application.model.AddBranch;
 import com.society.application.model.AddNewTaluka;
 import com.society.application.model.AddRelation;
+import com.society.application.model.Category;
 import com.society.application.model.CompanyAdministration;
 import com.society.application.model.FinancialYear;
 import com.society.application.model.ManageBank;
@@ -175,6 +176,8 @@ public class CustomizationController {
 		}
 	}
 
+	
+	
 //	--------------------- Add Branch------------------------
 
 	@PostMapping("/saveAllBranchMaster") // Arjun
@@ -268,6 +271,8 @@ public class CustomizationController {
 		}
 	}
 
+	
+	
 //	     --------------------AddTaluka------------------------
 
 	@PostMapping("/saveAllNewTaluka") // Arjun
@@ -280,7 +285,7 @@ public class CustomizationController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(response);
 	}
 
-	@GetMapping("getAllTaluka") //
+	@GetMapping("getAllTaluka") // Arjun
 	public ResponseEntity<ApiResponse<List<AddNewTaluka>>> getAllTaluka() {
 		List<AddNewTaluka> list = customizationService.getAllTaluka();
 
@@ -327,6 +332,9 @@ public class CustomizationController {
 		}
 	}
 
+	
+	
+	
 //------------------ Add Relation---------------------
 
 	@PostMapping("/addRelation") // Arjun
@@ -339,8 +347,7 @@ public class CustomizationController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(response);
 	}
 
-	
-	@GetMapping("/getAllRelation") //Arjun
+	@GetMapping("/getAllRelation") // Arjun
 	public ResponseEntity<ApiResponse<List<AddRelation>>> getAllRelation() {
 		List<AddRelation> allRelation = customizationService.getAllRelation();
 
@@ -348,9 +355,8 @@ public class CustomizationController {
 				allRelation);
 		return ResponseEntity.ok(response);
 	}
-	
-	
-	@PostMapping("getByIdRelation") //Arjun
+
+	@PostMapping("getByIdRelation") // Arjun
 	public ResponseEntity<ApiResponse<AddRelation>> getByIdRelation(@RequestParam Long id) {
 		Optional<AddRelation> addRelation = customizationService.getRelation(id);
 		if (addRelation.isPresent()) {
@@ -363,8 +369,8 @@ public class CustomizationController {
 			return ResponseEntity.status(HttpStatus.OK).body(response);
 		}
 	}
-	
-	@PostMapping("updateRelation")
+
+	@PostMapping("updateRelation") //Arjun
 	public ResponseEntity<ApiResponse<AddRelation>> updateRelation(@RequestBody AddRelation addRelation) {
 
 		AddRelation updateRelation = customizationService.updateRelation(addRelation);
@@ -374,8 +380,8 @@ public class CustomizationController {
 
 		return ResponseEntity.ok(response);
 	}
-	
-	@PostMapping("deleteRelation")
+
+	@PostMapping("deleteRelation") //Arjun
 	public ResponseEntity<ApiResponse<String>> deleteRelation(@RequestParam Long id) {
 		boolean isDeleted = customizationService.deleteRelation(id);
 		if (isDeleted) {
@@ -387,4 +393,66 @@ public class CustomizationController {
 			return ResponseEntity.badRequest().body(response);
 		}
 	}
+
+	
+	
+//	---------------------Category Page-------------------------
+
+	@PostMapping("addCategory")  //Arjun
+	public ResponseEntity<ApiResponse<Category>> saveCategory(@RequestBody Category category) {
+		Category saveNewCategory = customizationService.saveNewCategory(category);
+
+		ApiResponse<Category> response = new ApiResponse<>(HttpStatus.CREATED, "Category Saved Successfully",
+				saveNewCategory);
+		return ResponseEntity.status(HttpStatus.CREATED).body(response);
+	}
+
+	@GetMapping("getAllCategory") //Arjun
+	public ResponseEntity<ApiResponse<List<Category>>> getAllCategory() {
+		List<Category> allCategories = customizationService.findAllCategory();
+
+		ApiResponse<List<Category>> response = new ApiResponse<>(HttpStatus.OK, "Category Fetched Successfully",
+				allCategories);
+
+		return ResponseEntity.ok(response);
+	}
+
+	@PostMapping("getByIdCategory") //Arjun
+	public ResponseEntity<ApiResponse<Category>> getByIdCategory(@RequestParam Long id) {
+		Optional<Category> getCategory = customizationService.getCategory(id);
+		if (getCategory.isPresent()) {
+			ApiResponse<Category> response = new ApiResponse<>(HttpStatus.OK, "Category fetched successfully",
+					getCategory.get());
+			return ResponseEntity.ok(response);
+		} else {
+			ApiResponse<Category> response = new ApiResponse<>(HttpStatus.NOT_FOUND, "Category not found for ID: " + id,
+					null);
+			return ResponseEntity.status(HttpStatus.OK).body(response);
+		}
+	}
+
+	@PostMapping("updateCategory") //Arjun
+	public ResponseEntity<ApiResponse<Category>> updateCategory(@RequestBody Category category) {
+		Category updateCategory = customizationService.updateCategory(category);
+
+		ApiResponse<Category> response = new ApiResponse<>(HttpStatus.OK, "Category Updated Successfully",
+				updateCategory);
+		
+		return ResponseEntity.ok(response);
+
+	}
+	
+	@PostMapping("deleteCategory") //Arjun
+	public ResponseEntity<ApiResponse<String>> deleteCategory(@RequestParam Long id){
+		boolean isDeleted = customizationService.deleteCategory(id);
+		if (isDeleted) {
+			ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK, "Category deleted successfully", "success");
+			return ResponseEntity.ok(response);
+		} else {
+			ApiResponse<String> response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Category deletion failed",
+					"failure");
+			return ResponseEntity.badRequest().body(response);
+		}
+	}
+
 }

@@ -82,7 +82,7 @@ $.ajax({
 			tbody.append(`
 				      <tr>
 				        <td colspan="10" class="text-center text-danger">
-				                 No branch records found
+				                 No Relation records found
 				         </td>
 				      </tr>
 				`);
@@ -90,7 +90,7 @@ $.ajax({
 	},
 	error: function(xhr) {
 		console.error(xhr);
-		alert("Failed to load branch data");
+		alert("Failed to load Relation data");
 	}
 });
 

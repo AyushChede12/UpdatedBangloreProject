@@ -287,6 +287,9 @@ $("#bankId").change(function() {
 	}
 });
 
+
+
+//Bank Name And AccountNo Fetch
 function loadBankData(bankId) {
 
 	let bankData = {

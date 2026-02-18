@@ -11,22 +11,18 @@ import org.springframework.stereotype.Service;
 
 import com.society.application.model.AddBranch;
 import com.society.application.model.AddNewTaluka;
-import com.society.application.model.CasteMaster;
-import com.society.application.model.CategoryMaster;
 import com.society.application.model.CompanyAdministration;
 import com.society.application.model.FinancialYear;
 import com.society.application.model.ManageBank;
 import com.society.application.model.AddRelation;
-import com.society.application.model.UserMaster;
+import com.society.application.model.Category;
 import com.society.application.repository.AddBranchRepo;
 import com.society.application.repository.AddNewTalukaRepo;
 import com.society.application.repository.AddRelationRepo;
-import com.society.application.repository.CasteMasterRepo;
-import com.society.application.repository.CategoryMasterRepo;
+import com.society.application.repository.CategoryRepo;
 import com.society.application.repository.CompanyAdministrationRepo;
 import com.society.application.repository.FinancialYearRepo;
 import com.society.application.repository.ManageBankRepo;
-import com.society.application.repository.UserMasterRepo;
 
 @Service
 public class CustomizationService {
@@ -48,6 +44,9 @@ public class CustomizationService {
 
 	@Autowired
 	AddRelationRepo addRelationRepo;
+
+	@Autowired
+	CategoryRepo categoryRepo;
 
 //------------------ CompanyAdministration-----------------
 
@@ -248,27 +247,32 @@ public class CustomizationService {
 
 //	------------------ Add Ralation--------------------------
 
+//	save Relation Arjun
 	public AddRelation saveNewRelation(AddRelation addRelation) {
 		return addRelationRepo.save(addRelation);
 	}
 
+//	Get All Relation Arjun
 	public List<AddRelation> getAllRelation() {
 		return addRelationRepo.findAll();
 	}
 
+//	GetById Relation Arjun
 	public Optional<AddRelation> getRelation(Long id) {
 		return addRelationRepo.findById(id);
 	}
 
+//	Update Relation Arjun
 	public AddRelation updateRelation(AddRelation addRelation) {
 		AddRelation existingRelation = addRelationRepo.findById(addRelation.getId())
 				.orElseThrow(() -> new RuntimeException("Relation Not Found"));
 
 		existingRelation.setRelationName(addRelation.getRelationName());
-		
+
 		return addRelationRepo.save(existingRelation);
 	}
 
+//	Delete Realtion Arjun
 	public boolean deleteRelation(Long id) {
 		// TODO Auto-generated method stub
 		if (addRelationRepo.existsById(id)) {
@@ -278,4 +282,39 @@ public class CustomizationService {
 		return false;
 	}
 
+//	--------------------Add Category-----------------------
+
+//	Save Category Arjun
+	public Category saveNewCategory(Category category) {
+		return categoryRepo.save(category);
+	}
+
+//	Get All Category Arjun
+	public List<Category> findAllCategory() {
+		return categoryRepo.findAll();
+	}
+
+//	Get By Id Category
+	public Optional<Category> getCategory(Long id) {
+		return categoryRepo.findById(id);
+	}
+
+//	Update Category
+	public Category updateCategory(Category category) {
+		Category existingCategory = categoryRepo.findById(category.getId())
+				.orElseThrow(() -> new RuntimeException("Category Not Found"));
+
+		existingCategory.setCategoryName(category.getCategoryName());
+		existingCategory.setCastName(category.getCastName());
+
+		return categoryRepo.save(existingCategory);
+	}
+
+	public boolean deleteCategory(Long id) {
+		if (categoryRepo.existsById(id)) {
+			categoryRepo.deleteById(id);
+			return true;
+		}
+		return false;
+	}
 }
