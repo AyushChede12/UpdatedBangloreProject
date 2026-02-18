@@ -298,11 +298,15 @@ if (status != null && status.equals("success")) {
 
 									<div class="row ">
 										<div class="col-md-3">
-											<label>SELECT POSITION *</label> <select id="position"
+											<label>SELECT POSITION *</label> <input id="position"
+												placeholder="SELECT POSITION" name="position"
+												class="form-control" style="text-transform: uppercase;">
+											<!-- <select id="position"
 												name="position" class="form-control select2">
 												<option value="">SELECT</option>
 												<option>INTRODUCER</option>
-											</select> <span id="vposition" class="text-danger"></span>
+											</select> -->
+											<span id="vposition" class="text-danger"></span>
 
 
 
@@ -318,9 +322,9 @@ if (status != null && status.equals("success")) {
 
 										<div class="col-md-3">
 											<label>REFERENCE NAME</label> <input id="referenceName"
-												placeholder="ENTER REFERENCE NAME" class="form-control"
-												style="text-transform: uppercase;"> <span
-												id="vreferenceName" class="text-danger"></span>
+												name="referenceName" placeholder="ENTER REFERENCE NAME"
+												class="form-control" style="text-transform: uppercase;">
+											<span id="vreferenceName" class="text-danger"></span>
 										</div>
 
 										<!-- <div class="col-md-3">
