@@ -142,8 +142,7 @@
 												<th>FY NAME</th>
 												<th>FROM DATE</th>
 												<th>TO DATE</th>
-												<th>EDIT</th>
-												<th>DELETE</th>
+												<th>ACTION</th>
 											</tr>
 										</thead>
 										<tbody>

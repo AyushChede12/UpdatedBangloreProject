@@ -1,6 +1,7 @@
 package com.society.application.controller;
 
 import java.net.MalformedURLException;
+
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.text.DateFormat;
@@ -71,7 +72,7 @@ import com.society.application.model.Member;
 import com.society.application.model.PaymentMaster;
 import com.society.application.model.Position;
 import com.society.application.model.RecurringDeposit;
-import com.society.application.model.RelativeRelationMaster;
+import com.society.application.model.AddRelation;
 import com.society.application.model.ReportData;
 import com.society.application.model.ReportDataAdvisor;
 import com.society.application.model.ShareAllocationMaster;
@@ -83,7 +84,7 @@ import com.society.application.model.TodaysRateMaster;
 import com.society.application.model.UserMaster;
 import com.society.application.model.UserToServiceMap;
 import com.society.application.repository.LoginRepo;
-import com.society.application.repository.RelativeRelationMasterRepo;
+import com.society.application.repository.AddRelationRepo;
 import com.society.application.repository.UserMasterRepo;
 import com.society.application.repository.UserToServiceMapRepo;
 import com.society.application.service.FileStorageService;
@@ -119,7 +120,7 @@ public class HomeControler {
 //	MartialStatusRepo martialStatusRepo;
 
 	@Autowired
-	RelativeRelationMasterRepo relativeRelationMasterRepo;
+	AddRelationRepo relativeRelationMasterRepo;
 
 //	@Autowired
 //	ShareAllocationMasterRepo shareAllocationMasterRepo;
