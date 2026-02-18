@@ -68,7 +68,7 @@
 										<div class="col-md-6">
 
 											<label>NEW CATEGORY :<strong style="color: Red">*</strong></label>
-											<input name="category" type="text" id="category"
+											<input name="category" type="text" id="categoryName"
 												class="form-control" /> <span id=categoryMsg
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 												Category Name</span> <small id="vcategory" style="color: red;"></small>
@@ -77,7 +77,7 @@
 										<div class="col-md-6">
 
 											<label>NEW CAST :<strong style="color: Red">*</strong></label>
-											<input name="cast" type="text" id="cast"
+											<input name="cast" type="text" id="castName"
 												class="form-control" /> <span id="castmsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 												Cast Name</span> <small id="vcast" style="color: red;"></small>
@@ -95,25 +95,25 @@
 									</div>
 								</div>
 							</div>
-							<div class="form-container" style="overflow: auto !important;">
+							<div class="form-container table-responsive" id="branchTable">
 								<div class="box-body">
-									<div class="clearfix margin-bottom-10"></div>
-									<div>
-										<table cellspacing="0" cellpadding="3" rules="all"
-											class="display nowrap table table-hover table-striped table-bordered"
-											border="1" style="width: 100%; border-collapse: collapse;">
-											<tr style="color: White; background-color: #008385;">
+
+									<table
+										class="table table-bordered table-hover table-striped custom-table datatable">
+										<thead>
+											<tr>
 												<th scope="col">SL NO.</th>
 												<th scope="col">CATEGORY</th>
 												<th scope="col">CAST</th>
 												<th scope="col">EDIT</th>
 												<th scope="col">DELETE</th>
 											</tr>
-											<tbody id="ContentPlaceHolder1_gdvData_fymaster">
+										</thead>
+										<tbody id="categoryTable">
+											<!-- dynamic rows -->
+										</tbody>
+									</table>
 
-											</tbody>
-										</table>
-									</div>
 								</div>
 							</div>
 						</div>
@@ -123,40 +123,43 @@
 			<!-- /.content-wrapper -->
 			<div class="control-sidebar-bg"></div>
 		</div>
+		
+		<script src="dist/js/adminlte.min.js"></script>
 
-		<script src="bower_components/jquery/dist/jquery.min.js"></script>
-		<!-- Bootstrap 3.3.7 -->
+		<script src="dist/js/customization/Category.js"></script>
+		<!-- <script src="bower_components/jquery/dist/jquery.min.js"></script>
+		Bootstrap 3.3.7
 		<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
-		<!-- InputMask -->
+		InputMask
 		<script src="plugins/input-mask/jquery.inputmask.js"></script>
 		<script src="plugins/input-mask/jquery.inputmask.date.extensions.js"></script>
 		<script src="plugins/input-mask/jquery.inputmask.extensions.js"></script>
-		<!-- date-range-picker -->
+		date-range-picker
 		<script src="bower_components/moment/min/moment.min.js"></script>
 		<script
 			src="bower_components/bootstrap-daterangepicker/daterangepicker.js"></script>
-		<!-- bootstrap datepicker -->
+		bootstrap datepicker
 		<script
 			src="bower_components/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
-		<!-- bootstrap color picker -->
+		bootstrap color picker
 		<script
 			src="bower_components/bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js"></script>
-		<!-- bootstrap time picker -->
+		bootstrap time picker
 		<script src="plugins/timepicker/bootstrap-timepicker.min.js"></script>
-		<!-- SlimScroll -->
+		SlimScroll
 		<script
 			src="bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
-		<!-- iCheck 1.0.1 -->
+		iCheck 1.0.1
 		<script src="plugins/iCheck/icheck.min.js"></script>
-		<!-- FastClick -->
+		FastClick
 		<script src="bower_components/fastclick/lib/fastclick.js"></script>
-		<!-- AdminLTE App -->
-		<script src="dist/js/adminlte.min.js"></script>
-		<!-- AdminLTE for demo purposes -->
+		AdminLTE App
+		
+		AdminLTE for demo purposes
 		<script src="dist/js/demo.js"></script>
-		<!-- Select2 -->
+		Select2
 		<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
-
+ -->
 	</form>
 </body>
 </html>

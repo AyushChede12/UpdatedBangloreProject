@@ -6,13 +6,12 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 
 @Entity
-public class CategoryMaster {
+public class Category {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	private String categoryName;
-	private String createdBy;
-	private String createdDt;
+	private String castName;
 
 	public Long getId() {
 		return id;
@@ -29,20 +28,12 @@ public class CategoryMaster {
 	public void setCategoryName(String categoryName) {
 		this.categoryName = categoryName;
 	}
-
-	public String getCreatedBy() {
-		return createdBy;
+	
+	public String getCastName() {
+		return castName;
 	}
 
-	public void setCreatedBy(String createdBy) {
-		this.createdBy = createdBy;
-	}
-
-	public String getCreatedDt() {
-		return createdDt;
-	}
-
-	public void setCreatedDt(String createdDt) {
-		this.createdDt = createdDt;
+	public void setCastName(String castName) {
+		this.castName = castName;
 	}
 }
