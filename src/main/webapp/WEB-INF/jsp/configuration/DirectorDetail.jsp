@@ -1,26 +1,29 @@
 <jsp:include page="../header.jsp" />
 <script src="jquery-3.6.3.min.js"></script>
 <script>
-   $(document).ready(function(){
-   	$("#branchTable").hide();
-   	
-   	$("#hide").click(function(){
-   		$("#branchTable").hide();
-   	});
-   	
-   	$("#show").click(function(){
-   		$("#branchTable").show();
-   	});
-   });
-   
-   function calculate(){
-   	var FaceValue = document.getElementById('shareNominalValue').value;
-   	var ShareAmount = document.getElementById('shareAmount').value;
-   	var NoOfShare = document.getElementById('noOfShare');
-   	var result = (10 * ShareAmount);
-   	noOfShare.value = result;
-   }
-   
+	$(document).ready(function() {
+		$("#branchTable").hide();
+
+		$("#hide").click(function() {
+			$("#branchTable").hide();
+			$("#show").show();
+			$("#hide").hide();
+		});
+
+		$("#show").click(function() {
+			$("#branchTable").show();
+			$("#hide").show();
+			$("#show").hide();
+		});
+	});
+
+	function calculate() {
+		var FaceValue = document.getElementById('shareNominalValue').value;
+		var ShareAmount = document.getElementById('shareAmount').value;
+		var NoOfShare = document.getElementById('noOfShare');
+		var result = (10 * ShareAmount);
+		noOfShare.value = result;
+	}
 </script>
 <body
 	onload="getAllDirectorMaster();setBranchInSelectOption();fetchDepositeAccount()"
@@ -46,11 +49,7 @@
 					<b>CUSTOMIZATION</b>
 				</h1>
 				<h5 style="margin-left: 18px;">ADD EXECUTIVE/FOUNDER</h5>
-				<ol class="breadcrumb">
-					<li><a href="Home.html"><i class="fa fa-dashboard"></i>Home</a></li>
-					<li><a href="#">Dashboard</a></li>
-					<li class="active">Director/Promoter</li>
-				</ol>
+
 			</section>
 			<form id="myForm" name="myForm" enctype="multipart/form-data">
 				<div class="wizard-steps">
@@ -73,49 +72,47 @@
 									<h3 class="box-title">EXECUTIVE/FOUNDER DETAILS</h3>
 								</div>
 								<div class="box-body">
+									<input type="hidden" name="id" id="id">
 									<!-- row 1 -->
 									<div class="col-md-12" style="margin-top: 15px;">
 										<div class="col-md-3">
 
-											<label>Type <strong style="color: Red">*</strong></label> <select
+											<label>TYPE <strong style="color: Red">*</strong></label> <select
 												name="type" id="type" class="form-control"
 												style="width: 100%;">
-												<option selected="selected" value="">--Select--</option>
-												<option value="Director">Director</option>
-												<option value="Promoter">Promoter</option>
+												<option selected="selected" value="">--SELECT--</option>
+												<option value="Founder">FOUNDER</option>
+												<option value="CoFounder">COFOUNDER</option>
 											</select> <span id="typeMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;"></span>
 										</div>
 
 										<div class="col-md-3">
-											<label>Branch Name <strong style="color: Red">*</strong></label>
-
-											<select name="branchName" id="branchName"
-												class="form-control" style="width: 100%;">
-												<option selected="selected" value="">--Select--</option>
-											</select> <span id="branchNameMsg"
-												style="color: Red; font-size: X-Small; font-weight: bold; display: none;"></span>
+											<label>BRANCH NAME :</label> <select name="branchName"
+												id="branchName" class="form-control">
+												<option value="">-- SELECT BRANCH NAME--</option>
+											</select> <small id="vbranchname" style="color: red;"></small>
 										</div>
-										<div class="col-md-3">
 
-											<label>Prefix <strong style="color: Red">*</strong></label> <select
+										<div class="col-md-3">
+											<label>PREFIX <strong style="color: Red">*</strong></label> <select
 												name="prefix" id="prefix" class="form-control"
 												style="width: 100%;">
-												<option value="Mr.">Mr.</option>
-												<option value="Ms.">Ms.</option>
-												<option value="Mrs.">Mrs.</option>
-												<option value="Smt.">Smt.</option>
-												<option value="Md.">Md.</option>
+												<option value="Mr.">MR.</option>
+												<option value="Ms.">MS.</option>
+												<option value="Mrs.">MRS.</option>
+												<option value="Smt.">SMT.</option>
+												<option value="Md.">MD.</option>
 
 											</select> <span id="prefixMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;"></span>
 
 										</div>
 										<div class="col-md-3">
-											<label>Full Name <strong style="color: Red">*</strong></label>
-											<input name="directorName" type="text" id="directorName"
-												class="form-control"
-												Placeholder="Enter Director/Promoter Name" /> <span
+											<label>FULL NAME <strong style="color: Red">*</strong></label>
+											<input name="directorName" type="text" id="fullName"
+												class="form-control" Placeholder="ENTER FULL NAME"
+												style="text-transform: uppercase;" /> <span
 												id="directorNameMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;"></span>
 										</div>
@@ -133,26 +130,28 @@
 												<div class="input-group-addon">
 													<i class="fa fa-calendar"></i>
 												</div>
-												<input name="dateOfBirth" type="date" id="dateOfBirth"
+												<input name="dateOfBirth" type="date" id="dob"
 													class="form-control"
 													data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
-													data-mask="" /> <span id="dateOfBirthMsg"
+													data-mask="" style="text-transform: uppercase;" /> <span
+													id="dateOfBirthMsg"
 													style="color: Red; font-size: X-Small; font-weight: bold; display: none;"></span>
 											</div>
 
 										</div>
 
 										<div class="col-md-3">
-											<label>DIN/Promoter No</label> <input name="dinNoPromoterNo"
-												type="text" id="dinNoPromoterNo" class="form-control"
-												Placeholder="Enter DIN No/Promoter No"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
+											<label>FOUNDER NO/ DIN/ PROMOTER NO</label> <input
+												name="dinNoPromoterNo" type="text" id="founderNo"
+												class="form-control"
+												Placeholder="ENTER FOUNDER NO/DIN No/PROMOTER NO"
+												style="text-transform: uppercase;" /> <span
 												id="dinNoPromoterNoMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;"></span>
 										</div>
 
 										<div class="col-md-3">
-											<label for="txtAppointmentDate">Appointment Date <strong
+											<label for="txtAppointmentDate">APPOINTMENT DATE <strong
 												style="color: Red">*</strong>
 											</label>
 
@@ -163,163 +162,108 @@
 												<input name="appointmentDate" type="date"
 													id="appointmentDate" class="form-control"
 													data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
-													data-mask="" /> <span id="appointmentDateMsg"
+													data-mask="" style="text-transform: uppercase;" /> <span
+													id="appointmentDateMsg"
 													style="color: Red; font-size: X-Small; font-weight: bold; display: none;"></span>
 											</div>
 										</div>
 
 										<div class="col-md-3">
-											<label>Relative Name</label> <input name="relativeName"
+											<label>RELATIVE NAME</label> <input name="relativeName"
 												type="text" id="relativeName" class="form-control"
-												Placeholder="Enter Relative Name" />
+												Placeholder="ENTER RELATIVE NAME"
+												style="text-transform: uppercase;" />
 										</div>
 
 									</div>
 
 									<!-- row 3 -->
 									<div class="col-md-12" style="margin-top: 15px;">
-										<div class="col-md-3">
-											<label>Relative Relation</label> <select
-												name="relativeRelation" id="relativeRelation"
-												class="form-control" style="width: 100%;">
-												<option value="--Select--">--Select--</option>
-												<option value="Father">Father</option>
-												<option value="Mother">Mother</option>
-												<option value="Son">Son</option>
-												<option value="Daughter">Daughter</option>
-												<option value="Spouse(Husband/Wife)">Spouse(Husband/Wife)</option>
-												<option value="Husband">Husband</option>
-												<option value="Wife">Wife</option>
-												<option value="Brother">Brother</option>
-												<option value="Sister">Sister</option>
-												<option value="Daughter in Law">Daughter in Law</option>
-												<option value="Brother in Law">Brother in Law</option>
-												<option value="Grand Daughter">Grand Daughter</option>
-												<option value="Grand Son">Grand Son</option>
-												<option value="Other">Other</option>
-											</select>
-										</div>
-										<div class="col-md-3">
-											<label>Address</label>
 
-											<textarea name="address" rows="2" cols="20" id="address"
-												class="form-control" Placeholder="Enter Addess">
-                                                </textarea>
+										<div class="col-md-3">
+											<label>ADDRESS</label> <input name="address" type="text"
+												id="address" class="form-control"
+												Placeholder="ENTER ADDRESS"
+												style="text-transform: uppercase;" />
 										</div>
 
 										<div class="col-md-3">
-											<label>District</label> <input name="district" type="text"
+
+											<label>STATE</label> <input name="state" type="text"
+												id="state" class="form-control" Placeholder="ENTER STATE"
+												style="text-transform: uppercase;" />
+										</div>
+
+										<div class="col-md-3">
+											<label>DISTRICT</label> <input name="district" type="text"
 												id="district" class="form-control"
-												Placeholder="Enter District" />
+												Placeholder="ENTER DISTRICT"
+												style="text-transform: uppercase;" />
 										</div>
-
 
 										<div class="col-md-3">
+											<label for="txtPin">PIN CODE</label> <input name="pin"
+												type="text" maxlength="7" id="pin" class="form-control"
+												Placeholder="ENTER PIN" />
 
-											<label>State</label> <select name="state" id="state"
-												class="form-control select2" style="width: 100%;">
-												<option selected="selected" value="--Select--">--Select--</option>
-												<option value="ANDRA PRADESH">ANDRA PRADESH</option>
-												<option value="ARUNACHAL PRADESH">ARUNACHAL PRADESH</option>
-												<option value="ASSAM">ASSAM</option>
-												<option value="BIHAR">BIHAR</option>
-												<option value="CHHATTISGARH">CHHATTISGARH</option>
-												<option value="DELHI">DELHI</option>
-												<option value="GUJARAT">GUJARAT</option>
-												<option value="HARYANA">HARYANA</option>
-												<option value="HIMACHAL PRADESH">HIMACHAL PRADESH</option>
-												<option value="JAMMU AND KASHMIR">JAMMU AND KASHMIR</option>
-												<option value="JHARKHAND">JHARKHAND</option>
-												<option value="KARNATAKA">KARNATAKA</option>
-												<option value="KERALA">KERALA</option>
-												<option value="MADYA PRADESH">MADYA PRADESH</option>
-												<option value="MAHARASHTRA">MAHARASHTRA</option>
-												<option value="MANIPUR">MANIPUR</option>
-												<option value="MEGHALAYA">MEGHALAYA</option>
-												<option value="MIZORAM">MIZORAM</option>
-												<option value="NAGALAND">NAGALAND</option>
-												<option value="ODISSA">ODISSA</option>
-												<option value="PUNJAB">PUNJAB</option>
-												<option value="RAJASTHAN">RAJASTHAN</option>
-												<option value="SIKKIM">SIKKIM</option>
-												<option value="TAMIL NADU">TAMIL NADU</option>
-												<option value="TRIPURA">TRIPURA</option>
-												<option value="UTTAR PRADESH">UTTAR PRADESH</option>
-												<option value="UTTARAKHAND">UTTARAKHAND</option>
-												<option value="WEST BENGAL">WEST BENGAL</option>
-											</select> <span id="ContentPlaceHolder1_RequiredFieldValidator11"
-												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Select
-												State</span>
 										</div>
-
-
 									</div>
+
 									<!-- row 4  -->
 									<div class="col-md-12" style="margin-top: 15px;">
-										<div class="col-md-3">
-											<label for="txtPin">Pin Code</label> <input name="pin"
-												type="text" maxlength="7" id="pin" class="form-control"
-												Placeholder="Enter Pin"
-												onkeypress="return isNumberOnlyKey(this, event);" />
 
-										</div>
 										<div class="col-md-3">
-											<label>Aadhar No.</label> <input name="aadharno" type="text"
-												maxlength="12" id="aadharno" class="form-control"
-												Placeholder="Enter Aadhar No." />
+											<label>AADHAR NO.</label> <input name="aadharno" type="text"
+												maxlength="12" id="aadharNo" class="form-control"
+												Placeholder="ENTER AADHAR NO" />
 										</div>
 
 										<div class="col-md-3">
-											<label>Pan No.</label> <input name="panNo" type="text"
+											<label>PAN NO.</label> <input name="panNo" type="text"
 												maxlength="10" id="panNo" class="form-control"
-												Placeholder="Enter Pan" />
+												Placeholder="ENTER PAN" style="text-transform: uppercase;" />
 
 										</div>
 										<div class="col-md-3">
-											<label for="txtMobileNo">Mobile No. <strong
+											<label for="txtMobileNo">MOBILE NO. <strong
 												style="color: Red">*</strong>
 											</label> <input name="mobileNo" type="text" maxlength="10"
 												id="mobileNo" class="form-control"
-												Placeholder="Enter Mobile No." autocomplete="off"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
-												id="mobileNoMsg"
-												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
-												Mobile No.</span>
+												Placeholder="ENTER MOBILE NO" autocomplete="off" />
+
+										</div>
+
+										<div class="col-md-3">
+											<label for="txtEmailId">EAMIL ID</label> <input
+												name="emailId" type="text" id="emailId" class="form-control"
+												Placeholder="ENTER EAMIL ID"
+												style="text-transform: uppercase;" />
 
 										</div>
 
 									</div>
 									<!-- row 5  -->
 									<div class="col-md-12" style="margin-top: 15px;">
-										<div class="col-md-3">
-											<label for="txtEmailId">Email ID</label> <input
-												name="emailId" type="text" id="emailId" class="form-control"
-												Placeholder="Enter Email ID" />
 
-										</div>
 										<div class="col-md-3">
-											<label for="txtShareNominalValue">Face Value</label> <input
+											<label for="txtShareNominalValue">FACE VALUE</label> <input
 												name="shareNominalValue" type="text" oninput="calculate()"
-												Placeholder="Enter Face Value" id="shareNominalValue"
-												class="form-control" />
+												Placeholder="ENTER FACE VALUE" id="faceValue"
+												class="form-control" style="text-transform: uppercase;" />
 										</div>
 
 										<div class="col-md-3">
-											<label for="txtShareAmount">Share Amount <strong
+											<label for="txtShareAmount">SHARE AMOUNT <strong
 												style="color: Red">*</strong>
 											</label> <input name="shareAmount" type="text" id="shareAmount"
 												onkeyup="calculate()" class="form-control"
-												Placeholder="Enter Share Amount" /> <span
-												id="shareAmountMsg"
-												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
-												Share Amount</span>
-
+												Placeholder="ENTER SHARE AMOUNT" />
 										</div>
 										<div class="col-md-3">
-											<label for="txtTotalShareValue">No. Of Share</label> <input
+											<label for="txtTotalShareValue">NO. OF SHARE</label> <input
 												name="noOfShare" type="text" readonly="readonly"
 												id="noOfShare" class="form-control"
-												Placeholder="No. Of Share" />
+												Placeholder="NO. OF SHARE" />
 
 										</div>
 									</div>
@@ -328,57 +272,34 @@
 
 								</div>
 								<!-- row 6 -->
-								<div class=" col-md-12" style="margin-top: 15px;">
-
-									<div class=" col-md-3"
-										style="display: flex; margin: 15px 0 30px;">
-										<div class="box-body">
-											<div>
-												<h4>
-													<b>Logo</b>
-												</h4>
-												<p class="help-block">Maximum 10MB</p>
-											</div>
-											<div class="col-md-3">
-
-												<div class="text-center">
-													<img id="preview"
-														src="data:image/png;base64,${directorLogo}"
-														style="height: 110px; width: 110px;" /> <input
-														type="file" onchange="uploadFile('logo','Director')"
-														name="filetag" id="filetag" />
-												</div>
+								<div class="documents">
+									<div class="col-md-12  text-center" style="margin-top: 25px;">
+										<div class="col-md-6">
+											<div class="box-header with-border text-center">
+												<h3 class="box-title">PHOTO</h3>
 
 											</div>
-											<!-- <div class="clearfix"></div> -->
+											<input type="file" name="photo" id="photoImg"
+												accept="image/*" onchange="previewImage(this,'photo')"
+												style="display: none;"> <label for="photoImg">
+												<img id="photo" src="../images/upload/upload.png"
+												style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
+											</label> <span id="vphoto" class="text-danger"></span>
 										</div>
 
 
-										<div class="box-body">
-											<div>
-												<h4>
-													<b>Signature</b>
-												</h4>
-												<p class="help-block">Maximum 10MB</p>
+										<div class="col-md-6 ">
+											<div class="box-header with-border text-center">
+												<h3 class="box-title">SIGNATURE</h3>
 											</div>
-											<div class="col-md-3">
-
-												<div class="text-center">
-													<img id="secondpreview"
-														src="data:image/png;base64,${directorSignature}"
-														style="height: 110px; width: 110px;" /> <input
-														type="file" onchange="uploadFile('signature','Director')"
-														name="secondfiletag" id="secondfiletag" />
-												</div>
-
-											</div>
-											<!-- <div class="clearfix"></div> -->
+											<input type="file" name="signature" id="signatureImg"
+												accept="image/*" onchange="previewImage(this,'signature')"
+												style="display: none;"> <label for="signatureImg">
+												<img id="signature" src="../images/upload/upload.png"
+												style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
+											</label> <span id="vsingnature" class="text-danger"></span>
 										</div>
-
-
-
 									</div>
-
 								</div>
 								<!-- FOOTER -->
 								<div class="box-footer">
@@ -392,59 +313,61 @@
 						<div class="col-md-12 ">
 							<div class="form-container">
 								<div class="box-header  ">
-									<h3 class="box-title">Payment Details</h3>
+									<h3 class="box-title">PAYMENT DETAILS</h3>
 								</div>
 								<div class="box-body">
 									<div class="col-md-6" style="margin-top: 15px;">
-
-										<label>Payment By<strong style="color: Red">*</strong></label>
+										<label>PAYMENT BY<strong style="color: Red">*</strong></label>
 										<select onchange="callthedepostnumber(this.value);"
-											name="paymode" id="paymode" class="form-control"
+											name="paymode" id="paymentMode" class="form-control"
 											style="width: 100%;">
-											<option selected="selected" value="Cash">Cash</option>
-											<option value="Cheque">Cheque</option>
-											<option value="Online">Online</option>
+											<option selected value="Cash">CASH</option>
+											<option value="Cheque">CHEQUE</option>
+											<option value="Online">ONLINE</option>
 											<option value="NEFT">NEFT</option>
 										</select>
 									</div>
-									<div class="col-md-6" style="margin-top: 15px;">
-										<label for="txtChequeNo">Cheque NO</label> <input
-											name="chequeNO" type="text" id="chequeNO"
-											class="form-control" Placeholder="Enter Cheque No" />
+
+									<div id="chequeNoDiv" class="col-md-6"
+										style="margin-top: 15px; display: none;">
+										<label>CHEQUE NO</label> <input name="chequeNO" type="text"
+											id="chequeNO" class="form-control"
+											placeholder="ENTER CHEQUE NO" />
 									</div>
 
-									<div class="col-md-6" style="margin-top: 15px;">
-										<label>Cheque Date</label>
-
-										<div class="input-group date">
-											<div class="input-group-addon">
-												<i class="fa fa-calendar"></i>
-											</div>
-											<input name="chequeDate" type="date" id="chequeDate"
-												class="form-control"
-												data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
-												data-mask="" />
-										</div>
+									<div id="chequeDateDiv" class="col-md-6"
+										style="margin-top: 15px; display: none;">
+										<label>CHEQUE DATE</label> <input name="chequeDate"
+											type="date" id="chequeDate" class="form-control" />
 									</div>
 
-									<div class="col-md-6" style="margin-top: 15px;">
-										<label class="col-sm-4 control-label">Deposit A/C</label> <select
-											name="deposistAC" id="deposistAC" class="form-control"
-											style="width: 100%;">
-										</select>
+									<div id="depositDiv" class="col-md-6"
+										style="margin-top: 15px; display: none;">
+										<label>DEPOSIT A/C</label> <input name="deposite" type="text"
+											id="deposite" class="form-control"
+											placeholder="ENTER DEPOSIT A/C" />
 									</div>
 
-
-
+									<div id="referenceDiv" class="col-md-6"
+										style="margin-top: 15px; display: none;">
+										<label>REFERENCE NO</label> <input name="referenceNo"
+											type="text" id="referenceNo" class="form-control"
+											placeholder="ENTER REFERENCE NO" />
+									</div>
 								</div>
 								<div class="box-footer" style="margin-top: 15px;">
 									<div class="row col-md-12">
 										<button type="button" class="btn btn-success"
 											onclick="backToShareDetails()">PREVIOUS</button>
-										<button type="submit" name="save" value="Save" id="save"
-											onclick="" class="btn btn-success pull-right margin-r-5">Save</button>
+										<button type="button" name="save" value="Save" id="save"
+											onclick="saveExecutiveFounder()"
+											class="btn btn-success pull-right margin-r-5">Save</button>
+										<button type="button" name="update" value="update" id="update"
+											onclick="updateExecutiveFounder()"
+											class="btn btn-success pull-right margin-r-5">Update</button>
 										<button type="button" name="hide" value="hide" id="hide"
-											class="btn btn-success pull-right margin-r-5">Hide</button>
+											class="btn btn-success pull-right margin-r-5"
+											style="display: none;">Hide</button>
 										<button type="button" name="show" value="show" id="show"
 											class="btn btn-success pull-right margin-r-5">Show</button>
 									</div>
@@ -492,154 +415,108 @@
 
 	<!-- /.content-wrapper -->
 	<div class="control-sidebar-bg"></div>
-	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="dist/js/adminlte.min.js"></script>
+	<script src="dist/js/customization/ExecutiveFounder.js"></script>
+
+	<!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 	<script src="bower_components/jquery/dist/jquery.min.js"></script>
-	<!-- Bootstrap 3.3.7 -->
+	Bootstrap 3.3.7
 	<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
-	<!-- InputMask -->
+	InputMask
 	<script src="plugins/input-mask/jquery.inputmask.js"></script>
 	<script src="plugins/input-mask/jquery.inputmask.date.extensions.js"></script>
 	<script src="plugins/input-mask/jquery.inputmask.extensions.js"></script>
-	<!-- date-range-picker -->
+	date-range-picker
 	<script src="bower_components/moment/min/moment.min.js"></script>
 	<script
 		src="bower_components/bootstrap-daterangepicker/daterangepicker.js"></script>
-	<!-- bootstrap datepicker -->
+	bootstrap datepicker
 	<script
 		src="bower_components/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
-	<!-- bootstrap color picker -->
+	bootstrap color picker
 	<script
 		src="bower_components/bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js"></script>
-	<!-- bootstrap time picker -->
+	bootstrap time picker
 	<script src="plugins/timepicker/bootstrap-timepicker.min.js"></script>
-	<!-- SlimScroll -->
+	SlimScroll
 	<script
 		src="bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
-	<!-- iCheck 1.0.1 -->
+	iCheck 1.0.1
 	<script src="plugins/iCheck/icheck.min.js"></script>
-	<!-- FastClick -->
-	<script src="bower_components/fastclick/lib/fastclick.js"></script>
+	FastClick
+	<script src="bower_components/fastclick/lib/fastclick.js"></script> -->
 	<!-- AdminLTE App -->
-	<script src="dist/js/adminlte.min.js"></script>
+
 	<!-- AdminLTE for demo purposes -->
-	<script src="dist/js/demo.js"></script>
+	<!-- 	<script src="dist/js/demo.js"></script>
 	<script src="dist/js/config.js"></script>
-	<!-- Select2 -->
-	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
+	Select2
+	<script src="bower_components/select2/dist/js/select2.full.min.js"></script> -->
 	<script>
-      var fileTag = document.getElementById("filetag"),
-          preview = document.getElementById("preview"),
-          secondfiletag = document.getElementById("secondfiletag"),
-          secondpreview = document.getElementById("secondpreview");
-          
-      fileTag.addEventListener("change", function() {
-        changeImage(this);
-      });
-      
-      secondfiletag.addEventListener("change", function() {
-          changeImage2(this);
-      });
-      
-      function changeImage(input) {
-        var reader;
-      
-        if (input.files && input.files[0]) {
-          reader = new FileReader();
-      
-          reader.onload = function(e) {
-            preview.setAttribute('src', e.target.result);
-          }
-      
-          reader.readAsDataURL(input.files[0]);
-        }
-      }
-      
-      function changeImage2(input) {
-          var reader;
-      
-          if (input.files && input.files[0]) {
-            reader = new FileReader();
-      
-            reader.onload = function(e) {
-            	secondpreview.setAttribute('src', e.target.result);
-            }
-      
-            reader.readAsDataURL(input.files[0]);
-          }
-        }
-   </script>
+		function previewImage(input, previewId) {
+
+			if (input.files && input.files[0]) {
+
+				let file = input.files[0];
+
+				// ✅ image validation
+				if (!file.type.startsWith("image/")) {
+					alert("Please select a valid image file");
+					input.value = "";
+					return;
+				}
+
+				let reader = new FileReader();
+
+				reader.onload = function(e) {
+					$("#" + previewId).attr("src", e.target.result);
+					alert("File uploaded successfully");
+				};
+
+				reader.readAsDataURL(file);
+			}
+		}
+	</script>
 
 	<script>
-        function uploadFile(str,module) {
-        	//alert(str);
-        	var fileInput;
-        	if(str==='logo'){
-        		 fileInput = document.getElementById('filetag');
-        	}else{
-        		 fileInput = document.getElementById('secondfiletag');
-        	}
-            
-            var file = fileInput.files[0];
-            var formData = new FormData();
-            formData.append('file', file);//file object
-            formData.append('type', str);//logo or signature
-            formData.append('module', module);
-            var xhr = new XMLHttpRequest();
-            xhr.open('POST', '/api/upload', true);
-            xhr.onload = function() {
-                if (xhr.status === 200) {
-                    alert('File uploaded successfully');
-                } else {
-                	alert('File upload successfully');
-                }
-            };
-            xhr.send(formData);
-        }
-    </script>
+		function goToPaymentDetails() {
 
-	<script type="text/javascript">
+			$("#executiveForm").hide();
+			$("#paymentDetailsSection").show();
 
-    function fetchDepositeAccount() {
-    	//relativeRelation
-    	const select = document.getElementById("deposistAC");
-    	$.ajax({
-    		type: "get",
-    		contentType: "application/json",
-    		url: 'getDeposistAC',
-    		asynch: false,
-    		success: function(data) {
-    			data.forEach(value => {
-    				//alert(value.name)
-    				const option = document.createElement('option')
-    				option.setAttribute('value', value.depositeAccNo);
-    				option.innerHTML = value.depositeAccNo;
-    				select.appendChild(option)
-    			})
-    		},
-    		error: function() {
-    			alert("Device control failed");
-    		}
-    	});
-    }
-    </script>
+			$("#step1").removeClass("active").addClass("completed");
+			$("#step2").removeClass("inactive").addClass("active");
+		}
+
+		function backToShareDetails() {
+			$("#paymentDetailsSection").hide();
+			$("#executiveForm").show();
+
+			$("#step2").removeClass("active").addClass("inactive");
+			$("#step1").removeClass("completed").addClass("active");
+		}
+	</script>
+
 	<script>
-function goToPaymentDetails() {
+		function callthedepostnumber(paymode) {
 
-    $("#executiveForm").hide();
-    $("#paymentDetailsSection").show();
-    
-    $("#step1").removeClass("active").addClass("completed");
-    $("#step2").removeClass("inactive").addClass("active");
-}
+			// first sagle hide
+			$("#chequeNoDiv").hide();
+			$("#chequeDateDiv").hide();
+			$("#depositDiv").hide();
+			$("#referenceDiv").hide();
 
-function backToShareDetails() {
-    $("#paymentDetailsSection").hide();
-    $("#executiveForm").show();
-    
-    $("#step2").removeClass("active").addClass("inactive");
-    $("#step1").removeClass("completed").addClass("active");
-}
-</script>
+			if (paymode === "Cheque") {
+				$("#chequeNoDiv").show();
+				$("#chequeDateDiv").show();
+				$("#depositDiv").show();
+			} else if (paymode === "Online" || paymode === "NEFT") {
+				$("#depositDiv").show();
+				$("#referenceDiv").show();
+			}
+			// Cash sathi kahi pan show nahi
+		}
+	</script>
 
 
 	<!-- </form> -->
