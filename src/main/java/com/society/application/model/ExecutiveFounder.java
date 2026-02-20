@@ -6,68 +6,45 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 
 @Entity
-public class DirectorMaster {
+public class ExecutiveFounder {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
-	private int id;
+	private Long id;
 	private String type;
 	private String branchName;
 	private String prefix;
-	private String directorName;
-	private String dateOfBirth;
-	private String dinNoPromoterNo;
+	private String fullName;
+	private String dob;
+	private String founderNo;
 	private String appointmentDate;
 	private String relativeName;
 	private String address;
-	private String district;
 	private String state;
+	private String district;
 	private String pin;
-	private String aadharno;
+	private String aadharNo;
 	private String panNo;
 	private String mobileNo;
 	private String emailId;
-	private String shareNominalValue;
+	private String faceValue;
 	private String shareAmount;
 	private String noOfShare;
-	private String paymode;
-	private String memberCode;
-	private String dnoFrom;
-	private String dnoTo;
+	
 	private String photo;
 	private String signature;
-	private String createdBy;
-	private String createdDt;
+	
+	private String paymentMode;
+	private String chequeNo;
+	private String chequeDate;
+	private String deposite;
+	private String referenceNo;
 
-	public String getDnoFrom() {
-		return dnoFrom;
-	}
-
-	public void setDnoFrom(String dnoFrom) {
-		this.dnoFrom = dnoFrom;
-	}
-
-	public String getDnoTo() {
-		return dnoTo;
-	}
-
-	public void setDnoTo(String dnoTo) {
-		this.dnoTo = dnoTo;
-	}
-
-	public String getMemberCode() {
-		return memberCode;
-	}
-
-	public void setMemberCode(String memberCode) {
-		this.memberCode = memberCode;
-	}
-
-	public int getId() {
+	public Long getId() {
 		return id;
 	}
 
-	public void setId(int id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 
@@ -95,28 +72,28 @@ public class DirectorMaster {
 		this.prefix = prefix;
 	}
 
-	public String getDirectorName() {
-		return directorName;
+	public String getFullName() {
+		return fullName;
 	}
 
-	public void setDirectorName(String directorName) {
-		this.directorName = directorName;
+	public void setFullName(String fullName) {
+		this.fullName = fullName;
 	}
 
-	public String getDateOfBirth() {
-		return dateOfBirth;
+	public String getDob() {
+		return dob;
 	}
 
-	public void setDateOfBirth(String dateOfBirth) {
-		this.dateOfBirth = dateOfBirth;
+	public void setDob(String dob) {
+		this.dob = dob;
 	}
 
-	public String getDinNoPromoterNo() {
-		return dinNoPromoterNo;
+	public String getFounderNo() {
+		return founderNo;
 	}
 
-	public void setDinNoPromoterNo(String dinNoPromoterNo) {
-		this.dinNoPromoterNo = dinNoPromoterNo;
+	public void setFounderNo(String founderNo) {
+		this.founderNo = founderNo;
 	}
 
 	public String getAppointmentDate() {
@@ -143,20 +120,20 @@ public class DirectorMaster {
 		this.address = address;
 	}
 
-	public String getDistrict() {
-		return district;
-	}
-
-	public void setDistrict(String district) {
-		this.district = district;
-	}
-
 	public String getState() {
 		return state;
 	}
 
 	public void setState(String state) {
 		this.state = state;
+	}
+
+	public String getDistrict() {
+		return district;
+	}
+
+	public void setDistrict(String district) {
+		this.district = district;
 	}
 
 	public String getPin() {
@@ -167,12 +144,12 @@ public class DirectorMaster {
 		this.pin = pin;
 	}
 
-	public String getAadharno() {
-		return aadharno;
+	public String getAadharNo() {
+		return aadharNo;
 	}
 
-	public void setAadharno(String aadharno) {
-		this.aadharno = aadharno;
+	public void setAadharNo(String aadharNo) {
+		this.aadharNo = aadharNo;
 	}
 
 	public String getPanNo() {
@@ -199,12 +176,12 @@ public class DirectorMaster {
 		this.emailId = emailId;
 	}
 
-	public String getShareNominalValue() {
-		return shareNominalValue;
+	public String getFaceValue() {
+		return faceValue;
 	}
 
-	public void setShareNominalValue(String shareNominalValue) {
-		this.shareNominalValue = shareNominalValue;
+	public void setFaceValue(String faceValue) {
+		this.faceValue = faceValue;
 	}
 
 	public String getShareAmount() {
@@ -223,14 +200,6 @@ public class DirectorMaster {
 		this.noOfShare = noOfShare;
 	}
 
-	public String getPaymode() {
-		return paymode;
-	}
-
-	public void setPaymode(String paymode) {
-		this.paymode = paymode;
-	}
-
 	public String getPhoto() {
 		return photo;
 	}
@@ -247,20 +216,44 @@ public class DirectorMaster {
 		this.signature = signature;
 	}
 
-	public String getCreatedBy() {
-		return createdBy;
+	public String getPaymentMode() {
+		return paymentMode;
 	}
 
-	public void setCreatedBy(String createdBy) {
-		this.createdBy = createdBy;
+	public void setPaymentMode(String paymentMode) {
+		this.paymentMode = paymentMode;
 	}
 
-	public String getCreatedDt() {
-		return createdDt;
+	public String getChequeNo() {
+		return chequeNo;
 	}
 
-	public void setCreatedDt(String createdDt) {
-		this.createdDt = createdDt;
+	public void setChequeNo(String chequeNo) {
+		this.chequeNo = chequeNo;
+	}
+
+	public String getChequeDate() {
+		return chequeDate;
+	}
+
+	public void setChequeDate(String chequeDate) {
+		this.chequeDate = chequeDate;
+	}
+
+	public String getDeposite() {
+		return deposite;
+	}
+
+	public void setDeposite(String deposite) {
+		this.deposite = deposite;
+	}
+
+	public String getReferenceNo() {
+		return referenceNo;
+	}
+
+	public void setReferenceNo(String referenceNo) {
+		this.referenceNo = referenceNo;
 	}
 
 }

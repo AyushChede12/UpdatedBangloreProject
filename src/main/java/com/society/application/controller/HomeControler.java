@@ -56,7 +56,7 @@ import com.society.application.model.CompanyAdministration;
 import com.society.application.model.DailyDeposite;
 import com.society.application.model.DepartmentMaster;
 import com.society.application.model.DesignationMaster;
-import com.society.application.model.DirectorMaster;
+import com.society.application.model.ExecutiveFounder;
 import com.society.application.model.DistrictMaster;
 import com.society.application.model.Employee;
 import com.society.application.model.FileUploadDirectory;

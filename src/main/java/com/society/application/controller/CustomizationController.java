@@ -5,22 +5,27 @@ import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import com.society.application.dto.ApiResponse;
+import com.society.application.dto.ExecutiveFounderDto;
 import com.society.application.model.AddBranch;
 import com.society.application.model.AddNewTaluka;
 import com.society.application.model.AddRelation;
 import com.society.application.model.Category;
 import com.society.application.model.CompanyAdministration;
+import com.society.application.model.ExecutiveFounder;
 import com.society.application.model.FinancialYear;
 import com.society.application.model.ManageBank;
 import com.society.application.service.CustomizationService;
@@ -176,8 +181,6 @@ public class CustomizationController {
 		}
 	}
 
-	
-	
 //	--------------------- Add Branch------------------------
 
 	@PostMapping("/saveAllBranchMaster") // Arjun
@@ -271,8 +274,6 @@ public class CustomizationController {
 		}
 	}
 
-	
-	
 //	     --------------------AddTaluka------------------------
 
 	@PostMapping("/saveAllNewTaluka") // Arjun
@@ -332,9 +333,6 @@ public class CustomizationController {
 		}
 	}
 
-	
-	
-	
 //------------------ Add Relation---------------------
 
 	@PostMapping("/addRelation") // Arjun
@@ -370,7 +368,7 @@ public class CustomizationController {
 		}
 	}
 
-	@PostMapping("updateRelation") //Arjun
+	@PostMapping("updateRelation") // Arjun
 	public ResponseEntity<ApiResponse<AddRelation>> updateRelation(@RequestBody AddRelation addRelation) {
 
 		AddRelation updateRelation = customizationService.updateRelation(addRelation);
@@ -381,7 +379,7 @@ public class CustomizationController {
 		return ResponseEntity.ok(response);
 	}
 
-	@PostMapping("deleteRelation") //Arjun
+	@PostMapping("deleteRelation") // Arjun
 	public ResponseEntity<ApiResponse<String>> deleteRelation(@RequestParam Long id) {
 		boolean isDeleted = customizationService.deleteRelation(id);
 		if (isDeleted) {
@@ -394,11 +392,9 @@ public class CustomizationController {
 		}
 	}
 
-	
-	
 //	---------------------Category Page-------------------------
 
-	@PostMapping("addCategory")  //Arjun
+	@PostMapping("addCategory") // Arjun
 	public ResponseEntity<ApiResponse<Category>> saveCategory(@RequestBody Category category) {
 		Category saveNewCategory = customizationService.saveNewCategory(category);
 
@@ -407,7 +403,7 @@ public class CustomizationController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(response);
 	}
 
-	@GetMapping("getAllCategory") //Arjun
+	@GetMapping("getAllCategory") // Arjun
 	public ResponseEntity<ApiResponse<List<Category>>> getAllCategory() {
 		List<Category> allCategories = customizationService.findAllCategory();
 
@@ -417,7 +413,7 @@ public class CustomizationController {
 		return ResponseEntity.ok(response);
 	}
 
-	@PostMapping("getByIdCategory") //Arjun
+	@PostMapping("getByIdCategory") // Arjun
 	public ResponseEntity<ApiResponse<Category>> getByIdCategory(@RequestParam Long id) {
 		Optional<Category> getCategory = customizationService.getCategory(id);
 		if (getCategory.isPresent()) {
@@ -431,19 +427,19 @@ public class CustomizationController {
 		}
 	}
 
-	@PostMapping("updateCategory") //Arjun
+	@PostMapping("updateCategory") // Arjun
 	public ResponseEntity<ApiResponse<Category>> updateCategory(@RequestBody Category category) {
 		Category updateCategory = customizationService.updateCategory(category);
 
 		ApiResponse<Category> response = new ApiResponse<>(HttpStatus.OK, "Category Updated Successfully",
 				updateCategory);
-		
+
 		return ResponseEntity.ok(response);
 
 	}
-	
-	@PostMapping("deleteCategory") //Arjun
-	public ResponseEntity<ApiResponse<String>> deleteCategory(@RequestParam Long id){
+
+	@PostMapping("deleteCategory") // Arjun
+	public ResponseEntity<ApiResponse<String>> deleteCategory(@RequestParam Long id) {
 		boolean isDeleted = customizationService.deleteCategory(id);
 		if (isDeleted) {
 			ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK, "Category deleted successfully", "success");
@@ -452,6 +448,55 @@ public class CustomizationController {
 			ApiResponse<String> response = new ApiResponse<>(HttpStatus.BAD_REQUEST, "Category deletion failed",
 					"failure");
 			return ResponseEntity.badRequest().body(response);
+		}
+	}
+
+//	-------------------Exicutive/Founder Page --------------------
+	// -------------Save And Update Executive Founder---------------
+	@PostMapping("/addExecutiveFounderData")
+	public ResponseEntity<ApiResponse<ExecutiveFounder>> addExecutiveFounder(
+			@ModelAttribute ExecutiveFounderDto exicutiveFounderDto,
+			@RequestParam(value = "photo", required = false) MultipartFile photo,
+			@RequestParam(value = "signature", required = false) MultipartFile signature) {
+
+		try {
+			ApiResponse<ExecutiveFounder> response = customizationService
+					.saveOrUpdateExecutiveFounder(exicutiveFounderDto, photo, signature);
+
+			return ResponseEntity.status(response.getStatus()).body(response);
+
+		} catch (Exception e) {
+			e.printStackTrace();
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(ApiResponse
+					.error(HttpStatus.INTERNAL_SERVER_ERROR, "Error saving Executive Founder: " + e.getMessage()));
+		}
+	}
+
+	@GetMapping("getAllExecutiveFounder")
+	public ResponseEntity<ApiResponse<List<ExecutiveFounder>>> findAllExecutiveFounder() {
+		List<ExecutiveFounder> allExecutiveFounderData = customizationService.findAllExecutiveFounder();
+
+		ApiResponse<List<ExecutiveFounder>> response = new ApiResponse<>(HttpStatus.OK,
+				"Fetch All Executive Founder Data Successfully", allExecutiveFounderData);
+
+		return ResponseEntity.ok(response);
+	}
+
+	@PostMapping("getByIdExecutiveFounder")
+	public ResponseEntity<ApiResponse<ExecutiveFounder>> getByIdExecutiveFounder(@RequestParam Long id) {
+		System.out.println("Received ID = " + id);
+		Optional<ExecutiveFounder> getExecutiveFounder = customizationService.getExecutiveFounder(id);
+
+		if (getExecutiveFounder.isPresent()) {
+			ApiResponse<ExecutiveFounder> response = new ApiResponse<>(HttpStatus.OK,
+					"Executive Founder Fetched Successfully", getExecutiveFounder.get());
+
+			return ResponseEntity.ok(response);
+		} else {
+			ApiResponse<ExecutiveFounder> response = new ApiResponse<>(HttpStatus.NOT_FOUND,
+					"Executive Founder Not Found By Id: " + id, null);
+
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
 		}
 	}
 
