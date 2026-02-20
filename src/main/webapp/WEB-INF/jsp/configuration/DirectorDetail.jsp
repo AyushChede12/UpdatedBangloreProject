@@ -2,14 +2,14 @@
 <script src="jquery-3.6.3.min.js"></script>
 <script>
    $(document).ready(function(){
-   	$("#hideshowtable").hide();
+   	$("#branchTable").hide();
    	
    	$("#hide").click(function(){
-   		$("#hideshowtable").hide();
+   		$("#branchTable").hide();
    	});
    	
    	$("#show").click(function(){
-   		$("#hideshowtable").show();
+   		$("#branchTable").show();
    	});
    });
    
@@ -451,36 +451,29 @@
 								</div>
 
 							</div>
-							<div class="form-container"
-								style="box-shadow: none; overflow: auto !important;">
+							<div class="form-container table-responsive" id="branchTable">
 								<div class="box-body">
-									<div class="clearfix margin-bottom-10"></div>
-									<div>
-										<section id="hideshowtable">
-											<table cellspacing="0" cellpadding="3" rules="all"
-												class="display nowrap table table-hover table-striped table-bordered"
-												border="1" style="width: 100%; border-collapse: collapse;">
-												<caption></caption>
-												<tr style="color: White; background-color: #008385;">
-													<th scope="col">Director ID</th>
-													<th scope="col">Type</th>
-													<th scope="col">Full Name</th>
-													<th scope="col">DIN No.</th>
-													<th scope="col">AppDate</th>
-													<th scope="col">Share Amount</th>
-													<th scope="col">No. Of Share</th>
-													<!-- <th scope="col">DNO From</th> -->
-													<!-- <th scope="col">DNO To</th> -->
-													<!-- <th scope="col">Member Code</th> -->
-													<th scope="col">Payment By</th>
-													<th scope="col">Edit</th>
-													<th scope="col">Delete</th>
-												</tr>
-												<tbody id="ContentPlaceHolder1_gdvData_Director">
-												</tbody>
-											</table>
-										</section>
-									</div>
+
+									<table
+										class="table table-bordered table-hover table-striped custom-table datatable">
+										<thead>
+											<tr>
+												<th scope="col">Director ID</th>
+												<th scope="col">Type</th>
+												<th scope="col">Full Name</th>
+												<th scope="col">DIN No.</th>
+												<th scope="col">AppDate</th>
+												<th scope="col">Share Amount</th>
+												<th scope="col">No. Of Share</th>
+												<th scope="col">Payment By</th>
+												<th scope="col">Edit</th>
+												<th scope="col">Delete</th>
+											</tr>
+										</thead>
+										<tbody id="categoryTable">
+											<!-- dynamic rows -->
+										</tbody>
+									</table>
 								</div>
 							</div>
 						</div>
@@ -631,20 +624,6 @@
     </script>
 	<script>
 function goToPaymentDetails() {
-
-    /* // BASIC VALIDATION (optional)
-    if ($("#branchName").val() == "") {
-        alert("Please select Branch");
-        return;
-    }
-    if ($("#clientNo").val() == "") {
-        alert("Please select Client No");
-        return;
-    }
-    if ($("#noOfShare").val() == "") {
-        alert("Please enter No Of Share");
-        return;
-    } */
 
     $("#executiveForm").hide();
     $("#paymentDetailsSection").show();

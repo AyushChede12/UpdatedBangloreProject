@@ -1,38 +1,4 @@
 <jsp:include page="../header.jsp" />
-<style>
-.custom-table thead th {
-	background-color: #C48223; /* header color */
-	color: #ffffff;
-	text-align: center;
-	font-size: 18px; /* heading text bigger */
-	font-weight: 700;
-	padding: 18px 12px; /* ð¥ HEIGHT CONTROL */
-	line-height: 1.8; /* ð¥ OPEN LOOK */
-	vertical-align: middle;
-	white-space: nowrap;
-}
-
-/* Body rows more open */
-.custom-table tbody td {
-	padding: 14px 12px;
-	font-size: 15px;
-}
-
-.iconbutton {
-	background: none;
-	border: none;
-	padding: 0;
-	cursor: pointer;
-}
-
-.iconbutton:focus {
-	outline: none;
-}
-
-.iconbutton i {
-	font-size: 18px;
-}
-</style>
 <script src="jquery-3.6.3.min.js"></script>
 <script
 	src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>

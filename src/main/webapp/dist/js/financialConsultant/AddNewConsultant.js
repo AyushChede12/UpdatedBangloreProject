@@ -180,9 +180,9 @@ $(document).ready(
 		loadConsultantTable();
 		$('#ContentPlaceHolder1_btnSave').click(
 			function(e) {
-				/*if (!validateConsultantForm()) {
+				if (!validateConsultantForm()) {
 					return;
-				}*/
+				}
 				e.preventDefault();
 
 
@@ -482,3 +482,5 @@ $(document).ready(function() {
 		loadConsultantById(id);
 	}
 });
+
+

@@ -59,25 +59,22 @@
 									</div>
 								</div>
 							</div>
-							<div class="form-container" style="overflow: auto"!important;">
+							<div class="form-container table-responsive" id="branchTable">
 								<div class="box-body">
-									<div class="clearfix margin-bottom-10"></div>
-									<div>
-										<table cellspacing="0" cellpadding="3" rules="all"
-											class="display nowrap table table-hover table-striped table-bordered"
-											border="1" style="width: 100%; border-collapse: collapse;">
 
-											<tr style="color: White; background-color: #008385;">
+									<table
+										class="table table-bordered table-hover table-striped custom-table datatable">
+										<thead>
+											<tr>
 												<th scope="col">SLNO</th>
 												<th scope="col">RELATIONS</th>
 												<th scope="col">Edit</th>
 												<th scope="col">DELETE</th>
 											</tr>
-											<tbody id="RelationTable">
+										<tbody id="RelationTable">
+										</tbody>
+									</table>
 
-											</tbody>
-										</table>
-									</div>
 								</div>
 							</div>
 						</div>
