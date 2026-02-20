@@ -119,11 +119,7 @@
 						<b>CUSTOMER MODULE</b>
 					</h1>
 					<h5 style="margin-left: 18px;">ADD CUSTOMER KYC</h5>
-					<ol class="breadcrumb">
-						<li><a href="Home.html"><i class="fa fa-dashboard"></i>Home</a></li>
-						<li><a href="#">Dashboard</a></li>
-						<li class="active">KYC</li>
-					</ol>
+					
 				</section>
 				<section class="content">
 					<div class="row">

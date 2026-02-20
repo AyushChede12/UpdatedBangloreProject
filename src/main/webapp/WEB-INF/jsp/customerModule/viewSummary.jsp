@@ -62,13 +62,7 @@
 					<b>CUSTOMER MODULE</b>
 				</h1>
 				<h5 style="margin-left: 18px;">VIEW SUMMARY</h5>
-					<ol class="breadcrumb">
-						<li><a href="Home.html"><i class="fa fa-dashboard"></i>
-								Home</a></li>
-						<li><a href="#">Dashboard</a></li>
-						<li class="active">Summary</li>
-					</ol>
-				</section>
+									</section>
 				<section class="content">
 					<div class="row">
 						<div class="col-md-12">
@@ -110,7 +104,7 @@
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">CUSTOMER CODE </label>
 											<div class="col-sm-8">
-												<input name="customerId" type="text" disabled="disabled" id="id"
+												<input name="customerId" type="text" disabled="disabled" id="customerId"
 													class="form-control" autocomplete="off" />
 											</div>
 										</div>
@@ -119,7 +113,7 @@
 											<label class="col-sm-4 control-label">CUSTOMER NAME </label>
 											<div class="col-sm-8">
 												<input name="customerName" type="text" maxlength="4"
-													disabled="disabled" id="memberName" class="form-control"
+													disabled="disabled" id="customerName" class="form-control"
 													autocomplete="off" />
 											</div>
 										</div>
@@ -174,7 +168,7 @@
 											<div class="col-sm-8">
 												<input name="state" type="text" disabled="disabled"
 													id="state" class="form-control" autocomplete="off" />
-											</div>s
+											</div>
 										</div>
 
 										<div class="col-md-3">
@@ -200,7 +194,7 @@
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">PAN </label>
 											<div class="col-sm-8">
-												<input name="panNo" type="text" disabled="disabled" id="pan"
+												<input name="panNo" type="text" disabled="disabled" id="panNo"
 													class="form-control" autocomplete="off" />
 											</div>
 										</div>
@@ -244,10 +238,10 @@
 										</div>
 
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label">Branch Code </label>
+											<label class="col-sm-4 control-label">Branch  </label>
 											<div class="col-sm-8">
-												<input name="bankCode" type="text" disabled="disabled"
-													id="bankCode" class="form-control" autocomplete="off" />
+												<input name="branchName" type="text" disabled="disabled"
+													id="branchName" class="form-control" autocomplete="off" />
 											</div>
 										</div>
 
@@ -290,12 +284,13 @@
 						
 						
 			
-							<div class="col-sm-6 text-center "s>
-									<label>SIGNATURE</label> <input type="file" name="signature"
-										id="signature" accept="image/*"
-										onchange="previewImage(this,'previewPhoto')"
-										style="display: none;"> <label for="signature">
-										<img id="previewPhoto" src="../images/upload/upload.png"
+							<div class="col-sm-6 text-center ">
+									<label>SIGNATURE</label>
+									 <input type="file" name="signature" id="signature" accept="image/*"
+										onchange="previewImage(this,'previewSignature')" style="display: none;"> 
+										
+									<label for="signature">	
+										<img id="previewSignature" src="../images/upload/upload.png"
 										style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
 									</label>
 								</div>
@@ -409,7 +404,7 @@
 
 		<script src="dist/js/memberSection.js"></script>
 		
-		<script src="dist/js/viewSummary.js"></script>
+		<script src="dist/js/customer_module/viewSummary.js"></script>
 
 	</form>
 </body>

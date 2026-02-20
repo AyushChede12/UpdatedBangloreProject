@@ -25,7 +25,7 @@ function loadCustomers() {
                 dropdown.append(
                     $('<option>', {
                         value: customer.id,
-                        text: customer.id
+                        text: customer.customerId + "-" +customer.customerName
                     })
                 );
             });
@@ -46,8 +46,8 @@ function loadCustomerDetails(id) {
         type: 'GET',
         success: function (data) {
 
-            $('#id').val(data.id);
-            $('#memberName').val(data.customerName);
+            $('#customerId').val(data.customerId);
+            $('#customerName').val(data.customerName);
             $('#registrationDate').val(data.registrationDate);
             $('#relativeName').val(data.relativeName);
             $('#address').val(data.address);
@@ -55,14 +55,23 @@ function loadCustomerDetails(id) {
             $('#state').val(data.state);
             $('#mobileNo').val(data.mobileNo);
             $('#aadharNo').val(data.aadharNo);
-            $('#pan').val(data.panNo);
+            $('#panNo').val(data.panNo);
             $('#nomineeName').val(data.nomineeName);
             $('#emailId').val(data.emailId);
             $('#dob').val(data.dob);
             $('#age').val(data.age);
-            $('#bankCode').val(data.bankCode);
+            $('#branchName').val(data.branchName);
             $('#gender').val(data.gender);
+			
+			var defaultImage = "../images/upload/upload.png";
 
+			$("#previewPhoto").attr("src",
+			    data.photo ? "/upload/" + data.photo + "?t=" + new Date().getTime() : defaultImage
+			);
+
+			$("#previewSignature").attr("src",
+			    data.signature ? "/upload/" + data.signature + "?t=" + new Date().getTime() : defaultImage
+			);
         },
         error: function (error) {
             console.log("Error loading details:", error);

@@ -1,6 +1,78 @@
 
 $(document).ready(function(){
 	
+	loadRelation();
+	loadBranch();
+	loadCategory();
+	loadStates();
+	
+	// ================= LOAD DISTRICT WHEN STATE CHANGES =================
+	$('#state').on('change', function () {
+
+	    var selectedState = $(this).val();
+
+	    var districtDropdown = $('#district');
+	    districtDropdown.empty();
+	    districtDropdown.append('<option value="">--SELECT DISTRICT--</option>');
+
+	    if (selectedState) {
+
+	        $.ajax({
+	            url: '/api/customer/getDistrictByState/' + selectedState,
+	            type: 'GET',
+	            success: function (response) {
+
+	                $.each(response.data, function (index, district) {
+	                    districtDropdown.append(
+	                        $('<option>', {
+	                            value: district,
+	                            text: district
+	                        })
+	                    );
+	                });
+
+	            },
+	            error: function (error) {
+	                console.log("Error loading district:", error);
+	            }
+	        });
+	    }
+	});
+	
+	// ================= LOAD TALUKA WHEN DISTRICT CHANGES =================
+	$('#district').on('change', function () {
+
+	    var selectedDistrict = $(this).val();
+
+	    var talukaDropdown = $('#taluka');
+	    talukaDropdown.empty();
+	    talukaDropdown.append('<option value="">--SELECT TALUKA--</option>');
+
+	    if (selectedDistrict) {
+
+	        $.ajax({
+	            url: '/api/customer/getTalukaByDistrict/' + selectedDistrict,
+	            type: 'GET',
+	            success: function (response) {
+
+	                $.each(response.data, function (index, taluka) {
+	                    talukaDropdown.append(
+	                        $('<option>', {
+	                            value: taluka,
+	                            text: taluka
+	                        })
+	                    );
+	                });
+
+	            },
+	            error: function (error) {
+	                console.log("Error loading taluka:", error);
+	            }
+	        });
+	    }
+	});
+	
+	
 	//Get today's date
 	const today = new Date();
 	const yyyy = today.getFullYear();
@@ -12,6 +84,7 @@ $(document).ready(function(){
 	  
 	//set registration date
 	$("#registrationDate").val(formattedDate);
+	
 	
 	
 	//=============================FOR SAVE OR UPDATE====================
@@ -114,6 +187,125 @@ function calculateAge(dobId,ageId)
     document.getElementById(ageId).value = age;
 }
 
+//==========================================================================
+//====================FETCHING RELATIONS FOR DROPDOWN========================
+//===========================================================================
+function loadRelation()
+{
+	    $.ajax({
+	        url: '/api/customization/getAllRelation',   
+	        type: 'GET',
+	        success: function (response) {
+
+	            var dropdown = $('#relativeRelation');
+	            dropdown.empty();
+	            dropdown.append('<option value="">--SELECT RELATIVE RELATION--</option>');
+
+	            $.each(response.data, function (index, data) {
+	                dropdown.append(
+	                    $('<option>', {
+	                        value: data.id,   
+	                        text: data.relationName 
+	                    })
+	                );
+	            });
+	        },
+	        error: function (error) {
+	            console.log("Error loading relation:", error);
+	        }
+	    });
+	
+}
+
+//==========================================================================
+//====================FETCHING CASTE & CAATEGORY FOR DROPDOWN========================
+//===========================================================================
+function loadCategory() {
+    $.ajax({
+        url: '/api/customization/getAllCategory',
+        type: 'GET',
+        success: function (response) {
+
+            var dropdown = $('#category');
+            dropdown.empty();
+            dropdown.append('<option value="">--SELECT CATEGORY--</option>');
+
+            let uniqueCategories = new Set();
+
+            $.each(response.data, function (index, item) {
+                uniqueCategories.add(item.categoryName);
+            });
+
+            uniqueCategories.forEach(function (category) {
+                dropdown.append(
+                    $('<option>', {
+                        value: category,
+                        text: category
+                    })
+                );
+            });
+        }
+    });
+}
+
+//==========================================================================
+//====================FETCHING BRANCHES========================
+//===========================================================================
+function loadBranch()
+{
+	    $.ajax({
+	        url: '/api/customization/getAllBranchMaster',   
+	        type: 'GET',
+	        success: function (response) {
+
+	            var dropdown = $('#branchName');
+	            dropdown.empty();
+	            dropdown.append('<option value="">--SELECT BRANCH--</option>');
+
+	            $.each(response.data, function (index, branch) {
+	                dropdown.append(
+	                    $('<option>', {
+	                        value: branch.id,   
+	                        text: branch.branchName 
+	                    })
+	                );
+	            });
+	        },
+	        error: function (error) {
+	            console.log("Error loading branch:", error);
+	        }
+	    });
+	
+}
+
+//============================================================
+//======================FETCHING STATES=======================
+//============================================================
+function loadStates() 
+{
+    $.ajax({
+        url: '/api/customer/getAllState',
+        type: 'GET',
+        success: function (response) {
+
+            var dropdown = $('#state');
+            dropdown.empty();
+            dropdown.append('<option value="">--SELECT STATE--</option>');
+
+            $.each(response.data, function (index, state) {
+                dropdown.append(
+                    $('<option>', {
+                        value: state,
+                        text: state
+                    })
+                );
+            });
+        },
+        error: function (error) {
+            console.log("Error loading states:", error);
+        }
+    });
+}
 //=================================
 //FETCHING ALL CUSTOMER DATA
 // ================================
@@ -121,7 +313,7 @@ function calculateAge(dobId,ageId)
 function fetchAllCustomers() {
     $.ajax({
         type: "GET",
-        url: "/api/customer/getAllClients",
+        url: "/api/customer/getAllCustomers",
         dataType: "json",
         success: function (data) {
             populateCustomerTable(data);
@@ -229,8 +421,14 @@ function editCustomer(customerId) {
             $("#age").val(c.age);
             $("#maritalStatus").val(c.maritalStatus);
             $("#address").val(c.address);
-            $("#state").val(c.state);
-            $("#district").val(c.district);
+			
+			// Set state and trigger district load
+			$("#state").val(c.state).trigger("change");
+			
+			setTimeout(function () {
+			    $("#district").val(c.district);
+			}, 500);
+			
             $("#taluka").val(c.taluka);
             $("#village").val(c.village);
             $("#pinCode").val(c.pinCode);

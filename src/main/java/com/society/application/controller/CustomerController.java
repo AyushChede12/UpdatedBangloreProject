@@ -20,11 +20,14 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import com.society.application.dto.ApiResponse;
 import com.society.application.dto.ClientMasterDTO;
+import com.society.application.model.AddBranch;
+import com.society.application.model.AddNewTaluka;
 import com.society.application.model.BranchMaster;
 import com.society.application.model.CasteMaster;
 import com.society.application.model.ClientMaster;
 import com.society.application.model.ShareAllocationMaster;
 import com.society.application.model.StateMaster;
+import com.society.application.repository.AddBranchRepo;
 import com.society.application.repository.BranchMasterRepo;
 import com.society.application.repository.CasteMasterRepo;
 import com.society.application.repository.ClientMasterRepo;
@@ -45,6 +48,9 @@ public class CustomerController
 	   
 	   @Autowired
 	   CasteMasterRepo casteMasterRepo;
+	   
+	   @Autowired
+	   AddBranchRepo addBranchRepo;
 	   
 	   @Autowired
 	   BranchMasterRepo branchMasterRepo;
@@ -119,10 +125,38 @@ public class CustomerController
 	 	}
 	 	
 	 	
-	 	//----------------------FOR GETTING ALL STATES----------------------------------------
-	 	@GetMapping("/getAllStates")
-	 	public List<StateMaster> getStates() {
-	 		return stateMasteRepo.findAll();
+	 	//----------------------FOR FETCHING STATES FOR DROPDOWN----------------------------------------
+	 	@GetMapping("/getAllState")
+	 	public ResponseEntity<ApiResponse<List<String>>> getAllState() {
+
+	 	    List<String> list = customerService.getAllStates();
+
+	 	    return ResponseEntity.ok(
+	 	        new ApiResponse<>(HttpStatus.OK, "State List", list)
+	 	    );
+	 	}
+	 	
+	 	//-----------------------FETCHING DISTRICTS FOR DROPDOWN-----------------------------------------
+	 	@GetMapping("/getDistrictByState/{state}")
+	 	public ResponseEntity<ApiResponse<List<String>>> getDistrictByState(@PathVariable String state)
+	 	{
+
+	 	    List<String> list = customerService.getDistrictByState(state);
+
+	 	    return ResponseEntity.ok(
+	 	        new ApiResponse<>(HttpStatus.OK, "District List", list)
+	 	    );
+	 	}
+	 	
+	 	//-----------------------FETCHING TALUKA BY DISTRICT FOR DROPDOWN-------------------------------
+	 	@GetMapping("/getTalukaByDistrict/{district}")
+	 	public ResponseEntity<ApiResponse<List<String>>> getTalukaByDistrict(@PathVariable String district) {
+
+	 	    List<String> list = customerService.getTalukaByDistrict(district);
+
+	 	    return ResponseEntity.ok(
+	 	            new ApiResponse<>(HttpStatus.OK, "Taluka List", list)
+	 	    );
 	 	}
 	 	
 	 	//----------------------FOR DELETING CUSTOMER DETAILS -------------------------------
