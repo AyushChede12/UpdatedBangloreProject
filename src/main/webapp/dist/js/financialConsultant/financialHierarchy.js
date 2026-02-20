@@ -33,6 +33,12 @@ function searchFinancial(){
 
     let code = document.getElementById("financialSearchbyCode").value;
 
+
+		if (code == "") {
+			alert("Please Enter Financial Code");
+			return;
+		}
+
     fetch(contextPath + "/api/financial/getByFinancialCode", {
         method: "POST",
         headers: {
