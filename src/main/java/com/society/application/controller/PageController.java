@@ -114,12 +114,10 @@ public class PageController {
 		String customerId = "M" + "0000" + (maxId + 1);
 		model.addAttribute("customerId", customerId);
 
-		return "member/AddMember";
-	}
-
-	public String getNewCustomer() {
 		return "customerModule/newCustomer";
 	}
+
+	
 
 	@GetMapping("/customerKyc")
 	public String addMemberKyc(Model model) {
