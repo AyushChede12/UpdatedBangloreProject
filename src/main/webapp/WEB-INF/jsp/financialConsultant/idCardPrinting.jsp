@@ -5,7 +5,7 @@
 	<!--  <form method="post" action="" id="form1"> -->
 
 	<div
-		style="height: auto; min-height: 100%;  background: url(dist/img/back.jpg);">
+		style="height: auto; min-height: 100%; background: url(dist/img/back.jpg);">
 
 		<!-- Header Start-->
 		<jsp:include page="../menu.jsp" />
@@ -44,53 +44,64 @@
 								<h3 class="box-title">Search Box</h3>
 							</div>
 							<div class="box-body" style="margin-top: 15px;">
-								
+
 								<div class="col-md-3">
-									
-										<label>Advisor Code :</label> <input
-											name="advisorSearchbyCode" type="text"
-											id="advisorSearchbyCode" class="form-control"
-											Placeholder="Enter Advisor Code" autocomplete="off" />
-									
+
+									<label>Financial Code :</label> <input
+										name="advisorSearchbyCode" type="text"
+										onkeyup="FetchDetail();" id="advisorSearchbyCode"
+										class="form-control" Placeholder="Enter Advisor Code"
+										autocomplete="off" style="text-transform: uppercase;" />
 								</div>
 								<div class="col-md-3">
 									<div class="form-group">
 										<label></label>
 										<!-- <a id="btnSearch" class="btn btn-success margin-20" 
                                     href="javascript:"><span class="fa fa-search"></span> SEARCH</a> -->
-										<button id="ContentPlaceHolder1_btnSearch"
-											class="btn btn-success margin-20"
-											onclick="ShowDetailsIdCardAdvisor();">SEARCH</button>
+										<div style="margin-top: 7px;">
+											<button type="button" id="ContentPlaceHolder1_btnSearch"
+												class="btn btn-success " onclick="ShowDetails();">SEARCH</button>
+										</div>
 									</div>
 								</div>
-								
+
 							</div>
 						</div>
-						<div class="form-container"
-							style=" overflow: auto !important;">
-							<div class="box-header ">
-								<h3 class="box-title">Search Result</h3>
-								<div class="box-tools pull-right"></div>
-							</div>
-							<div class="box-body">
-								
-								<table cellspacing="0" cellpadding="3" rules="all"
-									class="display nowrap table table-hover table-striped table-bordered"
-									border="1" id="ContentPlaceHolder1_gdvData"
-									style="width: 100%; border-collapse: collapse;"
-									id="shareCertificate">
-									<caption></caption>
-									<tr style="color: White; background-color: #008385;">
-										<th scope="col">SlNo</th>
-										<th scope="col">Advisor Code</th>
-										<th scope="col">Advisor Name</th>
-										<th scope="col">Position</th>
-									</tr>
-									<tbody id="IdCardAdvisor">
+						<div class="form-container" style="overflow: auto !important;">
+							<!-- <div class="box-body">
 
-									</tbody>
-								</table>
-							</div>
+									 <a href="#ContentPlaceHolder1_tvChain_SkipLink"><img alt="Skip Navigation Links." src="../WebResource36b9.gif?d=n6roid9SKBH96J-M01DIwXu8AFTlJ0NKCwSCBAM-p8e2lSHer2vgGuJjw3jVuvLHAQmmzlIaZuZsC-ewAFbHN546Bjo9RqSioCmd2B2TAq01&amp;t=637290976998988531" width="0" height="0" style="border-width:0px;" /></a><div id="ContentPlaceHolder1_tvChain" style="font-size:Medium;">
+								</div> -->
+							<a id="ContentPlaceHolder1_tvChain_SkipLink"></a>
+							<table cellspacing="0" cellpadding="3" rules="all"
+								class="display nowrap table table-hover table-striped table-bordered"
+								border="1" id="ContentPlaceHolder1_gdvData"
+								id="shareCertificate"
+								style="min-width: 2000px; border-radius: 8px;">
+								<caption></caption>
+								<tr style="color: White; background-color: #FF5349;">
+									<th style="border-radius: 8px 0 0 0">SLNO</th>
+									<th>FINANCIAL CODE</th>
+									<th>FINANCIAL NAME</th>
+
+
+									<th>CONTACT NO</th>
+									<th>BRANCH</th>
+									<th>ADDRESS</th>
+									<th>DISTRICT</th>
+									<th>STATE</th>
+									<th>PIN CODE</th>
+									<th>PROFESSION</th>
+
+									<th>FINANCIAL STATUS</th>
+									<th style="border-radius: 0 8px 0 0">Generate</th>
+
+								</tr>
+
+								<tbody id="tableBodyAdvisor">
+
+								</tbody>
+							</table>
 						</div>
 					</div>
 				</div>
@@ -98,41 +109,42 @@
 		</div>
 		<div class="control-sidebar-bg"></div>
 	</div>
-
-	<script src="bower_components/jquery/dist/jquery.min.js"></script>
-	<!-- Bootstrap 3.3.7 -->
+	<script src="dist/js/financialConsultant/printId.js"></script>
+	<!-- AdminLTE App -->
+	<script src="dist/js/adminlte.min.js"></script>
+	<!-- <script src="bower_components/jquery/dist/jquery.min.js"></script>
+	Bootstrap 3.3.7
 	<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
 
-	<!-- InputMask -->
+	InputMask
 	<script src="plugins/input-mask/jquery.inputmask.js"></script>
 	<script src="plugins/input-mask/jquery.inputmask.date.extensions.js"></script>
 	<script src="plugins/input-mask/jquery.inputmask.extensions.js"></script>
-	<!-- date-range-picker -->
+	date-range-picker
 	<script src="bower_components/moment/min/moment.min.js"></script>
 	<script
 		src="bower_components/bootstrap-daterangepicker/daterangepicker.js"></script>
-	<!-- bootstrap datepicker -->
+	bootstrap datepicker
 	<script
 		src="bower_components/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
-	<!-- bootstrap color picker -->
+	bootstrap color picker
 	<script
 		src="bower_components/bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js"></script>
-	<!-- bootstrap time picker -->
+	bootstrap time picker
 	<script src="plugins/timepicker/bootstrap-timepicker.min.js"></script>
-	<!-- SlimScroll -->
+	SlimScroll
 	<script
 		src="bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
-	<!-- iCheck 1.0.1 -->
+	iCheck 1.0.1
 	<script src="plugins/iCheck/icheck.min.js"></script>
-	<!-- FastClick -->
+	FastClick
 	<script src="bower_components/fastclick/lib/fastclick.js"></script>
-	<!-- AdminLTE App -->
-	<script src="dist/js/adminlte.min.js"></script>
-	<!-- AdminLTE for demo purposes -->
+	
+	AdminLTE for demo purposes
 	<script src="dist/js/demo.js"></script>
-	<!-- Select2 -->
+	Select2
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
-	<script src="dist/js/AdvisorTreejs.js"></script>
+	<script src="dist/js/AdvisorTreejs.js"></script> -->
 
 	<!--  </form> -->
 </body>
