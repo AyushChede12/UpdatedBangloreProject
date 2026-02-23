@@ -15,7 +15,9 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.society.application.dto.ApiResponse;
 import com.society.application.dto.ClientMasterDTO;
+import com.society.application.model.AddNewTaluka;
 import com.society.application.model.ClientMaster;
+import com.society.application.repository.AddNewTalukaRepo;
 import com.society.application.repository.ClientMasterRepo;
 
 @Service
@@ -23,6 +25,9 @@ public class CustomerService
 {
 	@Autowired
 	ClientMasterRepo clientRepo;
+	
+	@Autowired
+	AddNewTalukaRepo talukaRepo;
 
 	@Value("${upload.directory}")
 	private String uploadDirectory;
@@ -172,8 +177,24 @@ public class CustomerService
 	    return clientRepo.findDataByCustomerId(customerId);
 	}
 
-
- 	
+	//---------------------FOR FETCHING STATES-----------------------------------
+	public List<String> getAllStates()
+	{
+	    return talukaRepo.findDistinctStates();
+	}
+	
+	//-------------------FOR FETCHING DISTRICTS BY STATE--------------------
+	public List<String> getDistrictByState(String state) 
+	{
+	    return talukaRepo.findDistrictByState(state);
+	}
+	
+	//--------------------FOR FETCHING TALUKA BY DISTRICT---------------------------
+	public List<String> getTalukaByDistrict(String district) 
+	{
+	    return talukaRepo.findTalukaByDistrict(district);
+	}
+	
 	//--------------------------FOR FETCHING ALL CLIENTS DATA----------------------
 	public List<ClientMaster> getAllClients()
 	{

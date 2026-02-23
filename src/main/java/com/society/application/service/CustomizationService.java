@@ -1,17 +1,25 @@
 package com.society.application.service;
 
+import java.io.File;
 import java.math.BigDecimal;
-
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import com.society.application.dto.ApiResponse;
+import com.society.application.dto.ExecutiveFounderDto;
 import com.society.application.model.AddBranch;
 import com.society.application.model.AddNewTaluka;
 import com.society.application.model.CompanyAdministration;
+import com.society.application.model.ExecutiveFounder;
 import com.society.application.model.FinancialYear;
 import com.society.application.model.ManageBank;
 import com.society.application.model.AddRelation;
@@ -21,6 +29,7 @@ import com.society.application.repository.AddNewTalukaRepo;
 import com.society.application.repository.AddRelationRepo;
 import com.society.application.repository.CategoryRepo;
 import com.society.application.repository.CompanyAdministrationRepo;
+import com.society.application.repository.ExecutiveFounderRepo;
 import com.society.application.repository.FinancialYearRepo;
 import com.society.application.repository.ManageBankRepo;
 
@@ -47,6 +56,9 @@ public class CustomizationService {
 
 	@Autowired
 	CategoryRepo categoryRepo;
+
+	@Autowired
+	ExecutiveFounderRepo executiveFounderRepo;
 
 //------------------ CompanyAdministration-----------------
 
@@ -316,5 +328,101 @@ public class CustomizationService {
 			return true;
 		}
 		return false;
+	}
+
+//	-----------------Exicutive/Founder------------------
+
+//	Save And Update Executive Founder
+	public ApiResponse<ExecutiveFounder> saveOrUpdateExecutiveFounder(ExecutiveFounderDto executiveFounderDto,
+			MultipartFile photo, MultipartFile signature) {
+
+		try {
+			ExecutiveFounder executiveFounder;
+			boolean isUpdate = false;
+
+			if (executiveFounderDto.getId() != null) {
+				executiveFounder = executiveFounderRepo.findById(executiveFounderDto.getId())
+						.orElse(new ExecutiveFounder());
+
+				if (executiveFounder.getId() != null) {
+					isUpdate = true;
+				}
+			} else {
+				executiveFounder = new ExecutiveFounder();
+			}
+
+//			-----------Data Enetity------------
+			executiveFounder.setType(executiveFounderDto.getType());
+			executiveFounder.setBranchName(executiveFounderDto.getBranchName());
+			executiveFounder.setPrefix(executiveFounderDto.getPrefix());
+			executiveFounder.setFullName(executiveFounderDto.getFullName());
+			executiveFounder.setDob(executiveFounderDto.getDob());
+			executiveFounder.setFounderNo(executiveFounderDto.getFounderNo());
+			executiveFounder.setAppointmentDate(executiveFounderDto.getAppointmentDate());
+			executiveFounder.setRelativeName(executiveFounderDto.getRelativeName());
+			executiveFounder.setAddress(executiveFounderDto.getAddress());
+			executiveFounder.setState(executiveFounderDto.getState());
+			executiveFounder.setDistrict(executiveFounderDto.getDistrict());
+			executiveFounder.setPin(executiveFounderDto.getPin());
+			executiveFounder.setAadharNo(executiveFounderDto.getAadharNo());
+			executiveFounder.setPanNo(executiveFounderDto.getPanNo());
+			executiveFounder.setMobileNo(executiveFounderDto.getMobileNo());
+			executiveFounder.setEmailId(executiveFounderDto.getEmailId());
+			executiveFounder.setFaceValue(executiveFounderDto.getFaceValue());
+			executiveFounder.setShareAmount(executiveFounderDto.getShareAmount());
+			executiveFounder.setNoOfShare(executiveFounderDto.getNoOfShare());
+			executiveFounder.setPaymentMode(executiveFounderDto.getPaymentMode());
+			executiveFounder.setChequeDate(executiveFounderDto.getChequeDate());
+			executiveFounder.setChequeNo(executiveFounderDto.getChequeNo());
+			executiveFounder.setDeposite(executiveFounderDto.getDeposite());
+			executiveFounder.setReferenceNo(executiveFounderDto.getReferenceNo());
+
+//			----------Photo Uploaded------------
+			if (photo != null && !photo.isEmpty()) {
+
+				String photoName = System.currentTimeMillis() + "_" + photo.getOriginalFilename();
+				Path photoPath = Paths.get("uploads/photos/" + photoName);
+
+				Files.createDirectories(photoPath.getParent());
+				Files.write(photoPath, photo.getBytes());
+
+				executiveFounder.setPhoto(photoName);
+			}
+//			------------Signature Uploaded------------
+			if (signature != null && !signature.isEmpty()) {
+				String signName = System.currentTimeMillis() + "_" + signature.getOriginalFilename();
+				Path signPath = Paths.get("uploads/signature/" + signName);
+
+				Files.createDirectories(signPath.getParent());
+				Files.write(signPath, signature.getBytes());
+
+				executiveFounder.setSignature(signName);
+			}
+
+//			------------Save Data------------
+			ExecutiveFounder saved = executiveFounderRepo.save(executiveFounder);
+
+			String message = isUpdate ? "Executive Founder Updated Successfully"
+					: "Executive Founder Saved Successfully";
+
+			HttpStatus status = isUpdate ? HttpStatus.OK : HttpStatus.CREATED;
+
+			return ApiResponse.success(status, message, saved);
+
+		} catch (Exception e) {
+			e.printStackTrace();
+			return ApiResponse.error(HttpStatus.INTERNAL_SERVER_ERROR,
+					"Failed to Save/Update Executive Founder: " + e.getMessage());
+		}
+	}
+
+	
+	
+	public List<ExecutiveFounder> findAllExecutiveFounder() {
+		return executiveFounderRepo.findAll();
+	}
+
+	public Optional<ExecutiveFounder> getExecutiveFounder(Long id) {
+		return executiveFounderRepo.findById(id);
 	}
 }

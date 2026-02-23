@@ -79,11 +79,7 @@
 					<b>CUSTOMER MODULE</b>
 				</h1>
 				<h5 style="margin-left: 18px;">CUSTOMER REPORT</h5>
-				<ol class="breadcrumb">
-					<li><a href="Home.html"><i class="fa fa-dashboard"></i>Home</a></li>
-					<li><a href="#">Dashboard</a></li>
-					<li class="active">CUSTOMER REPORT</li>
-				</ol>
+				
 			</section>
 			<section class="content">
 				<div class="row">
@@ -99,18 +95,18 @@
 
 									<div class="col-md-4">
 
-										<label class="col-sm-4 control-label">BRANCH : </label>
+										<label class="col-sm-4 control-label">BRANCH  </label>
 										<div class="col-sm-8">
 											<select name="branchName"
 											id="branchName" class="form-control" style="width: 100%;">
-											<option selected="selected" value="">SELECT CRITERIA</option>
+											<option selected="selected" value="">--SELECT BRANCH--</option>
 										</select>
 										</div>
 									</div>
 
 									<div class="col-md-4">
 
-										<label class="col-sm-4 control-label">FROM DATE :</label>
+										<label class="col-sm-4 control-label">FROM DATE </label>
 										<div class="col-sm-8">
 											<div class="input-group date">
 											<div class="input-group-addon">
@@ -126,7 +122,7 @@
 
 									<div class="col-md-4">
 
-										<label class="col-sm-4 control-label">TO DATE :</label>
+										<label class="col-sm-4 control-label">TO DATE </label>
 										<div class="col-sm-8">
 											<div class="input-group date">
 											<div class="input-group-addon">
@@ -160,7 +156,7 @@
 									<caption></caption>
 									<tr style="color: White; background-color: #008385;">
 										<th scope="col">SL NO</th>
-										<th scope="col">MEMBER NAME</th>
+										<th scope="col">CUSTOMER NAME</th>
 										<!-- <th scope="col">MEMBER INCOME</th> -->
 										<!-- <th scope="col">BANK CODE</th> -->
 										<th scope="col">DOB</th>
@@ -217,6 +213,8 @@
 	<!-- Select2 -->
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
 
+    <script src="dist/js/customer_module/printReport.js"></script>
+    
 </body>
 <!-- Dk/Admin/MemberDetailRpt.aspx EDB D 09:26:56 GMT -->
 </html>
