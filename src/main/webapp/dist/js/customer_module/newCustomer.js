@@ -265,7 +265,7 @@ function loadBranch()
 	            $.each(response.data, function (index, branch) {
 	                dropdown.append(
 	                    $('<option>', {
-	                        value: branch.id,   
+	                        value: branch.branchName,   
 	                        text: branch.branchName 
 	                    })
 	                );

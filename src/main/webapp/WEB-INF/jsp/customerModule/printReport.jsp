@@ -112,7 +112,7 @@
 											<div class="input-group-addon">
 												<i class="fa fa-calendar"></i>
 											</div>
-											<input name="fDate" type="date" id="fDate"
+											<input name="fromDate" type="date" id="fromDate"
 												class="form-control"
 												data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
 												data-mask="" style="text-transform: uppercase;" />
@@ -128,7 +128,7 @@
 											<div class="input-group-addon">
 												<i class="fa fa-calendar"></i>
 											</div>
-											<input name="tDate" type="date" id="tDate"
+											<input name="toDate" type="date" id="toDate"
 												class="form-control"
 												data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
 												data-mask="" style="text-transform: uppercase;"/>
@@ -137,7 +137,7 @@
 									</div>
 							</div>
 							<div class="text-center">
-								<a id="ContentPlaceHolder1_btnSearch" class="btn btn-success"
+								<a id="btnSearch" class="btn btn-success"
 									href="javascript:searchThroughSearchBox123();"><span
 									class="fa fa-search"></span> SEARCH</a>
 							</div>
@@ -165,6 +165,7 @@
 										<th scope="col">MOBILE NO</th>
 										<th scope="col">AADHAR NO</th>
 										<th scope="col">PAN</th>
+										<th scope="col">PRINT</th>
 									</tr>
 									<tbody id="tableBody">
 

@@ -74,6 +74,8 @@ public class ClientMasterDTO
 	
 	private boolean isVerified;
 	
+	private String fromDate;
+	private String toDate;
 	
 	public Long getId() {
 		return id;
@@ -421,6 +423,18 @@ public class ClientMasterDTO
 	}
 	public void setVerified(boolean isVerified) {
 		this.isVerified = isVerified;
+	}
+	public String getFromDate() {
+		return fromDate;
+	}
+	public void setFromDate(String fromDate) {
+		this.fromDate = fromDate;
+	}
+	public String getToDate() {
+		return toDate;
+	}
+	public void setToDate(String toDate) {
+		this.toDate = toDate;
 	}
 	
 	

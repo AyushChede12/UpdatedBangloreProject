@@ -2,6 +2,7 @@ package com.society.application.service;
 
 import java.io.File;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -10,7 +11,10 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.society.application.dto.ApiResponse;
@@ -257,4 +261,11 @@ public class CustomerService
 
         return response;
     }
+  
+	//------------FETCHING CUSSTOMER DATA BY BRANCH------------------
+	public List<ClientMaster> getCustomersByBranchAndDate( String branchName) 
+	{
+	    return clientRepo.findByBranchName(branchName);
+	}
+	
 }

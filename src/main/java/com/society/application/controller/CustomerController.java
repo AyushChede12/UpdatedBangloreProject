@@ -1,5 +1,6 @@
 package com.society.application.controller;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -215,4 +216,15 @@ public class CustomerController
 	    {
 	 		 return shareAllocationRepo.findAll();
 	    }
+	 	
+	 	//---------------------------FETCH CUSTOMER DETAILS BASED ON BRANCH-----------------------------------
+		@GetMapping("/getCustomerByBranchAndDate")
+		public ResponseEntity<List<ClientMaster>> getCustomerByBranch(@RequestParam String branchName) 
+		{ 
+		    List<ClientMaster> customer = customerService.getCustomersByBranchAndDate(branchName);
+		    return ResponseEntity.ok(customer);
+		}
+		
+		
+		
 }
