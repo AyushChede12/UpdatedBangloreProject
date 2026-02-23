@@ -113,7 +113,7 @@
 									<div class="col-sm-8">
 										<select name="branchName" id="branchName" class="form-control"
 											style="width: 100%;">
-											<option selected="selected" value="">SELECT CRITERIA</option>
+											<option selected="selected" value="">SELECT BRANCH</option>
 										</select>
 									</div>
 								</div>
@@ -125,7 +125,7 @@
 											<div class="input-group-addon">
 												<i class="fa fa-calendar"></i>
 											</div>
-											<input name="fDate" type="date" id="fDate"
+											<input name="fromDate" type="date" id="fromDate"
 												class="form-control"
 												data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
 												data-mask="" style="text-transform: uppercase;" />
@@ -140,7 +140,7 @@
 											<div class="input-group-addon">
 												<i class="fa fa-calendar"></i>
 											</div>
-											<input name="tDate" type="date" id="tDate"
+											<input name="toDate" type="date" id="toDate"
 												class="form-control"
 												data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
 												data-mask="" style="text-transform: uppercase;" />
@@ -162,14 +162,14 @@
 							<div class="row four-field-row">
 
 								<div class="col-md-3">
-									<label class="col-sm-4 control-label">PAN NO. :</label>
+									<label class="col-sm-4 control-label">CUSTOMER ID. :</label>
 									<div class="col-sm-8">
-										<input name="pan" type="text" id="pan" class="form-control"
-											Placeholder="ENTER PAN NO." autocomplete="off" style="text-transform: uppercase;"/>
+										<input name="customerId" type="text" id="customerId" class="form-control"
+											Placeholder="ENTER CUSTOMER ID." autocomplete="off" style="text-transform: uppercase;"/>
 									</div>
 								</div>
 
-								<div class="col-md-3">
+								<!-- <div class="col-md-3">
 									<label class="col-sm-4 control-label">MOBILE NO. :</label>
 									<div class="col-sm-8">
 										<input name="mobile" type="text" id="mobile"
@@ -194,7 +194,7 @@
 											class="form-control" Placeholder="ENTER CUSTOMER NO."
 											autocomplete="off" style="text-transform: uppercase;"/>
 									</div>
-								</div>
+								</div> -->
 							</div>
 
 							<div class="text-center">
@@ -271,6 +271,8 @@
 	<!-- AdminLTE for demo purposes -->
 	<script src="dist/js/demo.js"></script>
 	<script src="dist/js/memberSection.js"></script>
+	
+	<script src="dist/js/customer_module/findCustomer.js"></script>
 	<!-- Select2 -->
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
 

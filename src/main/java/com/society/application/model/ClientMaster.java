@@ -79,6 +79,10 @@ public class ClientMaster
 	private String panCardImage;
 	private String aadharCardImage;
 	
+	private String fromDate;
+	private String toDate;
+	
+	
 	private boolean isVerified;
 	
 	public Long getId() {
@@ -425,6 +429,20 @@ public class ClientMaster
 	public void setVerified(boolean isVerified) {
 		this.isVerified = isVerified;
 	}
+	public String getFromDate() {
+		return fromDate;
+	}
+	public void setFromDate(String fromDate) {
+		this.fromDate = fromDate;
+	}
+	public String getToDate() {
+		return toDate;
+	}
+	public void setToDate(String toDate) {
+		this.toDate = toDate;
+	}
+	
+	
 	
       
 }
