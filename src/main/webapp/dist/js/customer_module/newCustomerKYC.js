@@ -11,7 +11,7 @@ $(document).ready(function () {
 
             // Populate dropdown
             data.forEach(function(c) {
-                $dropdown.append('<option value="' + c.customerId + '">' + c.customerId + '</option>');
+                $dropdown.append('<option value="' + c.customerId + '">' + c.customerId + "-" + c.customerName+ '</option>');
             });
         },
         error: function () {

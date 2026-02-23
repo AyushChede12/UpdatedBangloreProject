@@ -788,10 +788,7 @@ if (status != null && status.equals("saved")) {
 											<label class="col-sm-4 control-label">STATE *</label>
 											<div class="col-sm-8">
 												<select name="state" id="state" class="form-control">
-													<option value="">--SELECT STATE--</option>
-													<option>MAHARASHTRA</option>
-													<option>GUJARAT</option>
-													<option>DELHI</option>
+												
 												</select>
 											</div>
 										</div>
@@ -799,15 +796,10 @@ if (status != null && status.equals("saved")) {
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">DISTRICT *</label>
 											<div class="col-sm-8">
-												<select name="district" id="district" class="form-control"
-													onclick="getTalukaInDropdown();">
+												<select name="district" id="district" class="form-control">
 
-													<option value="" style="text-transform: uppercase;">--SELECT
-														DISTRICT--</option>
-													<option>NAGPUR</option>
-													<option>WARDHA</option>
-													<option>BHANDARA</option>
-
+													<option value="">--SELECT DISTRICT--</option>
+													
 												</select>
 											</div>
 										</div>
@@ -825,11 +817,7 @@ if (status != null && status.equals("saved")) {
 											<div class="col-sm-8">
 												<select name="taluka" id="taluka" class="form-control">
 													<option value="">--SELECT TALUKA--</option>
-													<option>Umred</option>
-													<option>Kuhi</option>
-													<option>Bhiwapur</option>
-													<option>Ramtek</option>
-													<option>Katol</option>
+													
 
 												</select>
 											</div>
@@ -877,12 +865,8 @@ if (status != null && status.equals("saved")) {
 											<div class="col-sm-8">
 												<select name="relativeRelation" id="relativeRelation"
 													class="form-control">
-													<option style="text-transform: uppercase;">--SELECT
-														RELATION--</option>
-													<option>Father</option>
-													<option>Mother</option>
-													<option>Son</option>
-													<option>Daughter</option>
+													<option value="">--SELECT RELATION--</option>
+													
 												</select>
 											</div>
 										</div>
@@ -941,10 +925,8 @@ if (status != null && status.equals("saved")) {
 											<div class="col-sm-8">
 												<select name="branchName" id="branchName"
 													class="form-control">
-													<option value="" style="text-transform: uppercase;">--SELECT
-														BRANCH--</option>
-													<option>01</option>
-													<option>02</option>
+													<option value="">--SELECT BRANCH--</option>
+												
 												</select>
 											</div>
 										</div>
