@@ -262,10 +262,17 @@ public class CustomerService
         return response;
     }
   
-	//------------FETCHING CUSSTOMER DATA BY BRANCH------------------
-	public List<ClientMaster> getCustomersByBranchAndDate( String branchName) 
+	//------------FETCHING CUSSTOMER DATA BY BRANCH AND DATE------------------
+	public List<ClientMaster> getCustomersByBranchAndDate( String branchName,String fromDate,String toDate) 
 	{
-	    return clientRepo.findByBranchName(branchName);
+	    return clientRepo.findByBranchNameAndRegistrationDateBetween(branchName, fromDate, toDate);
+	}
+	
+	//------------FETCHING CUSSTOMER DATA BY BRANCH CUSTOMER NAME, CUSTOMER ID------------------
+	public List<ClientMaster> getCustomers( String customerId, String customerName,
+	                                                String branchName, String fromDate,String toDate) 
+	{
+	    return clientRepo.findByCustomerIdAndCustomerNameAndBranchNameAndRegistrationDateBetween(customerId, customerName, branchName, fromDate, toDate);
 	}
 	
 }

@@ -547,6 +547,8 @@ function backToShareDetails() {
 }
 </script>
 
+
+<script src="dist/js/manage_share/transferShare.js"></script>
 </body>
 <!-- Dk/Admin/ShareIssue.aspx?ismodify=false EDB D 09:26:56 GMT -->
 </html>

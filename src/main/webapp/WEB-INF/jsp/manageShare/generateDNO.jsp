@@ -184,6 +184,8 @@
 		<!-- Select2 -->
 		<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
 
+
+               <script src="dist/js/manage_share/generateDNO.js"></script>
 	</form>
 </body>
 </html>
