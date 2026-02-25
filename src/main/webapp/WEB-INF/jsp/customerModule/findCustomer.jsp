@@ -113,7 +113,7 @@
 									<div class="col-sm-8">
 										<select name="branchName" id="branchName" class="form-control"
 											style="width: 100%;">
-											<option selected="selected" value="">SELECT BRANCH</option>
+											<option selected="selected" value="">---SELECT BRANCH---</option>
 										</select>
 									</div>
 								</div>
@@ -151,7 +151,7 @@
 								<div class="col-md-3">
 									<label class="col-sm-4 control-label">CUSTOMER NAME :</label>
 									<div class="col-sm-8">
-										<input name="memberName" type="text" id="memberName"
+										<input name="customerName" type="text" id="customerName"
 											class="form-control" Placeholder="ENTER CUSTOMER NAME"
 											autocomplete="off" style="text-transform: uppercase;"/>
 									</div>
@@ -198,7 +198,7 @@
 							</div>
 
 							<div class="text-center">
-								<a id="ContentPlaceHolder1_btnSearch" class="btn btn-success"
+								<a id="btnSearch" class="btn btn-success"
 									href="javascript:searchThroughSearchBox123();"><span
 									class="fa fa-search"></span> SEARCH</a>
 							</div>
@@ -209,28 +209,33 @@
 								<div class="box-header">
 								<h3 class="box-title">SEARCH RESULT</h3>
 								</div>
-							<div class="box-body">
-								<div class="clearfix margin-bottom-10"></div>
-								<table cellspacing="0" cellpadding="3" rules="all"
-									class="display nowrap table table-hover table-striped table-bordered"
-									border="1" style="width: 100%; border-collapse: collapse;">
-									<caption>Search</caption>
-									<tr style="color: White; background-color: #008385;">
-										<th scope="col">S/N</th>
-										<th scope="col">MEMBER NAME</th>
-										<th scope="col">GENDER</th>
-										<th scope="col">DOB</th>
-										<th scope="col">ADHAR NO</th>
-										<th scope="col">Client No.</th>
-										<th scope="col">PHONE No</th>
-										<th scope="col">NOMINEE NAME</th>
-										<!-- <th scope="col">STATUS</th> -->
-									</tr>
-									<tbody id="table1">
+								
+							<div class="form-container table-responsive" id="branchTable">
+								<div class="box-body">
+									<table
+										class="table table-bordered table-hover table-striped custom-table datatable">
+										<thead>
+											<tr>
+												<th>SL No</th>
+												<th>CUSTOMER ID</th>
+												<th>CUSTOMER NAME</th>
+												<th>REGISTRATION DATE</th>
+												<th>ADDRESS</th>
+												<th>MOBILE NO</th>
+												<th>AADHAR NO</th>
+												<th>NOMINEE NAME</th>
+												<th>NOMINEE MOBILE NO.</th>
+												
+											</tr>
+										</thead>
+										<tbody id="findCustomerTableBody">
+											<!-- dynamic rows -->
+										</tbody>
+									</table>
 
-									</tbody>
-								</table>
+								</div>
 							</div>
+							
 						</div>
 						</div>
 					</div>

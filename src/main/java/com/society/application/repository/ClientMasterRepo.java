@@ -27,5 +27,15 @@ public interface ClientMasterRepo extends JpaRepository<ClientMaster, Long>
 	//FETCH ALL CUSTOMERS BY BRANCH
 	  List<ClientMaster> findByBranchName(String branchName);
 
-	
+	  //FETCH CUSTOMERS BY BRANCH, FROM DATE ,TO DATE
+	  List<ClientMaster> findByBranchNameAndRegistrationDateBetween(
+		        String branchName,String fromDate,String toDate);	  
+	  
+	  //FETCH ALL CUSTOMERS BY NAME,BRANCH AND CUSTOMER ID and fromDate,toDate
+	  List<ClientMaster> findByCustomerIdAndCustomerNameAndBranchNameAndRegistrationDateBetween(
+		        String customerId,
+		        String customerName,
+		        String branchName,
+		        String fromDate,
+		        String toDate);
 }

@@ -435,6 +435,9 @@ function backToShareDetails() {
     $("#step1").removeClass("completed").addClass("active");
 }
 </script>
+ 
+ <script src="dist/js/manage_share/unallotedShares.js"></script>
+
 </body>
 <!-- Dk/Admin/ShareIssue.aspx?ismodify=false EDB D 09:26:56 GMT -->
 </html>

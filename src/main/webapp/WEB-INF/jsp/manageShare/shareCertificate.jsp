@@ -340,6 +340,8 @@
 			});
 		});
 	</script>
+	
+	<script src="dist/js/manage_share/shareCertificate.js"></script>
 </body>
 <!-- Dk/Admin/ShareCertificate.aspx EDB D 09:26:57 GMT -->
 </html>

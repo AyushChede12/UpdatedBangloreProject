@@ -2,7 +2,6 @@ $(document).ready(function ()
  {
     // Load branches and set default dates
     loadBranches();
-    setCurrentDate();
 
     // Search button click handler
     $('#btnSearch').on('click', function () 
@@ -33,53 +32,68 @@ $(document).ready(function ()
         });
     }
 
-    // Set current date in From and To fields
-    function setCurrentDate() {
-        let today = new Date();
-        let year = today.getFullYear();
-        let month = String(today.getMonth() + 1).padStart(2, '0');
-        let day = String(today.getDate()).padStart(2, '0');
-        let formattedDate = `${year}-${month}-${day}`;
-
-        $('#fromDate').val(formattedDate);
-        $('#toDate').val(formattedDate);
-    }
-
+ 
     // Fetch and populate table based on branch and date
 	function searchThroughSearchBox123() {
-	    var branchName = $('#branchName option:selected').text(); // send branchName string
+
+	    var branchName = $('#branchName option:selected').text();
+	    var fromDate = $('#fromDate').val();
+	    var toDate = $('#toDate').val();
 
 	    if (!branchName) {
 	        alert('Please select a branch.');
 	        return;
 	    }
 
+	    if (!fromDate || !toDate) {
+	        alert('Please select date range.');
+	        return;
+	    }
+
 	    $.ajax({
 	        url: '/api/customer/getCustomerByBranchAndDate',
 	        type: 'GET',
-	        data: { branchName: branchName },
+	        data: {
+	            branchName: branchName,
+	            fromDate: fromDate,
+	            toDate: toDate
+	        },
 	        success: function (response) {
-	            var tableBody = $('#tableBody');
+
+	            var tableBody = $('#printReportTableBody');
 	            tableBody.empty();
 
 	            if (response && response.length > 0) {
+
 	                $.each(response, function (index, customer) {
+
 	                    tableBody.append(`
 	                        <tr>
 	                            <td>${index + 1}</td>
+								<td>${customer.customerId}</td>
 	                            <td>${customer.customerName}</td>
-	                            <td>${customer.dob}</td>
-	                            <td>${customer.relativeName}</td>
+	                            <td>${customer.registrationDate}</td>
 	                            <td>${customer.address}</td>
+								<td>${customer.dob}</td>
 	                            <td>${customer.mobileNo}</td>
 	                            <td>${customer.aadharNo}</td>
-	                            <td>${customer.pan}</td>
-	                            <td><a href="/print/${customer.id}" target="_blank">Print</a></td>
+	                            <td>${customer.panNo}</td>
+	                            <td>
+	                                <a href="/print/${customer.id}" target="_blank">
+	                                    <i class="fa fa-print"></i>
+	                                </a>
+	                            </td>
 	                        </tr>
 	                    `);
+
 	                });
+
 	            } else {
-	                tableBody.append('<tr><td colspan="9" class="text-center">No records found.</td></tr>');
+
+	                tableBody.append(
+	                    '<tr><td colspan="10" class="text-center">No records found.</td></tr>'
+	                );
+
 	            }
 	        },
 	        error: function (error) {

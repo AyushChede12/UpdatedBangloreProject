@@ -74,11 +74,7 @@
 						<b>SAVING OPENING</b>
 					</h1>
 					<h5 style="margin-left: 18px;">SAVING SCHEME CATALOG</h5>
-					<ol class="breadcrumb">
-						<li><a href="Home.html"><i class="fa fa-dashboard"></i>Home</a></li>
-						<li><a href="#">Dashboard</a></li>
-						<li class="active">Saving scheme catalog</li>
-					</ol>
+					
 				</section>
 				<section class="content">
 					<div class="row">
@@ -92,40 +88,45 @@
 										<!-- row 1 -->
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtSchemeName">Scheme Name<strong
+											<label for="txtSchemeName">SCHEME NAME<strong
 												style="color: Red">*</strong>
-											</label> <input name="schemeName" type="text" id="schemeName"
-												class="form-control" /> <span
+											</label> 
+											<input name="schemeName" type="text" id="schemeName"
+												class="form-control" style="text-transform: uppercase;" /> 
+												<span
 												id="ContentPlaceHolder1_RequiredFieldValidatorSchemeName"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 												Scheme Name</span>
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtAnnualInterestRate">Annual R.O.I (%)<strong
+											<label for="txtAnnualInterestRate">ANNUAL R.O.I (%)<strong
 												style="color: Red">*</strong>
-											</label> <input name="annualROI" type="text" id="annualROI"
+											</label> 
+											<input name="annualROI" type="text" id="annualROI"
 												class="form-control" onpaste="return false"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
+												onkeypress="return isNumberOnlyKey(this, event);" /> 
+												<span
 												id="ContentPlaceHolder1_RequiredFieldValidatorAnnualInterestRate"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 												Annual Interest Rate</span>
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtMinOpeningAmount">Min. Opening Amount<strong
-												style="color: Red">*</strong>
-											</label> <input name="minOpeningAmount" type="text"
+											<label for="txtMinOpeningAmount">MIN. OPENING AMOUNT<strong
+												style="color: Red">*</strong></label> 
+												
+												<input name="minOpeningAmount" type="text"
 												id="minOpeningAmount" class="form-control"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
+												onkeypress="return isNumberOnlyKey(this, event);" />
+												 <span
 												id="ContentPlaceHolder1_RequiredFieldValidatorMinOpeningAmount"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 												Min. Opening Amount</span>
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtMinMonthlyAvgBalance">Monthly Avg.
-												Bal.<strong style="color: Red">*</strong>
+											<label for="txtMinMonthlyAvgBalance">MONTHLY AVERAGE BALANCE<strong style="color: Red">*</strong>
 											</label> <input name="monthlyAvgBal" type="text" id="monthlyAvgBal"
 												class="form-control" onpaste="return false"
 												onkeypress="return isNumberOnlyKey(this, event);" /> <span
@@ -137,7 +138,7 @@
 										<!-- row 2 -->
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtLockInBalance">Lock In balance<strong
+											<label for="txtLockInBalance">LOCK IN BALANCE<strong
 												style="color: Red">*</strong>
 											</label> <input name="lockInbalance" type="text" id="lockInbalance"
 												class="form-control" onpaste="return false"
@@ -148,7 +149,7 @@
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtSmsChargesQarterly">SMS Charges <strong
+											<label for="txtSmsChargesQarterly">SMS CHARAGES <strong
 												style="color: Red">*</strong>
 											</label> <input name="smsCharges" type="text" id="smsCharges"
 												class="form-control" onpaste="return false"
@@ -159,10 +160,11 @@
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="ddlInterestCreditTime">SMS Interval<strong
+											<label for="ddlInterestCreditTime">SMS INTERVAL<strong
 												style="color: Red">*</strong>
 											</label> <select name="smsInterval" id="smsInterval"
 												class="form-control" style="width: 100%;">
+												<option>--SELECT SMS INTERVAL--</option>
 												<option value="Monthly">Monthly</option>
 												<option value="Quarterly">Quarterly</option>
 												<option value="Half Yearly">Half Yearly</option>
@@ -171,7 +173,7 @@
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Free IFSC Collection(p.m)<strong
+											<label>FREE IFSC COLLECTION(p.m)<strong
 												style="color: Red">*</strong>
 											</label> <input name="freeIfscCollectionpm" type="text"
 												id="freeIfscCollectionpm" class="form-control"
@@ -183,7 +185,7 @@
 										</div>
 										<!--row 3  -->
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Free Transfers(p.m)<strong style="color: Red">*</strong>
+											<label>FREE TRAANSSFER(p.m)<strong style="color: Red">*</strong>
 											</label> <input name="freeTransferspm" type="text"
 												id="freeTransferspm" class="form-control"
 												onpaste="return false"
@@ -196,7 +198,7 @@
 
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Single Txn. Limit<strong style="color: Red">*</strong>
+											<label>SINGLE TXN. LIMIT<strong style="color: Red">*</strong>
 											</label> <input name="singleTxnLimit" type="text" id="singleTxnLimit"
 												class="form-control" onpaste="return false"
 												onkeypress="return isNumberOnlyKey(this, event);" /> <span
@@ -206,8 +208,8 @@
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Daily MAX Limit<strong style="color: Red">*</strong>
-											</label> <input name="dailyMAXLimit" type="text" id="dailyMAXLimit"
+											<label>DAILY MAX LIMIT<strong style="color: Red">*</strong>
+											</label> <input name="dailyMaxLimit" type="text" id="dailyMAXLimit"
 												class="form-control" onpaste="return false"
 												onkeypress="return isNumberOnlyKey(this, event);" /> <span
 												id="ContentPlaceHolder1_RequiredFieldValidator4"
@@ -216,8 +218,8 @@
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Weekly MAX Limit<strong style="color: Red">*</strong>
-											</label> <input name="weeklyMAXLimit" type="text" id="weeklyMAXLimit"
+											<label>WEEKLY MAX LIMIT<strong style="color: Red">*</strong>
+											</label> <input name="weeklyMaxLimit" type="text" id="weeklyMAXLimit"
 												class="form-control" onpaste="return false"
 												onkeypress="return isNumberOnlyKey(this, event);" /> <span
 												id="ContentPlaceHolder1_RequiredFieldValidator5"
@@ -226,8 +228,8 @@
 										</div>
 										<!-- row 4 -->
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Monthly MAX Limit<strong style="color: Red">*</strong>
-											</label> <input name="monthlyMAXLimit" type="text"
+											<label>MONTHLY MAX LIMIT<strong style="color: Red">*</strong>
+											</label> <input name="monthlyMaxLimit" type="text"
 												id="monthlyMAXLimit" class="form-control"
 												onpaste="return false"
 												onkeypress="return isNumberOnlyKey(this, event);" /> <span
@@ -237,7 +239,7 @@
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Service Charges <strong style="color: Red">*</strong>
+											<label>SERVICE CHARGES <strong style="color: Red">*</strong>
 											</label> <input name="serviceCharges" type="text" id="serviceCharges"
 												class="form-control" onpaste="return false"
 												onkeypress="return isNumberOnlyKey(this, event);" /> <span
@@ -247,9 +249,10 @@
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>Service Interval<strong style="color: Red">*</strong>
+											<label>SERVICE INTERVAL<strong style="color: Red">*</strong>
 											</label> <select name="serviceInterval" id="serviceInterval"
 												class="form-control" style="width: 100%;">
+												<option>--SELECT SERVICE INTERVAL--</option>
 												<option value="Monthly">Monthly</option>
 												<option value="Quarterly">Quarterly</option>
 												<option value="Half Yearly">Half Yearly</option>
@@ -258,7 +261,7 @@
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtCardCharge">Card Charge<strong
+											<label for="txtCardCharge">CARD CHARGE<strong
 												style="color: Red">*</strong>
 											</label> <input name="cardCharge" type="text" id="cardCharge"
 												class="form-control" onpaste="return false"
@@ -269,7 +272,7 @@
 										</div>
 										<!-- row 5 -->
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtCardLimitMonthly">Card Limit Monthly<strong
+											<label for="txtCardLimitMonthly">CARD LIMIT MONTHLY<strong
 												style="color: Red">*</strong>
 											</label> <input name="cardLimitMonthly" type="text"
 												id="cardLimitMonthly" class="form-control"
@@ -281,8 +284,8 @@
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtCardTotalLimitYearly">Card Total Limit
-												Yearly<strong style="color: Red">*</strong>
+											<label for="txtCardTotalLimitYearly">CARD TOTAL LIMIT YEARLY
+											<strong style="color: Red">*</strong>
 											</label> <input name="cardTotalLimitYearly" type="text"
 												id="cardTotalLimitYearly" class="form-control"
 												onpaste="return false"
@@ -307,43 +310,48 @@
 					</div>
 					<div class="row">
 						<div class="col-md-12">
-							<div class="form-container" style="overflow: auto !important;">
-								<div class="box-header ">
-									<h3 class="box-title">Scheme List</h3>
-								</div>
+							
+							<div class="form-container table-responsive" id="customerTable">
+							          <div class="box-header ">
+									          <h3 class="box-title">Scheme List</h3>
+								       </div>
 								<div class="box-body">
-									<table cellspacing="0" cellpadding="3" rules="all"
-										class="display nowrap table table-hover table-striped table-bordered"
-										border="1" style="width: 100%; border-collapse: collapse;">
-										<tr style="color: White; background-color: #008385;">
-											<th scope="col">S/N</th>
-											<th scope="col">Scheme Name</th>
-											<th scope="col">Annual ROI</th>
-											<th scope="col">Min Opening Amount</th>
-											<th scope="col">Monthly Avg Bal</th>
-											<th scope="col">Lock In Balance</th>
-											<th scope="col">SMS Charges</th>
-											<th scope="col">SMS Interval</th>
-											<th scope="col">Free IFSC</th>
-											<th scope="col">Free Transfers</th>
-											<th scope="col">Single Txn Limit</th>
-											<th scope="col">Daily MAX Limit</th>
-											<th scope="col">Weekly MAX Limit</th>
-											<th scope="col">Monthly MAX Limit</th>
-											<th scope="col">Service Charges</th>
-											<th scope="col">Service Interval</th>
-											<th scope="col">Card Charge</th>
-											<th scope="col">Card Limit Monthly</th>
-											<th scope="col">Card Total Limit Yearly</th>
-										</tr>
-										<tbody id="savingAccounttable">
+									<table
+										class="table table-bordered table-hover table-striped custom-table datatable">
+										<thead>
+										  <tr>
+											<th>SR NO.</th>
+											<th>SCHEME NAME</th>
+											<th>ANNUAL ROI</th>
+											<th>MIN OPENING AMOUNT</th>
+											<th>MONTHLY AVG BAL</th>
+											<th>LOCK IN BALANCE</th>
+											<th>SMS CHARGES</th>
+											<th>SMS INTERVAL</th>
+											<th>FREE IFSC</th>
+											<th>FREE TRANSFERS</th>
+											<th>SINGLE TXN LIMIT</th>
+											<th>DAILY MAX LIMIT</th>
+											<th>Weekly MAX LIMIT</th>
+											<th>MONTHLY MAX LIMIT</th>
+											<th>SERVICE CHARGES</th>
+											<th>SERVICE INTERVAL</th>
+											<th>CAARD CHARGE</th>
+											<th>CARD LIMIT MONTHLY</th>
+											<th>CARD TOTAL LIMIT YEARLY</th>
+										  </tr>
+										</thead>
+										<tbody id="savingSchemeTableBody">
+											<!-- dynamic rows -->
 										</tbody>
 									</table>
-								</div>
 
-								<!-- <div id="table-container"></div>
- -->
+								</div>
 							</div>
+    
+							
+							
+							
 						</div>
 					</div>
 				</section>

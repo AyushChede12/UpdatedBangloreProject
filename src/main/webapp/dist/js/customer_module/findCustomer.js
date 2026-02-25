@@ -2,7 +2,7 @@ $(document).ready(function ()
  {
     // Load branches and set default dates
     loadBranches();
-    setCurrentDate();
+ 
 
     // Search button click handler
     $('#btnSearch').on('click', function () 
@@ -33,57 +33,55 @@ $(document).ready(function ()
         });
     }
 
-    // Set current date in From and To fields
-    function setCurrentDate() {
-        let today = new Date();
-        let year = today.getFullYear();
-        let month = String(today.getMonth() + 1).padStart(2, '0');
-        let day = String(today.getDate()).padStart(2, '0');
-        let formattedDate = `${year}-${month}-${day}`;
-
-        $('#fromDate').val(formattedDate);
-        $('#toDate').val(formattedDate);
-    }
 
   
 	function searchThroughSearchBox123() {
-	    var branchName = $('#branchName option:selected').text(); // branch name string
-	    var customerId = $('#customerId').val().trim();           // customer ID input
-	    var customerName = $('#customerName').val().trim();       // customer name input
+
+	    var branchName = $('#branchName option:selected').text();
+	    var customerId = $('#customerId').val().trim();
+	    var customerName = $('#customerName').val().trim();
+	    var fromDate = $('#fromDate').val();   // NEW
+	    var toDate = $('#toDate').val();       // NEW
 
 	    // Validation: at least one filter must be entered
-	    if (!branchName && !customerId && !customerName) {
+	    if (!branchName && !customerId && !customerName && !fromDate && !toDate) {
 	        alert('Please enter at least one search criteria.');
 	        return;
 	    }
 
 	    $.ajax({
-	        url: '/api/customer/searchCustomer', // new endpoint supporting multiple filters
+	        url: '/api/customer/searchCustomer',
 	        type: 'GET',
 	        data: {
 	            branchName: branchName,
 	            customerId: customerId,
-	            customerName: customerName
+	            customerName: customerName,
+	            fromDate: fromDate,   // NEW
+	            toDate: toDate        // NEW
 	        },
 	        success: function (response) {
-	            var tableBody = $('#tableBody');
+
+	            var tableBody = $('#findCustomerTableBody');
 	            tableBody.empty();
 
 	            if (response && response.length > 0) {
+
 	                $.each(response, function (index, customer) {
 	                    tableBody.append(`
 	                        <tr>
 	                            <td>${index + 1}</td>
+	                            <td>${customer.customerId}</td>
 	                            <td>${customer.customerName}</td>
-	                            <td>${customer.gender}</td>
-	                            <td>${customer.dob}</td>
+								<td>${customer.registrationDate}</td>
+	                            <td>${customer.address}</td>
+	                            <td>${customer.mobileNo}</td>
 	                            <td>${customer.aadharNo}</td>
-	                            <td>${customer.clientNo}</td>
-	                            <td>${customer.phoneNo}</td>
 	                            <td>${customer.nomineeName}</td>
+	                            <td>${customer.nomineeMobileNo}</td>
 	                        </tr>
 	                    `);
 	                });
+
 	            } else {
 	                tableBody.append('<tr><td colspan="8" class="text-center">No records found.</td></tr>');
 	            }
@@ -93,4 +91,5 @@ $(document).ready(function ()
 	        }
 	    });
 	}
+	
 });

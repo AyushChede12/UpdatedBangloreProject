@@ -148,30 +148,35 @@
 								<h3 class="box-title">SEARCH RESULT</h3>
 								<div class="box-tools pull-right"></div>
 							</div>
-							<div class="box-body">
-								<div class="clearfix margin-bottom-10"></div>
-								<table cellspacing="0" cellpadding="3" rules="all"
-									class="display nowrap table table-hover table-striped table-bordered"
-									border="1" style="width: 100%; border-collapse: collapse;">
-									<caption></caption>
-									<tr style="color: White; background-color: #008385;">
-										<th scope="col">SL NO</th>
-										<th scope="col">CUSTOMER NAME</th>
-										<!-- <th scope="col">MEMBER INCOME</th> -->
-										<!-- <th scope="col">BANK CODE</th> -->
-										<th scope="col">DOB</th>
-										<th scope="col">RELATIVE</th>
-										<th scope="col">ADDRESS</th>
-										<th scope="col">MOBILE NO</th>
-										<th scope="col">AADHAR NO</th>
-										<th scope="col">PAN</th>
-										<th scope="col">PRINT</th>
-									</tr>
-									<tbody id="tableBody">
+							
+							
+							<div class="form-container table-responsive" id="branchTable">
+								<div class="box-body">
+									<table
+										class="table table-bordered table-hover table-striped custom-table datatable">
+										<thead>
+											<tr>
+												<th>SL No</th>
+												<th>CUSTOMER ID</th>
+												<th>CUSTOMER NAME</th>
+												<th>REGISTRATION DATE</th>
+												<th>ADDRESS</th>
+												<th>DOB</th>
+												<th>MOBILE NO.</th>
+												<th>AADHAR NO.</th>
+												<th>PAN NO.</th>
+												<th>PRINT</th>
+										
+											</tr>
+										</thead>
+										<tbody id="printReportTableBody">
+											<!-- dynamic rows -->
+										</tbody>
+									</table>
 
-									</tbody>
-								</table>
+								</div>
 							</div>
+							
 						</div>
 					</div>
 				</div>

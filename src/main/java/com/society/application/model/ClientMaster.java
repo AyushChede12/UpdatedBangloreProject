@@ -84,6 +84,7 @@ public class ClientMaster
 	
 	
 	private boolean isVerified;
+	private boolean isApproved;
 	
 	public Long getId() {
 		return id;
@@ -428,6 +429,14 @@ public class ClientMaster
 	}
 	public void setVerified(boolean isVerified) {
 		this.isVerified = isVerified;
+	}
+	
+	
+	public boolean isApproved() {
+		return isApproved;
+	}
+	public void setApproved(boolean isApproved) {
+		this.isApproved = isApproved;
 	}
 	public String getFromDate() {
 		return fromDate;

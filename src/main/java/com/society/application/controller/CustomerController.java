@@ -219,10 +219,22 @@ public class CustomerController
 	 	
 	 	//---------------------------FETCH CUSTOMER DETAILS BASED ON BRANCH-----------------------------------
 		@GetMapping("/getCustomerByBranchAndDate")
-		public ResponseEntity<List<ClientMaster>> getCustomerByBranch(@RequestParam String branchName) 
+		public ResponseEntity<List<ClientMaster>> getCustomerByBranch(@RequestParam String branchName,
+				                                     @RequestParam String fromDate,@RequestParam String toDate) 
 		{ 
-		    List<ClientMaster> customer = customerService.getCustomersByBranchAndDate(branchName);
+		    List<ClientMaster> customer = customerService.getCustomersByBranchAndDate(branchName, fromDate, toDate);
 		    return ResponseEntity.ok(customer);
+		}
+		
+		//------------------------FETCH CUSTOMER DETAILS BY CUSTOMER NAME, CUSTOMER ID, BRANCH-----------------------
+		@GetMapping("/searchCustomer")
+		public ResponseEntity<List<ClientMaster>> getCustomer( @RequestParam(required = false) String customerName,
+		        @RequestParam(required = false) String customerId, @RequestParam(required = false) String branchName,
+		        @RequestParam(required = false)String fromDate,@RequestParam(required = false)String toDate)
+		{ 
+		    List<ClientMaster> customers = customerService.getCustomers(customerId, customerName, branchName, fromDate, toDate);
+
+		    return ResponseEntity.ok(customers);
 		}
 		
 		
