@@ -341,7 +341,6 @@ function populateCustomerTable(customers) {
                 <td>${c.gender || ""}</td>
                 <td>${c.dob || ""}</td>
                 <td>${c.age || ""}</td>
-                <td>${c.address || ""}</td>
                 <td>${c.aadharNo || ""}</td>
                 <td>${c.panNo || ""}</td>
                 <td>${c.voterNo || ""}</td>

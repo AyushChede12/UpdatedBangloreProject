@@ -1064,45 +1064,37 @@ if (status != null && status.equals("saved")) {
 							
 
 
-      <div class="box box-success" style="box-shadow:none;">
-    <div class="box-body">
+         
+    	<div class="form-container table-responsive" id="customerTable">
+								<div class="box-body">
+									<table
+										class="table table-bordered table-hover table-striped custom-table datatable">
+										<thead>
+											<tr>
+												<th>SL No</th>
+												<th>AUTHENTICATE FOR</th>
+												<th>CUSTOMER ID</th>
+												<th>CUSTOMER NAME</th>
+												<th>REGISTRATION DATE</th>
+												<tH>GENDER</th>
+												<th>DOB</th>
+												<th>AGE</th>
+												<th>AADHAR NO</th>
+										        <th>PAN NO</th>
+												<th>VOTER NO.</th>
+												<th>MOBILE NO.</th>
+												<th>EMAIL-ID</th>
+												<th>ACTION</th>
+											</tr>
+										</thead>
+										<tbody id="customerDataTableBody">
+											<!-- dynamic rows -->
+										</tbody>
+									</table>
 
-        <div style="width:100%; overflow-x:auto;">
-            <table class="table table-bordered table-striped table-hover"
-                   style="white-space:normal; table-layout:auto;">
-
-                <thead style="background-color:#008385; color:white;">
-                    <tr>
-                        <!--<th style="min-width:80px;">Select</th>-->                
-                        <th style="min-width:60px;">ID</th>
-                        <th style="min-width:140px;">Authenticate For</th>
-                        <th style="min-width:120px;">Customer ID</th>
-                        <th style="min-width:160px;">Customer Name</th>
-                        <th style="min-width:150px;">Registration Date</th>
-                        <th style="min-width:90px;">Gender</th>
-                        <th style="min-width:120px;">DOB</th>
-                        <th style="min-width:80px;">Age</th>
-                        <th style="min-width:200px;">Address</th>
-                        <th style="min-width:140px;">Aadhar No</th>
-                        <th style="min-width:120px;">PAN No</th>
-                        <th style="min-width:120px;">Voter No</th>
-                        <th style="min-width:130px;">Mobile No</th>
-                        <th style="min-width:160px;">Email ID</th>
-                        <th style="min-width:180px;">Action</th>
-                    </tr>
-                </thead>
-
-                <tbody id="customerDataTableBody"
-                       style="white-space:normal;">
-                    <!-- rows here -->
-                </tbody>
-
-            </table>
-        </div>
-
-       
-
-    </div>
+								</div>
+							</div>
+    
 </div>
 						
 						</div>

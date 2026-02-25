@@ -74,40 +74,39 @@ $(document).ready(function () {
     });
 
     /* 🔹 Complete Verify Button */
-    $("#completeVerify").on("click", function () {
-        const customerId = $("#customerId").val();
-        if (!customerId) return alert("⚠ Please select a customer first.");
+	$("#completeVerify").on("click", function () {
 
-        $.ajax({
-            type: "POST",
-            url: "/api/customer/verifyCustomer",
-            contentType: "application/json",
-            data: JSON.stringify({ customerId }),
-			success: function (data) {
-			    const c = Array.isArray(data) ? data[0] : data;
-			    if (!c) return alert("❌ Customer not found.");
+	    const customerId = $("#customerId").val();
+	    if (!customerId) {
+	        alert("⚠ Please select a customer first.");
+	        return;
+	    }
 
-				const $btn = $("#completeVerify");
+	    $.ajax({
+	        type: "POST",
+	        url: "/api/customer/verifyCustomer",
+	        contentType: "application/json",
+	        data: JSON.stringify({ customerId }),
 
-				// Remove any previous color class
-				$btn.removeClass("btn-success btn-danger");
+	        success: function (data) {
 
-				// Add the correct color class
-				if (c.verified === true) {
-				    $btn.addClass("btn-success")
-				        .text("✔ VERIFIED")
-				        .prop("disabled", true);
-				} else {
-				    $btn.addClass("btn-danger")
-				        .text("CLICK HERE TO VERIFY COMPLETE")
-				        .prop("disabled", false);
-				}
+	            // 🔹 Show backend message
+	            alert(data.message);
 
-			},
-            error: function () {
-                alert("❌ Server error during verification.");
-            }
-        });
-    });
+	            const $btn = $("#completeVerify");
+
+	            if (data.isVerified) {
+	                $btn.removeClass("btn-danger")
+	                    .addClass("btn-success")
+	                    .text("✔ VERIFIED")
+	                    .prop("disabled", true);
+	            }
+	        },
+
+	        error: function () {
+	            alert("❌ Server error during verification.");
+	        }
+	    });
+	});
 
 });
