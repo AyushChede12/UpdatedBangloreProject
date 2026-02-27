@@ -21,11 +21,7 @@
 						<b>SAVING OPENING</b>
 					</h1>
 					<h5 style="margin-left: 18px;">CREATE SAVING ACCOUNT</h5>
-					<ol class="breadcrumb">
-						<li><a href="Home.html"><i class="fa fa-dashboard"></i>Home</a></li>
-						<li><a href="#">Dashboard</a></li>
-						<li class="active">Add Saving</li>
-					</ol>
+					
 				</section>
 				<div class="wizard-steps">
 					<div class="wizard-step active" id="step1">
@@ -45,13 +41,13 @@
 						<div class="col-md-12">
 							<div class="form-container" id="savingDetailsSection">
 								<div class="box-header">
-									<h3 class="box-title">Saving Details</h3>
+									<h3 class="box-title">SAVING DETAILS</h3>
 								</div>
 								<div class="box-body">
 
 									<div class="col-md-12" style="margin-top: 15px;">
 										<div class="col-md-3">
-											<label>Opening Date <strong style="color: Red">*</strong></label>
+											<label>OPENING DATE<strong style="color: Red">*</strong></label>
 
 											<div class="input-group date">
 												<div class="input-group-addon">
@@ -65,7 +61,7 @@
 										</div>
 
 										<div class="col-md-3">
-											<label>Select by Member <strong style="color: Red">*</strong>
+											<label>SELECT BY MEMBER <strong style="color: Red">*</strong>
 											</label> <select name="searchMemberCode" id="searchMemberCode"
 												onchange="displayMemberDetailsSaving()"
 												class="form-control select2" style="width: 100%;">
@@ -77,10 +73,10 @@
 
 										</div>
 										<div class="col-md-3">
-											<label for="txtRelativeName">Member Name <strong
+											<label for="txtRelativeName">MEMBER NAME<strong
 												style="color: Red">*</strong>
 											</label> <input name="memberName" type="text" id="memberName"
-												class="form-control" Placeholder="Enter Member Name" />
+												class="form-control" Placeholder="ENTER MEMBER NAME" />
 										</div>
 
 										<div class="col-md-3">
@@ -101,8 +97,9 @@
 									</div>
 									<div class="col-md-12" style="margin-top: 15px;">
 										<div class="col-md-3">
-											<label>Enter age : <strong style="color: Red">*</strong>
-											</label> <input name="age" type="text" value="0" maxlength="2"
+											<label>ENTER AGE: <strong style="color: Red">*</strong></label> 
+											
+											<input name="age" type="text" value=""
 												id="age" class="form-control" Placeholder="Enter Age"
 												onkeypress="return isNumberOnlyKey(this, event);"
 												autocomplete="off" /> <span
@@ -114,40 +111,44 @@
 
 
 										<div class="col-md-3">
-											<label>Relative Details</label> <input name="relativeName"
+											<label>RELATIVE DETAILS</label> <input name="relativeName"
 												type="text" id="relativeName" class="form-control"
-												Placeholder="Enter Relative Name &amp; Relation" />
+												Placeholder="ENTER RELATIE NAME & RELATION" />
 										</div>
 
 										<div class="col-md-3">
-											<label for="txtPhoneno">Mobile No <strong
+											<label for="txtPhoneno">MOBILE NO.<strong
 												style="color: Red">*</strong>
-											</label> <input name="phoneno" type="text" maxlength="10"
+											</label> 
+											<input name="phoneno" type="text" maxlength="10"
 												id="phoneno" class="form-control"
-												Placeholder="Enter Mobile No" autocomplete="off"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
+												Placeholder="ENTER MOBILE NO" autocomplete="off"
+												onkeypress="return isNumberOnlyKey(this, event);" />
+												
+												 <span
 												id="ContentPlaceHolder1_RequiredFieldValidator8"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 												Phone No</span>
 
 										</div>
 										<div class="col-md-3">
-											<label for="txtNomineeName">Nominee Name</label> <input
+											<label for="txtNomineeName">NOMINEE NAME</label> <input
 												name="nomineeName" type="text" id="nomineeName"
 												class="form-control" />
 										</div>
 									</div>
 									<div class="col-md-12" style="margin-top: 15px;">
 										<div class="col-md-3">
-											<label for="txtNomineeName">Nominee Age</label> <input
+											<label for="txtNomineeName">NOMINEE AGE</label> <input
 												name="nomName" type="text" maxlength="2" id="nomineeAge"
 												class="form-control" />
 
 										</div>
 										<div class="col-md-3">
-											<label for="drpNomineeRelation">Nominee Relation</label> <select
+											<label for="drpNomineeRelation">NOMINEE RELATION</label> <select
 												name="nRelation" id="nRelation" class="form-control"
 												style="width: 100%;">
+												<option value="--Select--">--SELECT RELATION--</option>
 												<option value="Brother">Brother</option>
 												<option value="Daughter">Daughter</option>
 												<option value="Father">Father</option>
@@ -166,12 +167,12 @@
 										</div>
 
 										<div class="col-md-3">
-											<label for="txtAddress">Address <strong
+											<label for="txtAddress">ADDRESS<strong
 												style="color: Red">*</strong>
 											</label>
 
 											<textarea name="address" rows="2" cols="20" id="address"
-												class="form-control" Placeholder="Enter Addess">
+												class="form-control" Placeholder="ENTER ADDRESS">
 </textarea>
 											<span id="ContentPlaceHolder1_RequiredFieldValidator3"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
@@ -179,10 +180,10 @@
 
 										</div>
 										<div class="col-md-3">
-											<label for="txtDistrict">District <strong
+											<label for="txtDistrict">DISTRICT<strong
 												style="color: Red">*</strong>
 											</label> <input name="district" type="text" id="district"
-												class="form-control" Placeholder="Enter District" /> <span
+												class="form-control" Placeholder="ENTER DISTRICT" /> <span
 												id="ContentPlaceHolder1_RequiredFieldValidator4"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 												District</span>
@@ -192,7 +193,7 @@
 									</div>
 									<div class="col-md-12" style="margin-top: 15px;">
 										<div class="col-md-3">
-											<label for="ddlBranch">Branch Name <strong
+											<label for="ddlBranch">BRANCH NAME<strong
 												style="color: Red">*</strong>
 											</label> <select name="cspName" id="cspName" class="form-control"
 												style="width: 100%;">
@@ -201,7 +202,7 @@
 
 										</div>
 										<div class="col-md-3">
-											<label for="drpState">State <strong
+											<label for="drpState">STATE<strong
 												style="color: Red">*</strong>
 											</label> <input name="state" type="text" id="state"
 												class="form-control" /> <span
@@ -211,20 +212,21 @@
 
 										</div>
 										<div class="col-md-3">
-											<label for="txtPin">Pin Code <strong
+											<label for="txtPin">PIN CODE<strong
 												style="color: Red">*</strong>
 											</label> <input name="pin" type="text" maxlength="6" id="pin"
-												class="form-control" Placeholder="Enter Pincode" /> <span
+												class="form-control" Placeholder="ENTER PINCODE" /> <span
 												id="ContentPlaceHolder1_RequiredFieldValidator5"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 												PIN</span>
 
 										</div>
 										<div class="col-md-3">
-											<label for="ddlBranch">Mode Of Operation <strong
+											<label for="ddlBranch">MODE OF OPERATION<strong
 												style="color: Red">*</strong>
 											</label> <select name="modeOfOp" id="modeOfOp" class="form-control"
 												style="width: 100%;">
+												<option value="--Select--">--SELECT OPERATION MODE--</option>
 												<option value="Single">Single</option>
 												<option value="Joint">Joint</option>
 												<option value="Survivor">Survivor</option>
@@ -234,7 +236,7 @@
 									</div>
 									<div class="col-md-12" style="margin-top: 15px;">
 										<div class="col-md-3">
-											<label for="txtJointMemberName">Joint/Survivor Code</label> <input
+											<label for="txtJointMemberName">JOINT/SURVIOR CODE</label> <input
 												name="jointCode" type="text" id="jointCode"
 												class="form-control" />
 
@@ -246,11 +248,11 @@
 
 										</div>
 										<div class="col-md-3">
-											<label for="drpJointMembersRelativeRelation">Relation</label>
+											<label for="drpJointMembersRelativeRelation">RELATION</label>
 
 											<select name="jointRelation" id="jointRelation"
 												class="form-control" style="width: 100%;">
-												<option value="--Select--">--Select--</option>
+												<option value="--Select--">--SELECT RELATION--</option>
 												<option value="Brother">Brother</option>
 												<option value="Daughter">Daughter</option>
 												<option value="Father">Father</option>
@@ -269,12 +271,12 @@
 
 										</div>
 										<div class="col-md-3">
-											<label for="txtSchemeName">Select Plan <strong
+											<label for="txtSchemeName">SELECT PLAN<strong
 												style="color: Red">*</strong>
 											</label> <select name="sBPlan" id="sBPlan" class="form-control"
 												style="width: 100%;">
-												<option selected="selected" value="100">Basic SB
-													Account</option>
+												<option selected="selected" value="100">--SELECT PLAN--</option>
+										        <option value="100">Basic SB Account</option>
 												<option value="101">Standard SB Account</option>
 												<option value="102">Advantage SB Account</option>
 												<option value="103">Elite SB Account</option>
@@ -284,7 +286,7 @@
 									</div>
 									<div class="col-md-12" style="margin-top: 15px;">
 										<div class="col-md-3">
-											<label>Opening Amount <strong style="color: Red">*</strong>
+											<label>OPENNG AMOUNT<strong style="color: Red">*</strong>
 											</label> <input name="openingAmount" type="text" value="500"
 												id="openingAmount" class="form-control"
 												onkeypress="return isNumberOnlyKey(this, event);" /> <span
@@ -294,28 +296,28 @@
 
 										</div>
 										<div class="col-md-3">
-											<label>Advisor/Collector<strong style="color: Red">*</strong></label>
+											<label>ADDVISOR/COLLECTOR<strong style="color: Red">*</strong></label>
 
 											<input name="advisorCode" type="text" id="advisorCode"
 												class="form-control"
-												placeholder="Enter Advisor/Collector Code" /> <span
+												placeholder="ENTER ADVISOR/COLLECTOR CODE" /> <span
 												id="ContentPlaceHolder1_RequiredFieldValidator1"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 												Advisor/Collector Code</span>
 
 										</div>
 										<div class="col-md-3">
-											<label>Name <strong style="color: Red">*</strong></label> <input
+											<label>NAME <strong style="color: Red">*</strong></label> <input
 												name="advisorName" type="text" id="advisorName"
 												class="form-control"
-												placeholder="Enter Advisor/Collector Name" /> <span
+												placeholder="ENTER ADVISOR/COLLECTOR NAME" /> <span
 												id="ContentPlaceHolder1_RequiredFieldValidator2"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 												Advisor/Collector Name</span>
 
 										</div>
 										<div class="col-md-3">
-											<label for="txtOpeningFees">Opening Fees (if any)</label> <input
+											<label for="txtOpeningFees">OPENING FEES(if any)</label> <input
 												name="opFees" type="text" value="0" id="opFees"
 												class="form-control"
 												onkeypress="return isNumberOnlyKey(this, event);" />
@@ -339,8 +341,7 @@
 								<div class="box-body">
 									<div class="col-md-6" style="margin-top: 15px;">
 
-										<label for="drpPaymentBy" class="col-sm-4 control-label">Payment
-											By <strong style="color: Red">*</strong>
+										<label for="drpPaymentBy" class="col-sm-4 control-label">PAYMENT BY<strong style="color: Red">*</strong>
 										</label>
 										<div class="col-sm-8">
 											<select name="paymode" id="paymode" class="form-control"
@@ -354,17 +355,17 @@
 
 
 										<label class="col-sm-4 control-label"
-											style="margin-top: 15px;">Remarks</label>
+											style="margin-top: 15px;">REMARKS</label>
 										<div class="col-sm-8" style="margin-top: 15px;">
 											<textarea name="remarks" rows="2" cols="20" id="remarks"
-												class="form-control" Placeholder="Enter Remarks if any">
+												class="form-control" Placeholder="ENTER REMARKS IF ANY">
 </textarea>
 										</div>
 
 									</div>
 									<div class="col-md-6" style="margin-top: 15px;">
 
-										<label class="col-sm-4 control-label">Account Status <strong
+										<label class="col-sm-4 control-label">ACCOUNT STATUS<strong
 											style="color: Red">*</strong>
 										</label>
 										<div class="col-sm-8">
@@ -375,7 +376,7 @@
 										</div>
 
 
-										<label class="col-sm-4 control-label">SMS Send <strong
+										<label class="col-sm-4 control-label">SMS SEND<strong
 											style="color: Red">*</strong></label>
 										<div class="col-sm-8">
 											<label class="switch"> <input id="chkisSms"
@@ -385,7 +386,7 @@
 										</div>
 
 
-										<label class="col-sm-4 control-label">Debit Card Issue
+										<label class="col-sm-4 control-label">DEBIT CARD ISSUE
 											<strong style="color: Red">*</strong>
 										</label>
 										<div class="col-sm-8">

@@ -21,11 +21,7 @@
 						<b>SAVING OPENING</b>
 					</h1>
 					<h5 style="margin-left: 18px;">SAVING A/C CLOSER</h5>
-					<ol class="breadcrumb">
-						<li><a href="Home.html"><i class="fa fa-dashboard"></i>Home</a></li>
-						<li><a href="#">Dashboard</a></li>
-						<li class="active">A/C Close</li>
-					</ol>
+				
 				</section>
 				<div class="wizard-steps">
 					<div class="wizard-step active" id="step1">
@@ -47,14 +43,15 @@
 							<div class="box box-success form-container"
 								id="savingDetailsSection">
 								<div class="box-header ">
-									<h3 class="box-title">Savings Details</h3>
+									<h3 class="box-title">SAVING DETAILS</h3>
 								</div>
 								<div class="box-body">
 									<div class="col-md-3" style="margin-top: 15px;">
 
-										<label for="ddlDebitSelectAccountNo">Select Acc.No.<strong
+										<label for="ddlDebitSelectAccountNo">SELECT ACC. NO.<strong
 											style="color: Red">*</strong>
-										</label> <select name="accountNo" id="accountNo"
+										</label>
+										 <select name="accountNo" id="accountNo"
 											class="form-control select2" style="width: 100%;"
 											onchange="getDataOnFieldsSavingAccCloser();">
 
@@ -65,44 +62,44 @@
 									</div>
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label>Member Code<strong style="color: Red">*</strong></label>
+										<label>MEMBER CODE<strong style="color: Red">*</strong></label>
 
 										<input name="memberCode" type="text" readonly="readonly"
 											id="memberCode" class="form-control"
-											Placeholder="Enter Member Code" /> <span
+											Placeholder="ENTER MEBER CODE" /> <span
 											id="ContentPlaceHolder1_RequiredFieldValidatorDebitMemberNo"
 											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 											Member No</span>
 
 									</div>
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label>Mobile Numder<strong style="color: Red">*</strong></label>
+										<label>MOBILE NO.<strong style="color: Red">*</strong></label>
 
 										<input name="mobileNumber" type="text" readonly="readonly"
 											id="mobileNumber" class="form-control"
-											Placeholder="Enter Mobile No" /> <span
+											Placeholder="ENTER MOBILE NO." /> <span
 											id="ContentPlaceHolder1_RequiredFieldValidatortxtMobileNumber"
 											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 											Account Branch</span>
 
 									</div>
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label>Opening Branch<strong style="color: Red">*</strong></label>
+										<label>OPENING BRANCH<strong style="color: Red">*</strong></label>
 
 										<input name="branchName" type="text" readonly="readonly"
 											id="branchName" class="form-control"
-											Placeholder="Enter Opening Branch" /> <span
+											Placeholder="ENTER OPENNG BRANCH" /> <span
 											id="ContentPlaceHolder1_RequiredFieldValidatortxtOpeningBranch"
 											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 											Opening Branch</span>
 
 									</div>
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label>Opening Date<strong style="color: Red">*</strong></label>
+										<label>OPENING DATE<strong style="color: Red">*</strong></label>
 
 										<input name="openingDate" type="text" readonly="readonly"
 											id="openingDate" class="form-control"
-											Placeholder="Enter Opening Date" /> <span
+											Placeholder="ENTER OPENING DATE" /> <span
 											id="ContentPlaceHolder1_RequiredFieldValidatortxtOpeningDate"
 											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 											Opening Date</span>
@@ -111,44 +108,44 @@
 
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label for="txtCurrentBalance">Current Balance<strong
+										<label for="txtCurrentBalance">CURRENT BALANCE<strong
 											style="color: Red">*</strong>
 										</label> <input name="avaBalance" type="text" readonly="readonly"
 											id="avaBalance" class="form-control"
-											Placeholder="Enter Current Balance" /> <span
+											Placeholder="ENTER CURRENT BALANCE" /> <span
 											id="ContentPlaceHolder1_RequiredFieldValidatorCurrentBalance"
 											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 											Current Balance</span>
 
 									</div>
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label for="txtTotalInterestPaid">Paid Interest<strong
+										<label for="txtTotalInterestPaid">PAID INTEREST<strong
 											style="color: Red">*</strong>
 										</label> <input name="paidInterest" type="text" readonly="readonly"
 											id="paidInterest" class="form-control"
-											Placeholder="Enter Total Interest Paid" /> <span
+											Placeholder="ENTER TOTAL INTEREST PAID" /> <span
 											id="ContentPlaceHolder1_RequiredFieldValidatorTotalInterestPaid"
 											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 											Total Interest Paid</span>
 
 									</div>
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label for="txtInterestDue">Interest Due<strong
+										<label for="txtInterestDue">INTEREST DUE<strong
 											style="color: Red">*</strong>
 										</label> <input name="interestDue" type="text" readonly="readonly"
 											id="interestDue" class="form-control"
-											Placeholder="Enter Interest Due" /> <span
+											Placeholder="ENTER INTEREST DUE" /> <span
 											id="ContentPlaceHolder1_RequiredFieldValidatorInterestDue"
 											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 											Interest Due</span>
 
 									</div>
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label for="txtNetAmount">Net Amount<strong
+										<label for="txtNetAmount">NET AMOUNT<strong
 											style="color: Red">*</strong>
 										</label> <input name="netAmount" type="text" readonly="readonly"
 											id="netAmount" class="form-control"
-											Placeholder="Enter Net Amount" /> <span
+											Placeholder="ENTER NET AMOUNT" /> <span
 											id="ContentPlaceHolder1_RequiredFieldValidatorNetAmount"
 											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 											Net Amount</span>
@@ -197,7 +194,7 @@
 
 											<div class="col-md-6 text-center">
 												<div class="box-header with-border text-center">
-													<h3 class="box-title">Photo</h3>
+													<h3 class="box-title">PHOTO</h3>
 												</div>
 												<input type="file" name="aadharCard" id="aadharCard"
 													accept="image/*"
@@ -211,7 +208,7 @@
 
 											<div class="col-sm-3 text-center">
 												<div class="box-header with-border text-center">
-													<h3 class="box-title">Signature</h3>
+													<h3 class="box-title">SIGNATURE</h3>
 												</div>
 												<input type="file" name="signature" id="signature"
 													accept="image/*"
@@ -235,22 +232,22 @@
 							<div class="box box-info form-container"
 								id="paymentDetailsSection" style="display: none;">
 								<div class="box-header">
-									<h3 class="box-title">Payment Details</h3>
+									<h3 class="box-title">PAYMENT DETAILS</h3>
 								</div>
 								<div class="box-body">
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label for="ddlClosingBranchName">Closing Branch<strong
+										<label for="ddlClosingBranchName">CLOSING BRANCH<strong
 											style="color: Red">*</strong>
 										</label> <select name="branchName1" id="branchName1"
 											class="form-control select2" style="width: 100%;">
-											<option>select</option>
+											<option>--select--</option>
 										</select>
 
 									</div>
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label>Closing Date<strong style="color: Red">*</strong></label>
+										<label>CLOSING DATE<strong style="color: Red">*</strong></label>
 
 										<div class="input-group date">
 											<div class="input-group-addon">
@@ -265,7 +262,7 @@
 										</div>
 									</div>
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label for="drpPaymentBy">Payment By <strong
+										<label for="drpPaymentBy">PAYMENT BY <strong
 											style="color: Red">*</strong>
 										</label> <select name="paymentBy" id="paymentBy" class="form-control"
 											style="width: 100%;">
@@ -279,9 +276,9 @@
 
 									<div class="col-md-3" style="margin-top: 15px;">
 
-										<label for="txtRemarks">Remarks</label> <input name="remarks"
+										<label for="txtRemarks">REMARKS</label> <input name="remarks"
 											type="text" id="remarks" class="form-control"
-											placeholder="Enter Remarks" />
+											placeholder="ENTER REMARKS" />
 
 
 									</div>
