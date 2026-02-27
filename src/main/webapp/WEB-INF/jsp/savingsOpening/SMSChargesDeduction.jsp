@@ -28,23 +28,19 @@
 						<b>SAVING OPENING</b>
 					</h1>
 					<h5 style="margin-left: 18px;">SMS SERVICE FEE</h5>
-					<ol class="breadcrumb">
-						<li><a href="Home.html"><i class="fa fa-dashboard"></i>Home</a></li>
-						<li><a href="#">Dashboard</a></li>
-						<li class="active">SMS Charges Deduction</li>
-					</ol>
+					
 				</section>
 				<section class="content">
 					<div class="row">
 						<div class="col-xs-12">
 							<div class="box box-success form-container">
 								<div class="box-header">
-									<h3 class="box-title">Search Box</h3>
+									<h3 class="box-title">SEARCH BOX</h3>
 								</div>
 								<div class="box-body">
 									<div class="col-md-3" style="margin-top: 8px;">
 
-										<label>As On Date :</label>
+										<label>AS ON DATE</label>
 										<div class="input-group date">
 											<div class="input-group-addon">
 												<i class="fa fa-calendar"></i>
@@ -71,7 +67,7 @@
 							<div class="box box-success form-container"
 								style="overflow: auto !important;">
 								<div class="box-header ">
-									<h3 class="box-title">Search Result</h3>
+									<h3 class="box-title">SEARCH RESULT</h3>
 									<div class="box-tools pull-right"></div>
 								</div>
 								<div class="box-body">

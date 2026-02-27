@@ -21,11 +21,7 @@
 						<B>SAVING OPENING</B>
 					</h1>
 					<h5 style="margin-left: 18px;">SAVING ACCOUNT ACTIVITY</h5>
-					<ol class="breadcrumb">
-						<li><a href="Home.html"><i class="fa fa-dashboard"></i>Home</a></li>
-						<li><a href="#">Dashboard</a></li>
-						<li class="active">Deposit/Withdrawal</li>
-					</ol>
+					
 				</section>
 				<div class="wizard-steps">
 					<div class="wizard-step active" id="step1">
@@ -48,21 +44,21 @@
 						<div class="col-md-12">
 							<div class="form-container" id="accountDetailsSection">
 								<div class="box-header ">
-									<h3 class="box-title">Account Details</h3>
+									<h3 class="box-title">ACCOUNT DETAILS</h3>
 								</div>
 								<div class="box-body">
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label>Select Saving Id<strong style="color: Red">*</strong>
+										<label>SELECT SAVING ID<strong style="color: Red">*</strong>
 										</label> <select name="id" id="id"
 											onchange="FetchDetailforsavingacc();"
 											class="form-control select2" style="width: 100%;">
-											<option value="">Select Saving Id</option>
+											<option value="">--SELECT SAVING ID--</option>
 
 										</select>
 									</div>
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label>Txn Date<strong style="color: Red">*</strong></label>
+										<label>TXN DATE<strong style="color: Red">*</strong></label>
 
 										<div class="input-group date">
 											<div class="input-group-addon">
@@ -76,11 +72,11 @@
 									</div>
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label>Branch Name<strong style="color: Red">*</strong></label>
+										<label>BRANCH NAME<strong style="color: Red">*</strong></label>
 
 										<select name="cspName" id="cspName"
 											class="form-control select2" style="width: 100%;">
-											<option value="">Select Branch</option>
+											<option value="">--SELECT BRANCH--</option>
 											
 											
 										
@@ -91,10 +87,10 @@
 									</div>
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label>Select Acc.No. <strong style="color: Red">*</strong>
+										<label>SELECT ACC. NO. <strong style="color: Red">*</strong>
 										</label> <select name="accountNo" id="accountNo"
 											class="form-control select2" style="width: 100%;">
-											<option value="">Select Acc.No</option>
+											<option value="">--SELECT ACC. NO.--</option>
 											
 
 										</select> <span
@@ -104,50 +100,51 @@
 									</div>
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label>Member Code<strong style="color: Red">*</strong></label>
+										<label>MEMBER CODE<strong style="color: Red">*</strong></label>
 
 										<input name="memberCode" type="text" readonly="readonly"
 											id="memberCode" class="form-control"
-											Placeholder="Enter Member Code" /> <span
-											id="ContentPlaceHolder1_RequiredFieldValidatorMembercode"
-											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
-											Member Code</span>
+											Placeholder="ENTER MEMBER CODE" />
+											
+									 <span id="ContentPlaceHolder1_RequiredFieldValidatorMembercode"
+											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">
+											ENTER MEMBER CODE</span>
 									</div>
 
 
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label>Name<strong style="color: Red">*</strong></label> <input
+										<label>NAME<strong style="color: Red">*</strong></label> <input
 											name="memberName" type="text" readonly="readonly"
 											id="memberName" class="form-control"
-											Placeholder="Enter A/C Holder Name" /> <span
+											Placeholder="ENTER A/C HOLDER NAME" /> <span
 											id="ContentPlaceHolder1_RequiredFieldValidator1"
-											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
-											A/C Holder Name</span>
+											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
+											A/C HOLDER NAME</span>
 									</div>
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label>Mobile Number<strong style="color: Red">*</strong></label>
+										<label>MOBILE NUMBER<strong style="color: Red">*</strong></label>
 
 										<input name="phoneno" type="text" readonly="readonly"
 											id="phoneno" class="form-control"
-											Placeholder="Enter Mobile Number" /> <span
+											Placeholder="ENTER MOBILE NUMBER" /> <span
 											id="ContentPlaceHolder1_RequiredFieldValidatorMobilenumber"
-											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
-											Mobile Number</span>
+											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">
+											ENTER MOBILE NUMBER	</span>
 									</div>
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label>Joint Holder</label> <input name="jointName"
+										<label>JOINT HOLDER</label> <input name="jointName"
 											type="text" readonly="readonly" id="jointName"
-											class="form-control" Placeholder="Joint Holder Name" />
+											class="form-control" Placeholder="JOINT HOLDER NAME" />
 
 									</div>
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label>SB Plan Name</label> <input name="sBPlan" type="text"
+										<label>SB PLAN NAME</label> <input name="sBPlan" type="text"
 											readonly="readonly" id="sBPlan" class="form-control"
-											Placeholder="SB Plan Name" />
+											Placeholder="SB PLAN NAME" />
 									</div>
 
 
@@ -162,45 +159,47 @@
 							<div class="form-container" id="paymentDetailsSection"
 								style="display: none;">
 								<div class="box-header ">
-									<h3 class="box-title">Payment Details</h3>
+									<h3 class="box-title">PAYMENT DETAILS</h3>
 								</div>
 								<div class="box-body">
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label>Avg.Balance <strong style="color: Red">*</strong></label>
+										<label>AVG. BALANCE<strong style="color: Red">*</strong></label>
 										<input name="openingAmount" type="text" readonly="readonly"
 											id="openingAmount" class="form-control" />
 									</div>
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label for="txtTransactionFor">Transaction For</label> <input
+										<label for="txtTransactionFor">TRANSACTION FOR</label> <input
 											name="transactionFor" type="text" id="transactionFor"
-											class="form-control" Placeholder="Enter Transaction For" />
+											class="form-control" Placeholder="ENTER TRANSACTION FOR" />
 									</div>
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label for="txtRemarks">Remarks </label> <input name="remarks"
+										<label for="txtRemarks">REMARKS</label> <input name="remarks"
 											type="text" id="remarks" class="form-control"
-											Placeholder="Enter Remarks" />
+											Placeholder="ENTER REMARKS" />
 									</div>
 
 
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label for="ddlTransactionType">Txn. Type<strong
+										<label for="ddlTransactionType">TXN. TYPE<strong
 											style="color: Red">*</strong>
-										</label> <select name="transactionType" id="transactionType"
+										</label> 
+										<select name="transactionType" id="transactionType"
 											class="form-control" style="width: 100%;">
+											<option value="" selected="selected">--SELECT TXN. TYPE--</option>
 											<option value="Deposit">Deposit</option>
 											<option value="Withdrawal">Withdrawal</option>
 										</select>
 									</div>
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label for="txtAmount">Amount <strong
+										<label for="txtAmount">AMOUNT<strong
 											style="color: Red">*</strong>
 										</label> <input name="txtAmount" type="text" id="txtAmount"
-											class="form-control" Placeholder="Enter Amount"
+											class="form-control" Placeholder="ENTER AMOUNT"
 											onpaste="return false" autocomplete="off" /> <span
 											id="ContentPlaceHolder1_RequiredFieldValidatorAmount"
 											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
@@ -208,11 +207,12 @@
 									</div>
 
 									<div class="col-md-3" style="margin-top: 15px;">
-										<label for="drpPaymentBy">Payment By <strong
+										<label for="drpPaymentBy">PAYMENT BY<strong
 											style="color: Red">*</strong>
 										</label> <select name="paymode" id="paymode" class="form-control"
 											style="width: 100%;">
-											<option selected="selected" value="Cash">Cash</option>
+											<option selected="selected" value="Cash">--PAYMENT BY--</option>
+											<option value="Cash">Cash</option>
 											<option value="Cheque">Cheque</option>
 											<option value="Online">Online</option>
 											<option value="NEFT">NEFT</option>

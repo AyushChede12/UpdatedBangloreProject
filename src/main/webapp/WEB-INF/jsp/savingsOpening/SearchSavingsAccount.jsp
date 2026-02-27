@@ -28,23 +28,19 @@
 						<b>SAVING OPENING</b>
 					</h1>
 					<h5 style="margin-left: 18px;">SAVING A/C ENQUIRY</h5>
-					<ol class="breadcrumb">
-						<li><a href="Home.html"><i class="fa fa-dashboard"></i>Home</a></li>
-						<li><a href="#">Dashboard</a></li>
-						<li class="active">Search Savings</li>
-					</ol>
+					
 				</section>
 				<section class="content">
 					<div class="row">
 						<div class="col-xs-12">
 							<div class="box box-success form-container">
 								<div class="box-header">
-									<h3 class="box-title">Search Box</h3>
+									<h3 class="box-title">SEARCH BOX</h3>
 								</div>
 								<div class="box-body">
 									<div class="col-md-3" style="margin-top: 15px;">
 
-										<label>Branch :</label> <select name="branchName"
+										<label>BRANCH</label> <select name="branchName"
 											id="branchName" class="form-control select2"
 											style="width: 100%;">
 											<option value="All">All Branch</option>
@@ -54,7 +50,7 @@
 									</div>
 									<div class="col-md-3" style="margin-top: 15px;">
 
-										<label>From Date :</label>
+										<label>FROM DATE </label>
 										<div class="input-group date">
 											<div class="input-group-addon">
 												<i class="fa fa-calendar"></i>
@@ -68,7 +64,7 @@
 									</div>
 									<div class="col-md-3" style="margin-top: 15px;">
 
-										<label>To Date :</label>
+										<label>TO DATE</label>
 										<div class="input-group date">
 											<div class="input-group-addon">
 												<i class="fa fa-calendar"></i>
@@ -82,40 +78,40 @@
 									</div>
 									<div class="col-md-3" style="margin-top: 15px;">
 
-										<label>Applicant Name :</label> <input name="accHolderName"
+										<label>APPLICANT NAME</label> <input name="accHolderName"
 											type="text" id="accHolderName" class="form-control"
-											Placeholder="Enter Applicant Name" autocomplete="off" />
+											Placeholder="ENTER APPLICANT NAME" autocomplete="off" />
 
 									</div>
 
 									<div class="col-md-3" style="margin-top: 15px;">
 
-										<label>Account No. :</label> <input name="accountNo"
+										<label>ACCOUNT NO.</label> <input name="accountNo"
 											type="text" id="accountNo" class="form-control"
-											Placeholder="Enter Account No." autocomplete="off" />
+											Placeholder="ENTER ACCOUNT NO." autocomplete="off" />
 
 									</div>
 									<div class="col-md-3" style="margin-top: 15px;">
 
-										<label>Member Code :</label> <input name="memberCode"
+										<label>MEMBER CODE</label> <input name="memberCode"
 											type="text" id="memberCode" class="form-control"
-											Placeholder="Enter Member Code" autocomplete="off" />
+											Placeholder="ENTER MEMBER CODE" autocomplete="off" />
 
 									</div>
 									<div class="col-md-3" style="margin-top: 15px;">
 
-										<label>Advisor/Collector Code :</label> <input
+										<label>ADVISOR/COLLECTOR CODE</label> <input
 											name="advisorCode" type="text" id="advisorCode"
 											class="form-control"
-											Placeholder="Enter Advisor/Collector Code" autocomplete="off" />
+											Placeholder="ENTER ADVISOR/COLLECTOR CODE" autocomplete="off" />
 
 									</div>
 									<div class="col-md-3" style="margin-top: 15px;">
 
-										<label>Scheme Name :</label> <select name="schemeName"
+										<label>SCHEME NAME</label> <select name="schemeName"
 											id="schemeName" class="form-control select2"
 											style="width: 100%;">
-											<option value="">select</option>
+											<option value="">--select--</option>
 											<option value="100">100-Basic SB Account</option>
 											<option value="101">101-Standard SB Account</option>
 											<option value="102">102-Advantage SB Account</option>
@@ -141,7 +137,7 @@
 							<div class="box box-success form-container"
 								style="overflow: auto !important;">
 								<div class="box-header ">
-									<h3 class="box-title">Search Result</h3>
+									<h3 class="box-title">SEARCH RESULT</h3>
 									<div class="box-tools pull-right"></div>
 								</div>
 								<div class="box-body">

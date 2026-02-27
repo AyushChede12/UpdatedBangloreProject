@@ -28,28 +28,24 @@
 						<b>SAVING OPENING</b>
 					</h1>
 					<h5 style="margin-left: 18px;">SAVING RECORD BOOK</h5>
-					<ol class="breadcrumb">
-						<li><a href="Home.html"><i class="fa fa-dashboard"></i>Home</a></li>
-						<li><a href="#">Dashboard</a></li>
-						<li class="active">Passbook</li>
-					</ol>
+					
 				</section>
 				<section class="content">
 					<div class="row">
 						<div class="col-md-12">
 							<div class="box box-warning form-container">
 								<div class="box-header ">
-									<h3 class="box-title">Search Details for Print</h3>
+									<h3 class="box-title">SEARCH DETAILS FOR PRINT</h3>
 								</div>
 								<div class="form-horizontal">
 									<div class="box-body" style="margin-top: 15px;">
 										<div class="col-md-4">
 
-											<label>Select by Account No.<strong
+											<label>SELECT BY ACC. NO.<strong
 												style="color: Red">*</strong></label><select name="accountNo"
 												id="accountNo" class="form-control select2"
 												style="width: 100%;" onchange="showSavingsPassbookData();">
-												<option value="">Select Acc.No</option>
+												<option value="">--SELECT ACC. NO.--</option>
 											</select>
 
 										</div>
@@ -76,7 +72,7 @@
 							<div class="box box-success form-container"
 								style="overflow: auto !important;">
 								<div class="box-header ">
-									<h3 class="box-title">Search Result</h3>
+									<h3 class="box-title">SEARCH RESULT</h3>
 									<div class="box-tools pull-right"></div>
 								</div>
 								<div class="box-body">

@@ -56,8 +56,7 @@
     	xhr.send();
     }
   </script>  -->
-	<form method="post" action="saveSavingsAccount"
-		model="saveSavingsAccount" id="form1">
+	<form id="savingSchemeForm">
 		<div
 			style="height: auto; min-height: 100%;  background: url(dist/img/back.jpg);">
 			<!-- Header Start-->
@@ -297,13 +296,11 @@
 
 
 									</div>
-									<div class="box-footer">
-										<div class="row col-md-12">
-											<input type="submit" name="ctl00$ContentPlaceHolder1$btnSave"
-												value="Save" id="ContentPlaceHolder1_btnSave"
-												class="btn btn-success pull-right margin-r-5" />
-										</div>
-									</div>
+								<div class="box-footer">
+                                      <button type="button"  id="saveSchemeBtn"  class="btn btn-success pull-right margin-r-5">
+                                                     Save  </button>
+                                         </div>
+     
 								</div>
 							</div>
 						</div>
@@ -336,7 +333,7 @@
 											<th>MONTHLY MAX LIMIT</th>
 											<th>SERVICE CHARGES</th>
 											<th>SERVICE INTERVAL</th>
-											<th>CAARD CHARGE</th>
+											<th>CARD CHARGE</th>
 											<th>CARD LIMIT MONTHLY</th>
 											<th>CARD TOTAL LIMIT YEARLY</th>
 										  </tr>
@@ -822,5 +819,7 @@
 			//]]>
 		</script>
 	</form>
+	
+	<script src="dist/js/saving_opening/savingSchemeCatalog.js"></script>
 </body>
 </html>

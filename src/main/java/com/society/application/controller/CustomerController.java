@@ -63,8 +63,7 @@ public class CustomerController
 	   CustomerService customerService;
 	   
 	 //--------------------------FOR SAVE-----------------------------
-	   @PostMapping(
-			    value = "/addCustomer",     consumes = MediaType.MULTIPART_FORM_DATA_VALUE	)
+	   @PostMapping( value = "/addCustomer",     consumes = MediaType.MULTIPART_FORM_DATA_VALUE	)
 	 	public ResponseEntity<ApiResponse<ClientMaster>> addClient(@ModelAttribute ClientMasterDTO clientMasterDto,
 	 			@RequestParam(value = "photo", required = false) MultipartFile photo,
 	 			@RequestParam(value = "signature", required = false) MultipartFile signature,

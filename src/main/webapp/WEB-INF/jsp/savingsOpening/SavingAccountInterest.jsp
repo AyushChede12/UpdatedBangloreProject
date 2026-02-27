@@ -23,34 +23,30 @@
 						<b>SAVING OPENING</b>
 					</h1>
 					<h5 style="margin-left: 18px;">SAVING A/C INTEREST TRANSFER</h5>
-					<ol class="breadcrumb">
-						<li><a href="Home.html"><i class="fa fa-dashboard"></i>Home</a></li>
-						<li><a href="#">Dashboard</a></li>
-						<li class="active">Interest Trf</li>
-					</ol>
+				
 				</section>
 				<section class="content">
 					<div class="row">
 						<div class="col-md-12">
 							<div class="form-container">
 								<div class="box-header">
-									<h3 class="box-title">Interest Master</h3>
+									<h3 class="box-title">INTEREST MASTER</h3>
 								</div>
 								<div class="box-body">
 									<div class="col-md-3">
 
-										<label for="txtRelativeName"">Gen Name <strong
+										<label for="txtRelativeName"">GEN NAME<strong
 											style="color: Red">*</strong>
 										</label> <input name="ctl00$ContentPlaceHolder1$txtGenName"
 											type="text" id="ContentPlaceHolder1_txtGenName"
-											class="form-control" Placeholder="Enter Gen Name" /> <span
+											class="form-control" Placeholder="ENTER GEN NAME" /> <span
 											id="ContentPlaceHolder1_RequiredFieldValidator1"
 											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 											Gen Name</span>
 
 									</div>
 									<div class="col-md-3">
-										<label>From Date <strong style="color: Red">*</strong></label>
+										<label>FROM DATE<strong style="color: Red">*</strong></label>
 
 										<div class="input-group date">
 											<div class="input-group-addon">
@@ -65,7 +61,7 @@
 									</div>
 
 									<div class="col-md-3">
-										<label>To Date <strong style="color: Red">*</strong></label>
+										<label>TO DATE<strong style="color: Red">*</strong></label>
 
 										<div class="input-group date">
 											<div class="input-group-addon">
@@ -80,7 +76,7 @@
 									</div>
 
 									<div class="col-md-3">
-										<label class="col-sm-5 control-label">Remarks</label> <input
+										<label class="col-sm-5 control-label">REMARKS</label> <input
 											name="ctl00$ContentPlaceHolder1$txtRemarks" type="text"
 											id="ContentPlaceHolder1_txtRemarks" class="form-control"
 											Placeholder="Enter Remarks" />
@@ -102,12 +98,12 @@
 						<div class="col-md-12">
 							<div class="form-container">
 								<div class="box-header ">
-									<h3 class="box-title">Interest Details</h3>
+									<h3 class="box-title">INTEREST DETAILS</h3>
 								</div>
 								<div class="box-body">
 									<div class="col-md-6">
 
-										<label for="txtRelativeName">Search By GenCode <strong
+										<label for="txtRelativeName">SEARCH BY GENCODE <strong
 											style="color: Red">*</strong>
 										</label> <select name="ctl00$ContentPlaceHolder1$ddlGenCode"
 											id="ContentPlaceHolder1_ddlGenCode" class="form-control"
