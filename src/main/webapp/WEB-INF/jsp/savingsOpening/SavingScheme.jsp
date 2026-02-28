@@ -1,8 +1,12 @@
 <jsp:include page="../header.jsp" />
 <body class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
+	cz-shortcut-listen="true">
+	
+	<!-- <body class="skin-blue sidebar-mini"
+	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true" onload="savingAccounttable();">
-	<!--  <script>
+	 --><!--  <script>
     // Fetch the data from the URL
     function getData(){
     	const xhr = new XMLHttpRequest();
@@ -80,86 +84,92 @@
 						<div class="col-md-12">
 							<div class="form-container">
 								<div class="box-header ">
-									<h3 class="box-title">Saving Plan Details</h3>
+									<h3 class="box-title">SAVING PLAN DETAILS</h3>
 								</div>
 								<div class="form-horizontal">
 									<div class="box-body">
 										<!-- row 1 -->
 
-										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtSchemeName">SCHEME NAME<strong
+                       
+                       									<div class="col-md-3" style="margin-top: 15px;">
+											<label for="schemeName">SCHEME NAME<strong
 												style="color: Red">*</strong>
 											</label> 
-											<input name="schemeName" type="text" id="schemeName"
+											<input name="schemeName" type="text" id="schemeName" placeholder="ENTER SCHEME NAME"
 												class="form-control" style="text-transform: uppercase;" /> 
-												<span
+												<!-- <span
 												id="ContentPlaceHolder1_RequiredFieldValidatorSchemeName"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
-												Scheme Name</span>
+												Scheme Name</span> -->
 										</div>
 
+  <input type="hidden" id="id">
+	
+
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtAnnualInterestRate">ANNUAL R.O.I (%)<strong
+											<label for="annualROI">ANNUAL R.O.I (%)<strong
 												style="color: Red">*</strong>
 											</label> 
-											<input name="annualROI" type="text" id="annualROI"
+											<input name="annualROI" type="text" id="annualROI" placeholder="ENTER ANNUAL R.O.I"
 												class="form-control" onpaste="return false"
 												onkeypress="return isNumberOnlyKey(this, event);" /> 
-												<span
+												<!-- <span
 												id="ContentPlaceHolder1_RequiredFieldValidatorAnnualInterestRate"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
-												Annual Interest Rate</span>
+												Annual Interest Rate</span> -->
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtMinOpeningAmount">MIN. OPENING AMOUNT<strong
+											<label for="minOpeningAmount">MIN. OPENING AMOUNT<strong
 												style="color: Red">*</strong></label> 
 												
-												<input name="minOpeningAmount" type="text"
+												<input name="minOpeningAmount" type="text" placeholder="ENTER MIN. OPENING AMOUNT"
 												id="minOpeningAmount" class="form-control"
 												onkeypress="return isNumberOnlyKey(this, event);" />
-												 <span
+												<!--  <span
 												id="ContentPlaceHolder1_RequiredFieldValidatorMinOpeningAmount"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
-												Min. Opening Amount</span>
+												Min. Opening Amount</span> -->
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtMinMonthlyAvgBalance">MONTHLY AVERAGE BALANCE<strong style="color: Red">*</strong>
-											</label> <input name="monthlyAvgBal" type="text" id="monthlyAvgBal"
-												class="form-control" onpaste="return false"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
-												id="ContentPlaceHolder1_RequiredFieldValidatorMinMonthlyAvgBalance"
+											<label for="monthlyAvgBal">MONTHLY AVERAGE BALANCE<strong style="color: Red">*</strong>
+											</label>
+											 <input name="monthlyAvgBal" type="text" id="monthlyAvgBal" placeholder="ENTER MONTHLY AVERAGE BALANCE"												class="form-control" onpaste="return false"
+												onkeypress="return isNumberOnlyKey(this, event);" /> 
+												<!-- <span id="ContentPlaceHolder1_RequiredFieldValidatorMinMonthlyAvgBalance"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
-												Min. Monthly Avg. Balance</span>
+												Min. Monthly Avg. Balance</span> -->
 										</div>
 
 										<!-- row 2 -->
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtLockInBalance">LOCK IN BALANCE<strong
+											<label for="lockInBalance">LOCK IN BALANCE<strong
 												style="color: Red">*</strong>
-											</label> <input name="lockInbalance" type="text" id="lockInbalance"
+											</label>
+											
+											 <input name="lockInBalance" type="text" id="lockInBalance" placeholder="ENTER LOCK IN BALANCE"
 												class="form-control" onpaste="return false"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
-												id="ContentPlaceHolder1_RequiredFieldValidatorLockInBalance"
+												onkeypress="return isNumberOnlyKey(this, event);" />
+												 <!-- <span id="ContentPlaceHolder1_RequiredFieldValidatorLockInBalance"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
-												Lock In balance</span>
+												Lock In balance</span> -->
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtSmsChargesQarterly">SMS CHARAGES <strong
+											<label for="smsCharges">SMS CHARAGES <strong
 												style="color: Red">*</strong>
-											</label> <input name="smsCharges" type="text" id="smsCharges"
+											</label> <input name="smsCharges" type="text" id="smsCharges" placeholder="ENTER SMS CHARGES"
 												class="form-control" onpaste="return false"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
-												id="ContentPlaceHolder1_RequiredFieldValidatortxtSmsChargesQarterly"
+												onkeypress="return isNumberOnlyKey(this, event);" /> 
+												<!-- <span id="ContentPlaceHolder1_RequiredFieldValidatortxtSmsChargesQarterly"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
-												Sms Charges</span>
+												Sms Charges</span> -->
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="ddlInterestCreditTime">SMS INTERVAL<strong
+											<label for="smsInterval">SMS INTERVAL<strong
 												style="color: Red">*</strong>
 											</label> <select name="smsInterval" id="smsInterval"
 												class="form-control" style="width: 100%;">
@@ -172,83 +182,99 @@
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>FREE IFSC COLLECTION(p.m)<strong
+											<label for="freeIfscCollectionpm">FREE IFSC COLLECTION(p.m)<strong
 												style="color: Red">*</strong>
-											</label> <input name="freeIfscCollectionpm" type="text"
+											</label> 
+											<input name="freeIfscCollectionpm" type="text" placeholder="ENTER FREE IFSC COLLECTION"
 												id="freeIfscCollectionpm" class="form-control"
 												onpaste="return false"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
-												id="ContentPlaceHolder1_RequiredFieldValidator1"
+												onkeypress="return isNumberOnlyKey(this, event);" />
+												
+												 <!-- <span id="ContentPlaceHolder1_RequiredFieldValidator1"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Free
-												IFSC Collection(p.m)</span>
+												IFSC Collection(p.m)</span> -->
 										</div>
 										<!--row 3  -->
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>FREE TRAANSSFER(p.m)<strong style="color: Red">*</strong>
-											</label> <input name="freeTransferspm" type="text"
+											<label for="freeTransferspm">FREE TRANSFER(p.m)<strong style="color: Red">*</strong>
+											</label>
+											 <input name="freeTransferspm" type="text" placeholder="ENTER FREE TRANSFER"
 												id="freeTransferspm" class="form-control"
 												onpaste="return false"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
-												id="ContentPlaceHolder1_RequiredFieldValidator2"
+												onkeypress="return isNumberOnlyKey(this, event);" /> 
+												
+												<!-- <span id="ContentPlaceHolder1_RequiredFieldValidator2"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Free
 												Transfers(p.m)</span>
-										</div>
+ -->										</div>
 
 
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>SINGLE TXN. LIMIT<strong style="color: Red">*</strong>
-											</label> <input name="singleTxnLimit" type="text" id="singleTxnLimit"
+											<label for="singleTxnLimit">SINGLE TXN. LIMIT<strong style="color: Red">*</strong>
+											</label> 
+											<input name="singleTxnLimit" type="text" id="singleTxnLimit" placeholder="ENTER SINGLE TXN LIMIT"
 												class="form-control" onpaste="return false"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
-												id="ContentPlaceHolder1_RequiredFieldValidator3"
+												onkeypress="return isNumberOnlyKey(this, event);" /> 
+												<!-- <span id="ContentPlaceHolder1_RequiredFieldValidator3"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Single
 												Transaction Limit</span>
-										</div>
+ -->										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>DAILY MAX LIMIT<strong style="color: Red">*</strong>
-											</label> <input name="dailyMaxLimit" type="text" id="dailyMAXLimit"
+											<label for="dailyMaxLimit">DAILY MAX LIMIT<strong style="color: Red">*</strong>
+											</label> <input name="dailyMaxLimit" type="text" id="dailyMaxLimit" placeholder="ENTER DAILY MAXIMUM LIMIT"
 												class="form-control" onpaste="return false"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
+												onkeypress="return isNumberOnlyKey(this, event);" /> 
+												<!-- <span
 												id="ContentPlaceHolder1_RequiredFieldValidator4"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Daily
-												MAX Limit</span>
+												MAX Limit</span> -->
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>WEEKLY MAX LIMIT<strong style="color: Red">*</strong>
-											</label> <input name="weeklyMaxLimit" type="text" id="weeklyMAXLimit"
+											<label for="weeklyMaxLimit">WEEKLY MAX LIMIT<strong style="color: Red">*</strong>
+											</label>
+											
+											 <input name="weeklyMaxLimit" type="text" id="weeklyMaxLimit" placeholder="ENTER WEEKLY MAXIMUM LIMIT"
 												class="form-control" onpaste="return false"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
+												onkeypress="return isNumberOnlyKey(this, event);" /> 
+												<!-- <span
 												id="ContentPlaceHolder1_RequiredFieldValidator5"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Weekly
-												MAX Limit</span>
+												MAX Limit</span> -->
 										</div>
 										<!-- row 4 -->
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>MONTHLY MAX LIMIT<strong style="color: Red">*</strong>
-											</label> <input name="monthlyMaxLimit" type="text"
-												id="monthlyMAXLimit" class="form-control"
+											<label for="monthlyMaxLimit">MONTHLY MAX LIMIT<strong style="color: Red">*</strong>
+											</label> 
+											
+											<input name="monthlyMaxLimit" type="text" placeholder="ENTER MONTHLY MAXIMUM LIMIT"
+												id="monthlyMaxLimit" class="form-control"
 												onpaste="return false"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
+												onkeypress="return isNumberOnlyKey(this, event);" /> 
+												
+												<!-- <span
 												id="ContentPlaceHolder1_RequiredFieldValidator6"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Monthly
-												MAX Limit</span>
+												MAX Limit</span> -->
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>SERVICE CHARGES <strong style="color: Red">*</strong>
-											</label> <input name="serviceCharges" type="text" id="serviceCharges"
+											<label for="serviceCharges">SERVICE CHARGES <strong style="color: Red">*</strong>
+											</label> 
+											<input name="serviceCharges" type="text" id="serviceCharges" placeholder="ENTER SERVICE CHARGES"
 												class="form-control" onpaste="return false"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
+												onkeypress="return isNumberOnlyKey(this, event);" /> 
+												
+												<!-- <span
 												id="ContentPlaceHolder1_RequiredFieldValidator7"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 												Service Charges</span>
-										</div>
+ -->										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label>SERVICE INTERVAL<strong style="color: Red">*</strong>
+											<label for="serviceInterval">SERVICE INTERVAL<strong style="color: Red">*</strong>
 											</label> <select name="serviceInterval" id="serviceInterval"
 												class="form-control" style="width: 100%;">
 												<option>--SELECT SERVICE INTERVAL--</option>
@@ -260,38 +286,50 @@
 										</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtCardCharge">CARD CHARGE<strong
+											<label for="cardCharge">CARD CHARGE<strong
 												style="color: Red">*</strong>
-											</label> <input name="cardCharge" type="text" id="cardCharge"
+											</label> 
+											
+											<input name="cardCharge" type="text" id="cardCharge" placeholder="ENTER CARD CHARGES"
 												class="form-control" onpaste="return false"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
+												onkeypress="return isNumberOnlyKey(this, event);" />
+												
+												<!--  <span
 												id="ContentPlaceHolder1_RequiredFieldValidatortxtCardCharge"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
-												Card Charge</span>
+												Card Charge</span> -->
 										</div>
 										<!-- row 5 -->
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtCardLimitMonthly">CARD LIMIT MONTHLY<strong
+											<label for="cardLimitMonthly">CARD LIMIT MONTHLY<strong
 												style="color: Red">*</strong>
-											</label> <input name="cardLimitMonthly" type="text"
+											</label> 
+											
+											<input name="cardLimitMonthly" type="text" placeholder="ENTER MONTHLY CARD LIMIT"
 												id="cardLimitMonthly" class="form-control"
-												onpaste="return false"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
+							
+												onkeypress="return isNumberOnlyKey(this, event);" /> 
+												
+												<!-- <span
 												id="ContentPlaceHolder1_RequiredFieldValidatortxtCardLimitMonthly"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 												Card Limit Monthly</span>
-										</div>
+	 -->									</div>
 
 										<div class="col-md-3" style="margin-top: 15px;">
-											<label for="txtCardTotalLimitYearly">CARD TOTAL LIMIT YEARLY
+											<label for="cardTotalLimitYearly">CARD TOTAL LIMIT YEARLY
 											<strong style="color: Red">*</strong>
-											</label> <input name="cardTotalLimitYearly" type="text"
+											</label>
+											
+											 <input name="cardTotalLimitYearly" type="text" placeholder="ENTER TOTAL CARD LIMIT YEARLY"
 												id="cardTotalLimitYearly" class="form-control"
 												onpaste="return false"
-												onkeypress="return isNumberOnlyKey(this, event);" /> <span
+												onkeypress="return isNumberOnlyKey(this, event);" />
+												
+												<!--  <span
 												id="ContentPlaceHolder1_RequiredFieldValidatortxtCardTotalLimitYearly"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
-												Card Total Limit Yearly</span>
+												Card Total Limit Yearly</span> -->
 										</div>
 
 
@@ -310,7 +348,7 @@
 							
 							<div class="form-container table-responsive" id="customerTable">
 							          <div class="box-header ">
-									          <h3 class="box-title">Scheme List</h3>
+									          <h3 class="box-title">SCHEME LIST</h3>
 								       </div>
 								<div class="box-body">
 									<table
@@ -336,6 +374,7 @@
 											<th>CARD CHARGE</th>
 											<th>CARD LIMIT MONTHLY</th>
 											<th>CARD TOTAL LIMIT YEARLY</th>
+											<th>ACTION</th>
 										  </tr>
 										</thead>
 										<tbody id="savingSchemeTableBody">
@@ -360,35 +399,36 @@
 		<!-- Bootstrap 3.3.7 -->
 		<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
 		<!-- InputMask -->
-		<script src="plugins/input-mask/jquery.inputmask.js"></script>
+		<!-- <script src="plugins/input-mask/jquery.inputmask.js"></script>
 		<script src="plugins/input-mask/jquery.inputmask.date.extensions.js"></script>
 		<script src="plugins/input-mask/jquery.inputmask.extensions.js"></script>
-		<!-- date-range-picker -->
+		<!--  date-range-picker -->
 		<script src="bower_components/moment/min/moment.min.js"></script>
 		<script
 			src="bower_components/bootstrap-daterangepicker/daterangepicker.js"></script>
-		<!-- bootstrap datepicker -->
+		bootstrap datepicker
 		<script
 			src="bower_components/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
-		<!-- bootstrap color picker -->
+		bootstrap color picker
 		<script
 			src="bower_components/bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js"></script>
-		<!-- bootstrap time picker -->
-		<script src="plugins/timepicker/bootstrap-timepicker.min.js"></script>
-		<!-- SlimScroll -->
+		bootstrap time picker
+	<!-- 	<script src="plugins/timepicker/bootstrap-timepicker.min.js"></script>
+	 -->
+	 <!-- SlimScroll -->
 		<script
 			src="bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
 		<!-- iCheck 1.0.1 -->
-		<script src="plugins/iCheck/icheck.min.js"></script>
+		<!-- <script src="plugins/iCheck/icheck.min.js"></script> -->
 		<!-- FastClick -->
 		<script src="bower_components/fastclick/lib/fastclick.js"></script>
 		<!-- AdminLTE App -->
 		<script src="dist/js/adminlte.min.js"></script>
 		<!-- AdminLTE for demo purposes -->
 		<script src="dist/js/demo.js"></script>
-		<script src="dist/js/SavingsAccount.js"></script>
+	<!-- 	<script src="dist/js/SavingsAccount.js"></script> -->       <!--  js file old -->
 		<!-- Select2 -->
-		<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
+	<!-- 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
 		<script>
 			$(function() {
 				//Initialize Select2 Elements
@@ -456,7 +496,7 @@
 				})
 			})
 		</script>
-		<script type="text/javascript">
+ -->		<!-- <script type="text/javascript">
 			//<![CDATA[
 			var Page_Validators = new Array(
 					document
@@ -657,7 +697,9 @@
 			ContentPlaceHolder1_RequiredFieldValidatortxtCardTotalLimitYearly.initialvalue = "";
 			//]]>
 		</script>
-		<script type="text/javascript">
+ -->		
+ 
+ <!-- <script type="text/javascript">
 			//<![CDATA[
 
 			var Page_ValidationActive = false;
@@ -818,8 +860,11 @@
 			}
 			//]]>
 		</script>
-	</form>
+	 -->
+	 
+	 <script src="dist/js/saving_opening/savingSchemeCatalog.js"></script>
+	 </form>
 	
-	<script src="dist/js/saving_opening/savingSchemeCatalog.js"></script>
+	
 </body>
 </html>

@@ -288,6 +288,8 @@
 	<!-- AdminLTE for demo purposes -->
 	<script src="dist/js/demo.js"></script>
 	<script src="dist/js/SavingsAccount.js"></script>
+	
+	<script src="dist/js/saving_opening/savingAccountActivity.js"></script>
 	<!-- Select2 -->
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
 

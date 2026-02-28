@@ -15,7 +15,7 @@ public class SavingScheme {
 	private String annualROI;
 	private String minOpeningAmount;
     private String monthlyAvgBal;
-    private String lockInbalance;
+    private String lockInBalance;
     private String smsCharges;
     private String smsInterval;
     private String freeIfscCollectionpm;
@@ -63,11 +63,12 @@ public class SavingScheme {
 	public void setMonthlyAvgBal(String monthlyAvgBal) {
 		this.monthlyAvgBal = monthlyAvgBal;
 	}
-	public String getLockInbalance() {
-		return lockInbalance;
+	
+	public String getLockInBalance() {
+		return lockInBalance;
 	}
-	public void setLockInbalance(String lockInbalance) {
-		this.lockInbalance = lockInbalance;
+	public void setLockInBalance(String lockInBalance) {
+		this.lockInBalance = lockInBalance;
 	}
 	public String getSmsCharges() {
 		return smsCharges;
