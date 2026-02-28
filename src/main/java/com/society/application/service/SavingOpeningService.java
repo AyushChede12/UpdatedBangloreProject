@@ -36,7 +36,7 @@ public class SavingOpeningService
 	    scheme.setAnnualROI(schemeDTO.getAnnualROI());
 	    scheme.setMinOpeningAmount(schemeDTO.getMinOpeningAmount());
 	    scheme.setMonthlyAvgBal(schemeDTO.getMonthlyAvgBal());
-	    scheme.setLockInbalance(schemeDTO.getLockInbalance());
+	    scheme.setLockInBalance(schemeDTO.getLockInBalance());
 	    scheme.setSmsCharges(schemeDTO.getSmsCharges());
 	    scheme.setSmsInterval(schemeDTO.getSmsInterval());
 	    scheme.setFreeIfscCollectionpm(schemeDTO.getFreeIfscCollectionpm());
@@ -87,13 +87,61 @@ public class SavingOpeningService
 	                "Saving Schemes fetched successfully",
 	                schemes
 	        );
-
-	    } catch (Exception e) {
+	    }
+	    catch (Exception e) {
 
 	        return ApiResponse.error(
 	                HttpStatus.INTERNAL_SERVER_ERROR,
 	                "Error fetching Saving Schemes: " + e.getMessage()
 	        );
 	    }
+	}
+	
+	//---------=============FETCH SCHEME DATA BY ID===========------------------
+	public ApiResponse<SavingScheme> getSchemeDataById(Long id)
+	{
+		try
+		{
+			SavingScheme scheme = savingSchemeRepo.findById(id).orElse(null);
+			
+			if(scheme == null)
+			{
+				return ApiResponse.error(HttpStatus.NOT_FOUND,"Scheme not found with ID: "+id);
+			}
+			else
+			{
+				return ApiResponse.success(HttpStatus.OK, "Scheme fetched successfuly", scheme);
+			}
+		}
+		catch(Exception e)
+		{
+			return ApiResponse.error(HttpStatus.INTERNAL_SERVER_ERROR, "Error fetching scheme data : "+e.getMessage());
+		}
+		
+	}
+	
+	//----------================DELETE SCHEME DATA BY ID===============-------------
+	public ApiResponse<String> deleteSchemeDataById(Long id)
+	{
+		try
+		{
+			SavingScheme scheme = savingSchemeRepo.findById(id).orElse(null);
+			
+			if(scheme == null)
+			{
+			  return ApiResponse.error(HttpStatus.NOT_FOUND,"Scheme not found with id "+id);	
+			}
+			
+			else
+			{
+				savingSchemeRepo.delete(scheme);
+				return ApiResponse.success(HttpStatus.OK, "Scheme data deleted successfully", null);
+				
+			}
+		}
+		catch(Exception e)
+		{
+			return ApiResponse.error(HttpStatus.INTERNAL_SERVER_ERROR, "Error deleting scheme "+e.getMessage());
+		}
 	}
 }

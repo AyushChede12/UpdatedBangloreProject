@@ -1,28 +1,25 @@
 $(document).ready(function () {
 
-    // ================= LOAD ALL SCHEMES ON PAGE LOAD =================
     fetchAllSchemes();
 
-
-    // ================= SAVE SCHEME BUTTON CLICK =================
-    $("#saveSchemeBtn").click(function (e) {
-
-        e.preventDefault();   // STOP default submit (very important)
+    // SAVE OR UPDATE
+    $("#saveSchemeBtn").off("click").on("click", function () {
 
         const schemeData = {
+            id: $("#id").val() || null,
             schemeName: $("#schemeName").val(),
             annualROI: $("#annualROI").val(),
             minOpeningAmount: $("#minOpeningAmount").val(),
             monthlyAvgBal: $("#monthlyAvgBal").val(),
-            lockInbalance: $("#lockInbalance").val(),
+            lockInBalance: $("#lockInBalance").val(),
             smsCharges: $("#smsCharges").val(),
             smsInterval: $("#smsInterval").val(),
             freeIfscCollectionpm: $("#freeIfscCollectionpm").val(),
             freeTransferspm: $("#freeTransferspm").val(),
             singleTxnLimit: $("#singleTxnLimit").val(),
-            dailyMaxLimit: $("#dailyMAXLimit").val(),
-            weeklyMaxLimit: $("#weeklyMAXLimit").val(),
-            monthlyMaxLimit: $("#monthlyMAXLimit").val(),
+            dailyMaxLimit: $("#dailyMaxLimit").val(),
+            weeklyMaxLimit: $("#weeklyMaxLimit").val(),
+            monthlyMaxLimit: $("#monthlyMaxLimit").val(),
             serviceCharges: $("#serviceCharges").val(),
             serviceInterval: $("#serviceInterval").val(),
             cardCharge: $("#cardCharge").val(),
@@ -36,17 +33,20 @@ $(document).ready(function () {
             contentType: "application/json",
             data: JSON.stringify(schemeData),
 
-            success: function (response) {
+            success: function () {
 
-                alert(response.message || "Scheme saved successfully!");
+                const isUpdate = $("#id").val();
+
+                alert(isUpdate
+                    ? "Scheme updated successfully!"
+                    : "Scheme saved successfully!");
 
                 resetForm();
                 fetchAllSchemes();
             },
 
             error: function (xhr) {
-
-                let msg = "Error saving scheme";
+                let msg = "Something went wrong";
 
                 if (xhr.responseJSON && xhr.responseJSON.message) {
                     msg = xhr.responseJSON.message;
@@ -55,38 +55,41 @@ $(document).ready(function () {
                 alert(msg);
             }
         });
-
     });
 
 });
 
 
-// ================= FETCH ALL SCHEMES =================
+// ============================
+// FETCH ALL
+// ============================
+
 function fetchAllSchemes() {
 
     $.ajax({
         type: "GET",
         url: "/api/saving/getAllSchemes",
-
         success: function (response) {
 
             if (response.data) {
-                populateTable(response.data);
+                populateSchemeTable(response.data);
             }
         },
-
         error: function () {
-            alert("Failed to load schemes");
+            alert("Failed to load scheme data");
         }
     });
 }
 
 
-// ================= POPULATE TABLE =================
-function populateTable(schemes) {
+// ============================
+// POPULATE TABLE
+// ============================
 
-    const tbody = $("#savingSchemeTableBody");
-    tbody.empty();
+function populateSchemeTable(schemes) {
+
+    const $tbody = $("#savingSchemeTableBody");
+    $tbody.empty();
 
     $.each(schemes, function (index, s) {
 
@@ -97,7 +100,7 @@ function populateTable(schemes) {
                 <td>${s.annualROI || ""}</td>
                 <td>${s.minOpeningAmount || ""}</td>
                 <td>${s.monthlyAvgBal || ""}</td>
-                <td>${s.lockInbalance || ""}</td>
+                <td>${s.lockInBalance || ""}</td>
                 <td>${s.smsCharges || ""}</td>
                 <td>${s.smsInterval || ""}</td>
                 <td>${s.freeIfscCollectionpm || ""}</td>
@@ -111,33 +114,52 @@ function populateTable(schemes) {
                 <td>${s.cardCharge || ""}</td>
                 <td>${s.cardLimitMonthly || ""}</td>
                 <td>${s.cardTotalLimitYearly || ""}</td>
+                <td>
+				<button class="btn btn-xs btn-success"
+				    onclick="editScheme(${s.id})">Edit</button>
+
+				<button class="btn btn-xs btn-danger"
+				    onclick="deleteScheme(${s.id})">Delete</button>
+                </td>
             </tr>
         `;
 
-        tbody.append(row);
+        $tbody.append(row);
     });
 }
 
 
-// ================= RESET FORM =================
-function resetForm() 
-{
-    $("#schemeName").val("");
-    $("#annualROI").val("");
-    $("#minOpeningAmount").val("");
-    $("#monthlyAvgBal").val("");
-    $("#lockInbalance").val("");
-    $("#smsCharges").val("");
-    $("#smsInterval").val("");
-    $("#freeIfscCollectionpm").val("");
-    $("#freeTransferspm").val("");
-    $("#singleTxnLimit").val("");
-    $("#dailyMAXLimit").val("");
-    $("#weeklyMAXLimit").val("");
-    $("#monthlyMAXLimit").val("");
-    $("#serviceCharges").val("");
-    $("#serviceInterval").val("");
-    $("#cardCharge").val("");
-    $("#cardLimitMonthly").val("");
-    $("#cardTotalLimitYearly").val("");
+// ============================
+// DELETE
+// ============================
+
+function deleteScheme(id) {
+
+    if (!confirm("Are you sure you want to delete this scheme?")) {
+        return;
+    }
+
+    $.ajax({
+        type: "POST",
+        url: "/api/saving/deleteSchemeById/" + id,
+        success: function (response) {
+            alert(response.message || "Scheme deleted successfully!");
+            fetchAllSchemes();
+        },
+        error: function () {
+            alert("Failed to delete scheme");
+        }
+    });
+}
+
+
+// ============================
+// RESET
+// ============================
+
+function resetForm() {
+
+    $("#savingSchemeForm")[0].reset();
+    $("#id").val("");
+    $("#saveSchemeBtn").text("Save");
 }

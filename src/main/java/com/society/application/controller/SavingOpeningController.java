@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -55,5 +56,22 @@ public class SavingOpeningController
 	    ApiResponse<List<SavingScheme>> response = savingOpeningService.getAllSchemeData();
 
 	    return new ResponseEntity<>(response, response.getStatus());
+	}
+	
+	//-------===========GET SCHEME DATA BY ID===========--------------------
+	@GetMapping("/getSchemeById/{id}")
+	public ResponseEntity<ApiResponse<SavingScheme>> getSchemeDataByid(@PathVariable Long id)
+	{
+		ApiResponse<SavingScheme> response = savingOpeningService.getSchemeDataById(id);
+		return new ResponseEntity<>(response,response.getStatus());
+	}
+	
+	
+	//----------=================DELETE SCHEME DATA BY ID============-------------
+	@PostMapping("/deleteSchemeById/{id}")
+	public ResponseEntity<ApiResponse<String>> deleteSchemeDataById(@PathVariable Long id)
+	{
+		ApiResponse<String> response = savingOpeningService.deleteSchemeDataById(id);
+		return new ResponseEntity<>(response,response.getStatus());
 	}
 }
