@@ -336,6 +336,7 @@ function populateCustomerTable(customers) {
                 <td>${c.id || ""}</td>
                 <td>${c.authenticateFor || ""}</td>
                 <td>${c.customerId || ""}</td>
+				<td>${c.customerNo || ""}</td>
                 <td>${c.customerName || ""}</td>
                 <td>${c.registrationDate || ""}</td>
                 <td>${c.gender || ""}</td>
@@ -346,7 +347,7 @@ function populateCustomerTable(customers) {
                 <td>${c.voterNo || ""}</td>
                 <td>${c.mobileNo || ""}</td>
                 <td>${c.emailId || ""}</td>
-				<td>
+				<td style="white-space: nowrap;">
 				<button type="button"  class="btn btn-xs btn-success"
 				        onclick="editCustomer(${c.id})"> Edit
 				</button>

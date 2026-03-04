@@ -53,6 +53,7 @@ public class CustomerService
 		//
 		addClient.setAuthenticateFor(clientDTO.getAuthenticateFor());
 		addClient.setCustomerId(clientDTO.getCustomerId());
+		addClient.setCustomerNo(clientDTO.getCustomerNo());
 		addClient.setBranchName(clientDTO.getBranchName());
 		addClient.setRegistrationDate(clientDTO.getRegistrationDate());
 		addClient.setCustomerNamePrefix(clientDTO.getCustomerNamePrefix());

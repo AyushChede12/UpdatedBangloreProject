@@ -133,7 +133,7 @@
 										</div>
 										<div class="col-md-3">
 											<label for="txtNomineeName">NOMINEE NAME</label> <input
-												name="nomineeName" type="text" id="nomineeName"
+												name="nomineeName" type="text" id="nomineeName" placeholder="ENTER NOMINEE NAME"
 												class="form-control" />
 										</div>
 									</div>

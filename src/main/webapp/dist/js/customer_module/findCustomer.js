@@ -37,15 +37,39 @@ $(document).ready(function ()
   
 	function searchThroughSearchBox123() {
 
-	    var branchName = $('#branchName option:selected').text();
+	    var branchId = $('#branchName').val();
 	    var customerId = $('#customerId').val().trim();
 	    var customerName = $('#customerName').val().trim();
-	    var fromDate = $('#fromDate').val();   // NEW
-	    var toDate = $('#toDate').val();       // NEW
+	    var fromDate = $('#fromDate').val();
+	    var toDate = $('#toDate').val();
 
-	    // Validation: at least one filter must be entered
-	    if (!branchName && !customerId && !customerName && !fromDate && !toDate) {
-	        alert('Please enter at least one search criteria.');
+	    if (!branchId) {
+	        alert('Please select branch.');
+	        return;
+	    }
+
+	    if (!customerId) {
+	        alert('Please enter Customer ID.');
+	        return;
+	    }
+
+	    if (!customerName) {
+	        alert('Please enter Customer Name.');
+	        return;
+	    }
+
+	    if (!fromDate) {
+	        alert('Please select From Date.');
+	        return;
+	    }
+
+	    if (!toDate) {
+	        alert('Please select To Date.');
+	        return;
+	    }
+
+	    if (fromDate > toDate) {
+	        alert('From Date cannot be greater than To Date.');
 	        return;
 	    }
 
@@ -53,43 +77,15 @@ $(document).ready(function ()
 	        url: '/api/customer/searchCustomer',
 	        type: 'GET',
 	        data: {
-	            branchName: branchName,
+	            branchId: branchId,
 	            customerId: customerId,
 	            customerName: customerName,
-	            fromDate: fromDate,   // NEW
-	            toDate: toDate        // NEW
+	            fromDate: fromDate,
+	            toDate: toDate
 	        },
 	        success: function (response) {
-
-	            var tableBody = $('#findCustomerTableBody');
-	            tableBody.empty();
-
-	            if (response && response.length > 0) {
-
-	                $.each(response, function (index, customer) {
-	                    tableBody.append(`
-	                        <tr>
-	                            <td>${index + 1}</td>
-	                            <td>${customer.customerId}</td>
-	                            <td>${customer.customerName}</td>
-								<td>${customer.registrationDate}</td>
-	                            <td>${customer.address}</td>
-	                            <td>${customer.mobileNo}</td>
-	                            <td>${customer.aadharNo}</td>
-	                            <td>${customer.nomineeName}</td>
-	                            <td>${customer.nomineeMobileNo}</td>
-	                        </tr>
-	                    `);
-	                });
-
-	            } else {
-	                tableBody.append('<tr><td colspan="8" class="text-center">No records found.</td></tr>');
-	            }
-	        },
-	        error: function (error) {
-	            console.error('Error fetching search results:', error);
+	            // your existing success code
 	        }
 	    });
 	}
-	
 });

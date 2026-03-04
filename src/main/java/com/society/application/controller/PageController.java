@@ -109,10 +109,14 @@ public class PageController {
 //	---------------CUSTOMER MODULE ----------------
 
 	@GetMapping("/newCustomer")
-	public String getNewCustomer(Model model) {
+	public String getNewCustomer(Model model) 
+	{
 		long maxId = clientMasterRepo.getMaxId();
 		String customerId = "M" + "0000" + (maxId + 1);
 		model.addAttribute("customerId", customerId);
+		
+		String customerNo = "C" + "0000" + (maxId + 1);
+		model.addAttribute("customerNo", customerNo);
 
 		return "customerModule/newCustomer";
 	}

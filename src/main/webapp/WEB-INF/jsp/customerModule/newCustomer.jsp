@@ -686,6 +686,10 @@ if (status != null && status.equals("saved")) {
 													value="${customerId}" class="form-control" readonly>
 											</div>
 										</div>
+										
+												<input type="hidden" name="customerNo" id="customerNo"
+													value="${customerNo}" class="form-control" >
+									
 
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label">PREFIX * </label>
@@ -1062,40 +1066,38 @@ if (status != null && status.equals("saved")) {
 										onclick="goKyc()">NEXT</button>
 								</div>
 							
-
+</div>
 
          
-    	<div class="form-container table-responsive" id="customerTable">
-								<div class="box-body">
-									<table
-										class="table table-bordered table-hover table-striped custom-table datatable">
-										<thead>
-											<tr>
-												<th>SL No</th>
-												<th>AUTHENTICATE FOR</th>
-												<th>CUSTOMER ID</th>
-												<th>CUSTOMER NAME</th>
-												<th>REGISTRATION DATE</th>
-												<tH>GENDER</th>
-												<th>DOB</th>
-												<th>AGE</th>
-												<th>AADHAR NO</th>
-										        <th>PAN NO</th>
-												<th>VOTER NO.</th>
-												<th>MOBILE NO.</th>
-												<th>EMAIL-ID</th>
-												<th>ACTION</th>
-											</tr>
-										</thead>
-										<tbody id="customerDataTableBody">
-											<!-- dynamic rows -->
-										</tbody>
-									</table>
+    	<div class="form-container" id="customerTable">
+    <div class="box-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped custom-table datatable">
+                <thead>
+                    <tr>
+                        <th>SL No</th>
+                        <th>AUTHENTICATE FOR</th>
+                        <th>CUSTOMER ID</th>
+                        <th>CUSTOMER NO.</th>
+                        <th>CUSTOMER NAME</th>
+                        <th>REGISTRATION DATE</th>
+                        <th>GENDER</th>
+                        <th>DOB</th>
+                        <th>AGE</th>
+                        <th>AADHAR NO</th>
+                        <th>PAN NO</th>
+                        <th>VOTER NO.</th>
+                        <th>MOBILE NO.</th>
+                        <th>EMAIL-ID</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody id="customerDataTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>    
 
-								</div>
-							</div>
-    
-</div>
 						
 						</div>
 								

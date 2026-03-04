@@ -9,6 +9,7 @@ public class ClientMasterDTO
 	//basic details
     private String authenticateFor;
 	private String customerId;
+	private String customerNo;
 	private String branchName;
 	private String registrationDate;
 	private String customerNamePrefix;
@@ -102,6 +103,13 @@ public class ClientMasterDTO
 	}
 	public void setBranchName(String branchName) {
 		this.branchName = branchName;
+	}
+	
+	public String getCustomerNo() {
+		return customerNo;
+	}
+	public void setCustomerNo(String customerNo) {
+		this.customerNo = customerNo;
 	}
 	public String getRegistrationDate() {
 		return registrationDate;
