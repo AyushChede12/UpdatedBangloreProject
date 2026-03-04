@@ -17,6 +17,8 @@ public interface ClientMasterRepo extends JpaRepository<ClientMaster, Long>
 	@Query("select coalesce(max(id),0) from ClientMaster")
 	long getMaxId();
 	
+	
+	
 	List<ClientMaster> findDataByCustomerId(String customerId);
 	
 	//FETCH ALL CUSTOMERS WHO SELECTS AUTHENTICATE FOR AADHAR

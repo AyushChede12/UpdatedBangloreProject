@@ -1,9 +1,14 @@
 $(document).ready(function () {
 
+    // Load all schemes on page load
     fetchAllSchemes();
 
+    // ============================
     // SAVE OR UPDATE
-    $("#saveSchemeBtn").off("click").on("click", function () {
+    // ============================
+    $("#saveSchemeBtn").off("click").on("click", function (e) {
+
+        e.preventDefault(); // prevent form refresh
 
         const schemeData = {
             id: $("#id").val() || null,
@@ -46,6 +51,7 @@ $(document).ready(function () {
             },
 
             error: function (xhr) {
+
                 let msg = "Something went wrong";
 
                 if (xhr.responseJSON && xhr.responseJSON.message) {
@@ -57,24 +63,48 @@ $(document).ready(function () {
         });
     });
 
+    // ============================
+    // EDIT BUTTON CLICK (Event Delegation)
+    // ============================
+   $(document).on("click", ".editBtn", function () 
+   {
+	
+        const id = $(this).data("id");
+		alert(id);
+        editScheme(id);
+		
+    });
+	
+	
+
+    // ============================
+    // DELETE BUTTON CLICK
+    // ============================
+    $(document).on("click", ".deleteBtn", function () {
+		
+        const id = $(this).data("id");
+        deleteScheme(id);
+    });
+
 });
 
 
 // ============================
-// FETCH ALL
+// FETCH ALL SCHEMES
 // ============================
-
 function fetchAllSchemes() {
 
     $.ajax({
         type: "GET",
         url: "/api/saving/getAllSchemes",
+
         success: function (response) {
 
             if (response.data) {
                 populateSchemeTable(response.data);
             }
         },
+
         error: function () {
             alert("Failed to load scheme data");
         }
@@ -85,7 +115,6 @@ function fetchAllSchemes() {
 // ============================
 // POPULATE TABLE
 // ============================
-
 function populateSchemeTable(schemes) {
 
     const $tbody = $("#savingSchemeTableBody");
@@ -115,11 +144,11 @@ function populateSchemeTable(schemes) {
                 <td>${s.cardLimitMonthly || ""}</td>
                 <td>${s.cardTotalLimitYearly || ""}</td>
                 <td>
-				<button class="btn btn-xs btn-success"
-				    onclick="editScheme(${s.id})">Edit</button>
+                    <button class="btn btn-xs btn-success editBtn"
+                        data-id="${s.id}">Edit</button>
 
-				<button class="btn btn-xs btn-danger"
-				    onclick="deleteScheme(${s.id})">Delete</button>
+                    <button class="btn btn-xs btn-danger deleteBtn"
+                        data-id="${s.id}">Delete</button>
                 </td>
             </tr>
         `;
@@ -130,9 +159,38 @@ function populateSchemeTable(schemes) {
 
 
 // ============================
-// DELETE
+// EDIT SCHEME
 // ============================
+function editScheme(id) {
+	alert(id);
 
+    $.ajax({
+        type: "GET",
+        url: "/api/saving/getSchemeById/" + id,
+		
+		
+		success: function (response) {
+
+		    console.log("FULL RESPONSE:", response);
+		    console.log("TYPE:", typeof response);
+
+		    const s = response.data;
+
+		    console.log("DATA OBJECT:", s);
+
+		    alert("Reached here");  // Check if this runs
+		},
+
+        error: function () {
+            alert("Failed to fetch scheme details");
+        }
+    });
+}
+
+
+// ============================
+// DELETE SCHEME
+// ============================
 function deleteScheme(id) {
 
     if (!confirm("Are you sure you want to delete this scheme?")) {
@@ -142,10 +200,12 @@ function deleteScheme(id) {
     $.ajax({
         type: "POST",
         url: "/api/saving/deleteSchemeById/" + id,
+
         success: function (response) {
             alert(response.message || "Scheme deleted successfully!");
             fetchAllSchemes();
         },
+
         error: function () {
             alert("Failed to delete scheme");
         }
@@ -154,9 +214,8 @@ function deleteScheme(id) {
 
 
 // ============================
-// RESET
+// RESET FORM
 // ============================
-
 function resetForm() {
 
     $("#savingSchemeForm")[0].reset();

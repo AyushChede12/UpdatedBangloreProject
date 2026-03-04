@@ -351,8 +351,8 @@
 									          <h3 class="box-title">SCHEME LIST</h3>
 								       </div>
 								<div class="box-body">
-									<table
-										class="table table-bordered table-hover table-striped custom-table datatable">
+								<table id="savingSchemeTable"
+                         class="table table-bordered table-hover table-striped custom-table datatable">
 										<thead>
 										  <tr>
 											<th>SR NO.</th>

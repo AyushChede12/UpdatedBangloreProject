@@ -15,6 +15,7 @@ public class ClientMaster
 	//basic details
 	private String authenticateFor;
 	private String customerId;
+	private String customerNo;
 	private String customerNamePrefix;
 	private String customerName;
 	private String registrationDate;
@@ -116,6 +117,13 @@ public class ClientMaster
 	}
 	public void setCustomerName(String customerName) {
 		this.customerName = customerName;
+	}
+	
+	public String getCustomerNo() {
+		return customerNo;
+	}
+	public void setCustomerNo(String customerNo) {
+		this.customerNo = customerNo;
 	}
 	public String getRegistrationDate() {
 		return registrationDate;
