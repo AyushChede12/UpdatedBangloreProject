@@ -1066,7 +1066,7 @@ if (status != null && status.equals("saved")) {
 										onclick="goKyc()">NEXT</button>
 								</div>
 							
-</div>
+
 
          
     	<div class="form-container" id="customerTable">
@@ -1098,7 +1098,7 @@ if (status != null && status.equals("saved")) {
     </div>
 </div>    
 
-						
+		</div>				
 						</div>
 								
 

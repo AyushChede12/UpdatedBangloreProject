@@ -162,31 +162,57 @@ function populateSchemeTable(schemes) {
 // EDIT SCHEME
 // ============================
 function editScheme(id) {
-	alert(id);
+    alert("ID: " + id);
 
     $.ajax({
         type: "GET",
         url: "/api/saving/getSchemeById/" + id,
-		
-		
-		success: function (response) {
+        dataType: "json",  // ← force JSON parsing
+        success: function(response) {
+            console.log("FULL RESPONSE:", response);
 
-		    console.log("FULL RESPONSE:", response);
-		    console.log("TYPE:", typeof response);
+            const s = response.data; // now guaranteed to exist
 
-		    const s = response.data;
+            if (!s) {
+                alert("No data found");
+                return;
+            }
 
-		    console.log("DATA OBJECT:", s);
+            alert("Reached here: " + s.schemeName);
 
-		    alert("Reached here");  // Check if this runs
-		},
+            // Fill form fields
+            $("#id").val(s.id);
+            $("#schemeName").val(s.schemeName);
+            $("#annualROI").val(s.annualROI);
+            $("#minOpeningAmount").val(s.minOpeningAmount);
+            $("#monthlyAvgBal").val(s.monthlyAvgBal);
+            $("#lockInBalance").val(s.lockInBalance);
+            $("#smsCharges").val(s.smsCharges);
+            $("#smsInterval").val(s.smsInterval);
+            $("#freeIfscCollectionpm").val(s.freeIfscCollectionpm);
+            $("#freeTransferspm").val(s.freeTransferspm);
+            $("#singleTxnLimit").val(s.singleTxnLimit);
+            $("#dailyMaxLimit").val(s.dailyMaxLimit);
+            $("#weeklyMaxLimit").val(s.weeklyMaxLimit);
+            $("#monthlyMaxLimit").val(s.monthlyMaxLimit);
+            $("#serviceCharges").val(s.serviceCharges);
+            $("#serviceInterval").val(s.serviceInterval);
+            $("#cardCharge").val(s.cardCharge);
+            $("#cardLimitMonthly").val(s.cardLimitMonthly);
+            $("#cardTotalLimitYearly").val(s.cardTotalLimitYearly);
 
-        error: function () {
+            $("#saveSchemeBtn").text("Update");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        error: function(xhr, status, error) {
             alert("Failed to fetch scheme details");
+            console.log("XHR Status:", xhr.status);
+            console.log("Status:", status);
+            console.log("Error:", error);
+            console.log("Response Text:", xhr.responseText);
         }
     });
 }
-
 
 // ============================
 // DELETE SCHEME
