@@ -2,8 +2,7 @@
 <body class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
-	<form method="post" action="saveSavingsAccountApplciation"
-		model="saveSavingsAccountApplciation" id="form1">
+	<form id="createSavingAccountForm">
 		
 		<div
 			style="height: auto; min-height: 100%; background: url(dist/img/back.jpg);">
@@ -53,17 +52,17 @@
 												<div class="input-group-addon">
 													<i class="fa fa-calendar"></i>
 												</div>
-												<input name="opDate" type="date" id="opDate"
+												<input name="openingDate" type="date" id="openingDate"
 													class="form-control"
-													data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
 													data-mask="" />
 											</div>
 										</div>
 
 										<div class="col-md-3">
 											<label>SELECT BY MEMBER <strong style="color: Red">*</strong>
-											</label> <select name="searchMemberCode" id="searchMemberCode"
-												onchange="displayMemberDetailsSaving()"
+											</label>
+											
+											 <select name="searchMemberCode" id="searchMemberCode"
 												class="form-control select2" style="width: 100%;">
 												
 											</select><span
@@ -73,10 +72,10 @@
 
 										</div>
 										<div class="col-md-3">
-											<label for="txtRelativeName">MEMBER NAME<strong
+											<label for="txtCustomerName">MEMBER NAME<strong
 												style="color: Red">*</strong>
-											</label> <input name="memberName" type="text" id="memberName"
-												class="form-control" Placeholder="ENTER MEMBER NAME" />
+											</label> <input name="customerName" type="text" id="customerName"
+												class="form-control" Placeholder="ENTE MEMBER NAME" />
 										</div>
 
 										<div class="col-md-3">
@@ -87,7 +86,7 @@
 												<div class="input-group-addon">
 													<i class="fa fa-calendar"></i>
 												</div>
-												<input name="dOB" type="date" id="dob" class="form-control"
+												<input name="dob" type="date" id="dob" class="form-control"
 													data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
 													data-mask="" />
 											</div>
@@ -100,7 +99,7 @@
 											<label>ENTER AGE: <strong style="color: Red">*</strong></label> 
 											
 											<input name="age" type="text" value=""
-												id="age" class="form-control" Placeholder="Enter Age"
+												id="age" class="form-control" Placeholder="ENTER AGE"
 												onkeypress="return isNumberOnlyKey(this, event);"
 												autocomplete="off" /> <span
 												id="ContentPlaceHolder1_RequiredFieldValidator12"
@@ -139,31 +138,18 @@
 									</div>
 									<div class="col-md-12" style="margin-top: 15px;">
 										<div class="col-md-3">
-											<label for="txtNomineeName">NOMINEE AGE</label> <input
-												name="nomName" type="text" maxlength="2" id="nomineeAge"
+											<label for="txtNomineeName">NOMINEE AGE</label> 
+											<input
+												name="nomineeAge" type="text" maxlength="2" placeholder="ENTER NOMINEE AGE" id="nomineeAge"
 												class="form-control" />
 
 										</div>
 										<div class="col-md-3">
-											<label for="drpNomineeRelation">NOMINEE RELATION</label> <select
-												name="nRelation" id="nRelation" class="form-control"
-												style="width: 100%;">
-												<option value="--Select--">--SELECT RELATION--</option>
-												<option value="Brother">Brother</option>
-												<option value="Daughter">Daughter</option>
-												<option value="Father">Father</option>
-												<option value="Friend">Friend</option>
-												<option value="Husband">Husband</option>
-												<option value="Mother">Mother</option>
-												<option value="Sister">Sister</option>
-												<option value="Son">Son</option>
-												<option value="Wife">Wife</option>
-												<option value="Daughter in Law">Daughter in Law</option>
-												<option value="Brother in Law">Brother in Law</option>
-												<option value="Grand Daughter">Grand Daughter</option>
-												<option value="Grand Son">Grand Son</option>
-												<option value="Other">Other</option>
-											</select>
+											<label for="drpNomineeRelation">NOMINEE RELATION</label>
+											<input
+												name="nomineeRelation" placeholder="ENTER NOMINEE RELATION " type="text" id="nomineeRelation"
+												class="form-control" />
+
 										</div>
 
 										<div class="col-md-3">
@@ -182,7 +168,8 @@
 										<div class="col-md-3">
 											<label for="txtDistrict">DISTRICT<strong
 												style="color: Red">*</strong>
-											</label> <input name="district" type="text" id="district"
+											</label>
+											 <input name="district" type="text" id="district"
 												class="form-control" Placeholder="ENTER DISTRICT" /> <span
 												id="ContentPlaceHolder1_RequiredFieldValidator4"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
@@ -195,16 +182,17 @@
 										<div class="col-md-3">
 											<label for="ddlBranch">BRANCH NAME<strong
 												style="color: Red">*</strong>
-											</label> <select name="cspName" id="cspName" class="form-control"
+											</label>
+											 <input type="text" name="branchName" id="branchName" class="form-control"
 												style="width: 100%;">
-												
-											</select>
+											
 
 										</div>
 										<div class="col-md-3">
 											<label for="drpState">STATE<strong
 												style="color: Red">*</strong>
-											</label> <input name="state" type="text" id="state"
+											</label> 
+											<input name="state" type="text" id="state"
 												class="form-control" /> <span
 												id="ContentPlaceHolder1_RequiredFieldValidator11"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Select
@@ -214,7 +202,8 @@
 										<div class="col-md-3">
 											<label for="txtPin">PIN CODE<strong
 												style="color: Red">*</strong>
-											</label> <input name="pin" type="text" maxlength="6" id="pin"
+											</label>
+											 <input name="pinCode" type="text" maxlength="6" id="pinCode"
 												class="form-control" Placeholder="ENTER PINCODE" /> <span
 												id="ContentPlaceHolder1_RequiredFieldValidator5"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
@@ -224,7 +213,7 @@
 										<div class="col-md-3">
 											<label for="ddlBranch">MODE OF OPERATION<strong
 												style="color: Red">*</strong>
-											</label> <select name="modeOfOp" id="modeOfOp" class="form-control"
+											</label> <select name="modeOfOperation" id="modeOfOperation" class="form-control"
 												style="width: 100%;">
 												<option value="--Select--">--SELECT OPERATION MODE--</option>
 												<option value="Single">Single</option>
@@ -236,14 +225,14 @@
 									</div>
 									<div class="col-md-12" style="margin-top: 15px;">
 										<div class="col-md-3">
-											<label for="txtJointMemberName">JOINT/SURVIOR CODE</label> <input
-												name="jointCode" type="text" id="jointCode"
+											<label for="txtJointMemberName">JOINT/SURVIOR CODE</label>
+											 <input name="jointCode" type="text" id="jointCode"
 												class="form-control" />
 
 										</div>
 										<div class="col-md-3">
-											<label for="txtJointMemberName">JOINT/SURVIOVR NAME</label> <input
-												name="jointName" type="text" id="jointName"
+											<label for="txtJointMemberName">JOINT/SURVIOVR NAME</label> 
+											<input name="jointName" type="text" id="jointName"
 												class="form-control" />
 
 										</div>
@@ -253,27 +242,14 @@
 											<select name="jointRelation" id="jointRelation"
 												class="form-control" style="width: 100%;">
 												<option value="--Select--">--SELECT RELATION--</option>
-												<option value="Brother">Brother</option>
-												<option value="Daughter">Daughter</option>
-												<option value="Father">Father</option>
-												<option value="Friend">Friend</option>
-												<option value="Husband">Husband</option>
-												<option value="Mother">Mother</option>
-												<option value="Sister">Sister</option>
-												<option value="Son">Son</option>
-												<option value="Wife">Wife</option>
-												<option value="Daughter in Law">Daughter in Law</option>
-												<option value="Brother in Law">Brother in Law</option>
-												<option value="Grand Daughter">Grand Daughter</option>
-												<option value="Grand Son">Grand Son</option>
-												<option value="Other">Other</option>
+												
 											</select>
 
 										</div>
 										<div class="col-md-3">
 											<label for="txtSchemeName">SELECT PLAN<strong
 												style="color: Red">*</strong>
-											</label> <select name="sBPlan" id="sBPlan" class="form-control"
+											</label> <select name="sbPlan" id="sbPlan" class="form-control"
 												style="width: 100%;">
 												<option selected="selected" value="100">--SELECT PLAN--</option>
 										        <option value="100">Basic SB Account</option>
@@ -317,8 +293,8 @@
 
 										</div>
 										<div class="col-md-3">
-											<label for="txtOpeningFees">OPENING FEES(if any)</label> <input
-												name="opFees" type="text" value="0" id="opFees"
+											<label for="txtOpeningFees">OPENING FEES(if any)</label> 
+											<input name="openingFees" type="text" value="0" id="openingFees"
 												class="form-control"
 												onkeypress="return isNumberOnlyKey(this, event);" />
 
@@ -344,7 +320,7 @@
 										<label for="drpPaymentBy" class="col-sm-4 control-label">PAYMENT BY<strong style="color: Red">*</strong>
 										</label>
 										<div class="col-sm-8">
-											<select name="paymode" id="paymode" class="form-control"
+											<select name="paymentMode" id="paymentMode" class="form-control"
 												style="width: 100%;">
 												<option selected="selected" value="Cash">Cash</option>
 												<option value="Cheque">Cheque</option>
@@ -369,7 +345,8 @@
 											style="color: Red">*</strong>
 										</label>
 										<div class="col-sm-8">
-											<label class="switch"> <input id="chkisactive"
+											<label class="switch">
+											 <input id="chkisactive"
 												type="checkbox" name="chkisactive" checked="checked" /> <span
 												class="slider round"></span>
 											</label>
@@ -379,7 +356,8 @@
 										<label class="col-sm-4 control-label">SMS SEND<strong
 											style="color: Red">*</strong></label>
 										<div class="col-sm-8">
-											<label class="switch"> <input id="chkisSms"
+											<label class="switch"> 
+											<input id="chkisSms"
 												type="checkbox" name="chkisSms" checked="checked" /> <span
 												class="slider round"></span>
 											</label>
@@ -390,7 +368,8 @@
 											<strong style="color: Red">*</strong>
 										</label>
 										<div class="col-sm-8">
-											<label class="switch"> <input id="chkdebitcard"
+											<label class="switch">
+											 <input id="chkdebitcard"
 												type="checkbox" name="chkdebitcard" /> <span
 												class="slider round"></span>
 											</label>
@@ -422,27 +401,27 @@
 		<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
 
 		<!-- InputMask -->
-		<script src="plugins/input-mask/jquery.inputmask.js"></script>
-		<script src="plugins/input-mask/jquery.inputmask.date.extensions.js"></script>
+		<!-- <script src="plugins/input-mask/jquery.inputmask.js"></script> -->
+		<!-- <script src="plugins/input-mask/jquery.inputmask.date.extensions.js"></script>
 		<script src="plugins/input-mask/jquery.inputmask.extensions.js"></script>
-		<!-- date-range-picker -->
+		date-range-picker
 		<script src="bower_components/moment/min/moment.min.js"></script>
 		<script
 			src="bower_components/bootstrap-daterangepicker/daterangepicker.js"></script>
-		<!-- bootstrap datepicker -->
+		bootstrap datepicker
 		<script
 			src="bower_components/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
-		<!-- bootstrap color picker -->
+		bootstrap color picker
 		<script
 			src="bower_components/bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js"></script>
-		<!-- bootstrap time picker -->
+		bootstrap time picker
 		<script src="plugins/timepicker/bootstrap-timepicker.min.js"></script>
-		<!-- SlimScroll -->
+		SlimScroll
 		<script
 			src="bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
-		<!-- iCheck 1.0.1 -->
+		iCheck 1.0.1
 		<script src="plugins/iCheck/icheck.min.js"></script>
-		<!-- FastClick -->
+ -->		<!-- FastClick -->
 		<script src="bower_components/fastclick/lib/fastclick.js"></script>
 		<!-- AdminLTE App -->
 		<script src="dist/js/adminlte.min.js"></script>
@@ -454,7 +433,7 @@
 		
 		
 		<!-- Select2 -->
-		<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
+	<!-- 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
 		<script>
 			$(function() {
 				//Initialize Select2 Elements
@@ -760,7 +739,7 @@
 										.getElementById('ContentPlaceHolder1_RequiredFieldValidator2'));
 			}
 			//]]>
-		</script>
+		</script>-->
 		<script>
 			function goToPaymentDetails() {
 
@@ -791,8 +770,7 @@
 				$("#step2").removeClass("active").addClass("inactive");
 				$("#step1").removeClass("completed").addClass("active");
 			}
-		</script>
-
+		</script> 
 	</form>
 </body>
 </html>

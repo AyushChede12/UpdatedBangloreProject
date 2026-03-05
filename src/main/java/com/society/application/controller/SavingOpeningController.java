@@ -13,10 +13,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.society.application.dto.ApiResponse;
+import com.society.application.dto.SavingAccountDTO;
 import com.society.application.dto.SavingSchemeDTO;
 import com.society.application.model.ClientMaster;
 import com.society.application.model.SavingScheme;
+import com.society.application.model.SavingsAccountApplication;
 import com.society.application.repository.SavingSchemeRepo;
+import com.society.application.service.CustomerService;
 import com.society.application.service.SavingOpeningService;
 
 @RestController
@@ -28,6 +31,10 @@ public class SavingOpeningController
 	
 	@Autowired
 	SavingOpeningService savingOpeningService;
+	
+	@Autowired
+	CustomerService customerService;
+	//==========================================================SAVING SCHEME CATALOG========================================
 	
 	//===================---------------------FOR SAVE OR UPDATE SCHEME---------------=====================
 	@PostMapping("/saveScheme")
@@ -73,5 +80,51 @@ public class SavingOpeningController
 	{
 		ApiResponse<String> response = savingOpeningService.deleteSchemeDataById(id);
 		return new ResponseEntity<>(response,response.getStatus());
+	}
+	
+	
+	//======================================================CREATE SAVING ACCOUNT==================================================
+	//=========================================================
+	//------------FETCH CUSTOMER DATA FOR DROPDOWN=============
+    //=========================================================
+     @GetMapping("/fetchAllCustomer")
+     public ResponseEntity<ApiResponse<List<ClientMaster>>> getAllCustomers()
+     {
+          List<ClientMaster> list = customerService.getAllClients();
+
+	 	    return ResponseEntity.ok(  new ApiResponse<>(HttpStatus.OK, "Customer List", list)
+	 	    );
+	 	}
+	
+     
+     //------------FETCH CUSTOMER DATA BY CUSTOMER NUMBER----------------
+     @GetMapping("/fetchCustomer/{customerNo}")
+     public ResponseEntity<ApiResponse<ClientMaster>> getCustomer(@PathVariable String customerNo)
+     {
+         ApiResponse<ClientMaster> customer = savingOpeningService.fetchCustomerByNumber(customerNo);
+         return new ResponseEntity<>(customer, customer.getStatus());
+     }
+	
+	@PostMapping("/saveSavingAccount")
+	public ResponseEntity<ApiResponse<SavingsAccountApplication>> addSavingAccount(
+	        @RequestBody SavingAccountDTO savingAccountDTO) {
+
+	    try {
+
+	        ApiResponse<SavingsAccountApplication> response =
+	                savingOpeningService.saveOrUpdateAccount(savingAccountDTO);
+
+	        return ResponseEntity.status(response.getStatus()).body(response);
+
+	    } catch (Exception e) {
+
+	        e.printStackTrace();
+
+	        ApiResponse<SavingsAccountApplication> errorResponse =
+	                ApiResponse.error(HttpStatus.INTERNAL_SERVER_ERROR,
+	                        "Error saving account: " + e.getMessage());
+
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
+	    }
 	}
 }

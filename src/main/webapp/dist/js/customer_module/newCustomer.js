@@ -204,7 +204,7 @@ function loadRelation()
 	            $.each(response.data, function (index, data) {
 	                dropdown.append(
 	                    $('<option>', {
-	                        value: data.id,   
+	                        value: data.relationName,   
 	                        text: data.relationName 
 	                    })
 	                );
@@ -422,13 +422,23 @@ function editCustomer(customerId) {
             $("#maritalStatus").val(c.maritalStatus);
             $("#address").val(c.address);
 			
+		
 			// Set state and trigger district load
 			$("#state").val(c.state).trigger("change");
-			
+
 			setTimeout(function () {
-			    $("#district").val(c.district);
+
+			    // Set district and trigger taluka load
+			    $("#district").val(c.district).trigger("change");
+
+			    setTimeout(function () {
+
+			        // Now taluka dropdown will be loaded
+			        $("#taluka").val(c.taluka);
+
+			    }, 500);
+
 			}, 500);
-			
             $("#taluka").val(c.taluka);
             $("#village").val(c.village);
             $("#pinCode").val(c.pinCode);

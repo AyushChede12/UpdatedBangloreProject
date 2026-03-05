@@ -104,12 +104,12 @@
 		<!-- Aside Menu Start-->
 		<jsp:include page="../asideMenu.jsp" />
 		<!-- Aside Menu end -->
-		<script type="text/javascript">
+		<!-- <script type="text/javascript">
 			//<![CDATA[
 			Sys.WebForms.PageRequestManager._initialize('ctl00$ScriptManager1',
 					'form1', [], [], [], 90, 'ctl00');
 			//]]>
-		</script>
+		</script> -->
 		<form method="get" action="updateMember" id="form1">
 		
 			<!-- Content Wrapper. Contains page content -->
@@ -398,28 +398,31 @@
 	<script src="bower_components/jquery/dist/jquery.min.js"></script>
 	<!-- Bootstrap 3.3.7 -->
 	<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
+	
 	<!-- InputMask -->
-	<script src="plugins/input-mask/jquery.inputmask.js"></script>
+	<!-- <script src="plugins/input-mask/jquery.inputmask.js"></script>
 	<script src="plugins/input-mask/jquery.inputmask.date.extensions.js"></script>
 	<script src="plugins/input-mask/jquery.inputmask.extensions.js"></script>
-	<!-- date-range-picker -->
+	
+	date-range-picker
 	<script src="bower_components/moment/min/moment.min.js"></script>
+	
 	<script
 		src="bower_components/bootstrap-daterangepicker/daterangepicker.js"></script>
-	<!-- bootstrap datepicker -->
+	bootstrap datepicker
 	<script
 		src="bower_components/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
-	<!-- bootstrap color picker -->
+	bootstrap color picker
 	<script
 		src="bower_components/bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js"></script>
-	<!-- bootstrap time picker -->
-	<script src="plugins/timepicker/bootstrap-timepicker.min.js"></script>
+	bootstrap time picker
+	<script src="plugins/timepicker/bootstrap-timepicker.min.js"></script> -->
 	<!-- SlimScroll -->
-	<script
+	<!-- <script
 		src="bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
-	<!-- iCheck 1.0.1 -->
+	iCheck 1.0.1
 	<script src="plugins/iCheck/icheck.min.js"></script>
-	<!-- FastClick -->
+ -->	<!-- FastClick -->
 	<script src="bower_components/fastclick/lib/fastclick.js"></script>
 	<!-- AdminLTE App -->
 	<script src="dist/js/adminlte.min.js"></script>

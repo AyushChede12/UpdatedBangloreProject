@@ -7,8 +7,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import com.society.application.dto.ApiResponse;
+import com.society.application.dto.SavingAccountDTO;
 import com.society.application.dto.SavingSchemeDTO;
+import com.society.application.model.ClientMaster;
 import com.society.application.model.SavingScheme;
+import com.society.application.model.SavingsAccountApplication;
+import com.society.application.repository.ClientMasterRepo;
+import com.society.application.repository.SavingAccountRepo;
 import com.society.application.repository.SavingSchemeRepo;
 
 @Service
@@ -17,6 +22,12 @@ public class SavingOpeningService
 	@Autowired
 	SavingSchemeRepo savingSchemeRepo;
 	
+	@Autowired
+	ClientMasterRepo clientMasterRepo;
+	
+	@Autowired
+	SavingAccountRepo savingAccountRepo;
+	//==============================================================SAVING SCHEME CATALOG======================================================================
 	//---==============---SAVE OR UPDATE SCHEME---========================---
 	public ApiResponse<SavingScheme> saveOrUpdateScheme(SavingSchemeDTO schemeDTO) 
 	{
@@ -144,4 +155,93 @@ public class SavingOpeningService
 			return ApiResponse.error(HttpStatus.INTERNAL_SERVER_ERROR, "Error deleting scheme "+e.getMessage());
 		}
 	}
+	
+	
+	
+	//=========================================================CREATE SAVING ACCOUNT===========================================================
+	
+	//------------GET CUSTOMER DATA BY CUSTOMER NUMBER---------------------
+	public ApiResponse<ClientMaster> fetchCustomerByNumber(String customerNo)
+	{
+	    try
+	    {
+	        ClientMaster customer = clientMasterRepo.findByCustomerNo(customerNo).orElse(null);
+
+	        if(customer == null)
+	        {
+	            return ApiResponse.error(HttpStatus.NOT_FOUND,
+	                    "Customer not found with number " + customerNo);
+	        }
+
+	        return ApiResponse.success(HttpStatus.OK,
+	                "Customer found", customer);
+	    }
+	    catch(Exception e)
+	    {
+	        return ApiResponse.error(HttpStatus.INTERNAL_SERVER_ERROR,
+	                "Error fetching customer : " + e.getMessage());
+	    }
+	}
+	
+	public ApiResponse<SavingsAccountApplication> saveOrUpdateAccount(SavingAccountDTO savingAccountDTO) 
+	{
+	    SavingsAccountApplication account = new SavingsAccountApplication();
+	    
+	    boolean isNew = true;
+	    // 🔹 UPDATE PATH
+	    if (savingAccountDTO != null && savingAccountDTO.getId() != null && savingAccountDTO.getId() > 0) 
+	    {
+	        account = savingAccountRepo.findById(savingAccountDTO.getId())
+	                .orElse(new SavingsAccountApplication());
+
+	        isNew = false;
+	    }
+
+	    // 🔹 SET ALL FIELDS 
+	 account.setCustomerName(savingAccountDTO.getCustomerName());
+	 account.setSearchMemberCode(savingAccountDTO.getSearchMemberCode());
+	 account.setOpeningDate(savingAccountDTO.getOpeningDate());
+	 account.setDob(savingAccountDTO.getDob());
+	 account.setAge(savingAccountDTO.getAge());
+	 account.setRelativeName(savingAccountDTO.getRelativeName());
+	 account.setMobileNo(savingAccountDTO.getMobileNo());
+	 account.setNomineeName(savingAccountDTO.getNomineeName());
+	 account.setNomineeAge(savingAccountDTO.getNomineeAge());
+     account.setNomineeRelation(savingAccountDTO.getNomineeRelation());
+     account.setAddress(savingAccountDTO.getAddress());
+     account.setState(savingAccountDTO.getState());
+     account.setDistrict(savingAccountDTO.getDistrict());
+     account.setBranchName(savingAccountDTO.getBranchName());
+     account.setPinCode(savingAccountDTO.getPinCode());
+     account.setModeOfOperation(savingAccountDTO.getModeOfOperation());
+     account.setJointCode(savingAccountDTO.getJointCode());
+     account.setJointName(savingAccountDTO.getJointName());
+     account.setJointRelation(savingAccountDTO.getJointRelation());
+     account.setSbPlan(savingAccountDTO.getSbPlan());
+     account.setOpeningAmount(savingAccountDTO.getOpeningAmount());
+     account.setAdvisorCode(savingAccountDTO.getAdvisorCode());
+     account.setAdvisorName(savingAccountDTO.getAdvisorName());
+     account.setOpeningFees(savingAccountDTO.getOpeningFees());
+     account.setPaymentMode(savingAccountDTO.getPaymentMode());
+     account.setRemarks(savingAccountDTO.getRemarks());
+     
+     account.setChkdebitcard(savingAccountDTO.getChkdebitcard());
+     account.setChkisactive(savingAccountDTO.getChkisactive());
+     account.setChkisSms(savingAccountDTO.getChkisSms());
+    
+	    SavingsAccountApplication saved = savingAccountRepo.save(account);
+
+	    if (isNew) 
+	    {
+	      return ApiResponse.success(HttpStatus.CREATED,
+	                "Saving Account created successfully. Saving Account ID: " + saved.getId(),saved );
+	    } 
+	    else 
+	    {
+	      return ApiResponse.success(HttpStatus.OK,
+	                "Saving Account updated successfully. Saving Account ID: " + saved.getId(),saved);
+	    }
+	}
+
+	
 }

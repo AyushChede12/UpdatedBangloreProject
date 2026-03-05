@@ -26,6 +26,9 @@ public interface ClientMasterRepo extends JpaRepository<ClientMaster, Long>
 	
 	Optional<ClientMaster> findByCustomerId(String customerId);
 	
+	//find customer data by custmer number
+	 Optional<ClientMaster> findByCustomerNo(String customerNo);
+	
 	//FETCH ALL CUSTOMERS BY BRANCH
 	  List<ClientMaster> findByBranchName(String branchName);
 
