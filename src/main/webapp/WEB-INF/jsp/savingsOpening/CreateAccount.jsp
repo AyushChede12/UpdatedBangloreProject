@@ -119,8 +119,8 @@
 											<label for="txtPhoneno">MOBILE NO.<strong
 												style="color: Red">*</strong>
 											</label> 
-											<input name="phoneno" type="text" maxlength="10"
-												id="phoneno" class="form-control"
+											<input name="mobileNo" type="text" maxlength="10"
+												id="mobileNo" class="form-control"
 												Placeholder="ENTER MOBILE NO" autocomplete="off"
 												onkeypress="return isNumberOnlyKey(this, event);" />
 												
@@ -251,7 +251,7 @@
 												style="color: Red">*</strong>
 											</label> <select name="sbPlan" id="sbPlan" class="form-control"
 												style="width: 100%;">
-												<option selected="selected" value="100">--SELECT PLAN--</option>
+												<option selected="selected">--SELECT PLAN--</option>
 										        <option value="100">Basic SB Account</option>
 												<option value="101">Standard SB Account</option>
 												<option value="102">Advantage SB Account</option>
