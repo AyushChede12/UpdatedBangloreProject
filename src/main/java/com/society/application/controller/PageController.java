@@ -109,19 +109,19 @@ public class PageController {
 //	---------------CUSTOMER MODULE ----------------
 
 	@GetMapping("/newCustomer")
-	public String getNewCustomer(Model model) 
-	{
-		long maxId = clientMasterRepo.getMaxId();
-		String customerId = "M" + "0000" + (maxId + 1);
-		model.addAttribute("customerId", customerId);
-		
-		String customerNo = "C" + "0000" + (maxId + 1);
-		model.addAttribute("customerNo", customerNo);
+	public String getNewCustomer(Model model) {
 
-		return "customerModule/newCustomer";
-	}
+	    long maxId = clientMasterRepo.getMaxId();
+	    long nextId = maxId + 1;
 
-	
+	    String customerId = "M" + String.format("%05d", nextId);
+	    String customerNo = "C" + String.format("%05d", nextId);
+
+	    model.addAttribute("customerId", customerId);
+	    model.addAttribute("customerNo", customerNo);
+
+	    return "customerModule/newCustomer";
+	}	
 
 	@GetMapping("/customerKyc")
 	public String addMemberKyc(Model model) {
