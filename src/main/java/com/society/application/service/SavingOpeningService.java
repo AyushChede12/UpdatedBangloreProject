@@ -244,4 +244,38 @@ public class SavingOpeningService
 	}
 
 	
+	//=====================================================SEARCH SAVING ACCOUNT=====================================================
+	public ApiResponse<List<SavingsAccountApplication>> searchSavingAccount(
+	        String branchName, String customerName,
+	        String accountNo,  String memberCode,
+	        String advisorCode, String schemeName)
+	{
+	    try
+	    {
+	        List<SavingsAccountApplication> list = savingAccountRepo.searchSavingAccount(branchName,
+	                        customerName,accountNo,memberCode,advisorCode,  schemeName);
+
+	        if (list.isEmpty()) {
+	            return ApiResponse.success(
+	                    HttpStatus.OK,
+	                    "No Saving Account found",
+	                    list
+	            );
+	        }
+
+	        return ApiResponse.success(
+	                HttpStatus.OK,
+	                "Saving Account fetched successfully",
+	                list
+	        );
+
+	    } catch (Exception e) {
+
+	        return ApiResponse.error(
+	                HttpStatus.INTERNAL_SERVER_ERROR,
+	                "Error searching saving account: " + e.getMessage()
+	        );
+	    }
+	}
+	
 }

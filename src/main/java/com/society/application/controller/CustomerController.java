@@ -193,14 +193,7 @@ public class CustomerController
 
 	 	        return ResponseEntity.ok(response);
 	 	    }
-	 	  
-	 	//----------------------------GET BRANCH DETAILS FOR DROPDOWN------------------------------------------
-	 	@GetMapping("/getBranchDetailsForDropDown")
-	 	public List<BranchMaster> getBranchDetails()
-	 	{
-	 		List<BranchMaster> branchList = branchMasterRepo.findAll();
-	 		return branchList;
-	 	}
+	 	 
 	 	
 	 	//----------------------------GET CASTE DETAILS FOR DROPDOWN-------------------------------------------
 	 	@GetMapping("/getCasteForDropDown")
