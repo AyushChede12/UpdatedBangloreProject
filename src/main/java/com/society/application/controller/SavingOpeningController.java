@@ -10,16 +10,22 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.society.application.dto.ApiResponse;
 import com.society.application.dto.SavingAccountDTO;
 import com.society.application.dto.SavingSchemeDTO;
+import com.society.application.model.AddBranch;
+import com.society.application.model.BranchMaster;
 import com.society.application.model.ClientMaster;
 import com.society.application.model.SavingScheme;
 import com.society.application.model.SavingsAccountApplication;
+import com.society.application.repository.AddBranchRepo;
+import com.society.application.repository.BranchMasterRepo;
 import com.society.application.repository.SavingSchemeRepo;
 import com.society.application.service.CustomerService;
+import com.society.application.service.CustomizationService;
 import com.society.application.service.SavingOpeningService;
 
 @RestController
@@ -28,6 +34,12 @@ public class SavingOpeningController
 {
 	@Autowired
 	SavingSchemeRepo savingSchemeRepo;
+	
+	@Autowired
+     AddBranchRepo addBranchRepo;
+	
+	@Autowired
+	CustomizationService customizationService;
 	
 	@Autowired
 	SavingOpeningService savingOpeningService;
@@ -129,4 +141,30 @@ public class SavingOpeningController
 	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
 	    }
 	}
+	
+	//============================================SAVING ACCOUNT ENQUIRY==================================================
+	//====================================================================================================================
+	//==========FOR BRANCH IN DROPDOWN============
+	@GetMapping("/getAllBranch")
+	public ResponseEntity<ApiResponse<List<AddBranch>>> getAllBranches() 
+	{
+		List<AddBranch> list = customizationService.getAllBranches();
+
+		ApiResponse<List<AddBranch>> response = new ApiResponse<>(HttpStatus.OK, "Branch list fetched successfully",
+				list);
+
+		return ResponseEntity.ok(response);
+	}
+	
+	//==========SEARCH SAVING ACCOUNT==========================
+	@GetMapping("/searchSavingAccount")
+	public ApiResponse<List<SavingsAccountApplication>> searchSavingAccount(
+	        @RequestParam(required=false) Integer branchId,  @RequestParam(required=false) String fDate,
+	        @RequestParam(required=false) String toDate,  @RequestParam(required=false) String customerName,
+	        @RequestParam(required=false) String accountNo, @RequestParam(required=false) String memberCode,
+	        @RequestParam(required=false) String advisorCode, @RequestParam(required=false) Integer schemeId) {
+
+	    return savingOpeningService.searchSavingAccount(toDate, customerName, accountNo, memberCode, advisorCode, advisorCode);
+	}
+	
 }

@@ -1,5 +1,5 @@
 <jsp:include page="../header.jsp" />
-<body class="skin-blue sidebar-mini" onload="getAllBranch();"
+<body class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
 	<form method="post"
@@ -43,7 +43,7 @@
 										<label>BRANCH</label> <select name="branchName"
 											id="branchName" class="form-control select2"
 											style="width: 100%;">
-											<option value="All">All Branch</option>
+											<option value="">--SELECT BRANCH--</option>
 
 										</select>
 
@@ -111,21 +111,17 @@
 										<label>SCHEME NAME</label> <select name="schemeName"
 											id="schemeName" class="form-control select2"
 											style="width: 100%;">
-											<option value="">--select--</option>
-											<option value="100">100-Basic SB Account</option>
-											<option value="101">101-Standard SB Account</option>
-											<option value="102">102-Advantage SB Account</option>
-											<option value="103">103-Elite SB Account</option>
-											<option value="104">104-Royal SB Account</option>
+											<option value="">--SELECT SCHEME--</option>
+											
 										</select>
 
 									</div>
 
 									<div class="col-md-12 text-center" style="margin-top: 15px;">
-										<a id="ContentPlaceHolder1_btnSearch"
-											class="btn btn-success margin-20"
-											onclick="showTableDataOfSearchSaving();"><span
-											class="fa fa-search"></span> SEARCH</a> <a
+										<a id="btnSearch" class="btn btn-success margin-20">
+    <span class="fa fa-search"></span> SEARCH
+</a>
+											 <a
 											id="ContentPlaceHolder1_btnPrint"
 											class="btn btn-warning margin-20"
 											href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$btnPrint&#39;,&#39;&#39;)"><span
@@ -207,7 +203,10 @@
 		<script src="dist/js/SavingsAccount.js"></script>
 		<!-- Select2 -->
 		<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
-		<script>
+		
+		<script src="dist/js/saving_opening/savingAccountEnquiry.js"></script>
+		
+		<!-- <script>
 			$(function() {
 				//Initialize Select2 Elements
 				$('.select2').select2();
@@ -274,7 +273,7 @@
 				})
 			})
 		</script>
-	</form>
+ -->	</form>
 </body>
 <!-- Dk/Admin/SearchSavingsAccount.aspx EDB D 09:27:08 GMT -->
 </html>
