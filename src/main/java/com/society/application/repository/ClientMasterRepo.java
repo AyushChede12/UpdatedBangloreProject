@@ -18,7 +18,6 @@ public interface ClientMasterRepo extends JpaRepository<ClientMaster, Long>
 	long getMaxId();
 	
 	
-	
 	List<ClientMaster> findDataByCustomerId(String customerId);
 	
 	//FETCH ALL CUSTOMERS WHO SELECTS AUTHENTICATE FOR AADHAR
@@ -37,10 +36,15 @@ public interface ClientMasterRepo extends JpaRepository<ClientMaster, Long>
 		        String branchName,String fromDate,String toDate);	  
 	  
 	  //FETCH ALL CUSTOMERS BY NAME,BRANCH AND CUSTOMER ID and fromDate,toDate
-	  List<ClientMaster> findByCustomerIdAndCustomerNameAndBranchNameAndRegistrationDateBetween(
-		        String customerId,
-		        String customerName,
-		        String branchName,
-		        String fromDate,
-		        String toDate);
-}
+	  @Query("SELECT c FROM ClientMaster c WHERE " +
+		       "(:customerId IS NULL OR c.customerId = :customerId) AND " +
+		       "(:customerName IS NULL OR LOWER(c.customerName) LIKE LOWER(CONCAT('%', :customerName, '%'))) AND " +
+		       "(:branchName IS NULL OR c.branchName = :branchName) AND " +
+		       "(:fromDate IS NULL OR :toDate IS NULL OR c.registrationDate BETWEEN :fromDate AND :toDate)")
+		List<ClientMaster> searchCustomers(
+		        @Param("customerId") String customerId,
+		        @Param("customerName") String customerName,
+		        @Param("branchName") String branchName,
+		        @Param("fromDate") String fromDate,
+		        @Param("toDate") String toDate);
+	  }

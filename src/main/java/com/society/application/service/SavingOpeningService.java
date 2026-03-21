@@ -1,6 +1,7 @@
 package com.society.application.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -183,99 +184,112 @@ public class SavingOpeningService
 	    }
 	}
 	
-	public ApiResponse<SavingsAccountApplication> saveOrUpdateAccount(SavingAccountDTO savingAccountDTO) 
-	{
-	    SavingsAccountApplication account = new SavingsAccountApplication();
-	    
-	    boolean isNew = true;
-	    // 🔹 UPDATE PATH
-	    if (savingAccountDTO != null && savingAccountDTO.getId() != null && savingAccountDTO.getId() > 0) 
-	    {
-	        account = savingAccountRepo.findById(savingAccountDTO.getId())
-	                .orElse(new SavingsAccountApplication());
-
-	        isNew = false;
-	    }
-
-	    // 🔹 SET ALL FIELDS 
-	 account.setCustomerName(savingAccountDTO.getCustomerName());
-	 account.setSearchMemberCode(savingAccountDTO.getSearchMemberCode());
-	 account.setOpeningDate(savingAccountDTO.getOpeningDate());
-	 account.setDob(savingAccountDTO.getDob());
-	 account.setAge(savingAccountDTO.getAge());
-	 account.setRelativeName(savingAccountDTO.getRelativeName());
-	 account.setMobileNo(savingAccountDTO.getMobileNo());
-	 account.setNomineeName(savingAccountDTO.getNomineeName());
-	 account.setNomineeAge(savingAccountDTO.getNomineeAge());
-     account.setNomineeRelation(savingAccountDTO.getNomineeRelation());
-     account.setAddress(savingAccountDTO.getAddress());
-     account.setState(savingAccountDTO.getState());
-     account.setDistrict(savingAccountDTO.getDistrict());
-     account.setBranchName(savingAccountDTO.getBranchName());
-     account.setPinCode(savingAccountDTO.getPinCode());
-     account.setModeOfOperation(savingAccountDTO.getModeOfOperation());
-     account.setJointCode(savingAccountDTO.getJointCode());
-     account.setJointName(savingAccountDTO.getJointName());
-     account.setJointRelation(savingAccountDTO.getJointRelation());
-     account.setSbPlan(savingAccountDTO.getSbPlan());
-     account.setOpeningAmount(savingAccountDTO.getOpeningAmount());
-     account.setAdvisorCode(savingAccountDTO.getAdvisorCode());
-     account.setAdvisorName(savingAccountDTO.getAdvisorName());
-     account.setOpeningFees(savingAccountDTO.getOpeningFees());
-     account.setPaymentMode(savingAccountDTO.getPaymentMode());
-     account.setRemarks(savingAccountDTO.getRemarks());
-     
-     account.setChkdebitcard(savingAccountDTO.getChkdebitcard());
-     account.setChkisactive(savingAccountDTO.getChkisactive());
-     account.setChkisSms(savingAccountDTO.getChkisSms());
-    
-	    SavingsAccountApplication saved = savingAccountRepo.save(account);
-
-	    if (isNew) 
-	    {
-	      return ApiResponse.success(HttpStatus.CREATED,
-	                "Saving Account created successfully. Saving Account ID: " + saved.getId(),saved );
-	    } 
-	    else 
-	    {
-	      return ApiResponse.success(HttpStatus.OK,
-	                "Saving Account updated successfully. Saving Account ID: " + saved.getId(),saved);
-	    }
-	}
-
 	
-	//=====================================================SEARCH SAVING ACCOUNT=====================================================
-	public ApiResponse<List<SavingsAccountApplication>> searchSavingAccount(
-	        String branchName, String customerName,
-	        String accountNo,  String memberCode,
-	        String advisorCode, String schemeName)
-	{
-	    try
-	    {
-	        List<SavingsAccountApplication> list = savingAccountRepo.searchSavingAccount(branchName, customerName, accountNo, 
-	        		memberCode, advisorCode, schemeName, advisorCode, schemeName);
+	//=================================FOR SAVE CREATE SAVING ACCOUNT==============================
+	public ApiResponse<SavingsAccountApplication> saveOrUpdateAccount(SavingAccountDTO savingAccountDTO) {
 
-	        if (list.isEmpty()) {
-	            return ApiResponse.success(
-	                    HttpStatus.OK,
-	                    "No Saving Account found",
-	                    list
-	            );
+	    try {
+
+	        SavingsAccountApplication account = new SavingsAccountApplication();
+	        boolean isNew = true;
+
+	        // 🔹 UPDATE
+	        if (savingAccountDTO != null && savingAccountDTO.getId() != null && savingAccountDTO.getId() > 0) {
+
+	            account = savingAccountRepo.findById(savingAccountDTO.getId())
+	                    .orElse(new SavingsAccountApplication());
+
+	            isNew = false;
 	        }
 
+	        // 🔥 GENERATE ACCOUNT NUMBER
+	        if (isNew) {
+	            account.setAccountNo(generateAccountNumber());
+	        }
+
+	        // 🔹 SET FIELDS
+	        account.setCustomerName(savingAccountDTO.getCustomerName());
+	        account.setSearchMemberCode(savingAccountDTO.getSearchMemberCode());
+	        account.setOpeningDate(savingAccountDTO.getOpeningDate());
+	        account.setDob(savingAccountDTO.getDob());
+	        account.setAge(savingAccountDTO.getAge());
+	        account.setRelativeName(savingAccountDTO.getRelativeName());
+	        account.setMobileNo(savingAccountDTO.getMobileNo());
+	        account.setNomineeName(savingAccountDTO.getNomineeName());
+	        account.setNomineeAge(savingAccountDTO.getNomineeAge());
+	        account.setNomineeRelation(savingAccountDTO.getNomineeRelation());
+	        account.setAddress(savingAccountDTO.getAddress());
+	        account.setState(savingAccountDTO.getState());
+	        account.setDistrict(savingAccountDTO.getDistrict());
+	        account.setBranchName(savingAccountDTO.getBranchName());
+	        account.setPinCode(savingAccountDTO.getPinCode());
+	        account.setModeOfOperation(savingAccountDTO.getModeOfOperation());
+	        account.setJointCode(savingAccountDTO.getJointCode());
+	        account.setJointName(savingAccountDTO.getJointName());
+	        account.setJointRelation(savingAccountDTO.getJointRelation());
+	        account.setSbPlan(savingAccountDTO.getSbPlan());
+	        account.setOpeningAmount(savingAccountDTO.getOpeningAmount());
+	        account.setAdvisorCode(savingAccountDTO.getAdvisorCode());
+	        account.setAdvisorName(savingAccountDTO.getAdvisorName());
+	        account.setOpeningFees(savingAccountDTO.getOpeningFees());
+	        account.setPaymentMode(savingAccountDTO.getPaymentMode());
+	        account.setRemarks(savingAccountDTO.getRemarks());
+	        account.setChkdebitcard(savingAccountDTO.getChkdebitcard());
+	        account.setChkisactive(savingAccountDTO.getChkisactive());
+	        account.setChkisSms(savingAccountDTO.getChkisSms());
+
+	        // 🔹 SAVE
+	        SavingsAccountApplication saved = savingAccountRepo.save(account);
+
 	        return ApiResponse.success(
-	                HttpStatus.OK,
-	                "Saving Account fetched successfully",
-	                list
+	                isNew ? HttpStatus.CREATED : HttpStatus.OK,
+	                (isNew ? "Created" : "Updated") + " Successfully. Account No: " + saved.getAccountNo(),
+	                saved
 	        );
 
 	    } catch (Exception e) {
-
-	        return ApiResponse.error(
-	                HttpStatus.INTERNAL_SERVER_ERROR,
-	                "Error searching saving account: " + e.getMessage()
-	        );
+	        e.printStackTrace();
+	        return ApiResponse.error(HttpStatus.INTERNAL_SERVER_ERROR, "Error: " + e.getMessage());
 	    }
 	}
+	
+	//================METHOD GENERATE ACCOUNT NUMBER================================
+	public String generateAccountNumber() {
+
+	    Optional<SavingsAccountApplication> lastAccount =
+	            savingAccountRepo.findTopByOrderByIdDesc();
+
+	    if (lastAccount.isPresent()) {
+
+	        String lastAccNo = lastAccount.get().getAccountNo();
+
+	        // ✅ Safe check
+	        if (lastAccNo != null && lastAccNo.startsWith("NO")) {
+
+	            try {
+	                int num = Integer.parseInt(lastAccNo.substring(2));
+	                num++;
+
+	                return "NO" + String.format("%08d", num);
+	            } catch (Exception e) {
+	                e.printStackTrace();
+	            }
+	        }
+	    }
+	    // ✅ First account
+	    return "NO00000001";
+	}
+
+	//======================================================================================================
+	//============================SAVING ACCOUNT ACTIVITY===================================================
+	//======================================================================================================
+	
+	
+	
+	
+	
+	//=====================================================SEARCH SAVING ACCOUNT=====================================================
+	
+	
 	
 }

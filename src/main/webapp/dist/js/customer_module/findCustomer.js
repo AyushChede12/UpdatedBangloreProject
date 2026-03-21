@@ -1,29 +1,35 @@
-$(document).ready(function ()
- {
-    // Load branches and set default dates
-    loadBranches();
- 
+$(document).ready(function () {
 
-    // Search button click handler
-    $('#btnSearch').on('click', function () 
-	{
+    console.log("JS Loaded ✅");
+
+    // Load branches on page load
+    loadBranches();
+
+    // Search button click
+    $('#btnSearch').on('click', function () {
+        console.log("Search Button Clicked ✅");
         searchThroughSearchBox123();
     });
 
-    // Load all branches into dropdown
+    // ===============================
+    // LOAD BRANCHES
+    // ===============================
     function loadBranches() {
         $.ajax({
             url: '/api/customization/getAllBranchMaster',
             type: 'GET',
             success: function (response) {
+
+                console.log("Branches Loaded:", response);
+
                 var dropdown = $('#branchName');
                 dropdown.empty();
                 dropdown.append('<option value="">---SELECT BRANCH---</option>');
 
                 $.each(response.data, function (index, branch) {
                     dropdown.append($('<option>', {
-                        value: branch.id,
-                        text: branch.branchName
+                        value: branch.id,              // ID
+                        text: branch.branchName        // NAME
                     }));
                 });
             },
@@ -33,59 +39,88 @@ $(document).ready(function ()
         });
     }
 
+    // ===============================
+    // SEARCH FUNCTION
+    // ===============================
+    function searchThroughSearchBox123() {
 
-  
-	function searchThroughSearchBox123() {
+        // ✅ IMPORTANT FIX
+        var branchName = $('#branchName option:selected').text();
 
-	    var branchId = $('#branchName').val();
-	    var customerId = $('#customerId').val().trim();
-	    var customerName = $('#customerName').val().trim();
-	    var fromDate = $('#fromDate').val();
-	    var toDate = $('#toDate').val();
+        var customerId = ($('#customerId').val() || '').trim();
+        var customerName = ($('#customerName').val() || '').trim();
+        var fromDate = $('#fromDate').val();
+        var toDate = $('#toDate').val();
 
-	    if (!branchId) {
-	        alert('Please select branch.');
-	        return;
-	    }
+        console.log("Search Params:", {
+            branchName, customerId, customerName, fromDate, toDate
+        });
 
-	    if (!customerId) {
-	        alert('Please enter Customer ID.');
-	        return;
-	    }
+        // ===============================
+        // VALIDATION
+        // ===============================
+        if (!branchName || branchName === "---SELECT BRANCH---") {
+            alert('Please select branch.');
+            return;
+        }
 
-	    if (!customerName) {
-	        alert('Please enter Customer Name.');
-	        return;
-	    }
+        if (!customerId && !customerName) {
+            alert('Enter Customer ID or Name.');
+            return;
+        }
 
-	    if (!fromDate) {
-	        alert('Please select From Date.');
-	        return;
-	    }
+        if (fromDate && toDate && fromDate > toDate) {
+            alert('From Date cannot be greater than To Date.');
+            return;
+        }
 
-	    if (!toDate) {
-	        alert('Please select To Date.');
-	        return;
-	    }
+        // ===============================
+        // AJAX CALL
+        // ===============================
+        $.ajax({
+            url: '/api/customer/searchCustomer',
+            type: 'GET',
+            data: {
+                branchName: branchName,   // ✅ FIXED
+                customerId: customerId,
+                customerName: customerName,
+                fromDate: fromDate,
+                toDate: toDate
+            },
+            success: function (response) {
 
-	    if (fromDate > toDate) {
-	        alert('From Date cannot be greater than To Date.');
-	        return;
-	    }
+                console.log("API Response:", response);
 
-	    $.ajax({
-	        url: '/api/customer/searchCustomer',
-	        type: 'GET',
-	        data: {
-	            branchId: branchId,
-	            customerId: customerId,
-	            customerName: customerName,
-	            fromDate: fromDate,
-	            toDate: toDate
-	        },
-	        success: function (response) {
-	            // your existing success code
-	        }
-	    });
-	}
+                var tableBody = $('#findCustomerTableBody');
+                tableBody.empty();
+
+                if (!response || response.length === 0) {
+                    tableBody.append('<tr><td colspan="9" style="text-align:center;">No data found</td></tr>');
+                    return;
+                }
+
+                $.each(response, function (index, cust) {
+
+                    var row = `<tr>
+                        <td>${index + 1}</td>
+                        <td>${cust.customerId || ''}</td>
+                        <td>${cust.customerName || ''}</td>
+                        <td>${cust.registrationDate || ''}</td>
+                        <td>${cust.address || ''}</td>
+                        <td>${cust.mobileNo|| ''}</td>
+                        <td>${cust.aadharNo || ''}</td>
+                        <td>${cust.nomineeName || ''}</td>
+                        <td>${cust.nomineeMobileNo || ''}</td>
+                    </tr>`;
+
+                    tableBody.append(row);
+                });
+            },
+            error: function (err) {
+                console.error("Search Error:", err);
+                alert("Search failed!");
+            }
+        });
+    }
+
 });

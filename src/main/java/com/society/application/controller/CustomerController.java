@@ -220,15 +220,17 @@ public class CustomerController
 		
 		//------------------------FETCH CUSTOMER DETAILS BY CUSTOMER NAME, CUSTOMER ID, BRANCH-----------------------
 		@GetMapping("/searchCustomer")
-		public ResponseEntity<List<ClientMaster>> getCustomer( @RequestParam(required = false) String customerName,
-		        @RequestParam(required = false) String customerId, @RequestParam(required = false) String branchName,
-		        @RequestParam(required = false)String fromDate,@RequestParam(required = false)String toDate)
-		{ 
-		    List<ClientMaster> customers = customerService.getCustomers(customerId, customerName, branchName, fromDate, toDate);
+		public ResponseEntity<List<ClientMaster>> getCustomer(
+		        @RequestParam(required = false) String customerName,
+		        @RequestParam(required = false) String customerId,
+		        @RequestParam(required = false) String branchName,  // ✅ correct
+		        @RequestParam(required = false) String fromDate,
+		        @RequestParam(required = false) String toDate) {
+
+		    List<ClientMaster> customers =
+		            customerService.getCustomers(customerId, customerName, branchName, fromDate, toDate);
 
 		    return ResponseEntity.ok(customers);
 		}
-		
-		
 		
 }
