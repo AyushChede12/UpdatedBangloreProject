@@ -37,9 +37,7 @@
 
 				</div>
 
-				
-
-				<section class="content">
+			<section class="content">
 					<div class="row">
 						<div class="col-md-12">
 							<div class="form-container" id="accountDetailsSection">
@@ -64,7 +62,7 @@
 											<div class="input-group-addon">
 												<i class="fa fa-calendar"></i>
 											</div>
-											<input name="txtTDate" type="date" value="01/08/2022"
+											<input name="txtTDate" type="date" value=""
 												id="txtTDate" class="form-control"
 												data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
 												data-mask="" />
@@ -74,7 +72,7 @@
 									<div class="col-md-3" style="margin-top: 15px;">
 										<label>BRANCH NAME<strong style="color: Red">*</strong></label>
 
-										<select name="cspName" id="cspName"
+										<select name="branchName" id="branchName"
 											class="form-control select2" style="width: 100%;">
 											<option value="">--SELECT BRANCH--</option>
 											

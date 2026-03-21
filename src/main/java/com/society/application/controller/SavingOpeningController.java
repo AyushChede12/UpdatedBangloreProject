@@ -142,6 +142,18 @@ public class SavingOpeningController
 	    }
 	}
 	
+	
+	//===========================================SAVING ACCOUNT ACTIVITY=================================================
+	//===================================================================================================================
+	//==================
+	
+	
+	
+	
+	
+	
+	
+	
 	//============================================SAVING ACCOUNT ENQUIRY==================================================
 	//====================================================================================================================
 	//==========FOR BRANCH IN DROPDOWN============
@@ -164,7 +176,16 @@ public class SavingOpeningController
 	        @RequestParam(required=false) String accountNo, @RequestParam(required=false) String memberCode,
 	        @RequestParam(required=false) String advisorCode, @RequestParam(required=false) Integer schemeId) {
 
-	    return savingOpeningService.searchSavingAccount(toDate, customerName, accountNo, memberCode, advisorCode, advisorCode);
+		return savingOpeningService.searchSavingAccount(
+		        branchId,
+		        fDate,
+		        toDate,
+		        customerName,
+		        accountNo,
+		        memberCode,
+		        advisorCode,
+		        schemeId
+		);
 	}
 	
 }

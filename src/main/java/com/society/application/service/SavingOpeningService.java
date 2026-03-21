@@ -252,8 +252,8 @@ public class SavingOpeningService
 	{
 	    try
 	    {
-	        List<SavingsAccountApplication> list = savingAccountRepo.searchSavingAccount(branchName,
-	                        customerName,accountNo,memberCode,advisorCode,  schemeName);
+	        List<SavingsAccountApplication> list = savingAccountRepo.searchSavingAccount(branchName, customerName, accountNo, 
+	        		memberCode, advisorCode, schemeName, advisorCode, schemeName);
 
 	        if (list.isEmpty()) {
 	            return ApiResponse.success(
