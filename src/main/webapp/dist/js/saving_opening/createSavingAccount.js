@@ -175,8 +175,7 @@ $(document).ready(function () {
 
                 if (response.status === 200 || response.status === 201) {
 
-                    alert("Saving Account Created Successfully");
-
+                 alert("Saving Account Created Successfully\nAccount No: " + response.data.accountNo);
                     $("#createSavingAccountForm")[0].reset();
 
                 } else {

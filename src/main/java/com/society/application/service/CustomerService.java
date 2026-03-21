@@ -270,10 +270,16 @@ public class CustomerService
 	}
 	
 	//------------FETCHING CUSSTOMER DATA BY BRANCH CUSTOMER NAME, CUSTOMER ID------------------
-	public List<ClientMaster> getCustomers( String customerId, String customerName,
-	                                                String branchName, String fromDate,String toDate) 
-	{
-	    return clientRepo.findByCustomerIdAndCustomerNameAndBranchNameAndRegistrationDateBetween(customerId, customerName, branchName, fromDate, toDate);
+	public List<ClientMaster> getCustomers(String customerId, String customerName,
+	        String branchName, String fromDate, String toDate) {
+
+	    if (customerId != null && customerId.isEmpty()) customerId = null;
+	    if (customerName != null && customerName.isEmpty()) customerName = null;
+	    if (branchName != null && branchName.isEmpty()) branchName = null;
+	    if (fromDate != null && fromDate.isEmpty()) fromDate = null;
+	    if (toDate != null && toDate.isEmpty()) toDate = null;
+
+	    return clientRepo.searchCustomers(customerId, customerName, branchName, fromDate, toDate);
 	}
 	
 }

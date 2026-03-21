@@ -1,7 +1,7 @@
 <%@ page import="java.util.List"%>
 <%@ page import="com.society.application.model.Member"%>
 <jsp:include page="../header.jsp" />
-<body onload="dropDownBranchNameData();" class="skin-blue sidebar-mini"
+<bodys class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
 
@@ -77,12 +77,15 @@
 		<!-- Aside Menu Start-->
 		<jsp:include page="../asideMenu.jsp" />
 		<!-- Aside Menu end -->
-		<script type="text/javascript">
+		
+		<!-- <script type="text/javascript">
 			//<![CDATA[
 			Sys.WebForms.PageRequestManager._initialize('ctl00$ScriptManager1',
 					'form1', [], [], [], 90, 'ctl00');
 			//]]>
-		</script>
+		</script> -->
+		
+		
 		<!-- Content Wrapper. Contains page content -->
 		<div class="content-wrapper" style="min-height: 1105.75px;">
 			<section class="content-header">
@@ -198,10 +201,10 @@
 							</div>
 
 							<div class="text-center">
-								<a id="btnSearch" class="btn btn-success"
-									href="javascript:searchThroughSearchBox123();"><span
-									class="fa fa-search"></span> SEARCH</a>
-							</div>
+                                          <button type="button" id="btnSearch" class="btn btn-success">
+                                                   <span class="fa fa-search"></span> SEARCH
+                                                  </button>
+                            </div>
 						</div>
 						
 						
@@ -248,10 +251,13 @@
 	<script src="bower_components/jquery/dist/jquery.min.js"></script>
 	<!-- Bootstrap 3.3.7 -->
 	<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
+	
 	<!-- InputMask -->
-	<script src="plugins/input-mask/jquery.inputmask.js"></script>
+	<!-- <script src="plugins/input-mask/jquery.inputmask.js"></script>
 	<script src="plugins/input-mask/jquery.inputmask.date.extensions.js"></script>
 	<script src="plugins/input-mask/jquery.inputmask.extensions.js"></script>
+	 -->
+	
 	<!-- date-range-picker -->
 	<script src="bower_components/moment/min/moment.min.js"></script>
 	<script
@@ -262,21 +268,23 @@
 	<!-- bootstrap color picker -->
 	<script
 		src="bower_components/bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js"></script>
+		
 	<!-- bootstrap time picker -->
-	<script src="plugins/timepicker/bootstrap-timepicker.min.js"></script>
+	<!-- <script src="plugins/timepicker/bootstrap-timepicker.min.js"></script> -->
+	
 	<!-- SlimScroll -->
 	<script
 		src="bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
 	<!-- iCheck 1.0.1 -->
-	<script src="plugins/iCheck/icheck.min.js"></script>
+<!-- 	<script src="plugins/iCheck/icheck.min.js"></script> -->
 	<!-- FastClick -->
 	<script src="bower_components/fastclick/lib/fastclick.js"></script>
 	<!-- AdminLTE App -->
 	<script src="dist/js/adminlte.min.js"></script>
 	<!-- AdminLTE for demo purposes -->
 	<script src="dist/js/demo.js"></script>
-	<script src="dist/js/memberSection.js"></script>
-	
+	<!-- <script src="dist/js/memberSection.js"></script>
+	 -->
 	<script src="dist/js/customer_module/findCustomer.js"></script>
 	<!-- Select2 -->
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>

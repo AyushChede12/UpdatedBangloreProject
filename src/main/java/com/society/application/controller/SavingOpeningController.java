@@ -169,23 +169,5 @@ public class SavingOpeningController
 	}
 	
 	//==========SEARCH SAVING ACCOUNT==========================
-	@GetMapping("/searchSavingAccount")
-	public ApiResponse<List<SavingsAccountApplication>> searchSavingAccount(
-	        @RequestParam(required=false) Integer branchId,  @RequestParam(required=false) String fDate,
-	        @RequestParam(required=false) String toDate,  @RequestParam(required=false) String customerName,
-	        @RequestParam(required=false) String accountNo, @RequestParam(required=false) String memberCode,
-	        @RequestParam(required=false) String advisorCode, @RequestParam(required=false) Integer schemeId) {
-
-		return savingOpeningService.searchSavingAccount(
-		        branchId,
-		        fDate,
-		        toDate,
-		        customerName,
-		        accountNo,
-		        memberCode,
-		        advisorCode,
-		        schemeId
-		);
-	}
 	
 }
