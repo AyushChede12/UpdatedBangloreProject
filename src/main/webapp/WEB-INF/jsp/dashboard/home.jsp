@@ -1,420 +1,336 @@
-<style>
-.dashboard-cards {
-	margin-top: 20px;
-}
-
-.dash-card {
-	background: #ffffff;
-	border-radius: 16px;
-	padding: 18px 20px;
-	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-	transition: 0.3s ease;
-	border-left: 6px solid transparent;
-	height: 150px;
-}
-
-.dash-card:hover {
-	transform: translateY(-6px);
-	box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
-}
-
-.dash-card .title {
-	font-size: 15px;
-	font-weight: 600;
-	margin-bottom: 10px;
-	color: #333;
-}
-
-.values {
-	display: flex;
-	justify-content: space-between;
-}
-
-.values span {
-	font-size: 13px;
-	color: #555;
-}
-
-.values h3 {
-	margin: 5px 0 0 0;
-	font-size: 22px;
-	font-weight: 700;
-	color: #111;
-}
-
-/* Unique border colors for each card */
-.card1 {
-	border-color: #ff9800;
-}
-
-.card2 {
-	border-color: #4caf50;
-}
-
-.card3 {
-	border-color: #2196f3;
-}
-
-.card4 {
-	border-color: #9c27b0;
-}
-
-.modern-boxes {
-    margin-top: 25px;
-}
-
-.new-card {
-    background: #fff;
-    border-radius: 18px;
-    padding: 20px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
-    transition: 0.3s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.new-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
-}
-
-.new-card .card-header h4 {
-    font-size: 17px;
-    margin: 0 0 10px 0;
-    font-weight: 600;
-}
-
-.count-value {
-    font-size: 36px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    color: #222;
-}
-
-.progress-line {
-    height: 3px;
-    background: rgba(255,255,255,0.4);
-    margin-bottom: 12px;
-}
-
-.card-actions {
-    display: flex;
-    justify-content: space-between;
-}
-
-.card-actions a {
-    font-size: 14px;
-    font-weight: 600;
-    color: white;
-    text-decoration: none;
-    padding: 6px 12px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.2);
-    backdrop-filter: blur(3px);
-    transition: 0.3s;
-}
-
-.card-actions a:hover {
-    background: rgba(255,255,255,0.35);
-}
-
-/* Card Colors */
-.c1 { background: linear-gradient(135deg, #00bcd4, #007c91); color: #fff; }
-.c2 { background: linear-gradient(135deg, #4caf50, #2e7d32); color: #fff; }
-.c3 { background: linear-gradient(135deg, #fbc02d, #f57f17); color: #fff; }
-.c4 { background: linear-gradient(135deg, #e53935, #b71c1c); color: #fff; }
-
-</style>
 <jsp:include page="../header.jsp" />
+<link rel="stylesheet" href="dist/css/banking-dashboard.css" />
 <body class="skin-blue sidebar-mini"
-	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
-	cz-shortcut-listen="true" onload="setCashBalance();setBankMaster()">
+	style="height: auto; min-height: 100%;"
+	cz-shortcut-listen="true">
 	<form method="post" action="" id="form1">
-		<div
-			style="height: auto; min-height: 100%;  background: url(dist/img/back.jpg);">
+		<div style="height: auto; min-height: 100%;">
 			<!-- Header Start-->
 			<jsp:include page="../menu.jsp" />
 			<!-- Header End -->
-			<!-- Left side column. contains the logo and sidebar -->
+
 			<!-- Aside Menu Start-->
 			<jsp:include page="../asideMenu.jsp" />
 			<!-- Aside Menu end -->
+
 			<!-- Content Wrapper. Contains page content -->
-			<div class="content-wrapper" style="min-height: 1105.75px;">
-				<section class="content bg-dis">
-					<div class="row">
-						<div class="col-xs-12"
-							style="padding-left: 0px; padding-right: 0px;">
-							<!--  <div class="box box-success" style="border: 0; margin-bottom: 25px;">
-                        <div class="box-body">
-                           <div class="col-md-3">
-                              <div class="form-group">
-                                 <label>Branch :</label>
-                                 <select name="ctl00$ContentPlaceHolder1$ddlBranch" id="ContentPlaceHolder1_ddlBranch" class="form-control select2" style="width: 100%;">
-                                    <option selected="selected" value="All">All Branch</option>
-                                    <option value="001">Main Office - 001</option>
-                                 </select>
-                              </div>
-                           </div>
-                           <div class="col-md-3">
-                              <div class="form-group">
-                                 <label>From Date :</label>
-                                 <div class="input-group date">
-                                    <div class="input-group-addon">
-                                       <i class="fa fa-calendar"></i>
-                                    </div>
-                                    <input name="ctl00$ContentPlaceHolder1$txtFDate" type="text" value="01/08/2022" id="ContentPlaceHolder1_txtFDate" class="form-control" data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;" data-mask="" />
-                                 </div>
-                              </div>
-                           </div>
-                           <div class="col-md-3">
-                              <div class="form-group">
-                                 <label>To Date :</label>
-                                 <div class="input-group date">
-                                    <div class="input-group-addon">
-                                       <i class="fa fa-calendar"></i>
-                                    </div>
-                                    <input name="ctl00$ContentPlaceHolder1$txtTDate" type="text" value="01/08/2022" id="ContentPlaceHolder1_txtTDate" class="form-control" data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;" data-mask="" />
-                                 </div>
-                              </div>
-                           </div>
-                           <div class="col-md-3">
-                              <div class="form-group">
-                                 <label></label>
-                                 <a id="ContentPlaceHolder1_btnSearch" class="btn btn-success margin-20" href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$btnSearch&#39;,&#39;&#39;)"><span class="fa fa-search"></span> SEARCH</a>
-                              </div>
-                           </div>
-                        </div>
-                     </div>-->
-						</div>
-					</div>
-					<div class="row dashboard-cards">
+			<div class="content-wrapper" style="min-height: 1050px;">
+				<div class="bi-dash-root">
 
-						<div class="col-md-3 col-sm-6 col-xs-12">
-							<div class="dash-card card1">
-								<p class="title">WALLET BALANCE</p>
-								<div class="values">
-									<div class="left">
-										<span>IMPS Bal :</span>
-										<h3 id="impsBal">0</h3>
+					<div class="bi-workspace-grid">
+						<!-- LEFT/CENTER MAIN BI AREA -->
+						<div class="bi-left-column">
+
+							<!-- 5 KPI CARDS (MATCHING BI IMAGE) -->
+							<div class="bi-kpi-row">
+								<div class="bi-kpi-card">
+									<div class="bi-kpi-top">
+										<div class="bi-kpi-icon">
+											<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+												<path d="M12 3L2 10h3v10h5v-6h4v6h5V10h3L12 3z" />
+											</svg>
+										</div>
+										<p class="bi-kpi-val" id="impsBal">0</p>
 									</div>
-									<div class="right">
-										<span>NEFT Bal :</span>
-										<h3 id="neftBal">0</h3>
+									<div class="bi-kpi-label">Wallet Balance</div>
+									<div class="bi-kpi-sub">NEFT Bal: <strong id="neftBal">0</strong></div>
+								</div>
+
+								<div class="bi-kpi-card">
+									<div class="bi-kpi-top">
+										<div class="bi-kpi-icon">
+											<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+												<circle cx="12" cy="12" r="9" />
+												<circle cx="12" cy="12" r="5" />
+												<circle cx="12" cy="12" r="1.5" fill="currentColor" />
+											</svg>
+										</div>
+										<p class="bi-kpi-val">0</p>
 									</div>
+									<div class="bi-kpi-label">Total Received</div>
+									<div class="bi-kpi-sub">Tot.Count: <strong>0</strong></div>
+								</div>
+
+								<div class="bi-kpi-card">
+									<div class="bi-kpi-top">
+										<div class="bi-kpi-icon">
+											<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+												<circle cx="9.5" cy="12" r="5.5" />
+												<circle cx="14.5" cy="12" r="5.5" />
+											</svg>
+										</div>
+										<p class="bi-kpi-val">0</p>
+									</div>
+									<div class="bi-kpi-label">Total Transfer</div>
+									<div class="bi-kpi-sub">Tot.Count: <strong>0</strong></div>
+								</div>
+
+								<div class="bi-kpi-card">
+									<div class="bi-kpi-top">
+										<div class="bi-kpi-icon">
+											<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+												<rect x="3" y="13" width="5" height="6" rx="1" />
+												<rect x="10" y="13" width="5" height="6" rx="1" />
+												<rect x="17" y="13" width="4" height="6" rx="1" />
+												<rect x="6" y="5" width="5" height="6" rx="1" />
+												<rect x="13" y="5" width="5" height="6" rx="1" />
+											</svg>
+										</div>
+										<p class="bi-kpi-val">0.00</p>
+									</div>
+									<div class="bi-kpi-label">Card Transaction</div>
+									<div class="bi-kpi-sub">Tot.Count: <strong>0</strong></div>
+								</div>
+
+								<div class="bi-kpi-card">
+									<div class="bi-kpi-top">
+										<div class="bi-kpi-icon">
+											<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+												<rect x="3" y="5" width="18" height="14" rx="2" />
+												<path d="M7 14a5 5 0 0 1 10 0" />
+												<path d="M12 14l2.5-3" />
+											</svg>
+										</div>
+										<p class="bi-kpi-val" id="biAchPct">101.0%</p>
+									</div>
+									<div class="bi-kpi-label">Achievement %</div>
+									<div class="bi-kpi-sub">Target Index</div>
 								</div>
 							</div>
-						</div>
 
-						<div class="col-md-3 col-sm-6 col-xs-12">
-							<div class="dash-card card2">
-								<p class="title">TOTAL RECEIVED</p>
-								<div class="values">
-									<div class="left">
-										<span>Amount :</span>
-										<h3>0</h3>
-									</div>
-									<div class="right">
-										<span>Tot.Count :</span>
-										<h3>0</h3>
-									</div>
-								</div>
-							</div>
-						</div>
-
-						<div class="col-md-3 col-sm-6 col-xs-12">
-							<div class="dash-card card3">
-								<p class="title">TOTAL TRANSFER</p>
-								<div class="values">
-									<div class="left">
-										<span>Amount :</span>
-										<h3>0</h3>
-									</div>
-									<div class="right">
-										<span>Tot.Count :</span>
-										<h3>0</h3>
+							<!-- 4 BI CHARTS GRID -->
+							<div class="bi-charts-layout">
+								<!-- Left Tall Chart -->
+								<div class="bi-card">
+									<h4 class="bi-card-title">Target Met% by Branch</h4>
+									<div class="bi-chart-box" style="min-height: 310px;">
+										<svg id="biRegionBarsSvg"></svg>
 									</div>
 								</div>
-							</div>
-						</div>
 
-						<div class="col-md-3 col-sm-6 col-xs-12">
-							<div class="dash-card card4">
-								<p class="title">CARD TRANSACTION</p>
-								<div class="values">
-									<div class="left">
-										<span>Balance :</span>
-										<h3>0.00</h3>
+								<!-- Right Stacked Charts -->
+								<div class="bi-right-charts">
+									<div class="bi-mid-charts-row">
+										<div class="bi-card">
+											<h4 class="bi-card-title">Count by Target Status</h4>
+											<div class="bi-chart-box">
+												<svg id="biDonutSvg"></svg>
+											</div>
+										</div>
+
+										<div class="bi-card">
+											<h4 class="bi-card-title">Disbursement Vs Target by Branch</h4>
+											<div class="bi-chart-box">
+												<svg id="biGroupedBarsSvg"></svg>
+											</div>
+										</div>
 									</div>
-									<div class="right">
-										<span>Tot.Count :</span>
-										<h3>0</h3>
+
+									<div class="bi-card">
+										<h4 class="bi-card-title">Variance by Portfolio Category</h4>
+										<div class="bi-chart-box" style="min-height: 165px;">
+											<svg id="biVarianceLineSvg"></svg>
+										</div>
 									</div>
 								</div>
 							</div>
+
 						</div>
 
-					</div>
-					<br> <br>
-
-					<!-- =========================================================== -->
-					<div class="row modern-boxes">
-
-						<div class="col-md-3 col-sm-6 col-xs-12">
-							<div class="new-card c1">
-								<div class="card-header">
-									<h4>Member</h4>
+						<!-- RIGHT INTERACTIVE SLICER PANEL -->
+						<aside class="bi-slicer-panel">
+							<div class="bi-slicer-card">
+								<div class="bi-slicer-head">
+									<span>Year</span>
+									<button type="button" class="bi-slicer-clear" data-clear="year" title="Reset Year">Reset</button>
 								</div>
-								<h2 id="memberCount" class="count-value">0</h2>
-
-								<div class="card-actions">
-									<a href="searchMember"><i class="fa fa-eye"></i> View</a> <a
-										href="addMember"><i class="fa fa-plus"></i> Add</a>
+								<div class="bi-slicer-grid-3">
+									<button type="button" class="bi-pill is-active" data-slicer="year" data-value="2024">2024</button>
+									<button type="button" class="bi-pill" data-slicer="year" data-value="2025">2025</button>
+									<button type="button" class="bi-pill" data-slicer="year" data-value="2026">2026</button>
 								</div>
 							</div>
-						</div>
 
-						<div class="col-md-3 col-sm-6 col-xs-12">
-							<div class="new-card c2">
-								<div class="card-header">
-									<h4>Share Issue</h4>
+							<div class="bi-slicer-card">
+								<div class="bi-slicer-head">
+									<span>Month</span>
+									<button type="button" class="bi-slicer-clear" data-clear="month" title="Reset Month">Reset</button>
 								</div>
-								<h2 id="shareCount" class="count-value">0</h2>
-
-								<div class="card-actions">
-									<a href="memberShareReport"><i class="fa fa-eye"></i> View</a>
-									<a href="shareIssue"><i class="fa fa-plus"></i> Add</a>
-								</div>
-							</div>
-						</div>
-
-						<div class="col-md-3 col-sm-6 col-xs-12">
-							<div class="new-card c3">
-								<div class="card-header">
-									<h4>Advisor / Collector</h4>
-								</div>
-								<h2 id="advisorCount" class="count-value">0</h2>
-
-								<div class="card-actions">
-									<a href="idCardPrinting"><i class="fa fa-eye"></i> View</a> <a
-										href="addAdvisor"><i class="fa fa-plus"></i> Add</a>
+								<div class="bi-slicer-grid-4">
+									<button type="button" class="bi-pill is-month-active" data-slicer="month" data-value="Jan">Jan</button>
+									<button type="button" class="bi-pill" data-slicer="month" data-value="Feb">Feb</button>
+									<button type="button" class="bi-pill" data-slicer="month" data-value="Mar">Mar</button>
+									<button type="button" class="bi-pill" data-slicer="month" data-value="Apr">Apr</button>
+									<button type="button" class="bi-pill" data-slicer="month" data-value="May">May</button>
+									<button type="button" class="bi-pill" data-slicer="month" data-value="Jun">Jun</button>
+									<button type="button" class="bi-pill" data-slicer="month" data-value="Jul">Jul</button>
+									<button type="button" class="bi-pill" data-slicer="month" data-value="Aug">Aug</button>
+									<button type="button" class="bi-pill" data-slicer="month" data-value="Sep">Sep</button>
+									<button type="button" class="bi-pill" data-slicer="month" data-value="Oct">Oct</button>
+									<button type="button" class="bi-pill" data-slicer="month" data-value="Nov">Nov</button>
+									<button type="button" class="bi-pill" data-slicer="month" data-value="Dec">Dec</button>
 								</div>
 							</div>
-						</div>
 
-						<div class="col-md-3 col-sm-6 col-xs-12">
-							<div class="new-card c4">
-								<div class="card-header">
-									<h4>RD Policy</h4>
+							<div class="bi-slicer-card">
+								<div class="bi-slicer-head">
+									<span>Branch Region</span>
+									<button type="button" class="bi-slicer-clear" data-clear="region" title="Clear Branch">All</button>
 								</div>
-								<h2 id="rdCount" class="count-value">0</h2>
-
-								<div class="card-actions">
-									<a href="investmentSearch"><i class="fa fa-eye"></i> View</a> <a
-										href="addInvestment"><i class="fa fa-plus"></i> Add</a>
-								</div>
-							</div>
-						</div>
-
-					</div>
-
-					<div id="ContentPlaceHolder1_idview2" class="row modern-boxes">
-
-						<div class="col-md-3 col-sm-6 col-xs-12">
-							<div class="new-card c1">
-								<div class="card-header">
-									<h4>Daily Policy</h4>
-								</div>
-								<h2 id="dailyDepositeCount" class="count-value">0</h2>
-
-								<div class="card-actions">
-									<a href="investmentSearch"><i class="fa fa-eye"></i> View</a> <a
-										href="addInvestment"><i class="fa fa-plus"></i> Add</a>
+								<div class="bi-slicer-grid-3">
+									<button type="button" class="bi-pill" data-slicer="region" data-value="Central">Central</button>
+									<button type="button" class="bi-pill" data-slicer="region" data-value="East">East</button>
+									<button type="button" class="bi-pill" data-slicer="region" data-value="North">North</button>
+									<button type="button" class="bi-pill" data-slicer="region" data-value="South">South</button>
+									<button type="button" class="bi-pill" data-slicer="region" data-value="West">West</button>
 								</div>
 							</div>
-						</div>
 
-						<div class="col-md-3 col-sm-6 col-xs-12">
-							<div class="new-card c2">
-								<div class="card-header">
-									<h4>FD Policy</h4>
+							<div class="bi-slicer-card">
+								<div class="bi-slicer-head">
+									<span>Target Status</span>
+									<button type="button" class="bi-slicer-clear" data-clear="status" title="Clear Status">All</button>
 								</div>
-								<h2 id="fixedDepositeCount" class="count-value">0</h2>
-
-								<div class="card-actions">
-									<a href="investmentSearch"><i class="fa fa-eye"></i> View</a> <a
-										href="addInvestment"><i class="fa fa-plus"></i> Add</a>
+								<div class="bi-slicer-grid-2">
+									<button type="button" class="bi-pill" data-slicer="status" data-value="Met">Met</button>
+									<button type="button" class="bi-pill" data-slicer="status" data-value="Not Met">Not Met</button>
 								</div>
 							</div>
-						</div>
 
-						<div class="col-md-3 col-sm-6 col-xs-12">
-							<div class="new-card c3">
-								<div class="card-header">
-									<h4>MIS Policy</h4>
+							<div class="bi-slicer-card">
+								<div class="bi-slicer-head">
+									<span>Portfolio Category</span>
+									<button type="button" class="bi-slicer-clear" data-clear="category" title="Clear Category">All</button>
 								</div>
-								<h2 id="misCount" class="count-value">0</h2>
-
-								<div class="card-actions">
-									<a href="investmentSearch"><i class="fa fa-eye"></i> View</a> <a
-										href="addInvestment"><i class="fa fa-plus"></i> Add</a>
-								</div>
-							</div>
-						</div>
-
-						<div class="col-md-3 col-sm-6 col-xs-12">
-							<div class="new-card c4">
-								<div class="card-header">
-									<h4>Savings A/C</h4>
-								</div>
-								<h2 id="savingCount" class="count-value">0</h2>
-
-								<div class="card-actions">
-									<a href="searchSavingsAccount"><i class="fa fa-eye"></i>
-										View</a> <a href="addSaving"><i class="fa fa-plus"></i> Add</a>
+								<div class="bi-slicer-grid-2">
+									<button type="button" class="bi-pill" data-slicer="category" data-value="Customer">Customer</button>
+									<button type="button" class="bi-pill" data-slicer="category" data-value="Savings">Savings</button>
+									<button type="button" class="bi-pill" data-slicer="category" data-value="Policy">Policy</button>
+									<button type="button" class="bi-pill" data-slicer="category" data-value="Loan">Loan</button>
+									<button type="button" class="bi-pill" data-slicer="category" data-value="Gold">Gold</button>
 								</div>
 							</div>
-						</div>
-
+						</aside>
 					</div>
 
-					<div id="ContentPlaceHolder1_idview3" class="row modern-boxes">
+					<!-- ALL 10 BANKING MODULE CARDS (SAME MODULES & LINKS) -->
+					<section class="bi-modules-section">
+						<div class="bi-modules-head">
+							<h3>Banking Modules Quick Access</h3>
+							<span>Customer &bull; Shares &bull; Policy &bull; Savings &bull; Loan</span>
+						</div>
 
-						<div class="col-md-3 col-sm-6 col-xs-12">
-							<div class="new-card c1">
-								<div class="card-header">
-									<h4>Loan</h4>
+						<div class="bi-modules-grid">
+							<div class="bi-mod-card">
+								<div class="bi-mod-icon bi-bg-teal"><i class="fa fa-users"></i></div>
+								<p class="bi-mod-title">Member</p>
+								<div class="bi-mod-count" id="memberCount">0</div>
+								<div class="bi-mod-actions">
+									<a href="findCustomer"><i class="fa fa-eye"></i> View</a>
+									<a href="newCustomer"><i class="fa fa-plus"></i> Add</a>
 								</div>
-								<h2 id="loanCount" class="count-value">0</h2>
+							</div>
 
-								<div class="card-actions">
-									<a href="loanSearch"><i class="fa fa-eye"></i> View</a> <a
-										href="LoanApplication"><i class="fa fa-plus"></i> Add</a>
+							<div class="bi-mod-card">
+								<div class="bi-mod-icon bi-bg-lime"><i class="fa fa-share-alt"></i></div>
+								<p class="bi-mod-title">Share Issue</p>
+								<div class="bi-mod-count" id="shareCount">0</div>
+								<div class="bi-mod-actions">
+									<a href="shareCertificate"><i class="fa fa-eye"></i> View</a>
+									<a href="transferShare"><i class="fa fa-plus"></i> Add</a>
+								</div>
+							</div>
+
+							<div class="bi-mod-card">
+								<div class="bi-mod-icon bi-bg-orange"><i class="fa fa-line-chart"></i></div>
+								<p class="bi-mod-title">Advisor / Collector</p>
+								<div class="bi-mod-count" id="advisorCount">0</div>
+								<div class="bi-mod-actions">
+									<a href="idCardPrinting"><i class="fa fa-eye"></i> View</a>
+									<a href="addNewConsultant"><i class="fa fa-plus"></i> Add</a>
+								</div>
+							</div>
+
+							<div class="bi-mod-card">
+								<div class="bi-mod-icon bi-bg-cyan"><i class="fa fa-file-text"></i></div>
+								<p class="bi-mod-title">RD Policy</p>
+								<div class="bi-mod-count" id="rdCount">0</div>
+								<div class="bi-mod-actions">
+									<a href="investmentSearch"><i class="fa fa-eye"></i> View</a>
+									<a href="addInvestment"><i class="fa fa-plus"></i> Add</a>
+								</div>
+							</div>
+
+							<div class="bi-mod-card">
+								<div class="bi-mod-icon bi-bg-teal"><i class="fa fa-calendar-check-o"></i></div>
+								<p class="bi-mod-title">Daily Policy</p>
+								<div class="bi-mod-count" id="dailyDepositeCount">0</div>
+								<div class="bi-mod-actions">
+									<a href="investmentSearch"><i class="fa fa-eye"></i> View</a>
+									<a href="addInvestment"><i class="fa fa-plus"></i> Add</a>
+								</div>
+							</div>
+
+							<div class="bi-mod-card">
+								<div class="bi-mod-icon bi-bg-lime"><i class="fa fa-shield"></i></div>
+								<p class="bi-mod-title">FD Policy</p>
+								<div class="bi-mod-count" id="fixedDepositeCount">0</div>
+								<div class="bi-mod-actions">
+									<a href="investmentSearch"><i class="fa fa-eye"></i> View</a>
+									<a href="addInvestment"><i class="fa fa-plus"></i> Add</a>
+								</div>
+							</div>
+
+							<div class="bi-mod-card">
+								<div class="bi-mod-icon bi-bg-orange"><i class="fa fa-briefcase"></i></div>
+								<p class="bi-mod-title">MIS Policy</p>
+								<div class="bi-mod-count" id="misCount">0</div>
+								<div class="bi-mod-actions">
+									<a href="investmentSearch"><i class="fa fa-eye"></i> View</a>
+									<a href="addInvestment"><i class="fa fa-plus"></i> Add</a>
+								</div>
+							</div>
+
+							<div class="bi-mod-card">
+								<div class="bi-mod-icon bi-bg-cyan"><i class="fa fa-bank"></i></div>
+								<p class="bi-mod-title">Savings A/C</p>
+								<div class="bi-mod-count" id="savingCount">0</div>
+								<div class="bi-mod-actions">
+									<a href="searchSavingsAccount"><i class="fa fa-eye"></i> View</a>
+									<a href="addSaving"><i class="fa fa-plus"></i> Add</a>
+								</div>
+							</div>
+
+							<div class="bi-mod-card">
+								<div class="bi-mod-icon bi-bg-teal"><i class="fa fa-money"></i></div>
+								<p class="bi-mod-title">Loan</p>
+								<div class="bi-mod-count" id="loanCount">0</div>
+								<div class="bi-mod-actions">
+									<a href="loanSearch"><i class="fa fa-eye"></i> View</a>
+									<a href="LoanApplication"><i class="fa fa-plus"></i> Add</a>
+								</div>
+							</div>
+
+							<div class="bi-mod-card">
+								<div class="bi-mod-icon bi-bg-lime"><i class="fa fa-object-group"></i></div>
+								<p class="bi-mod-title">Group Loan</p>
+								<div class="bi-mod-count" id="groupCount">0</div>
+								<div class="bi-mod-actions">
+									<a href="GroupLoanSearch"><i class="fa fa-eye"></i> View</a>
+									<a href="GroupLoanApplication"><i class="fa fa-plus"></i> Add</a>
 								</div>
 							</div>
 						</div>
+					</section>
 
-						<div class="col-md-3 col-sm-6 col-xs-12">
-							<div class="new-card c2">
-								<div class="card-header">
-									<h4>Group Loan</h4>
-								</div>
-								<h2 id="groupCount" class="count-value">0</h2>
-
-								<div class="card-actions">
-									<a href="loanSearch"><i class="fa fa-eye"></i> View</a> <a
-										href="GroupLoanApplication"><i class="fa fa-plus"></i> Add</a>
-								</div>
-							</div>
-						</div>
-
-					</div>
-					
-				</section>
+				</div>
 			</div>
 			<!-- /.content-wrapper -->
 			<div class="control-sidebar-bg"></div>
 		</div>
+
+		<div id="biSvgTooltip" class="bi-svg-tooltip"></div>
+
 		<script src="bower_components/jquery/dist/jquery.min.js"></script>
 		<!-- Bootstrap 3.3.7 -->
 		<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
@@ -424,19 +340,15 @@
 		<script src="plugins/input-mask/jquery.inputmask.extensions.js"></script>
 		<!-- date-range-picker -->
 		<script src="bower_components/moment/min/moment.min.js"></script>
-		<script
-			src="bower_components/bootstrap-daterangepicker/daterangepicker.js"></script>
+		<script src="bower_components/bootstrap-daterangepicker/daterangepicker.js"></script>
 		<!-- bootstrap datepicker -->
-		<script
-			src="bower_components/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
+		<script src="bower_components/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
 		<!-- bootstrap color picker -->
-		<script
-			src="bower_components/bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js"></script>
+		<script src="bower_components/bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js"></script>
 		<!-- bootstrap time picker -->
 		<script src="plugins/timepicker/bootstrap-timepicker.min.js"></script>
 		<!-- SlimScroll -->
-		<script
-			src="bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
+		<script src="bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
 		<!-- iCheck 1.0.1 -->
 		<script src="plugins/iCheck/icheck.min.js"></script>
 		<!-- FastClick -->
@@ -447,7 +359,8 @@
 		<script src="dist/js/demo.js"></script>
 		<!-- Select2 -->
 		<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
+		<!-- BI Banking Dashboard Script -->
+		<script src="dist/js/banking-dashboard.js"></script>
 	</form>
 </body>
-<!-- Dk/Admin/Home.aspx EDB D 09:25:45 GMT -->
 </html>
