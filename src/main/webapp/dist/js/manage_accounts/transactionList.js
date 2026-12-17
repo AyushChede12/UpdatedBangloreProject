@@ -1,43 +1,186 @@
 (function (window, $) {
 	'use strict';
 
+	var activeTableMode = 'ACCOUNT'; // 'ACCOUNT' -> AccountTransaction, 'BANK' -> BankTransaction
 	var lastLoadedRows = [];
 
-	function loadTransactions() {
+	function updateSummaryTotals(rows) {
+		var totalCr = 0;
+		var totalDr = 0;
+		var totalUnclear = 0;
+		$.each(rows, function (_, r) {
+			var cr = parseFloat(r.creditAmount || 0);
+			var dr = parseFloat(r.debitAmount || 0);
+			var uc = parseFloat(r.unclearedAmount || 0);
+			if (r.status === 'PENDING' && activeTableMode === 'BANK') {
+				totalUnclear += uc;
+			} else if (r.status !== 'BOUNCED' && r.status !== 'PENDING') {
+				totalCr += cr;
+				totalDr += dr;
+			} else if (activeTableMode === 'ACCOUNT') {
+				totalCr += cr;
+				totalDr += dr;
+			}
+		});
+		$('#sumCredit').text(AccountsUI.formatAmount(totalCr));
+		$('#sumDebit').text(AccountsUI.formatAmount(totalDr));
+		$('#sumNet').text(AccountsUI.formatAmount(totalCr - totalDr));
+		$('#sumUnclear').text(AccountsUI.formatAmount(totalUnclear));
+	}
+
+	function loadCommonTable() {
 		var mode = $('input[name="transaction"]:checked').val() || 'all';
 		var voucherNo = mode === 'voucher' ? $.trim($('#voucherNo').val() || '') : '';
 		var params = {};
 		if (voucherNo) params.voucherNo = voucherNo;
 
-		$.get('/api/accounts/transactions', params, function (res) {
-			var list = (res && res.data) ? res.data : [];
-			lastLoadedRows = list;
-			var $tbody = $('#dataTable tbody');
-			$tbody.empty();
-			if (!list.length) {
-				$tbody.append('<tr><td colspan="12" class="text-center text-muted">No matching transactions found.</td></tr>');
-				return;
-			}
-			$.each(list, function (idx, r) {
-				var dr = r.drCr === 'DEBIT' || r.drCr === 'JOURNAL' || r.drCr === 'CONTRA' ? AccountsUI.formatAmount(r.amount) : '0.00';
-				var cr = r.drCr === 'CREDIT' || r.drCr === 'JOURNAL' || r.drCr === 'CONTRA' ? AccountsUI.formatAmount(r.amount) : '0.00';
-				var tr = '<tr>' +
-					'<td><input type="checkbox" class="txn-select-chk" data-module="' + AccountsUI.escapeHtml(r.sourceModule) + '" data-id="' + AccountsUI.escapeHtml(r.sourceId) + '"> ' + (idx + 1) + '</td>' +
-					'<td><strong>' + AccountsUI.escapeHtml(r.voucherNo) + '</strong></td>' +
-					'<td>' + AccountsUI.escapeHtml(r.type) + '</td>' +
-					'<td>' + AccountsUI.escapeHtml(r.entryDate) + '</td>' +
-					'<td>' + AccountsUI.escapeHtml(r.glHead) + '</td>' +
-					'<td>' + AccountsUI.escapeHtml(r.accountNo) + '</td>' +
-					'<td>' + AccountsUI.escapeHtml(r.accountHolder) + '</td>' +
-					'<td>' + AccountsUI.escapeHtml(r.narration || '-') + '</td>' +
-					'<td class="text-danger">' + dr + '</td>' +
-					'<td class="text-success">' + cr + '</td>' +
-					'<td>' + AccountsUI.escapeHtml(r.mode) + ' <span class="label label-info">' + AccountsUI.escapeHtml(r.status) + '</span></td>' +
-					'<td>' + AccountsUI.escapeHtml(r.branchName) + '</td>' +
-					'</tr>';
-				$tbody.append(tr);
+		if (activeTableMode === 'ACCOUNT') {
+			var modFilter = $('#moduleFilter').val();
+			if (modFilter && modFilter !== 'ALL') params.moduleFilter = modFilter;
+			$.get('/api/accounts/account-transactions', params, function (res) {
+				var list = (res && res.data) ? res.data : [];
+				lastLoadedRows = list;
+				updateSummaryTotals(list);
+				var $tbody = $('#dataTable tbody');
+				$tbody.empty();
+				if (!list.length) {
+					$tbody.append('<tr><td colspan="12" class="text-center text-muted">No AccountTransaction records found.</td></tr>');
+					return;
+				}
+				$.each(list, function (idx, r) {
+					var tr = '<tr>' +
+						'<td><input type="checkbox" class="txn-select-chk" data-id="' + r.id + '"> ' + (idx + 1) + '</td>' +
+						'<td><strong>' + AccountsUI.escapeHtml(r.voucherNo) + '</strong></td>' +
+						'<td><span class="label label-default">' + AccountsUI.escapeHtml(r.sourceModule) + '</span></td>' +
+						'<td>' + AccountsUI.escapeHtml(r.txnDate) + '</td>' +
+						'<td>' + AccountsUI.escapeHtml(r.glHeadName || '-') + (r.contraGlHeadName ? '<br><small class="text-muted">vs ' + AccountsUI.escapeHtml(r.contraGlHeadName) + '</small>' : '') + '</td>' +
+						'<td>' + AccountsUI.escapeHtml(r.accountNo || '-') + '</td>' +
+						'<td>' + AccountsUI.escapeHtml(r.accountHolder || '-') + '</td>' +
+						'<td>' + AccountsUI.escapeHtml(r.narration || '-') + '</td>' +
+						'<td class="text-danger"><strong>' + AccountsUI.formatAmount(r.debitAmount) + '</strong></td>' +
+						'<td class="text-success"><strong>' + AccountsUI.formatAmount(r.creditAmount) + '</strong></td>' +
+						'<td>' + AccountsUI.escapeHtml(r.paymentMode || '-') + ' <span class="label label-info">' + AccountsUI.escapeHtml(r.status) + '</span>' +
+						'<br><small>Bal: ' + AccountsUI.formatAmount(r.openingBalance) + ' &rarr; ' + AccountsUI.formatAmount(r.closingBalance) + '</small></td>' +
+						'<td>' +
+						'<button type="button" class="btn btn-xs btn-primary btn-edit-common" data-id="' + r.id + '"><i class="fa fa-edit"></i> Edit</button> ' +
+						'<button type="button" class="btn btn-xs btn-danger btn-del-common" data-id="' + r.id + '"><i class="fa fa-trash"></i></button>' +
+						'</td>' +
+						'</tr>';
+					$tbody.append(tr);
+				});
 			});
-		});
+		} else {
+			$.get('/api/accounts/bank-transactions', params, function (res) {
+				var list = (res && res.data) ? res.data : [];
+				lastLoadedRows = list;
+				updateSummaryTotals(list);
+				var $tbody = $('#dataTable tbody');
+				$tbody.empty();
+				if (!list.length) {
+					$tbody.append('<tr><td colspan="12" class="text-center text-muted">No BankTransaction records found.</td></tr>');
+					return;
+				}
+				$.each(list, function (idx, r) {
+					var stBadge = r.status === 'CLEARED' || r.status === 'COMPLETED' || r.status === 'PAID' ? 'label-success' : (r.status === 'BOUNCED' ? 'label-danger' : 'label-warning');
+					var tr = '<tr>' +
+						'<td><input type="checkbox" class="txn-select-chk" data-id="' + r.id + '"> ' + (idx + 1) + '</td>' +
+						'<td><strong>' + AccountsUI.escapeHtml(r.voucherNo) + '</strong></td>' +
+						'<td><span class="label label-primary">' + AccountsUI.escapeHtml(r.sourceModule) + '</span></td>' +
+						'<td>' + AccountsUI.escapeHtml(r.txnDate) + '</td>' +
+						'<td>' + AccountsUI.escapeHtml(r.bankName || '-') + (r.bankAccountNo ? '<br><small>' + AccountsUI.escapeHtml(r.bankAccountNo) + '</small>' : '') + '</td>' +
+						'<td>' + AccountsUI.escapeHtml(r.customerAccountNo || '-') + '</td>' +
+						'<td>' + AccountsUI.escapeHtml(r.customerName || '-') + '</td>' +
+						'<td>' + AccountsUI.escapeHtml(r.remarks || '-') + '</td>' +
+						'<td class="text-danger"><strong>' + AccountsUI.formatAmount(r.debitAmount) + '</strong></td>' +
+						'<td class="text-success"><strong>' + AccountsUI.formatAmount(r.creditAmount) + '</strong></td>' +
+						'<td>' + AccountsUI.escapeHtml(r.instrumentType || '-') + ' <span class="label ' + stBadge + '">' + AccountsUI.escapeHtml(r.status) + '</span>' +
+						'<br><small>Bal: ' + AccountsUI.formatAmount(r.openingBalance) + ' &rarr; ' + AccountsUI.formatAmount(r.closingBalance) + '</small>' +
+						(r.unclearedAmount > 0 ? '<br><small class="text-warning">Unclear: ' + AccountsUI.formatAmount(r.unclearedAmount) + '</small>' : '') +
+						'</td>' +
+						'<td>' +
+						'<button type="button" class="btn btn-xs btn-primary btn-edit-common" data-id="' + r.id + '"><i class="fa fa-edit"></i> Edit</button> ' +
+						'<button type="button" class="btn btn-xs btn-danger btn-del-common" data-id="' + r.id + '"><i class="fa fa-trash"></i></button>' +
+						'</td>' +
+						'</tr>';
+					$tbody.append(tr);
+				});
+			});
+		}
+	}
+
+	function openCrudModal(editData) {
+		var isEdit = !!(editData && editData.id);
+		$('#crudTxnId').val(isEdit ? editData.id : '');
+		$('#crudModeTarget').val(activeTableMode);
+		$('#crudModalTitle').text(
+			(isEdit ? 'Edit ' : 'Add New ') +
+			(activeTableMode === 'ACCOUNT' ? 'AccountTransaction Record' : 'BankTransaction Record')
+		);
+		$('#crudTxnDate').val(isEdit ? (editData.txnDate || '') : new Date().toISOString().slice(0, 10));
+		$('#crudBranchName').val(isEdit ? (editData.branchName || '') : '');
+		$('#crudGlOrBank').val(isEdit ? (activeTableMode === 'ACCOUNT' ? (editData.glHeadName || '') : (editData.bankName || '')) : '');
+		$('#crudAccountNo').val(isEdit ? (activeTableMode === 'ACCOUNT' ? (editData.accountNo || '') : (editData.customerAccountNo || '')) : '');
+		$('#crudHolderName').val(isEdit ? (activeTableMode === 'ACCOUNT' ? (editData.accountHolder || '') : (editData.customerName || '')) : '');
+		$('#crudTxnType').val(isEdit ? (editData.transactionType || 'CREDIT') : 'CREDIT');
+		var amt = isEdit ? Math.max(editData.creditAmount || 0, editData.debitAmount || 0) : '';
+		$('#crudAmount').val(amt);
+		$('#crudInstMode').val(isEdit ? (activeTableMode === 'ACCOUNT' ? (editData.paymentMode || 'CASH') : (editData.instrumentType || 'NEFT')) : (activeTableMode === 'ACCOUNT' ? 'CASH' : 'NEFT'));
+		$('#crudStatus').val(isEdit ? (editData.status || 'CLEARED') : (activeTableMode === 'ACCOUNT' ? 'POSTED' : 'CLEARED'));
+		$('#crudNarration').val(isEdit ? (activeTableMode === 'ACCOUNT' ? (editData.narration || '') : (editData.remarks || '')) : '');
+		$('#txnCrudModal').modal('show');
+	}
+
+	function submitCrudModal() {
+		var id = $('#crudTxnId').val();
+		var target = $('#crudModeTarget').val() || activeTableMode;
+		var amt = parseFloat($('#crudAmount').val());
+		if (isNaN(amt) || amt <= 0) {
+			AccountsUI.notify('Please enter a valid Amount greater than 0.', true);
+			return;
+		}
+		var txType = $('#crudTxnType').val() || 'CREDIT';
+		if (target === 'ACCOUNT') {
+			var payload = {
+				txnDate: $('#crudTxnDate').val(),
+				branchName: $('#crudBranchName').val(),
+				glHeadName: $('#crudGlOrBank').val(),
+				accountNo: $('#crudAccountNo').val(),
+				accountHolder: $('#crudHolderName').val(),
+				transactionType: txType,
+				debitAmount: txType === 'DEBIT' ? amt : 0,
+				creditAmount: txType === 'CREDIT' ? amt : 0,
+				netAmount: amt,
+				paymentMode: $('#crudInstMode').val(),
+				status: $('#crudStatus').val(),
+				narration: $('#crudNarration').val()
+			};
+			var url = id ? '/api/accounts/account-transactions/update/' + id : '/api/accounts/account-transactions/save';
+			AccountsUI.postJson(url, payload, function (res) {
+				$('#txnCrudModal').modal('hide');
+				AccountsUI.notify((res && res.message) || 'Saved AccountTransaction.', false);
+				loadCommonTable();
+			});
+		} else {
+			var bPayload = {
+				txnDate: $('#crudTxnDate').val(),
+				branchName: $('#crudBranchName').val(),
+				bankName: $('#crudGlOrBank').val(),
+				customerAccountNo: $('#crudAccountNo').val(),
+				customerName: $('#crudHolderName').val(),
+				transactionType: txType,
+				debitAmount: txType === 'DEBIT' ? amt : 0,
+				creditAmount: txType === 'CREDIT' ? amt : 0,
+				instrumentType: $('#crudInstMode').val(),
+				status: $('#crudStatus').val(),
+				remarks: $('#crudNarration').val()
+			};
+			var bUrl = id ? '/api/accounts/bank-transactions/update/' + id : '/api/accounts/bank-transactions/save';
+			AccountsUI.postJson(bUrl, bPayload, function (res) {
+				$('#txnCrudModal').modal('hide');
+				AccountsUI.notify((res && res.message) || 'Saved BankTransaction.', false);
+				loadCommonTable();
+			});
+		}
 	}
 
 	window.exportThePdf = function () {
@@ -45,40 +188,50 @@
 			AccountsUI.notify('No transactions to export.', true);
 			return;
 		}
-		var headers = ['Sr No', 'Voucher No', 'Type', 'Date', 'GL Head', 'Account No', 'Account Holder', 'Details', 'Dr/Cr', 'Amount', 'Mode', 'Status', 'Branch'];
+		var isAcc = activeTableMode === 'ACCOUNT';
+		var headers = isAcc
+			? ['Sr No', 'Voucher No', 'Module', 'Date', 'GL Head', 'Account No', 'Account Holder', 'Debit', 'Credit', 'Opening Bal', 'Closing Bal', 'Mode', 'Status', 'Narration']
+			: ['Sr No', 'Voucher No', 'Module', 'Date', 'Bank Name', 'Customer A/C', 'Customer Name', 'Debit', 'Credit', 'Unclear', 'Opening Bal', 'Closing Bal', 'Instrument', 'Status', 'Remarks'];
 		var csvLines = [headers.join(',')];
 		$.each(lastLoadedRows, function (idx, r) {
-			var vals = [
-				idx + 1,
-				r.voucherNo || '',
-				r.type || '',
-				r.entryDate || '',
-				r.glHead || '',
-				r.accountNo || '',
-				r.accountHolder || '',
-				r.narration || '',
-				r.drCr || '',
-				r.amount || 0,
-				r.mode || '',
-				r.status || '',
-				r.branchName || ''
-			].map(function (v) {
-				return '"' + String(v).replace(/"/g, '""') + '"';
-			});
-			csvLines.push(vals.join(','));
+			var vals = isAcc
+				? [idx + 1, r.voucherNo, r.sourceModule, r.txnDate, r.glHeadName, r.accountNo, r.accountHolder, r.debitAmount, r.creditAmount, r.openingBalance, r.closingBalance, r.paymentMode, r.status, r.narration]
+				: [idx + 1, r.voucherNo, r.sourceModule, r.txnDate, r.bankName, r.customerAccountNo, r.customerName, r.debitAmount, r.creditAmount, r.unclearedAmount, r.openingBalance, r.closingBalance, r.instrumentType, r.status, r.remarks];
+			csvLines.push(vals.map(function (v) {
+				return '"' + String(v === null || v === undefined ? '' : v).replace(/"/g, '""') + '"';
+			}).join(','));
 		});
 		var blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
 		var link = document.createElement('a');
 		link.href = URL.createObjectURL(blob);
-		link.download = 'TransactionRegister_' + new Date().toISOString().slice(0, 10) + '.csv';
+		link.download = (isAcc ? 'AccountTransactions_' : 'BankTransactions_') + new Date().toISOString().slice(0, 10) + '.csv';
 		document.body.appendChild(link);
 		link.click();
 		document.body.removeChild(link);
-		AccountsUI.notify('Transaction register exported to CSV.', false);
+		AccountsUI.notify('Exported to CSV.', false);
 	};
 
 	$(document).ready(function () {
-		loadTransactions();
+		AccountsUI.loadBranches($('#crudBranchName'), null, false);
+		AccountsUI.populateSavingsHolders(null, $('#crudAccountNo'), function (acc) {
+			$('#crudHolderName').val(acc.customerName || '');
+			if (acc.branchName) $('#crudBranchName').val(acc.branchName);
+		});
+		loadCommonTable();
+
+		$('#tabAccountTxn').on('click', function () {
+			activeTableMode = 'ACCOUNT';
+			$('#tabAccountTxn').addClass('btn-primary').removeClass('btn-default');
+			$('#tabBankTxn').addClass('btn-default').removeClass('btn-primary');
+			loadCommonTable();
+		});
+
+		$('#tabBankTxn').on('click', function () {
+			activeTableMode = 'BANK';
+			$('#tabBankTxn').addClass('btn-primary').removeClass('btn-default');
+			$('#tabAccountTxn').addClass('btn-default').removeClass('btn-primary');
+			loadCommonTable();
+		});
 
 		$('input[name="transaction"]').on('change', function () {
 			var isVoucher = $('#voucherTransaction').is(':checked');
@@ -86,30 +239,64 @@
 			if (!isVoucher) $('#voucherNo').val('');
 		});
 
-		$('#btnShow').on('click', function (e) {
+		$('#btnShow, #moduleFilter').on('click change', function (e) {
+			if ($(this).is('#btnShow')) e.preventDefault();
+			loadCommonTable();
+		});
+
+		$('#btnAddNewTxn').on('click', function (e) {
 			e.preventDefault();
-			loadTransactions();
+			openCrudModal(null);
+		});
+
+		$('#btnSaveCrudModal').on('click', function (e) {
+			e.preventDefault();
+			submitCrudModal();
+		});
+
+		$('#dataTable tbody').on('click', '.btn-edit-common', function () {
+			var id = $(this).data('id');
+			var url = activeTableMode === 'ACCOUNT'
+				? '/api/accounts/account-transactions/' + id
+				: '/api/accounts/bank-transactions/' + id;
+			$.get(url, function (res) {
+				if (res && res.data) openCrudModal(res.data);
+			});
+		});
+
+		$('#dataTable tbody').on('click', '.btn-del-common', function () {
+			var id = $(this).data('id');
+			if (!id || !confirm('Delete this transaction? Customer/Bank balance will be reversed.')) return;
+			var url = activeTableMode === 'ACCOUNT'
+				? '/api/accounts/account-transactions/delete/' + id
+				: '/api/accounts/bank-transactions/delete/' + id;
+			AccountsUI.postAction(url, function (res) {
+				AccountsUI.notify((res && res.message) || 'Deleted.', false);
+				loadCommonTable();
+			});
 		});
 
 		$('#btnDelete').on('click', function (e) {
 			e.preventDefault();
 			var $checked = $('.txn-select-chk:checked');
 			if (!$checked.length) {
-				AccountsUI.notify('Please select at least one transaction row checkbox to delete.', true);
+				AccountsUI.notify('Please select at least one row checkbox to delete.', true);
 				return;
 			}
-			if (!confirm('Delete ' + $checked.length + ' selected transaction(s)? Balances will be updated accordingly.')) {
+			if (!confirm('Delete ' + $checked.length + ' selected record(s)? Balances will be reversed cleanly.')) {
 				return;
 			}
 			var pending = $checked.length;
 			$checked.each(function () {
-				var mod = $(this).data('module');
 				var id = $(this).data('id');
-				AccountsUI.postAction('/api/accounts/transactions/delete?sourceModule=' + encodeURIComponent(mod) + '&sourceId=' + encodeURIComponent(id), function () {
+				var url = activeTableMode === 'ACCOUNT'
+					? '/api/accounts/account-transactions/delete/' + id
+					: '/api/accounts/bank-transactions/delete/' + id;
+				AccountsUI.postAction(url, function () {
 					pending--;
 					if (pending === 0) {
 						AccountsUI.notify('Selected transactions deleted.', false);
-						loadTransactions();
+						loadCommonTable();
 					}
 				}, function (err) {
 					pending--;

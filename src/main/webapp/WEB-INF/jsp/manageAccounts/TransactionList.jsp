@@ -39,39 +39,69 @@
 								<h3 class="box-title">All Transaction Details</h3>
 							</div>
 							<div class="box-body">
-								<div class="col-md-6" style="margin-top: 20px;">
+								<div class="col-md-12" style="margin-bottom:12px;">
+									<div class="btn-group">
+										<button type="button" id="tabAccountTxn" class="btn btn-primary">
+											<i class="fa fa-book"></i> Account Transactions (AccountTransaction)
+										</button>
+										<button type="button" id="tabBankTxn" class="btn btn-default">
+											<i class="fa fa-bank"></i> Bank Transactions (BankTransaction)
+										</button>
+									</div>
+									<button type="button" id="btnAddNewTxn" class="btn btn-success pull-right">
+										<i class="fa fa-plus"></i> Add New Entry
+									</button>
+								</div>
 
+								<div class="col-md-4" style="margin-top: 10px;">
 									<label> <input type="radio" name="transaction"
-										id="allTransaction" value="all" style="margin-left: 30px;">All
+										id="allTransaction" value="all" checked="checked" style="margin-left: 10px;"> All
 										Transaction
 									</label> <label> <input type="radio" name="transaction"
 										id="voucherTransaction" value="voucher"
-										style="margin-left: 30px;">Voucher No.
+										style="margin-left: 20px;"> Voucher No.
 									</label>
-
+									<div style="margin-top:10px;">
+										<select id="moduleFilter" class="form-control">
+											<option value="ALL">All Modules</option>
+											<option value="LEDGER_ENTRY">Cashier / New Ledger</option>
+											<option value="PAYMENT">Outgoing Payment</option>
+											<option value="RECEIPT">Incoming Receipt</option>
+											<option value="TRANSFER">Account Transfer</option>
+											<option value="MANUAL">Direct Account Txn</option>
+											<option value="JOURNAL">Manual Journal</option>
+											<option value="CHEQUE">Cheque Clearing</option>
+											<option value="CONTRA">Contra Entry</option>
+										</select>
+									</div>
 								</div>
-								<div class="col-md-6"style="margin-top: 15px;">
-									<h5 style="font-weight: bold; margin-left: 10px;">Todays
-										Transaction :</h5>
-									
-										<label for="voucherNo" class="col-sm-4 control-label">Voucher
-											No.</label>
-
-										<div class="col-sm-8">
+								<div class="col-md-8" style="margin-top: 10px;">
+									<div class="row">
+										<label for="voucherNo" class="col-sm-3 control-label">Voucher No.</label>
+										<div class="col-sm-9">
 											<input name="voucherNo" type="text" id="voucherNo"
 												class="form-control" placeholder="Enter Voucher No."
 												disabled="disabled" />
 										</div>
-									
+									</div>
 
-									<div class="row col-md-12" style="margin-top: 15px;">
+									<div class="row col-md-12" style="margin-top: 12px;">
 										<input type="button" name="btnShow" value="Show" id="btnShow"
 											class="btn btn-success pull-right margin-r-5" /> <input
 											type="button" onclick="exportThePdf()" name="btnExport"
-											value="Export" id="btnExport"
-											class="btn btn-success pull-right margin-r-5" /> <input
-											type="button" name="btnDelete" value="Delete" id="btnDelete"
-											class="btn btn-success pull-right margin-r-5" />
+											value="Export CSV" id="btnExport"
+											class="btn btn-info pull-right margin-r-5" /> <input
+											type="button" name="btnDelete" value="Delete Selected" id="btnDelete"
+											class="btn btn-danger pull-right margin-r-5" />
+									</div>
+								</div>
+
+								<div class="col-md-12" style="margin-top:14px;">
+									<div class="row" style="background:#eef8f8;padding:10px;border-radius:6px;border:1px solid #cce6e6;">
+										<div class="col-md-3"><strong>Total Credit:</strong> <span id="sumCredit" class="text-success">0.00</span></div>
+										<div class="col-md-3"><strong>Total Debit:</strong> <span id="sumDebit" class="text-danger">0.00</span></div>
+										<div class="col-md-3"><strong>Net Balance:</strong> <span id="sumNet" class="text-primary">0.00</span></div>
+										<div class="col-md-3"><strong>Uncleared (Pending):</strong> <span id="sumUnclear" class="text-warning">0.00</span></div>
 									</div>
 								</div>
 							</div>
@@ -128,6 +158,91 @@
 
 
 
+							<!-- CRUD Modal for AccountTransaction & BankTransaction -->
+							<div class="modal fade" id="txnCrudModal" tabindex="-1" role="dialog" aria-hidden="true">
+								<div class="modal-dialog modal-lg" role="document">
+									<div class="modal-content">
+										<div class="modal-header" style="background:#008385;color:#fff;">
+											<button type="button" class="close" data-dismiss="modal" style="color:#fff;"><span>&times;</span></button>
+											<h4 class="modal-title" id="crudModalTitle">Account / Bank Transaction</h4>
+										</div>
+										<div class="modal-body">
+											<input type="hidden" id="crudTxnId" />
+											<input type="hidden" id="crudModeTarget" />
+											<div class="row">
+												<div class="col-md-4 form-group">
+													<label>Transaction Date</label>
+													<input type="date" id="crudTxnDate" class="form-control" />
+												</div>
+												<div class="col-md-4 form-group">
+													<label>Branch Name</label>
+													<select id="crudBranchName" class="form-control"></select>
+												</div>
+												<div class="col-md-4 form-group">
+													<label>GL Head / Bank Name</label>
+													<input type="text" id="crudGlOrBank" class="form-control" placeholder="e.g. Cash in Hand or SBI" />
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-4 form-group">
+													<label>Account No (Optional)</label>
+													<input type="text" id="crudAccountNo" class="form-control" placeholder="Customer A/C No" />
+												</div>
+												<div class="col-md-4 form-group">
+													<label>Account Holder / Party</label>
+													<input type="text" id="crudHolderName" class="form-control" placeholder="Account Holder Name" />
+												</div>
+												<div class="col-md-4 form-group">
+													<label>Type (Cr / Dr) *</label>
+													<select id="crudTxnType" class="form-control">
+														<option value="CREDIT">CREDIT (+)</option>
+														<option value="DEBIT">DEBIT (-)</option>
+													</select>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-4 form-group">
+													<label>Amount (Rs.) *</label>
+													<input type="number" step="0.01" id="crudAmount" class="form-control" placeholder="0.00" />
+												</div>
+												<div class="col-md-4 form-group">
+													<label>Mode / Instrument</label>
+													<select id="crudInstMode" class="form-control">
+														<option value="CASH">CASH</option>
+														<option value="NEFT">NEFT</option>
+														<option value="RTGS">RTGS</option>
+														<option value="IMPS">IMPS</option>
+														<option value="UPI">UPI</option>
+														<option value="CHEQUE">CHEQUE</option>
+														<option value="DD">DD</option>
+														<option value="TRANSFER">TRANSFER</option>
+													</select>
+												</div>
+												<div class="col-md-4 form-group">
+													<label>Status</label>
+													<select id="crudStatus" class="form-control">
+														<option value="CLEARED">CLEARED</option>
+														<option value="POSTED">POSTED</option>
+														<option value="PENDING">PENDING</option>
+														<option value="BOUNCED">BOUNCED</option>
+													</select>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-12 form-group">
+													<label>Narration / Remarks</label>
+													<input type="text" id="crudNarration" class="form-control" placeholder="Transaction details" />
+												</div>
+											</div>
+										</div>
+										<div class="modal-footer">
+											<button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+											<button type="button" id="btnSaveCrudModal" class="btn btn-success">Save Record</button>
+										</div>
+									</div>
+								</div>
+							</div>
+
 							<table cellspacing="0" cellpadding="3" rules="all"
 								class="display nowrap table table-hover table-striped table-bordered"
 								border="1" style="width: 100%; border-collapse: collapse;"
@@ -146,8 +261,8 @@
 										<th scope="col">Details</th>
 										<th scope="col">Debit</th>
 										<th scope="col">Credit</th>
-										<th scope="col">Mode / Status</th>
-										<th scope="col">Branch</th>
+										<th scope="col">Mode / Status & Balance</th>
+										<th scope="col">Action</th>
 
 
 
@@ -203,7 +318,6 @@
 	<script src="dist/js/adminlte.min.js"></script>
 	<!-- AdminLTE for demo purposes -->
 	<script src="dist/js/demo.js"></script>
-	<script src="dist/js/NewAccountInvestment.js"></script>
 	<!-- Select2 -->
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
 	<script src="dist/js/manage_accounts/accountsCommon.js"></script>

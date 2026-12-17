@@ -2,6 +2,7 @@
 	'use strict';
 
 	var ledgersCache = [];
+	var editingReceiptId = null;
 
 	function resolveGlByNo(glNo) {
 		var code = $.trim(glNo);
@@ -13,6 +14,13 @@
 			$('#selectGlHead').val(match.ledgername);
 			$('#glHeadNo').val(match.glHeadNo);
 		}
+	}
+
+	function resetReceiptForm() {
+		editingReceiptId = null;
+		$('#btnSave').val('Credit');
+		$('#amount, #instrumentAmount, #amountInWords, #instrumentNo, #details').val('');
+		refreshNumbers();
 	}
 
 	function syncInstrumentFields() {
@@ -42,7 +50,7 @@
 				return;
 			}
 			$.each(list, function (idx, r) {
-				var statusBadge = r.status === 'CLEARED' ? 'label-success' : 'label-warning';
+				var statusBadge = r.status === 'CLEARED' ? 'label-success' : (r.status === 'BOUNCED' ? 'label-danger' : 'label-warning');
 				var tr = '<tr>' +
 					'<td>' + (idx + 1) + '</td>' +
 					'<td>' + AccountsUI.escapeHtml(r.voucherNo || r.id) + '</td>' +
@@ -52,7 +60,10 @@
 					'<td>' + AccountsUI.formatAmount(r.accountBalance) + '</td>' +
 					'<td><strong>' + AccountsUI.formatAmount(r.amount) + '</strong> (' + AccountsUI.escapeHtml(r.instrumentType || r.modeCashBank) + ')</td>' +
 					'<td><span class="label ' + statusBadge + '">' + AccountsUI.escapeHtml(r.status) + '</span></td>' +
-					'<td><button type="button" class="btn btn-xs btn-danger btn-delete-receipt" data-id="' + r.id + '"><i class="fa fa-trash"></i> Delete</button></td>' +
+					'<td>' +
+					'<button type="button" class="btn btn-xs btn-primary btn-edit-receipt" data-id="' + r.id + '"><i class="fa fa-edit"></i> Edit</button> ' +
+					'<button type="button" class="btn btn-xs btn-danger btn-delete-receipt" data-id="' + r.id + '"><i class="fa fa-trash"></i> Delete</button>' +
+					'</td>' +
 					'</tr>';
 				$tbody.append(tr);
 			});
@@ -60,6 +71,7 @@
 	}
 
 	function refreshNumbers() {
+		if (editingReceiptId) return;
 		AccountsUI.fetchNextNumbers(function (nums) {
 			$('#voucherNo').val(nums.receiptVoucherNo || '');
 			$('#entryDate').val(nums.today || '');
@@ -108,18 +120,21 @@
 			drawnOnBranch: $('#drawnOnBranch').val() || ''
 		};
 
+		var url = editingReceiptId
+			? '/api/accounts/receipts/update/' + editingReceiptId
+			: '/api/accounts/receipts/save';
+
 		$('#btnSave').prop('disabled', true);
-		AccountsUI.postJson('/api/accounts/receipts/save', payload, function (res) {
+		AccountsUI.postJson(url, payload, function (res) {
 			$('#btnSave').prop('disabled', false);
 			AccountsUI.notify((res && res.message) || 'Incoming receipt saved.', false);
-			$('#amount, #instrumentAmount, #amountInWords, #instrumentNo, #details').val('');
-			refreshNumbers();
 			if (payload.accountNo) {
 				AccountsUI.lookupAccount(payload.accountNo, null, function (acc) {
 					$('#balance').val(acc.balance);
 					$('#unclearBalance').val(acc.unclearBalance || 0);
 				});
 			}
+			resetReceiptForm();
 			loadReceiptsTable();
 		}, function (err) {
 			$('#btnSave').prop('disabled', false);
@@ -206,12 +221,56 @@
 			e.preventDefault();
 			saveReceipt();
 		});
+		$('#btnReset').on('click', function (e) {
+			e.preventDefault();
+			resetReceiptForm();
+		});
+
+		$('#tboady').on('click', '.btn-edit-receipt', function () {
+			var id = $(this).data('id');
+			$.get('/api/accounts/receipts/' + id, function (res) {
+				var r = res && res.data;
+				if (!r) return;
+				editingReceiptId = r.id;
+				$('#voucherNo').val(r.voucherNo || '');
+				$('#entryDate').val(r.entryDate || '');
+				if (r.scrollNo) {
+					$('#scroll').empty().append('<option value="' + AccountsUI.escapeHtml(r.scrollNo) + '">' + AccountsUI.escapeHtml(r.scrollNo) + '</option>');
+				}
+				$('input[name="typeCashBank"][value="' + (r.modeCashBank || 'Bank') + '"]').prop('checked', true);
+				$('#debitBank').val(r.bankOrCash || '').trigger('change');
+				$('#details').val(r.details || '');
+				$('#branchCode').val(r.branchCode || '');
+				$('#creditBank').val(r.branchName || '');
+				$('#glHeadNo').val(r.glHeadNo || '');
+				$('#selectGlHead').val(r.glHeadName || '');
+				$('#accountNo').val(r.accountNo || '');
+				$('#searchAccountHolder, #selectAccountHolder').val(r.accountHolder || '');
+				$('#balance').val(r.accountBalance !== undefined ? r.accountBalance : '');
+				$('#unclearBalance').val(r.unclearBalance || 0);
+				$('#amount').val(r.amount || '');
+				$('input[name="transactionType"][value="' + (r.transactionType || 'CREDIT').toLowerCase() + '"]').prop('checked', true);
+				$('#instrumentType').val(r.instrumentType || 'Cash');
+				$('#instrumentAmount').val(r.instrumentAmount || r.amount || '');
+				$('#amountInWords').val(r.amountInWords || '');
+				$('#instrumentDate').val(r.instrumentDate || '');
+				$('#instrumentNo').val(r.instrumentNo || '');
+				$('#inFavourOf').val(r.inFavourOf || '');
+				$('#bankName').val(r.bankName || '');
+				$('#bankBranch').val(r.bankBranch || '');
+				$('#drawnOnBank').val(r.drawnOnBank || '');
+				$('#drawnOnBranch').val(r.drawnOnBranch || '');
+				$('#btnSave').val('Update Receipt');
+				$('html, body').animate({ scrollTop: 0 }, 200);
+			});
+		});
 
 		$('#tboady').on('click', '.btn-delete-receipt', function () {
 			var id = $(this).data('id');
-			if (!id || !confirm('Delete this receipt entry? Cleared balance will be reversed.')) return;
+			if (!id || !confirm('Delete this receipt entry? Cleared balance and synced transactions will be reversed.')) return;
 			AccountsUI.postAction('/api/accounts/receipts/delete/' + id, function (res) {
 				AccountsUI.notify((res && res.message) || 'Receipt deleted.', false);
+				if (editingReceiptId === id) resetReceiptForm();
 				loadReceiptsTable();
 			});
 		});

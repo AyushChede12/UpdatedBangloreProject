@@ -289,6 +289,48 @@ public class PageController {
 		return "accountSection/AccountLegMaster";
 	}
 
+	// Incentive Payment
+	@GetMapping("/incentivePayment")
+	public String incentivePayment() {
+		return "manageAccounts/IncentivePayment";
+	}
+
+	// MIS Interest Payment
+	@GetMapping("/misInterest")
+	public String misInterestPayment() {
+		return "manageAccounts/MisInterestPayment";
+	}
+
+	// Mandate Deposit To Bank
+	@GetMapping("/mandateDeposit")
+	public String mandateDepositToBank() {
+		return "manageAccounts/MandateDeposit";
+	}
+
+	// Cash Book
+	@GetMapping("/cashBook")
+	public String cashBook() {
+		return "accountSection/CashBook";
+	}
+
+	// Funds Transfer Register
+	@GetMapping("/transferBook")
+	public String transferBook() {
+		return "accountSection/TransferBookPage";
+	}
+
+	// Daily Transaction Book (Daybook)
+	@GetMapping("/dayBook")
+	public String dayBook() {
+		return "accountSection/DayBook";
+	}
+
+	// Journal Entry Report
+	@GetMapping("/journalReport")
+	public String journalReport() {
+		return "accountSection/JournalReport";
+	}
+
 //	--------SAVING OPENING--------
 
 	@GetMapping("/savingsPlanMaster")

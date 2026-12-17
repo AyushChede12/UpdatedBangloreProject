@@ -1,7 +1,6 @@
 <jsp:include page="../header.jsp" />
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <body class="skin-blue sidebar-mini"
-	onload="GetBranchNameInTheDropDown();"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
 	<!-- <form method="get" action="cashbook1" modelAttribute="cashbookmodel" id="form1"> -->
@@ -113,17 +112,17 @@
 										border="1" id="ContentPlaceHolder1_gdvData"
 										style="width: 100%; border-collapse: collapse;"
 										id="shareCertificate">
-										<caption>Share Data List</caption>
+										<caption>Cash Book Transactions</caption>
 										<tr style="color: White; background-color: #008385;">
 											<th scope="col">Slno</th>
 											<th scope="col">Branch Name</th>
 											<th scope="col">Txn Date</th>
-											<th scope="col">Ledger Name</th>
+											<th scope="col">Voucher / Ledger</th>
 											<th scope="col">Credit</th>
 											<th scope="col">Debit</th>
 											<th scope="col">A/C No</th>
-											<th scope="col">MemberCode</th>
-											<th scope="col">Section</th>
+											<th scope="col">Holder</th>
+											<th scope="col">Module</th>
 										</tr>
 										<tbody id="tableBody1">
 
@@ -173,26 +172,10 @@
 	<script src="dist/js/adminlte.min.js"></script>
 	<!-- AdminLTE for demo purposes -->
 	<script src="dist/js/demo.js"></script>
-	<script src="dist/js/GetAllBranch.js"></script>
 	<!-- Select2 -->
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
-
-	<script>
-	$(document).ready(function(){
-		$("#table1").hide();
-		$("#table2").hide();
-		
-		$("#button1").click(function(){
-			$("#table1").show();
-			$("#table2").hide();
-		});
-		
-		$("#button2").click(function(){
-			$("#table2").show();
-			$("#table1").hide();
-		});
-	});
-	</script>
+	<script src="dist/js/manage_accounts/accountsCommon.js"></script>
+	<script src="dist/js/manage_accounts/accountReports.js"></script>
 
 	<!-- </form> -->
 </body>

@@ -2,6 +2,7 @@
 	'use strict';
 
 	var ledgersCache = [];
+	var editingChequeId = null;
 
 	function resolveGl(glNo) {
 		var code = $.trim(glNo);
@@ -16,6 +17,13 @@
 		}
 	}
 
+	function resetChequeForm() {
+		editingChequeId = null;
+		$('#btnSave').val('Save');
+		$('#accountNo, #selectAccountHolder, #balance, #transactionAmount, #narration, #chequeNo').val('');
+		refreshNumbers();
+	}
+
 	function loadChequeTables() {
 		$.get('/api/accounts/cheques', function (res) {
 			var list = (res && res.data) ? res.data : [];
@@ -28,7 +36,7 @@
 			$.each(list, function (idx, c) {
 				var st = (c.status || 'PENDING').toUpperCase();
 				var badge = st === 'CLEARED' ? 'label-success' : (st === 'BOUNCED' ? 'label-danger' : 'label-warning');
-				var actions = '';
+				var actions = '<button type="button" class="btn btn-xs btn-primary btn-edit-cheque" data-id="' + c.id + '"><i class="fa fa-edit"></i> Edit</button> ';
 				if (st !== 'CLEARED') {
 					actions += '<button type="button" class="btn btn-xs btn-success btn-cheque-status" data-id="' + c.id + '" data-status="CLEARED">Clear</button> ';
 				}
@@ -76,6 +84,7 @@
 	}
 
 	function refreshNumbers() {
+		if (editingChequeId) return;
 		AccountsUI.fetchNextNumbers(function (nums) {
 			$('#voucherNo').val(nums.chequeVoucherNo || '');
 			$('#entryDate').val(nums.today || '');
@@ -113,17 +122,20 @@
 			status: $('#chequeStatus').val() || 'CLEARED'
 		};
 
+		var url = editingChequeId
+			? '/api/accounts/cheques/update/' + editingChequeId
+			: '/api/accounts/cheques/save';
+
 		$('#btnSave').prop('disabled', true);
-		AccountsUI.postJson('/api/accounts/cheques/save', payload, function (res) {
+		AccountsUI.postJson(url, payload, function (res) {
 			$('#btnSave').prop('disabled', false);
 			AccountsUI.notify((res && res.message) || 'Cheque clearing entry saved.', false);
-			$('#transactionAmount, #narration, #chequeNo').val('');
-			refreshNumbers();
 			if (payload.accountNo) {
 				AccountsUI.lookupAccount(payload.accountNo, null, function (acc) {
 					$('#balance').val(acc.balance);
 				});
 			}
+			resetChequeForm();
 			loadChequeTables();
 		}, function (err) {
 			$('#btnSave').prop('disabled', false);
@@ -189,8 +201,34 @@
 
 		$('#resetBtn').on('click', function (e) {
 			e.preventDefault();
-			$('#accountNo, #selectAccountHolder, #balance, #transactionAmount, #narration, #chequeNo').val('');
-			refreshNumbers();
+			resetChequeForm();
+		});
+
+		$('#chequeTableBody').on('click', '.btn-edit-cheque', function () {
+			var id = $(this).data('id');
+			$.get('/api/accounts/cheques/' + id, function (res) {
+				var c = res && res.data;
+				if (!c) return;
+				editingChequeId = c.id;
+				$('#voucherNo').val(c.voucherNo || '');
+				$('#entryDate').val(c.entryDate || '');
+				$('input[name="typeCashBank"][value="' + (c.modeCashBank || 'Bank') + '"]').prop('checked', true);
+				$('#selectBank').val(c.bankOrCash || '').trigger('change');
+				$('#narration').val(c.narration || '');
+				$('#branchCode').val(c.branchCode || '1');
+				$('#branch').val(c.branchName || '');
+				$('#glHeadNo').val(c.glHeadNo || '');
+				$('#glHeadName').val(c.glHeadName || '');
+				$('#accountNo').val(c.accountNo || '');
+				$('#selectAccountHolder').val(c.accountHolder || '');
+				$('#balance').val(c.balance !== undefined ? c.balance : '');
+				$('#transactionAmount').val(c.transactionAmount || '');
+				$('input[name="transactionType"][value="' + (c.transactionType || 'CREDIT').toLowerCase() + '"]').prop('checked', true);
+				$('#chequeNo').val(c.chequeNo || '');
+				$('#chequeStatus').val(c.status || 'CLEARED');
+				$('#btnSave').val('Update Cheque');
+				$('html, body').animate({ scrollTop: 0 }, 200);
+			});
 		});
 
 		$('#chequeTableBody').on('click', '.btn-cheque-status', function () {
@@ -204,9 +242,10 @@
 
 		$('#chequeTableBody').on('click', '.btn-delete-cheque', function () {
 			var id = $(this).data('id');
-			if (!id || !confirm('Delete this cheque clearing entry?')) return;
+			if (!id || !confirm('Delete this cheque clearing entry? Synced balances and rows will be reversed.')) return;
 			AccountsUI.postAction('/api/accounts/cheques/delete/' + id, function (res) {
 				AccountsUI.notify((res && res.message) || 'Cheque entry deleted.', false);
+				if (editingChequeId === id) resetChequeForm();
 				loadChequeTables();
 			});
 		});

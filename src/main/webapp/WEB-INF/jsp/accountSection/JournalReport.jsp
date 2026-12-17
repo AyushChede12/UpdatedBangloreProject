@@ -17,7 +17,6 @@ th, td {
 }
 </style>
 <body class="skin-blue sidebar-mini"
-	onload="GetBranchNameInTheDropDown();"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
 	<!-- <form method="get" action="journalReport1" id="form1" modelAttribute="JournalReport">  -->
@@ -165,8 +164,8 @@ th, td {
 	<script src="dist/js/demo.js"></script>
 	<!-- Select2 -->
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
-	<script src="dist/js/JournalReport.js"></script>
-	<script src="dist/js/GetAllBranch.js"></script>
+	<script src="dist/js/manage_accounts/accountsCommon.js"></script>
+	<script src="dist/js/manage_accounts/accountReports.js"></script>
 
 	<!--  </form> -->
 </body>

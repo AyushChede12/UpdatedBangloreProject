@@ -113,6 +113,8 @@
 				</span>
 			</a>
 				<ul class="treeview-menu">
+					<li><a href="accountLegMaster"><i class="fa fa-circle-o"></i> LEDGER
+							MASTER</a></li>
 					<li><a href="newLedger"><i class="fa fa-circle-o"></i> NEW
 							LEDGER </a></li>
 					<li><a href="outgoingPayment"><i class="fa fa-circle-o"></i>
@@ -123,25 +125,29 @@
 							BANK/CASH TRANSFER</a></li>
 					<li><a href="manualJournal"><i
 							class="fa fa-circle-o"></i> MANUAL JOURNAL</a></li>
-					<li><a href="outgoingPayment"><i class="fa fa-circle-o"></i>
+					<li><a href="contra"><i class="fa fa-circle-o"></i> CONTRA
+							ENTRY</a></li>
+					<li><a href="incentivePayment"><i class="fa fa-circle-o"></i>
 							INCENTIVE PAYMENT </a></li>
-					<li><a href="outgoingPayment"><i class="fa fa-circle-o"></i> MIS
+					<li><a href="misInterest"><i class="fa fa-circle-o"></i> MIS
 							INTEREST PAYMENT</a></li>
 					<li><a href="chequeClearing"><i class="fa fa-circle-o"></i> CHEQUE
 							CLEARING PROCESSING</a></li>
-					<li><a href="transactionList"><i class="fa fa-circle-o"></i>
+					<li><a href="mandateDeposit"><i class="fa fa-circle-o"></i>
 							MANDATE DEPOSIT TO BANK</a></li>
+					<li><a href="transactionList"><i class="fa fa-circle-o"></i>
+							TRANSACTION REGISTER</a></li>
 					<li><a href="transfer"><i class="fa fa-circle-o"></i> BANK
 							STATEMENT</a></li>
-					<li><a href="newLedger"><i class="fa fa-circle-o"></i> CASH
+					<li><a href="cashBook"><i class="fa fa-circle-o"></i> CASH
 							BOOK </a></li>
-					<li><a href="transactionList"><i class="fa fa-circle-o"></i>
+					<li><a href="transferBook"><i class="fa fa-circle-o"></i>
 							FUNDS TRANSFER REGISTER</a></li>
-					<li><a href="contra"><i class="fa fa-circle-o"></i> DAILY
+					<li><a href="dayBook"><i class="fa fa-circle-o"></i> DAILY
 							TRANSACTION BOOK</a></li>
 					<li><a href="denominationExchange"><i
 							class="fa fa-circle-o"></i> LEDGER SUMMARY REPORT</a></li>
-					<li><a href="outgoingPayment"><i class="fa fa-circle-o"></i>
+					<li><a href="journalReport"><i class="fa fa-circle-o"></i>
 							JOURNAL ENTRY REPORT</a></li>
 
 				</ul></li>
