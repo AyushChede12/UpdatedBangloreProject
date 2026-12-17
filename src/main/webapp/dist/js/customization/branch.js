@@ -146,7 +146,7 @@ $(document).ready(function() {
 			$('#contactNo').focus();
 			isValid = false;
 		}
-		if (ifscCode === "") {
+		/*if (ifscCode === "") {
 			$('#vifsccode').text('* please enter IFSC code');
 			$('#ifscCode').focus();
 			isValid = false;
@@ -154,7 +154,7 @@ $(document).ready(function() {
 			$('#vifsccode').text('* Invalid IFSC code');
 			$('#ifscCode').focus();
 			isValid = false;
-		}
+		}*/
 		// 💰 Opening Balance
 		if (balance === "") {
 			$('#vbalance').text('* Opening balance is required');

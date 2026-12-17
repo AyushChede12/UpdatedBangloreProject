@@ -1,32 +1,11 @@
 <%@ page import="java.util.List"%>
-<%
-String sideUserName = (String) session.getAttribute("loggedInUserName");
-String sideUserType = (String) session.getAttribute("loggedInUserType");
-String displaySideName = (sideUserName != null && !sideUserName.trim().isEmpty()) ? sideUserName : "Banking Admin";
-String displaySideRole = (sideUserType != null && !sideUserType.trim().isEmpty()) ? sideUserType : "Branch Director";
-%>
 <aside class="main-sidebar">
 	<!-- sidebar: style can be found in sidebar.less -->
 	<section class="sidebar" style="height: auto;">
-
-		<div class="bi-side-top">
-			<a href="dashboard" style="text-decoration:none;display:block;">
-				<div class="bi-side-logo-circle">
-					<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
-						<rect x="10" y="34" width="8" height="16" rx="2" fill="#167380" />
-						<rect x="22" y="24" width="8" height="26" rx="2" fill="#87bd28" />
-						<rect x="34" y="16" width="8" height="34" rx="2" fill="#167380" />
-						<rect x="46" y="28" width="8" height="22" rx="2" fill="#ee7627" />
-						<path d="M10 28 L24 18 L37 12 L52 16" fill="none" stroke="#0f4e59" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-					</svg>
-				</div>
-				<h4 class="bi-side-brand-title">EQFI NIDHI</h4>
-				<p class="bi-side-user-sub"><%=displaySideName%> &bull; <%=displaySideRole%></p>
-			</a>
-		</div>
-
+		
 		<ul class="sidebar-menu tree" data-widget="tree">
-			<li class="active"><a href="dashboard"> <i class="fa fa-th-large"></i> <span>DASHBOARD</span> <span class="bi-nav-badge">1</span>
+			<li class="active"><a href="dashboard"> <img
+					src="dist/img/icon/ico-1.png" style="margin-right: 5px;" /> <span>DASHBOARD</span>
 			</a></li>
 			<li class="treeview"><a href="#"> <i class="fa fa-cogs"></i>
 					<span>CUSTOMIZATION</span> <span class="pull-right-container">

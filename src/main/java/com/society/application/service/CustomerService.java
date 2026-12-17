@@ -157,7 +157,7 @@ public class CustomerService
 		return null;
 	}
 
-	//----------------------------ENSUREUPLOADDIRECTORYEXISTS METHOD------------------------
+	//----------------------------ENSUREUPLOADDIRECTORYEXISTS METHOD--------------------------------
 	private void ensureUploadDirectoryExists() {
 		File uploadDir = new File(uploadDirectory);
 		if (!uploadDir.exists()) {
