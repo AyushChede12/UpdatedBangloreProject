@@ -265,6 +265,30 @@ public class PageController {
 		return "manageAccounts/TransactionList";
 	}
 
+	// Bank Statement
+	@GetMapping("/transfer")
+	public String bankStatement() {
+		return "accountSection/BankStatement";
+	}
+
+	// Contra / Daily Transaction Book
+	@GetMapping("/contra")
+	public String contraEntryPage() {
+		return "accountSection/ContraEntry";
+	}
+
+	// Ledger Summary Report
+	@GetMapping("/denominationExchange")
+	public String ledgerSummaryReport() {
+		return "accountSection/LedgerReport";
+	}
+
+	// Account Ledger Master
+	@GetMapping("/accountLegMaster")
+	public String accountLegMaster() {
+		return "accountSection/AccountLegMaster";
+	}
+
 //	--------SAVING OPENING--------
 
 	@GetMapping("/savingsPlanMaster")

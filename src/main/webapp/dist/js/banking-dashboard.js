@@ -183,7 +183,7 @@
     ];
 
     var W = 690, H = 165;
-    var padL = 56, padR = 32, padT = 20, padB = 30;
+    var padL = 68, padR = 36, padT = 20, padB = 30;
     var plotW = W - padL - padR;
     var plotH = H - padT - padB;
     var minY = -60000, maxY = 85000;
@@ -230,13 +230,15 @@
     html += '<path d="' + areaD + '" fill="url(#biAreaTeal)" />';
     html += '<path d="' + pathD + '" fill="none" stroke="#5b9ba4" stroke-width="2.6" stroke-linecap="round" />';
 
-    coords.forEach(function (c) {
+    coords.forEach(function (c, idx) {
       var valText = Math.abs(c.val) >= 1000 ? (c.val / 1000).toFixed(1) + 'K' : c.val;
       var active = (state.category === 'All' || state.category === c.name);
+      var lblAnchor = idx === 0 ? 'start' : (idx === coords.length - 1 ? 'end' : 'middle');
+      var lblX = idx === 0 ? c.x + 6 : (idx === coords.length - 1 ? c.x - 4 : c.x);
       html +=
         '<g class="bi-hover-el" data-tip="' + c.name + ' Variance: ' + valText + '" style="cursor:pointer;opacity:' + (active ? '1' : '0.4') + '">' +
         '  <circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="4.5" fill="#167380" stroke="#ffffff" stroke-width="2" />' +
-        '  <text x="' + c.x.toFixed(1) + '" y="' + (c.y - 9).toFixed(1) + '" text-anchor="middle" fill="#0e3a43" font-size="10" font-weight="800">' + valText + '</text>' +
+        '  <text x="' + lblX.toFixed(1) + '" y="' + (c.y - 9).toFixed(1) + '" text-anchor="' + lblAnchor + '" fill="#0e3a43" font-size="10" font-weight="800">' + valText + '</text>' +
         '  <text x="' + c.x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#2c5961" font-size="10.5" font-weight="700">' + c.name + '</text>' +
         '</g>';
     });

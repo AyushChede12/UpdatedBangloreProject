@@ -1,363 +1,179 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Table</title>
-<link rel="stylesheet" href="./table.css">
-<link rel="stylesheet"
-	href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
-	integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
-	crossorigin="anonymous">
-<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-	integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-	crossorigin="anonymous"></script>
-<script
-	src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
-	integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
-	crossorigin="anonymous"></script>
-<script
-	src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
-	integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
-	crossorigin="anonymous"></script>
-</head>
-<style>
-@import
-	url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap')
-	;
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<jsp:include page="../header.jsp" />
+<body class="skin-blue sidebar-mini"
+	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
+	cz-shortcut-listen="true">
+	<div style="height: auto; min-height: 100%; background: url(dist/img/back.jpg);">
+		<jsp:include page="../menu.jsp" />
+		<jsp:include page="../asideMenu.jsp" />
 
-* {
-	padding: 0;
-	margin: 0;
-	box-sizing: border-box;
-	font-family: 'Poppins', sans-serif;
-}
+		<div class="content-wrapper" style="min-height: 1105.75px;">
+			<section class="content-header">
+				<h1 id="ContentPlaceHolder1_IdHeader">
+					<b>MANAGE ACCOUNT</b>
+				</h1>
+				<h5 style="margin-left: 18px;">MANUAL JOURNAL ENTRY</h5>
+				<ol class="breadcrumb">
+					<li><a href="dashboard"><i class="fa fa-dashboard"></i>Home</a></li>
+					<li><a href="#">Manage Accounts</a></li>
+					<li class="active">Manual Journal</li>
+				</ol>
+			</section>
 
-.Cont {
-	width: 100%;
-	height: 100vh;
-	border: 1px solid red;
-	background-image: url("./img.jpg");
-	background-size: cover;
-	background-repeat: no-repeat;
-}
+			<section class="content">
+				<div id="accountsAlertBox" class="alert" style="display:none;margin:8px 0;"></div>
 
-.mainTable {
-	width: 100%;
-	height: 100vh;
-	transition: 0.5s;
-	overflow-y: scroll;
-	-ms-overflow-style: none;
-	scrollbar-width: none;
-	/* border-radius: 10px;
-    background-color: #ffffff;
-    box-shadow: -15px -15px 15px rgba(255, 255, 255, 0.2),
-        15px 15px 15px rgba(0, 0, 0, 0.1); */
-	background: rgba(255, 255, 255, 0.5);
-	-webkit-backdrop-filter: blur(10px);
-	backdrop-filter: blur(10px);
-	border: 1px solid rgba(255, 255, 255, 0.25);
-}
+				<!-- Search Box -->
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-container">
+							<div class="box-header">
+								<h3 class="box-title">Search Box</h3>
+							</div>
+							<div class="box-body form-horizontal">
+								<div class="row four-field-row">
+									<div class="col-md-3">
+										<label class="col-sm-4 control-label">Select Branch</label>
+										<div class="col-sm-8">
+											<select name="selectbranch" id="selectbranch" class="form-control select2" style="width: 100%;">
+												<option value="ALL">All Branches</option>
+											</select>
+										</div>
+									</div>
+									<div class="col-md-3">
+										<label class="col-sm-4 control-label">From Date</label>
+										<div class="col-sm-8">
+											<input name="fromdate" type="date" id="fromdate" class="form-control" />
+										</div>
+									</div>
+									<div class="col-md-3">
+										<label class="col-sm-4 control-label">To Date</label>
+										<div class="col-sm-8">
+											<input name="todate" type="date" id="todate" class="form-control" />
+										</div>
+									</div>
+									<div class="col-md-3">
+										<button type="button" id="btnSearchJournal" class="btn btn-success pull-right">
+											<i class="fa fa-search"></i> Search
+										</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
 
-.mainTable::-webkit-scrollbar {
-	display: none;
-}
+				<!-- Journal Entry Details -->
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-container">
+							<div class="box-header">
+								<h3 class="box-title">Journal Voucher Entry Details</h3>
+							</div>
+							<div class="box-body form-horizontal">
+								<div class="row four-field-row">
+									<div class="col-md-3">
+										<label class="col-sm-4 control-label">Select Branch <strong style="color: Red">*</strong></label>
+										<div class="col-sm-8">
+											<select name="selectbranchs" id="selectbranchs" class="form-control select2" style="width: 100%;">
+												<option value="">-- Select Branch --</option>
+											</select>
+										</div>
+									</div>
+									<div class="col-md-3">
+										<label class="col-sm-4 control-label">Receipt / Voucher No.</label>
+										<div class="col-sm-8">
+											<input name="receiptno" type="text" id="receiptno" readonly="readonly" class="form-control" />
+										</div>
+									</div>
+									<div class="col-md-3">
+										<label class="col-sm-4 control-label">Txn Date <strong style="color: Red">*</strong></label>
+										<div class="col-sm-8">
+											<input name="txndate" type="date" id="txndate" class="form-control" />
+										</div>
+									</div>
+									<div class="col-md-3">
+										<label class="col-sm-4 control-label">Amount <strong style="color: Red">*</strong></label>
+										<div class="col-sm-8">
+											<input name="amount" type="number" step="0.01" id="amount" class="form-control" placeholder="Enter Amount" />
+										</div>
+									</div>
+								</div>
 
-.tableCont {
-	width: 100%;
-	min-width: 1000px;
-	table-layout: fixed;
-	cursor: pointer;
-}
+								<div class="row four-field-row">
+									<div class="col-md-3">
+										<label class="col-sm-4 control-label">Select Cr. Ledger <strong style="color: Red">*</strong></label>
+										<div class="col-sm-8">
+											<select name="selectcrledger" id="selectcrledger" class="form-control select2" style="width: 100%;">
+												<option value="">-- Select Cr. Ledger --</option>
+											</select>
+										</div>
+									</div>
+									<div class="col-md-3">
+										<label class="col-sm-4 control-label">Select Dr. Ledger <strong style="color: Red">*</strong></label>
+										<div class="col-sm-8">
+											<select name="selectdrledger" id="selectdrledger" class="form-control select2" style="width: 100%;">
+												<option value="">-- Select Dr. Ledger --</option>
+											</select>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<label class="col-sm-2 control-label">Remarks</label>
+										<div class="col-sm-10">
+											<input name="remarks" type="text" id="remarks" class="form-control" placeholder="Enter Journal Narration / Remarks" />
+										</div>
+									</div>
+								</div>
 
-.tableCont thead th {
-	width: 100%;
-	position: sticky;
-	top: 0;
-	font-size: 0.95rem;
-	background-color: #e1e1e1;
-}
+								<div class="row col-md-12">
+									<button type="button" id="btnResetJournal" class="btn btn-warning pull-right margin-r-5">Reset</button>
+									<button type="button" id="btnSaveJournal" class="btn btn-success pull-right margin-r-5">Save Journal</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
 
-.labelinputs {
-	width: 200px;
-	height: 30px;
-	/* background-color: aqua; */
-	display: flex;
-	justify-content: space-between;
-}
-
-.tableinput {
-	width: 110px;
-	padding: 2px;
-}
-
-.subbox {
-	width: 255px;
-	height: 50px;
-	font-weight: 600;
-}
-</style>
-<body>
-	<div class="p-2 Cont">
-		<div class="mainTable p-0">
-			<table class="table tableCont table-bordered">
-				<thead>
-					<tr>
-						<th scope="col" style="width: 100px;" class="text-center">Available</th>
-						<th scope="col" style="width: 200px;" class="text-center">No.
-							of Denomination</th>
-						<th scope="col" style="width: 70px;" class="text-center">Amount
-							(Rs.)</th>
-						<th scope="col" style="width: 200px;" class="text-center">No.
-							of Denomination</th>
-						<th scope="col" style="width: 70px;" class="text-center">Amount
-							(Rs.)</th>
-						<th scope="col" style="width: 70px;" class="text-center">Balance</th>
-					</tr>
-				</thead>
-				<!-- <body> -->
-				<tr>
-					<th scope="row" class="text-center">0</th>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<label>2000.00 *</label> <input type="text"
-								class="tableinput ml-1">
+				<!-- Search Result Table -->
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-container" style="overflow:auto;">
+							<div class="box-header">
+								<h3 class="box-title">Journal Voucher Register</h3>
+							</div>
+							<div class="box-body">
+								<table class="table table-hover table-striped table-bordered" style="width: 100%;">
+									<thead>
+										<tr style="color: White; background-color: #008385;">
+											<th>Sr No</th>
+											<th>Voucher No</th>
+											<th>Txn Date</th>
+											<th>Branch</th>
+											<th>Credit Ledger</th>
+											<th>Debit Ledger</th>
+											<th>Amount</th>
+											<th>Remarks</th>
+											<th>Action</th>
+										</tr>
+									</thead>
+									<tbody id="journalTableBody"></tbody>
+								</table>
+							</div>
 						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<label>2000.00 *</label> <input type="text"
-								class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-				</tr>
-				<tr>
-					<th scope="row" class="text-center">0</th>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<label>1000.00 *</label> <input type="text"
-								class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<label>1000.00 *</label> <input type="text"
-								class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-				</tr>
-				<tr>
-					<th scope="row" class="text-center">1568</th>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<label>500.00 *</label> <input type="text"
-								class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<label>500.00 *</label> <input type="text"
-								class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td style="font-weight: 600;" class="text-center">1568</td>
-				</tr>
-				<tr>
-					<th scope="row" class="text-center">95</th>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>200.00 *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>200.00 *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td style="font-weight: 600;" class="text-center">95</td>
-				</tr>
-				<tr>
-					<th scope="row" class="text-center">188</th>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>100.00 *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>100.00 *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td style="font-weight: 600;" class="text-center">188</td>
-				</tr>
-				<tr>
-					<th scope="row" class="text-center">54</th>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>50.00 *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>50.00 *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td style="font-weight: 600;" class="text-center">54</td>
-				</tr>
-				<tr>
-					<th scope="row" class="text-center">124</th>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>20.00 *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>20.00 *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td style="font-weight: 600;" class="text-center">124</td>
-				</tr>
-				<tr>
-					<th scope="row" class="text-center">38</th>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>10.00 *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>10.00 *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td style="font-weight: 600;" class="text-center">38</td>
-				</tr>
-				<tr>
-					<th scope="row" class="text-center">1</th>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>5.00 *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>5.00 *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td style="font-weight: 600;" class="text-center">1</td>
-				</tr>
-				<tr>
-					<th scope="row" class="text-center">1</th>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>2.00 *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>2.00 *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td style="font-weight: 600;" class="text-center">1</td>
-				</tr>
-				<tr>
-					<th scope="row" class="text-center">1</th>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>1.00 *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>1.00 *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td style="font-weight: 600;" class="text-center">1</td>
-				</tr>
-				<tr>
-					<th scope="row" class="text-center">0</th>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>Coins *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<div class="labelinputs">
-							<span>Coins *</span> <input type="text" class="tableinput ml-1">
-						</div>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-				</tr>
-				<tr>
-					<th scope="row" class="text-center">Total</th>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<span>0</span>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-					<td class="d-flex justify-content-center" style="font-weight: 600;">
-						<span>0</span>
-					</td>
-					<td style="font-weight: 600;" class="text-center">0</td>
-				</tr>
-	<!-- </body> -->
-	</table>
-
-	<div class="container">
-	<div class="row mb-3">
-		<div
-			class="col-12 col-lg-6 col-xl-3 col-md-6 d-flex justify-content-center flex-column">
-			<div class="subbox pl-2 mt-2 mt-sm-0"
-				style="background-color: rgb(239, 239, 239);">
-				<span class="text-primary">Transaction Amount</span><br> <span>40</span>
-			</div>
+					</div>
+				</div>
+			</section>
 		</div>
-		<div
-			class="col-12 col-lg-6 col-xl-3 col-md-6 d-flex justify-content-center flex-column">
-			<div class="subbox pl-2  mt-2 mt-sm-0"
-				style="background-color: rgb(239, 239, 239);">
-				<span class="text-primary">Difference</span><br> <span>40</span>
-			</div>
-		</div>
-		<div
-			class="col-12 col-lg-6 col-xl-3 col-md-6 d-flex justify-content-center flex-column">
-		</div>
-		<div
-			class="col-12 col-lg-6 col-xl-3 col-md-6 d-flex justify-content-center flex-column">
-			<div class="subbox" style="text-align: right;">
-				<button class="btn mt-2 btn-primary">Trip</button>
-				<button class="btn mt-2 btn-primary">Back</button>
-			</div>
-		</div>
-	</div>
+		<div class="control-sidebar-bg"></div>
 	</div>
 
-</div>
-</div>
+	<script src="bower_components/jquery/dist/jquery.min.js"></script>
+	<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
+	<script src="bower_components/fastclick/lib/fastclick.js"></script>
+	<script src="dist/js/adminlte.min.js"></script>
+	<script src="dist/js/demo.js"></script>
+	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
+	<script src="dist/js/manage_accounts/accountsCommon.js"></script>
+	<script src="dist/js/manage_accounts/manualJournal.js"></script>
 </body>
 </html>

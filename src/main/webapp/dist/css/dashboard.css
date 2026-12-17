@@ -162,7 +162,7 @@
 }
 
 .skin-blue .sidebar-menu {
-    padding: 2px 12px 26px;
+    padding: 2px 10px 26px;
 }
 
 .skin-blue .sidebar-menu > li {
@@ -171,23 +171,27 @@
 
 .skin-blue .sidebar-menu > li > a {
     color: rgba(255, 255, 255, 0.9) !important;
-    font-size: 12px !important;
+    font-size: 11.5px !important;
     font-weight: 600;
-    padding: 10px 14px !important;
+    padding: 9px 28px 9px 12px !important;
     border-radius: 999px !important;
     border-bottom: none !important;
     border-left: none !important;
     display: flex;
     align-items: center;
+    white-space: normal !important;
+    word-break: break-word;
+    line-height: 1.25;
     transition: all 0.2s ease;
 }
 
 .skin-blue .sidebar-menu > li > a > i {
     color: rgba(204, 241, 245, 0.85);
-    width: 20px;
+    width: 18px;
     margin-right: 8px;
-    font-size: 13.5px;
+    font-size: 13px;
     text-align: center;
+    flex-shrink: 0;
     transition: color 0.2s ease;
 }
 
@@ -229,20 +233,33 @@
 }
 
 .skin-blue .sidebar-menu > li > .treeview-menu {
-    margin: 5px 4px 8px;
-    padding: 6px 6px;
+    margin: 5px 2px 8px;
+    padding: 6px;
     background: rgba(6, 42, 49, 0.42) !important;
     border-radius: 14px;
     border-left: 2px solid rgba(135, 224, 216, 0.45);
+    overflow: hidden;
 }
 
 .skin-blue .sidebar-menu .treeview-menu > li > a {
-    color: rgba(232, 247, 249, 0.88) !important;
-    font-size: 11.5px !important;
+    color: rgba(232, 247, 249, 0.9) !important;
+    font-size: 11px !important;
     font-weight: 500;
-    padding: 7px 10px !important;
+    padding: 6px 8px !important;
     border-bottom: none !important;
     border-radius: 9px;
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    white-space: normal !important;
+    word-break: break-word;
+    line-height: 1.35;
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li > a > i {
+    margin-top: 2px;
+    flex-shrink: 0;
+    font-size: 10px;
 }
 
 .skin-blue .sidebar-menu .treeview-menu > li > a:hover {

@@ -171,11 +171,28 @@
 										</div>
 
 
+										<div class="form-group row">
+											<label for="toAccountNo" class="col-sm-4 control-label">Credit Account No. (Optional)</label>
+											<div class="col-sm-8">
+												<input name="toAccountNo" type="text" id="toAccountNo"
+													class="form-control" Placeholder="Enter Destination Account No." />
+											</div>
+										</div>
+
+										<div class="form-group row">
+											<label for="remarks" class="col-sm-4 control-label">Remarks</label>
+											<div class="col-sm-8">
+												<input name="remarks" type="text" id="remarks"
+													class="form-control" Placeholder="Enter Transfer Remarks" />
+											</div>
+										</div>
+
 										<div class="row col-md-12">
-											<input type="submit" name="btnSave" value="Debit"
+											<div id="accountsAlertBox" class="alert" style="display:none;margin:8px 0;"></div>
+											<input type="button" name="btnSave" value="Debit / Transfer"
 												id="btnSave" class="btn btn-success pull-right margin-r-5" />
-											<input type="submit" name="btnSave" value="Delete"
-												id="btnDelete" class="btn btn-success pull-right margin-r-5" />
+											<input type="button" name="btnReset" value="Reset"
+												id="btnDelete" class="btn btn-warning pull-right margin-r-5" />
 										</div>
 									</div>
 								</div>
@@ -185,6 +202,7 @@
 						<div class="box box-success"
 							style="box-shadow: none; overflow: auto !important;">
 							<div class="box-header with-border">
+								<h3 class="box-title">Transfer History</h3>
 								<div class="box-tools pull-right"></div>
 							</div>
 							<div class="box-body">
@@ -192,18 +210,20 @@
 								<table cellspacing="0" cellpadding="3" rules="all"
 									class="display nowrap table table-hover table-striped table-bordered"
 									border="1" id="ContentPlaceHolder1_gdvData"
-									style="width: 100%; border-collapse: collapse;"
-									id="shareCertificate">
+									style="width: 100%; border-collapse: collapse;">
 									<caption></caption>
 									<tr style="color: White; background-color: #008385;">
-										<th scope="col">Select</th>
 										<th scope="col">Sr No.</th>
+										<th scope="col">Voucher No</th>
+										<th scope="col">Date</th>
 										<th scope="col">G L</th>
 										<th scope="col">Account No</th>
 										<th scope="col">Account Holder Name</th>
+										<th scope="col">Updated Balance</th>
 										<th scope="col">Trans. Amount</th>
+										<th scope="col">Action</th>
 									</tr>
-									<tbody id="">
+									<tbody id="transferTableBody">
 
 									</tbody>
 								</table>
@@ -293,11 +313,10 @@
 	<script src="dist/js/adminlte.min.js"></script>
 	<!-- AdminLTE for demo purposes -->
 	<script src="dist/js/demo.js"></script>
-	<script src="dist/js/NewAccountInvestment.js"></script>
-	<script src="dist/js/GetAllBranch.js"></script>
-	<script src="dist/js/accountingJs.js"></script>
 	<!-- Select2 -->
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
+	<script src="dist/js/manage_accounts/accountsCommon.js"></script>
+	<script src="dist/js/manage_accounts/cashTransfer.js"></script>
 </body>
 <!-- Dk/Admin/ShareIssue.aspx?ismodify=false EDB D 09:26:56 GMT -->
 </html>

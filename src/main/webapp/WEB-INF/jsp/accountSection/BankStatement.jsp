@@ -151,8 +151,8 @@
 	<script src="dist/js/demo.js"></script>
 	<!-- Select2 -->
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
-	<script src="dist/js/BankStatement.js"></script>
-	<script src="dist/js/MemberRectificationJs.js"></script>
+	<script src="dist/js/manage_accounts/accountsCommon.js"></script>
+	<script src="dist/js/manage_accounts/accountReports.js"></script>
 </body>
 
 </html>
