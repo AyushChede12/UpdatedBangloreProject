@@ -215,7 +215,8 @@
 											<td scope="col">Cr.Ledger</td>
 											<td scope="col">Dr.Ledger</td>
 											<td scope="col">Amount</td>
-											<td scope="col">Remaks</td>
+											<td scope="col">Remarks</td>
+											<td scope="col">Action</td>
 										</tr>
 										<tbody id="tableBody">
 										</tbody>

@@ -616,8 +616,8 @@
 										<th>Account Info</th>
 										<th>Details</th>
 										<th>User</th>
-										<th>Denonimation</th>
-										<th>Delete</th>
+										<th>Voucher No</th>
+										<th>Action</th>
 
 									</tr>
 								</thead>

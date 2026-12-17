@@ -1,6 +1,16 @@
 (function (window, $) {
 	'use strict';
 
+	var editingTransferId = null;
+
+	function resetTransferForm() {
+		editingTransferId = null;
+		$('#btnSave').val('Debit / Transfer');
+		$('#accountNo, #searchAccountHolder, #balanceDebit, #unclearBalance, #transAmount, #toAccountNo, #remarks').val('');
+		$('#selectAccountHolder').val('');
+		refreshVoucher();
+	}
+
 	function loadGlDropdown() {
 		$.get('/api/accounts/ledgers', function (res) {
 			var list = (res && res.data) ? res.data : [];
@@ -39,7 +49,10 @@
 					'<td>' + AccountsUI.escapeHtml(t.accountHolder) + '</td>' +
 					'<td>' + AccountsUI.formatAmount(t.balance) + '</td>' +
 					'<td><strong>' + AccountsUI.formatAmount(t.transAmount) + '</strong></td>' +
-					'<td><button type="button" class="btn btn-xs btn-danger btn-delete-transfer" data-id="' + t.id + '"><i class="fa fa-trash"></i> Reverse/Delete</button></td>' +
+					'<td>' +
+					'<button type="button" class="btn btn-xs btn-primary btn-edit-transfer" data-id="' + t.id + '"><i class="fa fa-edit"></i> Edit</button> ' +
+					'<button type="button" class="btn btn-xs btn-danger btn-delete-transfer" data-id="' + t.id + '"><i class="fa fa-trash"></i> Reverse/Delete</button>' +
+					'</td>' +
 					'</tr>';
 				$tbody.append(tr);
 			});
@@ -47,6 +60,7 @@
 	}
 
 	function refreshVoucher() {
+		if (editingTransferId) return;
 		AccountsUI.fetchNextNumbers(function (nums) {
 			$('#voucherNo').val(nums.transferVoucherNo || '');
 		});
@@ -74,17 +88,20 @@
 			remarks: $('#remarks').val() || ''
 		};
 
+		var url = editingTransferId
+			? '/api/accounts/transfers/update/' + editingTransferId
+			: '/api/accounts/transfers/save';
+
 		$('#btnSave').prop('disabled', true);
-		AccountsUI.postJson('/api/accounts/transfers/save', payload, function (res) {
+		AccountsUI.postJson(url, payload, function (res) {
 			$('#btnSave').prop('disabled', false);
 			AccountsUI.notify((res && res.message) || 'Transfer completed successfully.', false);
-			$('#transAmount, #toAccountNo, #remarks').val('');
-			refreshVoucher();
 			if (payload.accountNo) {
 				AccountsUI.lookupAccount(payload.accountNo, null, function (acc) {
 					$('#balanceDebit').val(acc.balance);
 				});
 			}
+			resetTransferForm();
 			loadTransfersTable();
 		}, function (err) {
 			$('#btnSave').prop('disabled', false);
@@ -131,8 +148,30 @@
 
 		$('#btnDelete').on('click', function (e) {
 			e.preventDefault();
-			$('#accountNo, #searchAccountHolder, #balanceDebit, #unclearBalance, #transAmount, #toAccountNo, #remarks').val('');
-			$('#selectAccountHolder').val('');
+			resetTransferForm();
+		});
+
+		$('#transferTableBody').on('click', '.btn-edit-transfer', function () {
+			var id = $(this).data('id');
+			$.get('/api/accounts/transfers/' + id, function (res) {
+				var t = res && res.data;
+				if (!t) return;
+				editingTransferId = t.id;
+				$('#voucherNo').val(t.voucherNo || '');
+				$('#branchCode').val(t.branchCode || '');
+				$('#selectBranch').val(t.branchName || '');
+				$('#numberDropdown').val(t.glHeadNo || '');
+				$('#selectGlHead').val(t.glHeadName || '');
+				$('#accountNo').val(t.accountNo || '');
+				$('#searchAccountHolder, #selectAccountHolder').val(t.accountHolder || '');
+				$('#balanceDebit').val(t.balance !== undefined ? t.balance : '');
+				$('#unclearBalance').val(t.unclearBalance || 0);
+				$('#transAmount').val(t.transAmount || '');
+				$('#toAccountNo').val(t.toAccountNo || '');
+				$('#remarks').val(t.remarks || '');
+				$('#btnSave').val('Update Transfer');
+				$('html, body').animate({ scrollTop: 0 }, 200);
+			});
 		});
 
 		$('#transferTableBody').on('click', '.btn-delete-transfer', function () {
@@ -140,6 +179,7 @@
 			if (!id || !confirm('Reverse and delete this transfer entry?')) return;
 			AccountsUI.postAction('/api/accounts/transfers/delete/' + id, function (res) {
 				AccountsUI.notify((res && res.message) || 'Transfer reversed.', false);
+				if (editingTransferId === id) resetTransferForm();
 				loadTransfersTable();
 			});
 		});

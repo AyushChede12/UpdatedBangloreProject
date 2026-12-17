@@ -1,6 +1,16 @@
 (function (window, $) {
 	'use strict';
 
+	var editingJournalId = null;
+
+	function resetJournalForm() {
+		editingJournalId = null;
+		$('#btnSaveJournal').text('Save Journal');
+		$('#amount, #remarks').val('');
+		$('#selectcrledger, #selectdrledger').val('');
+		refreshVoucher();
+	}
+
 	function loadJournalsTable(useFilter) {
 		var params = {};
 		if (useFilter) {
@@ -29,7 +39,10 @@
 					'<td>' + AccountsUI.escapeHtml(j.selectdrledger) + '</td>' +
 					'<td><strong>' + AccountsUI.formatAmount(j.amount) + '</strong></td>' +
 					'<td>' + AccountsUI.escapeHtml(j.remarks || '-') + '</td>' +
-					'<td><button type="button" class="btn btn-xs btn-danger btn-delete-journal" data-id="' + j.id + '"><i class="fa fa-trash"></i> Delete</button></td>' +
+					'<td>' +
+					'<button type="button" class="btn btn-xs btn-primary btn-edit-journal" data-id="' + j.id + '"><i class="fa fa-edit"></i> Edit</button> ' +
+					'<button type="button" class="btn btn-xs btn-danger btn-delete-journal" data-id="' + j.id + '"><i class="fa fa-trash"></i> Delete</button>' +
+					'</td>' +
 					'</tr>';
 				$tbody.append(tr);
 			});
@@ -37,6 +50,7 @@
 	}
 
 	function refreshVoucher() {
+		if (editingJournalId) return;
 		AccountsUI.fetchNextNumbers(function (nums) {
 			$('#receiptno').val(nums.journalVoucherNo || '');
 			if (!$('#txndate').val()) {
@@ -75,12 +89,15 @@
 			createdBy: 'Admin'
 		};
 
+		var url = editingJournalId
+			? '/api/accounts/journals/update/' + editingJournalId
+			: '/api/accounts/journals/save';
+
 		$('#btnSaveJournal').prop('disabled', true);
-		AccountsUI.postJson('/api/accounts/journals/save', payload, function (res) {
+		AccountsUI.postJson(url, payload, function (res) {
 			$('#btnSaveJournal').prop('disabled', false);
 			AccountsUI.notify((res && res.message) || 'Journal voucher posted.', false);
-			$('#amount, #remarks').val('');
-			refreshVoucher();
+			resetJournalForm();
 			loadJournalsTable(false);
 		}, function (err) {
 			$('#btnSaveJournal').prop('disabled', false);
@@ -108,16 +125,33 @@
 
 		$('#btnResetJournal').on('click', function (e) {
 			e.preventDefault();
-			$('#amount, #remarks').val('');
-			$('#selectcrledger, #selectdrledger').val('');
-			refreshVoucher();
+			resetJournalForm();
+		});
+
+		$('#journalTableBody').on('click', '.btn-edit-journal', function () {
+			var id = $(this).data('id');
+			$.get('/api/accounts/journals/' + id, function (res) {
+				var j = res && res.data;
+				if (!j) return;
+				editingJournalId = j.id;
+				$('#selectbranchs').val(j.selectbranch || '');
+				$('#receiptno').val(j.receiptno || '');
+				$('#txndate').val(j.txndate || '');
+				$('#selectcrledger').val(j.selectcrledger || '');
+				$('#selectdrledger').val(j.selectdrledger || '');
+				$('#amount').val(j.amount || '');
+				$('#remarks').val(j.remarks || '');
+				$('#btnSaveJournal').text('Update Journal');
+				$('html, body').animate({ scrollTop: 0 }, 200);
+			});
 		});
 
 		$('#journalTableBody').on('click', '.btn-delete-journal', function () {
 			var id = $(this).data('id');
-			if (!id || !confirm('Delete this manual journal voucher?')) return;
+			if (!id || !confirm('Delete this manual journal voucher and its synced AccountTransaction legs?')) return;
 			AccountsUI.postAction('/api/accounts/journals/delete/' + id, function (res) {
 				AccountsUI.notify((res && res.message) || 'Journal entry deleted.', false);
+				if (editingJournalId === id) resetJournalForm();
 				loadJournalsTable(false);
 			});
 		});

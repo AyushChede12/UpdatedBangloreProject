@@ -2,6 +2,7 @@
 	'use strict';
 
 	var ledgersCache = [];
+	var editingEntryId = null;
 
 	function resolveGlHeadByNo(glNo) {
 		var code = $.trim(glNo);
@@ -25,6 +26,25 @@
 			$('#glHeadNo').val(match.glHeadNo);
 			$('#selectGlHead').val(match.ledgername);
 		}
+	}
+
+	function ensureCancelButton() {
+		if (!$('#btnCancelEdit').length && $('#btnSave').length) {
+			$('<input type="button" id="btnCancelEdit" value="Cancel Edit" class="btn btn-warning pull-right margin-r-5" style="display:none;" />')
+				.insertBefore('#btnSave')
+				.on('click', resetFormMode);
+		}
+	}
+
+	function resetFormMode() {
+		editingEntryId = null;
+		$('#btnSave').val('Save Entry');
+		$('#btnCancelEdit').hide();
+		$('#amount').val('');
+		$('#penaultyAmount').val('0');
+		$('#specialInstruction').val('');
+		$('#cashierNarration').val('');
+		refreshVoucherAndScroll();
 	}
 
 	function populatePendingDropdown(entries) {
@@ -61,13 +81,16 @@
 					'<td>' + AccountsUI.escapeHtml(row.entryDate) + '</td>' +
 					'<td><strong>' + AccountsUI.formatAmount(row.amount) + '</strong>' +
 					(row.penaltyAmount > 0 ? '<br><small class="text-muted">Penalty: ' + AccountsUI.formatAmount(row.penaltyAmount) + '</small>' : '') +
-					'</td>' +
+					'<br><small class="text-info">Bal: ' + AccountsUI.formatAmount(row.balance) + '</small></td>' +
 					'<td><span class="label ' + badgeClass + '">' + AccountsUI.escapeHtml(row.paymentType) + '</span></td>' +
 					'<td>' + AccountsUI.escapeHtml(accInfo) + '</td>' +
 					'<td>' + AccountsUI.escapeHtml(row.narration || row.specialInstruction || '-') + '</td>' +
 					'<td>' + AccountsUI.escapeHtml(row.createdBy || 'Admin') + '</td>' +
 					'<td>' + AccountsUI.escapeHtml(row.voucherNo) + '</td>' +
-					'<td><button type="button" class="btn btn-xs btn-danger btn-delete-entry" data-id="' + row.id + '"><i class="fa fa-trash"></i> Delete</button></td>' +
+					'<td>' +
+					'<button type="button" class="btn btn-xs btn-primary btn-edit-entry" data-id="' + row.id + '"><i class="fa fa-edit"></i> Edit</button> ' +
+					'<button type="button" class="btn btn-xs btn-danger btn-delete-entry" data-id="' + row.id + '"><i class="fa fa-trash"></i> Delete</button>' +
+					'</td>' +
 					'</tr>';
 				$tbody.append(tr);
 			});
@@ -95,6 +118,7 @@
 	}
 
 	function refreshVoucherAndScroll() {
+		if (editingEntryId) return;
 		AccountsUI.fetchNextNumbers(function (nums) {
 			$('#voucherNo').val(nums.ledgerVoucherNo || '');
 			$('#scroll').val(nums.scrollNo || '');
@@ -128,20 +152,20 @@
 			paymentType: $('input[name="paymentType"]:checked').val() || $('#paymentType').val() || 'CREDIT'
 		};
 
+		var url = editingEntryId
+			? '/api/accounts/ledger-entries/update/' + editingEntryId
+			: '/api/accounts/ledger-entries/save';
+
 		$('#btnSave').prop('disabled', true);
-		AccountsUI.postJson('/api/accounts/ledger-entries/save', payload, function (res) {
+		AccountsUI.postJson(url, payload, function (res) {
 			$('#btnSave').prop('disabled', false);
 			AccountsUI.notify((res && res.message) || 'Cashier entry saved successfully.', false);
-			$('#amount').val('');
-			$('#penaultyAmount').val('0');
-			$('#specialInstruction').val('');
-			$('#cashierNarration').val('');
-			refreshVoucherAndScroll();
 			if (payload.accountNo) {
 				AccountsUI.lookupAccount(payload.accountNo, null, function (acc) {
 					$('#balance').val(acc.balance);
 				});
 			}
+			resetFormMode();
 			loadLedgerEntriesTable();
 		}, function (errMsg) {
 			$('#btnSave').prop('disabled', false);
@@ -168,11 +192,10 @@
 			$('#balance').val('');
 		});
 	};
-	window.setTheValueOfINDemonination = function () {
-		// kept for JSP onchange compatibility
-	};
+	window.setTheValueOfINDemonination = function () {};
 
 	$(document).ready(function () {
+		ensureCancelButton();
 		AccountsUI.loadBranches($('#selectBranch'), $('#branchCode'), false);
 		initLedgersDatalist();
 		AccountsUI.populateSavingsHolders(null, $('#accountNo'), function (acc) {
@@ -191,11 +214,40 @@
 			resolveGlHeadByName($(this).val());
 		});
 
+		$('#dataTable tbody').on('click', '.btn-edit-entry', function () {
+			var id = $(this).data('id');
+			$.get('/api/accounts/ledger-entries/' + id, function (res) {
+				var e = res && res.data;
+				if (!e) return;
+				editingEntryId = e.id;
+				$('#voucherNo').val(e.voucherNo || '');
+				$('#scroll').val(e.scrollNo || '');
+				$('#entryDate').val(e.entryDate || '');
+				$('#branchCode').val(e.branchCode || '');
+				if (e.branchName) $('#selectBranch').val(e.branchName);
+				$('#glHeadNo').val(e.glHeadNo || '');
+				$('#selectGlHead').val(e.glHeadName || '');
+				$('#accountNo').val(e.accountNo || '');
+				$('#selectAccountHolder').val(e.accountHolder || '');
+				$('#balance').val(e.balance !== undefined ? e.balance : '');
+				$('#panAadhar').val(e.panAadhar || '');
+				$('#amount').val(e.amount || '');
+				$('#penaultyAmount').val(e.penaltyAmount || 0);
+				$('#specialInstruction').val(e.specialInstruction || '');
+				$('#cashierNarration').val(e.narration || '');
+				$('input[name="paymentType"][value="' + (e.paymentType || 'CREDIT').toUpperCase() + '"]').prop('checked', true);
+				$('#btnSave').val('Update Entry');
+				$('#btnCancelEdit').show();
+				$('html, body').animate({ scrollTop: 0 }, 200);
+			});
+		});
+
 		$('#dataTable tbody').on('click', '.btn-delete-entry', function () {
 			var id = $(this).data('id');
-			if (!id || !confirm('Are you sure you want to delete this entry? Account balance will be reversed.')) return;
+			if (!id || !confirm('Delete this entry? Account balance and synced Account/Bank Transaction rows will be reversed.')) return;
 			AccountsUI.postAction('/api/accounts/ledger-entries/delete/' + id, function (res) {
 				AccountsUI.notify((res && res.message) || 'Entry deleted.', false);
+				if (editingEntryId === id) resetFormMode();
 				loadLedgerEntriesTable();
 			});
 		});
