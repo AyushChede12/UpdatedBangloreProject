@@ -20,6 +20,10 @@ function selectCodeOfAdvisor() {
             console.log(error);
         }
     });
+	
+	$("#updateBtn").click(function(){
+		alert("updated successfully");
+	})
 }
 
 $("#financialCode").change(function () {
