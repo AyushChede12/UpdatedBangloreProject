@@ -2,7 +2,6 @@
 <%@ page import="com.society.application.model.Member"%>
 <jsp:include page="../header.jsp" />
 <body class="skin-blue sidebar-mini"
-	onload="summaryDataFetchinDropDown();"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
 	<form method="post" action="" id="form1">

@@ -2,7 +2,6 @@
 <jsp:include page="../header.jsp" />
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <body class="skin-blue sidebar-mini"
-	onload="GetBranchNameInTheDropDown();"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
 	<!-- <form method="post"
@@ -102,13 +101,14 @@
 							<div class="box-header">
 								<h3 class="box-title">Search Box Table</h3>
 							</div>
-							<div class="box-body form-horizontal">
+										<div class="box-body form-horizontal">
 								<table cellspacing="0" cellpadding="3" rules="all"
 									class="display nowrap table table-hover table-striped table-bordered"
 									border="1" id="gdvData"
 									style="width: 100%; border-collapse: collapse;">
 									<caption></caption>
 									<tr style="color: White; background-color: #008385;">
+										<th scope="col">Select</th>
 										<th scope="col">Sr. No.</th>
 										<th scope="col">Member Name</th>
 										<th scope="col">DOB</th>
@@ -124,7 +124,10 @@
 									</tr>
 									<tbody id="tableBody"></tbody>
 								</table>
-								<div></div>
+								<div class="text-center" style="margin-top: 10px;">
+									<button type="button" id="btnApproveMember" class="btn btn-primary"
+										onclick="approveSelectedMembers();">Approve</button>
+								</div>
 							</div>
 						</div>
 					</div>

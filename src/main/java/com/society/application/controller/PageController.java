@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import com.society.application.repository.FinancialConsultantRepo;
 import com.society.application.repository.ManageBankRepo;
+import com.society.application.model.ClientMaster;
 import com.society.application.repository.ClientMasterRepo;
 
 @Controller
@@ -138,10 +139,27 @@ public class PageController {
 		return "customerModule/printReport";
 	}
 
+	@GetMapping("/print/{id}")
+	public String printCustomer(@org.springframework.web.bind.annotation.PathVariable("id") Long id,
+	                            Model model) {
+
+	    ClientMaster customer = clientMasterRepo.findById(id).orElse(null);
+
+	    if (customer == null) {
+	        return "redirect:/printReport";
+	    }
+
+	    model.addAttribute("customer", customer);
+
+	    return "customerModule/customerPrint";
+	}
+	
 	@GetMapping("/findCustomer")
 	public String searchMember(Model model) {
 		return "customerModule/findCustomer";
 	}
+	
+	
 
 //	--------------Manage Share -------------
 

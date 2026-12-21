@@ -1069,7 +1069,7 @@ if (status != null && status.equals("saved")) {
 
 
          
-    	<div class="form-container" id="customerTable">
+ <%--  	<div class="form-container" id="customerTable">
     <div class="box-body">
         <div class="table-responsive">
             <table class="table table-bordered table-hover table-striped custom-table datatable">
@@ -1097,7 +1097,7 @@ if (status != null && status.equals("saved")) {
         </div>
     </div>
 </div>    
-
+--%>
 		</div>				
 						</div>
 								
@@ -1481,7 +1481,7 @@ if (status != null && status.equals("saved")) {
 										<button type="button" class="btn btn-default"
 											onclick="backNominee()">PREVIOUS</button>
 										<button class="btn btn-primary pull-right" id="saveBtn"
-											onclick="saveData">SAVE</button>
+											type="submit">SAVE</button>
 									</div>
 
 								</div>
