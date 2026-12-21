@@ -59,7 +59,7 @@ Sys.WebForms.PageRequestManager._initialize('ctl00$ScriptManager1', 'form1', [],
 									<div class="form-group text-center">
 										<label></label> <a id="btnSearch"
 											class="btn btn-success margin-20"
-											href="javascript:getMemberApproval()"> <span
+											href="javascript:getdataAddInvesmentCodeforMAturity()"> <span
 											class="fa fa-search"></span> SEARCH
 										</a>
 									</div>

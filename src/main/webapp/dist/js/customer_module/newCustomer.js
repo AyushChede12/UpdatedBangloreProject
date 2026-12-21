@@ -93,6 +93,65 @@ $(document).ready(function(){
 	 {
 	    e.preventDefault();
 
+	    // ===== BLANK / DUMMY DATA CHECK =====
+	    const requiredFields = [
+	        ["authenticateFor", "Authenticate For"],
+	        ["customerId", "Customer ID"],
+	        ["customerNamePrefix", "Prefix"],
+	        ["customerName", "Customer Name"],
+	        ["registrationDate", "Registration Date"],
+	        ["dob", "DOB"],
+	        ["address", "Address"],
+	        ["state", "State"],
+	        ["district", "District"],
+	        ["taluka", "Taluka"],
+	        ["pinCode", "PIN Code"],
+	        ["aadharNo", "Aadhar No"],
+	        ["branchName", "Branch Name"],
+	        ["mobileNo", "Mobile No"],
+	        ["religion", "Religion"],
+	        ["category", "Category"],
+	        ["riskCategory", "Risk Category"],
+	        ["nationality", "Nationality"],
+	        ["nomineeName", "Nominee Name"],
+	        ["shareAllotedfrom", "Share Allotted From"],
+	        ["noOfShares", "No. of Shares"],
+	        ["shareAmount", "Share Amount"],
+	        ["paymentMode", "Payment Mode"]
+	    ];
+
+	    function isEmptyValue(v) {
+	        const s = String(v == null ? "" : v).trim();
+	        return s === "" || /^--+\s*SELECT/i.test(s) || /^SELECT\s/i.test(s);
+	    }
+
+	    for (const pair of requiredFields) {
+	        const id = pair[0];
+	        const label = pair[1];
+	        if (isEmptyValue($("#" + id).val())) {
+	            alert("Please fill " + label + ".");
+	            $("#" + id).focus();
+	            return false;
+	        }
+	    }
+
+	    if (!/^\d{10}$/.test(String($("#mobileNo").val() || "").trim())) {
+	        alert("Mobile No must be 10 digits.");
+	        $("#mobileNo").focus();
+	        return false;
+	    }
+	    if (!/^\d{12}$/.test(String($("#aadharNo").val() || "").trim())) {
+	        alert("Aadhar No must be 12 digits.");
+	        $("#aadharNo").focus();
+	        return false;
+	    }
+	    if (!/^\d{6}$/.test(String($("#pinCode").val() || "").trim())) {
+	        alert("PIN Code must be 6 digits.");
+	        $("#pinCode").focus();
+	        return false;
+	    }
+	    // ===== END BLANK / DUMMY DATA CHECK =====
+
 	    const formData = new FormData(this);
 		
 	    formData.set("clientStatusIsActive", 

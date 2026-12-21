@@ -92,9 +92,9 @@ function fetchBranchDropdownRegularEmi(){
 //get Data in Table of Regular Emi
 function getTableDataOfRegularEMI(){
 	var input = {
-		branch : document.getElementById("branch").value,
-		fromdate : document.getElementById("fromdate").value,
-		todate : document.getElementById("todate").value,
+		branch : (document.getElementById("branch") || document.getElementById("branchName")).value,
+		fromdate : (document.getElementById("fromdate") || document.getElementById("fDate")).value,
+		todate : (document.getElementById("todate") || document.getElementById("tDate")).value,
 	}
 	let myJson =JSON.stringify(input);
 	$.ajax({
