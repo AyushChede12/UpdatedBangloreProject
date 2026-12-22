@@ -1,4 +1,3 @@
-
 $(document).ready(function(){
 	
 	loadRelation();
@@ -84,8 +83,19 @@ $(document).ready(function(){
 	  
 	//set registration date
 	$("#registrationDate").val(formattedDate);
-	
-	
+	// ================= AADHAR FIELD SHOW / HIDE =================
+	function toggleAadharField() {
+	    const auth = String($("#authenticateFor").val() || "").trim().toUpperCase();
+	    if (auth === "WITHOUT AADHAR") {
+	        $("#aadharField").hide();
+	        $("#aadharNo").val("");
+	    } else {
+	        $("#aadharField").show();
+	    }
+	}
+
+	$("#authenticateFor").on("change", toggleAadharField);
+	toggleAadharField();
 	
 	//=============================FOR SAVE OR UPDATE====================
 	
@@ -111,8 +121,7 @@ $(document).ready(function(){
 	        ["mobileNo", "Mobile No"],
 	        ["religion", "Religion"],
 	        ["category", "Category"],
-	        ["riskCategory", "Risk Category"],
-	        ["nationality", "Nationality"],
+       	    ["nationality", "Nationality"],
 	        ["nomineeName", "Nominee Name"],
 	        ["shareAllotedfrom", "Share Allotted From"],
 	        ["noOfShares", "No. of Shares"],
@@ -125,9 +134,14 @@ $(document).ready(function(){
 	        return s === "" || /^--+\s*SELECT/i.test(s) || /^SELECT\s/i.test(s);
 	    }
 
+	    const isWithoutAadhar = String($("#authenticateFor").val() || "").trim().toUpperCase() === "WITHOUT AADHAR";
+
 	    for (const pair of requiredFields) {
 	        const id = pair[0];
 	        const label = pair[1];
+	        if (id === "aadharNo" && isWithoutAadhar) {
+	            continue;
+	        }
 	        if (isEmptyValue($("#" + id).val())) {
 	            alert("Please fill " + label + ".");
 	            $("#" + id).focus();
@@ -140,7 +154,7 @@ $(document).ready(function(){
 	        $("#mobileNo").focus();
 	        return false;
 	    }
-	    if (!/^\d{12}$/.test(String($("#aadharNo").val() || "").trim())) {
+	    if (!isWithoutAadhar && !/^\d{12}$/.test(String($("#aadharNo").val() || "").trim())) {
 	        alert("Aadhar No must be 12 digits.");
 	        $("#aadharNo").focus();
 	        return false;
@@ -188,6 +202,7 @@ $(document).ready(function(){
 			    // Reset form
 				$("#customerForm")[0].reset();
 				$("#registrationDate").val(formattedDate);   // add this
+				toggleAadharField();
 
 			    $("#id").val("");
 			    $("#saveBtn").text("Save");
@@ -470,7 +485,7 @@ function editCustomer(customerId) {
             $("#id").val(c.id);
 
             // Fill all fields
-            $("#authenticateFor").val(c.authenticateFor);
+            $("#authenticateFor").val(c.authenticateFor).trigger("change");
             $("#customerId").val(c.customerId);
             $("#customerNamePrefix").val(c.customerNamePrefix);
             $("#customerName").val(c.customerName);
@@ -503,7 +518,9 @@ function editCustomer(customerId) {
             $("#pinCode").val(c.pinCode);
             $("#relativeName").val(c.relativeName);
             $("#relativeRelation").val(c.relativeRelation);
-            $("#aadharNo").val(c.aadharNo);
+            if (String($("#authenticateFor").val() || "").trim().toUpperCase() !== "WITHOUT AADHAR") {
+                $("#aadharNo").val(c.aadharNo);
+            }
             $("#panNo").val(c.panNo);
             $("#voterNo").val(c.voterNo);
             $("#branchName").val(c.branchName);
