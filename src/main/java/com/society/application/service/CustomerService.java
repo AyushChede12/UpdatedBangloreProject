@@ -52,6 +52,9 @@ public class CustomerService
 			return ApiResponse.error(HttpStatus.BAD_REQUEST, "Please fill customer details before saving.");
 		}
 
+		boolean isWithoutAadhar = "WITHOUT AADHAR".equalsIgnoreCase(
+				clientDTO.getAuthenticateFor() == null ? "" : clientDTO.getAuthenticateFor().trim());
+
 		if (isEmptyValue(clientDTO.getAuthenticateFor())
 				|| isEmptyValue(clientDTO.getCustomerId())
 				|| isEmptyValue(clientDTO.getCustomerNamePrefix())
@@ -63,7 +66,7 @@ public class CustomerService
 				|| isEmptyValue(clientDTO.getDistrict())
 				|| isEmptyValue(clientDTO.getTaluka())
 				|| isEmptyValue(clientDTO.getPinCode())
-				|| isEmptyValue(clientDTO.getAadharNo())
+				|| (!isWithoutAadhar && isEmptyValue(clientDTO.getAadharNo()))
 				|| isEmptyValue(clientDTO.getBranchName())
 				|| isEmptyValue(clientDTO.getMobileNo())
 				|| isEmptyValue(clientDTO.getReligion())

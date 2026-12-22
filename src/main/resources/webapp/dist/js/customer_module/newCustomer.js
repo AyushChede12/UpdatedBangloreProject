@@ -1,4 +1,3 @@
-
 $(document).ready(function(){
 	
 	loadRelation();
@@ -84,8 +83,19 @@ $(document).ready(function(){
 	  
 	//set registration date
 	$("#registrationDate").val(formattedDate);
-	
-	
+	// ================= AADHAR FIELD SHOW / HIDE =================
+	function toggleAadharField() {
+	    const auth = String($("#authenticateFor").val() || "").trim().toUpperCase();
+	    if (auth === "WITHOUT AADHAR") {
+	        $("#aadharField").hide();
+	        $("#aadharNo").val("");
+	    } else {
+	        $("#aadharField").show();
+	    }
+	}
+
+	$("#authenticateFor").on("change", toggleAadharField);
+	toggleAadharField();
 	
 	//=============================FOR SAVE OR UPDATE====================
 	
@@ -111,7 +121,7 @@ $(document).ready(function(){
 	        ["mobileNo", "Mobile No"],
 	        ["religion", "Religion"],
 	        ["category", "Category"],
-        ["nationality", "Nationality"],
+       	    ["nationality", "Nationality"],
 	        ["nomineeName", "Nominee Name"],
 	        ["shareAllotedfrom", "Share Allotted From"],
 	        ["noOfShares", "No. of Shares"],
@@ -124,9 +134,14 @@ $(document).ready(function(){
 	        return s === "" || /^--+\s*SELECT/i.test(s) || /^SELECT\s/i.test(s);
 	    }
 
+	    const isWithoutAadhar = String($("#authenticateFor").val() || "").trim().toUpperCase() === "WITHOUT AADHAR";
+
 	    for (const pair of requiredFields) {
 	        const id = pair[0];
 	        const label = pair[1];
+	        if (id === "aadharNo" && isWithoutAadhar) {
+	            continue;
+	        }
 	        if (isEmptyValue($("#" + id).val())) {
 	            alert("Please fill " + label + ".");
 	            $("#" + id).focus();
@@ -139,7 +154,7 @@ $(document).ready(function(){
 	        $("#mobileNo").focus();
 	        return false;
 	    }
-	    if (!/^\d{12}$/.test(String($("#aadharNo").val() || "").trim())) {
+	    if (!isWithoutAadhar && !/^\d{12}$/.test(String($("#aadharNo").val() || "").trim())) {
 	        alert("Aadhar No must be 12 digits.");
 	        $("#aadharNo").focus();
 	        return false;
@@ -187,6 +202,7 @@ $(document).ready(function(){
 			    // Reset form
 				$("#customerForm")[0].reset();
 				$("#registrationDate").val(formattedDate);   // add this
+				toggleAadharField();
 
 			    $("#id").val("");
 			    $("#saveBtn").text("Save");
@@ -262,7 +278,7 @@ function loadRelation()
 	            $.each(response.data, function (index, data) {
 	                dropdown.append(
 	                    $('<option>', {
-	                        value: data.id,   
+	                        value: data.relationName,   
 	                        text: data.relationName 
 	                    })
 	                );
@@ -394,18 +410,18 @@ function populateCustomerTable(customers) {
                 <td>${c.id || ""}</td>
                 <td>${c.authenticateFor || ""}</td>
                 <td>${c.customerId || ""}</td>
+				<td>${c.customerNo || ""}</td>
                 <td>${c.customerName || ""}</td>
                 <td>${c.registrationDate || ""}</td>
                 <td>${c.gender || ""}</td>
                 <td>${c.dob || ""}</td>
                 <td>${c.age || ""}</td>
-                <td>${c.address || ""}</td>
                 <td>${c.aadharNo || ""}</td>
                 <td>${c.panNo || ""}</td>
                 <td>${c.voterNo || ""}</td>
                 <td>${c.mobileNo || ""}</td>
                 <td>${c.emailId || ""}</td>
-				<td>
+				<td style="white-space: nowrap;">
 				<button type="button"  class="btn btn-xs btn-success"
 				        onclick="editCustomer(${c.id})"> Edit
 				</button>
@@ -469,7 +485,7 @@ function editCustomer(customerId) {
             $("#id").val(c.id);
 
             // Fill all fields
-            $("#authenticateFor").val(c.authenticateFor);
+            $("#authenticateFor").val(c.authenticateFor).trigger("change");
             $("#customerId").val(c.customerId);
             $("#customerNamePrefix").val(c.customerNamePrefix);
             $("#customerName").val(c.customerName);
@@ -480,19 +496,31 @@ function editCustomer(customerId) {
             $("#maritalStatus").val(c.maritalStatus);
             $("#address").val(c.address);
 			
+		
 			// Set state and trigger district load
 			$("#state").val(c.state).trigger("change");
-			
+
 			setTimeout(function () {
-			    $("#district").val(c.district);
+
+			    // Set district and trigger taluka load
+			    $("#district").val(c.district).trigger("change");
+
+			    setTimeout(function () {
+
+			        // Now taluka dropdown will be loaded
+			        $("#taluka").val(c.taluka);
+
+			    }, 500);
+
 			}, 500);
-			
             $("#taluka").val(c.taluka);
             $("#village").val(c.village);
             $("#pinCode").val(c.pinCode);
             $("#relativeName").val(c.relativeName);
             $("#relativeRelation").val(c.relativeRelation);
-            $("#aadharNo").val(c.aadharNo);
+            if (String($("#authenticateFor").val() || "").trim().toUpperCase() !== "WITHOUT AADHAR") {
+                $("#aadharNo").val(c.aadharNo);
+            }
             $("#panNo").val(c.panNo);
             $("#voterNo").val(c.voterNo);
             $("#branchName").val(c.branchName);
