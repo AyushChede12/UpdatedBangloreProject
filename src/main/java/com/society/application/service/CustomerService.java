@@ -68,7 +68,6 @@ public class CustomerService
 				|| isEmptyValue(clientDTO.getMobileNo())
 				|| isEmptyValue(clientDTO.getReligion())
 				|| isEmptyValue(clientDTO.getCategory())
-				|| isEmptyValue(clientDTO.getRiskCategory())
 				|| isEmptyValue(clientDTO.getNationality())
 				|| isEmptyValue(clientDTO.getNomineeName())
 				|| isEmptyValue(clientDTO.getShareAllotedfrom())
