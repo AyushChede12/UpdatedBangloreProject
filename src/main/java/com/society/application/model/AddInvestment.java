@@ -1,87 +1,227 @@
+
 package com.society.application.model;
 
 import javax.persistence.Entity;
+import javax.persistence.Table;
+import javax.persistence.Column;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Transient;
+import javax.persistence.Lob;
 
 @Entity
+@Table(name = "add_investment")
 public class AddInvestment {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO)
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
+
 	private String policyDate;
+
+	@Column(length = 50)
 	private String searchMemberCode;
+
+	@Column(length = 100)
 	private String memberName;
+
+	@Column(length = 20)
 	private String dob;
+
+	@Column(length = 10)
 	private String age;
+
+	@Column(length = 100)
 	private String relativeName;
+
+	@Column(length = 20)
 	private String phoneno;
+
+	@Column(length = 100)
 	private String nomineeName;
+
+	@Column(length = 10)
 	private String nomineeAge;
+
+	@Column(length = 50)
 	private String nomineeRelation;
+
+	@Column(columnDefinition = "TEXT")
 	private String address;
+
+	@Column(length = 100)
 	private String district;
+
+	@Column(length = 100)
 	private String state;
+
+	@Column(length = 10)
 	private String pin;
+
+	@Column(length = 100)
 	private String cspname;
+
+	@Column(length = 50)
 	private String modeOfOp;
+
+	@Column(length = 50)
 	private String jointCode;
+
+	@Column(length = 100)
 	private String jointName;
+
+	@Column(length = 20)
 	private String mDate;
+
+	@Column(length = 50)
 	private String schemeType;
+
+	@Column(length = 100)
 	private String schemeName;
+
+	@Column(length = 30)
 	private String term;
+
+	@Column(length = 30)
 	private String mode;
+
+	@Column(length = 50)
 	private String misMode;
+
+	@Column(length = 30)
 	private String policyAmount;
+
+	@Column(length = 30)
 	private String totalDeposit;
+
+	@Column(length = 30)
 	private String maturityAmount;
+
+	@Column(length = 30)
 	private String mISInterest;
+
+	@Column(length = 30)
 	private String paymode;
+
+	@Column(columnDefinition = "TEXT")
 	private String remarks;
+
+	@Column(length = 50)
 	private String advisorCode;
+
+	@Column(length = 100)
 	private String advisorName;
+
+	@Column(length = 10)
 	private String chkisSms;
+
+	@Lob
 	private byte[] photo;
+
+	@Lob
 	private byte[] signature;
+
+	@Column(length = 50)
 	private String policyno;
+
+	@Column(length = 30)
 	private String amount;
+
+	@Column(length = 50)
 	private String transactionType;
+
+	@Column(length = 50)
 	private String transactionFor;
+
+	@Column(length = 30)
 	private String balance;
+
+	@Column(length = 50)
 	private String planCode;
+
+	@Column(length = 50)
 	private String empCode;
+
+	@Column(length = 20)
 	private String tDate;
+
+	@Column(length = 20)
 	private String fDate;
+
+	@Column(length = 100)
 	private String branchName;
+
+	@Column(length = 100)
 	private String applicantName;
+
+	@Column(length = 100)
 	private String planName;
+
+	@Column(length = 20)
 	private String renewalDate;
+
+	@Column(length = 30)
 	private String amtDue;
+
+	@Column(length = 30)
 	private String lastInstPaid;
+
+	@Column(length = 20)
 	private String dueDate;
+
+	@Column(length = 30)
 	private String latefine;
+
+	@Column(length = 20)
 	private String noOfInstPaid;
+
+	@Column(length = 50)
 	private String collectorCode;
+
+	@Column(length = 30)
 	private String flag;
+
+	@Column(length = 20)
 	private String applicationDate;
+
+	@Column(length = 20)
 	private String paymentDate;
+
+	@Column(length = 30)
 	private String roi;
+
+	@Column(length = 30)
 	private String penalty;
+
+	@Column(length = 50)
 	private String reqUser;
+
+	@Column(length = 20)
 	private String approvalDate;
+
+	@Column(length = 50)
 	private String appBranch;
+
+	@Column(length = 30)
 	private String deduction;
+
+	@Column(length = 30)
 	private String adjustment;
+
+	@Column(length = 50)
 	private String aprovalStatus;
+
 	@Transient
 	private String frontEndPhoto;
+
 	@Transient
 	private String frontEndSignature;
+
+	@Column(length = 100)
 	private String createdBy;
+
+	@Column(length = 30)
 	private String createdDt;
 
 	public String getAppBranch() {
@@ -643,5 +783,4 @@ public class AddInvestment {
 	public void setCreatedDt(String createdDt) {
 		this.createdDt = createdDt;
 	}
-
 }
