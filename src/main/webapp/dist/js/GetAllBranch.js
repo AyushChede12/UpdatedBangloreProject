@@ -1,33 +1,56 @@
 function GetBranchNameInTheDropDown(){
-			//alert("hi")
-  			$.ajax({
-            type:"get",
-            contentType: "application/json",
-            url: 'getAllBranch',
-            asynch: false,
-            success: function(data) {
+    // duplicate load guard (page reload par reset ho jata hai)
+    if (window.__branchDropdownLoading) return;
+    var $branch = $("#branchName");
+    if ($branch.length && $branch.data("branchesLoaded")) return;
+
+    window.__branchDropdownLoading = true;
+    $.ajax({
+        type: "get",
+        contentType: "application/json",
+        url: '/api/customization/getAllBranchMaster',
+        asynch: false,
+        success: function(response) {
             var appenddata1 = "";
-                    //var jsonData1 = JSON.parse(data1.d);
-                    for (var i = 0; i < data.length; i++) {
-                        if (!data[i].name.includes('Interest')) {
-                          appenddata1 += "<option value='" + data[i].name + "'>" + data[i].name + "</option>";
-                    	}
-                    }
-                    $("#selectbranch").append(appenddata1);  
-                    $("#selectbranchs").append(appenddata1);  
-                    $("#paybranch").append(appenddata1);  
-                    $("#branchName").append(appenddata1); 
-                    $("#selectbranchfyz").append(appenddata1); 
-                    $("#fromBranch").append(appenddata1); 
-                    $("#toBranch").append(appenddata1);   
-                    $("#branch").append(appenddata1); 
-                    $("#selectBranch").append(appenddata1);    
-            } ,
-    	    error: function(){
-    	    	alert("Device control failed");
-    	    }
-        });
+            var data = (response && response.data) ? response.data : response;
+            if (!Array.isArray(data)) {
+                data = [];
+            }
+            for (var i = 0; i < data.length; i++) {
+                var branchName = data[i].branchName || data[i].name || '';
+                if (branchName && !branchName.includes('Interest')) {
+                    appenddata1 += "<option value='" + branchName + "'>" + branchName + "</option>";
+                }
+            }
+            $("#selectbranch").append(appenddata1);
+            $("#selectbranchs").append(appenddata1);
+            $("#paybranch").append(appenddata1);
+            $("#branchName").append(appenddata1);
+            $("#selectbranchfyz").append(appenddata1);
+            $("#fromBranch").append(appenddata1);
+            $("#toBranch").append(appenddata1);
+            $("#branch").append(appenddata1);
+            $("#selectBranch").append(appenddata1);
+
+            $("#branchName, #selectbranch, #selectbranchs, #paybranch, #selectbranchfyz, #fromBranch, #toBranch, #branch, #selectBranch")
+                .data("branchesLoaded", true);
+        },
+        error: function(){
+            console.error("Branch dropdown load failed");
+        },
+        complete: function() {
+            window.__branchDropdownLoading = false;
+        }
+    });
 }
+
+// Fallback: agar body onload miss ho jaye to bhi load ho
+$(document).ready(function () {
+    var $branch = $("#branchName");
+    if ($branch.length && $branch.find("option").length <= 1) {
+        GetBranchNameInTheDropDown();
+    }
+});
 
 function GetAccountNumberInTheDropDown(){
 	$.ajax({
@@ -280,5 +303,3 @@ function getCashStatement123() {
         }
     });
 }
-
-

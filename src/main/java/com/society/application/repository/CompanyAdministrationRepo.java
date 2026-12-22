@@ -14,7 +14,7 @@ public interface CompanyAdministrationRepo extends JpaRepository<CompanyAdminist
 	CompanyAdministration findBycompanyName(String companyName);
 
 	List<CompanyAdministration> findByshortName(String companyName);
-
-	CompanyAdministration findByiDcompany(int iD);
+    CompanyAdministration findByiDcompany(int iD);
+	
 
 }

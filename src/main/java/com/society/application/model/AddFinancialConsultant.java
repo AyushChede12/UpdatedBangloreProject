@@ -33,6 +33,49 @@ public class AddFinancialConsultant {
 
 	private String branchName;
 
+
+@DateTimeFormat(pattern = "yyyy-MM-dd")
+private LocalDate promotionDate;
+
+public LocalDate getPromotionDate() {
+	return promotionDate;
+}
+
+public void setPromotionDate(LocalDate promotionDate) {
+	this.promotionDate = promotionDate;
+}
+
+public String getSeniorCode() {
+	return seniorCode;
+}
+
+public void setSeniorCode(String seniorCode) {
+	this.seniorCode = seniorCode;
+}
+
+public String getSeniorName() {
+	return seniorName;
+}
+
+public void setSeniorName(String seniorName) {
+	this.seniorName = seniorName;
+}
+
+public String getSeniorPosition() {
+	return seniorPosition;
+}
+
+public void setSeniorPosition(String seniorPosition) {
+	this.seniorPosition = seniorPosition;
+}
+
+private String seniorCode;
+
+private String seniorName;
+
+private String seniorPosition;
+
+	
 	public Long getId() {
 		return id;
 	}

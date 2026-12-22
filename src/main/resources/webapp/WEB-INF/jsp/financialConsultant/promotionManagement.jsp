@@ -227,9 +227,12 @@
 						alert("Updated Successfully")
 						window.location.href = "collectorPromotion";
 					},
-					error : function(error) {
-						alert(error)
-						console.log(error);
+					error: function(xhr, status, error) {
+					    console.log("Status:", status);
+					    console.log("Error:", error);
+					    console.log("Response:", xhr.responseText);
+
+					    alert(xhr.responseText || error || "Something went wrong");
 					}
 				});
 			});
