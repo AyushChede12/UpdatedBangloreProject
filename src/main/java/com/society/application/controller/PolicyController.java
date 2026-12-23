@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.society.application.model.*;
 import com.society.application.service.PolicyService;
-
+import com.society.application.model.ClientMaster;
 @RestController
 @RequestMapping("/api/policies")
 @CrossOrigin
@@ -255,6 +255,12 @@ public class PolicyController {
         policyService.deleteInvestment(id);
 
         return ResponseEntity.ok("Policy deleted successfully");
+    }
+    
+ // FETCH ALL CLIENTS FOR MEMBER DROPDOWN
+    @GetMapping("/getAllClients")
+    public ResponseEntity<List<ClientMaster>> getAllClients() {
+        return ResponseEntity.ok(policyService.getAllClients());
     }
 
 }

@@ -28,9 +28,12 @@ public class PolicyService {
 
     @Autowired
     private MISDepositRepo misRepository;
+    
+    @Autowired
+    private ClientMasterRepo clientMasterRepo;	
 
     // =====================================
-    // DAILY DEPOSIT
+    // DAILY DEPOSIT chetan
     // =====================================
 
     public DailyDeposite saveDD(DailyDeposite dd) {
@@ -52,7 +55,7 @@ public class PolicyService {
 
 
     // =====================================
-    // RECURRING DEPOSIT
+    // RECURRING DEPOSIT    chetan
     // =====================================
 
     public RecurringDeposit saveRD(RecurringDeposit rd) {
@@ -74,7 +77,7 @@ public class PolicyService {
 
 
     // =====================================
-    // FIXED DEPOSIT
+    // FIXED DEPOSIT    chetan
     // =====================================
 
     public FixedDeposit saveFD(FixedDeposit fd) {
@@ -96,7 +99,7 @@ public class PolicyService {
 
 
     // =====================================
-    // MONTHLY INCOME SCHEME
+    // MONTHLY INCOME SCHEME    chetan
     // =====================================
 
     public MISDeposit saveMISD(MISDeposit misd) {
@@ -118,7 +121,7 @@ public class PolicyService {
     
     
     // =====================================
-    // ADD INVESTMENT / MANAGE POLICY
+    // ADD INVESTMENT / MANAGE POLICY   chetan	
     // =====================================
 
 
@@ -147,4 +150,12 @@ public class PolicyService {
  public void deleteInvestment(int id) {
      addInvestmentRepo.deleteById(id);
  }
+ 
+
+//FETCH CLIENT MASTER CUSTOMERS
+
+
+public List<ClientMaster> getAllClients() {
+  return clientMasterRepo.findAll();
+}
 }
