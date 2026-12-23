@@ -790,7 +790,7 @@ function check()
       }
    </script>
    
-   <script>
+ <%--  <script>
       function printTable() {
           const table = document.querySelector('table');
           const printWindow = window.open('', '', 'height=500,width=800');
@@ -804,6 +804,7 @@ function check()
         }
    </script>
 
+--%>
 	<script>
         function uploadFile(str,module) {
         	//alert(str);

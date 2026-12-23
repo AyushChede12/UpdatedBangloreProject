@@ -1,6 +1,6 @@
 <jsp:include page="../header.jsp" />
 <body class="skin-blue sidebar-mini"
-	onload="selectCodeOfAdvisor(); selectCodeOfAdvisoridPosition(); getBranchName()"
+	onload="selectCodeOfAdvisor()"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
 	<!--     <form method="post" action="updateColectorPromotion"  modelAttribute="user" id="form1"> -->
@@ -199,7 +199,7 @@
 
 
 						<div class="box-footer text-center " style="margin-top: 15px;">
-							<button type="submit" class="btn btn-success">Update</button>
+							<button type="submit" id="updateBtn" class="btn btn-success">Update</button>
 						</div>
 					</form>
 				</div>
@@ -217,15 +217,14 @@
 				console.log(formData);
 
 				$.ajax({
-					url : "updateThroughSelectedCode",
+					url : "/api/financial/updateThroughSelectedCode",
 					type : "POST",
 					data : formData,
 					processData : false,
 					contentType : false,
 					success : function(data) {
 
-						alert("Updated Successfully")
-						window.location.href = "collectorPromotion";
+						
 					},
 					error : function(error) {
 						alert(error)

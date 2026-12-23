@@ -169,33 +169,32 @@ function getMemberRepottSearch() {
 			//alert(data.fDate);
 			//alert(data.tDate);
 			
-			for (let i = 0; i < 1; i++) {
-				//alert(data[i].branchName)
-				var j=1;
-				const tableData1 = data.map(function(value) {
-					return (
-						`<tr>
-                         <td>${j++}</td> 
-						 <td>${value.memberName}</td>   
-					     <td>${value.dob}</td>  
-					     <td>${value.relativeName}</td>  
-					     <td>${value.address}</td>    
-                         <td>${value.phoneno}</td>
-                         <td>${value.aadharNo}</td>
-                         <td>${value.pan}</td>  		
-                         </tr>`
-					);
-				}).join('');
-				const tableBody1 = document.querySelector("#tableBody");
-				tableBody1.innerHTML = tableData1;
-			}
-		},
-		error: function() {
-			alert("Device control failed");
-		}
-	});
-}
+			var j = 1;
 
+			const tableData = data.map(function(value) {
+			    return (
+			        `<tr>
+			            <td>${j++}</td>
+			            <td>${value.memberName || ''}</td>
+			            <td>${value.gender || ''}</td>
+			            <td>${value.dob || ''}</td>
+			            <td>${value.aadharNo || ''}</td>
+			            <td>${value.clientNo || ''}</td>
+			            <td>${value.phoneno || ''}</td>
+			            <td>${value.nomineeName || ''}</td>
+			        </tr>`
+			    );
+			}).join('');
+
+			document.querySelector("#table1").innerHTML = tableData;
+			
+			document.querySelector("#table1").innerHTML = tableData;
+					},
+					error: function() {
+						alert("Device control failed");
+					}
+				});
+			}
 //Data Fetch in DropDown                     
 function  dropDownBranchCode() {
 	

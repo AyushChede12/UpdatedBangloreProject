@@ -1,194 +1,165 @@
+
 package com.society.application.model;
+
+import java.math.BigDecimal;
 
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Table;
 
 @Entity
+@Table(name = "fixed_deposit")
 public class FixedDeposit {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO)
-	private int id;
-	private String fixedDeposit;
-	private String fdPlanName;
-	private String fDMinimumAmount;
-	private String fDInterestRate;
-	private String fDTermType;
-	private String fDTerm;
-	private String fDInterestType;
-	private String fDCompoundIntrval;
-	private String fDTotalDeposit;
-	private String fDMaturityAmount;
-	private String fDComN;
-	private String fDStatus;
-	private String fplancode;
-	private String fmonthfrom;
-	private String fmonthto;
-	private String froi;
-	private String fdeduction;
-	private String createdBy;
-	private String createdDt;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	public String getFplancode() {
-		return fplancode;
+    private String planName;
+    private BigDecimal minimumAmount;
+    private BigDecimal interestRate;
+    private String termMode;
+    private Integer term;
+    private BigDecimal commNew;
+    private BigDecimal commRenew;
+    private String compoundInterval;
+
+    // Additional Fields
+    private BigDecimal totalDeposit;
+    private BigDecimal maturityAmount;
+    private Boolean flexi;
+    private Integer grace;
+    private BigDecimal latefine;
+    private String status;
+    private String interestType;
+
+    public String getInterestType() {
+		return interestType;
 	}
 
-	public void setFplancode(String fplancode) {
-		this.fplancode = fplancode;
+	public void setInterestType(String interestType) {
+		this.interestType = interestType;
 	}
 
-	public int getId() {
-		return id;
-	}
+	public Long getId() {
+        return id;
+    }
 
-	public void setId(int id) {
-		this.id = id;
-	}
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-	public String getFixedDeposit() {
-		return fixedDeposit;
-	}
+    public String getPlanName() {
+        return planName;
+    }
 
-	public void setFixedDeposit(String fixedDeposit) {
-		this.fixedDeposit = fixedDeposit;
-	}
+    public void setPlanName(String planName) {
+        this.planName = planName;
+    }
 
-	public String getFdPlanName() {
-		return fdPlanName;
-	}
+    public BigDecimal getMinimumAmount() {
+        return minimumAmount;
+    }
 
-	public void setFdPlanName(String fdPlanName) {
-		this.fdPlanName = fdPlanName;
-	}
+    public void setMinimumAmount(BigDecimal minimumAmount) {
+        this.minimumAmount = minimumAmount;
+    }
 
-	public String getfDMinimumAmount() {
-		return fDMinimumAmount;
-	}
+    public BigDecimal getInterestRate() {
+        return interestRate;
+    }
 
-	public void setfDMinimumAmount(String fDMinimumAmount) {
-		this.fDMinimumAmount = fDMinimumAmount;
-	}
+    public void setInterestRate(BigDecimal interestRate) {
+        this.interestRate = interestRate;
+    }
 
-	public String getfDInterestRate() {
-		return fDInterestRate;
-	}
+    public String getTermMode() {
+        return termMode;
+    }
 
-	public void setfDInterestRate(String fDInterestRate) {
-		this.fDInterestRate = fDInterestRate;
-	}
+    public void setTermMode(String termMode) {
+        this.termMode = termMode;
+    }
 
-	public String getfDTermType() {
-		return fDTermType;
-	}
+    public Integer getTerm() {
+        return term;
+    }
 
-	public void setfDTermType(String fDTermType) {
-		this.fDTermType = fDTermType;
-	}
+    public void setTerm(Integer term) {
+        this.term = term;
+    }
 
-	public String getfDTerm() {
-		return fDTerm;
-	}
+    public BigDecimal getCommNew() {
+        return commNew;
+    }
 
-	public void setfDTerm(String fDTerm) {
-		this.fDTerm = fDTerm;
-	}
+    public void setCommNew(BigDecimal commNew) {
+        this.commNew = commNew;
+    }
 
-	public String getfDInterestType() {
-		return fDInterestType;
-	}
+    public BigDecimal getCommRenew() {
+        return commRenew;
+    }
 
-	public void setfDInterestType(String fDInterestType) {
-		this.fDInterestType = fDInterestType;
-	}
+    public void setCommRenew(BigDecimal commRenew) {
+        this.commRenew = commRenew;
+    }
 
-	public String getfDCompoundIntrval() {
-		return fDCompoundIntrval;
-	}
+    public String getCompoundInterval() {
+        return compoundInterval;
+    }
 
-	public void setfDCompoundIntrval(String fDCompoundIntrval) {
-		this.fDCompoundIntrval = fDCompoundIntrval;
-	}
+    public void setCompoundInterval(String compoundInterval) {
+        this.compoundInterval = compoundInterval;
+    }
 
-	public String getfDTotalDeposit() {
-		return fDTotalDeposit;
-	}
+    public BigDecimal getTotalDeposit() {
+        return totalDeposit;
+    }
 
-	public void setfDTotalDeposit(String fDTotalDeposit) {
-		this.fDTotalDeposit = fDTotalDeposit;
-	}
+    public void setTotalDeposit(BigDecimal totalDeposit) {
+        this.totalDeposit = totalDeposit;
+    }
 
-	public String getfDMaturityAmount() {
-		return fDMaturityAmount;
-	}
+    public BigDecimal getMaturityAmount() {
+        return maturityAmount;
+    }
 
-	public void setfDMaturityAmount(String fDMaturityAmount) {
-		this.fDMaturityAmount = fDMaturityAmount;
-	}
+    public void setMaturityAmount(BigDecimal maturityAmount) {
+        this.maturityAmount = maturityAmount;
+    }
 
-	public String getfDComN() {
-		return fDComN;
-	}
+    public Boolean getFlexi() {
+        return flexi;
+    }
 
-	public void setfDComN(String fDComN) {
-		this.fDComN = fDComN;
-	}
+    public void setFlexi(Boolean flexi) {
+        this.flexi = flexi;
+    }
 
-	public String getfDStatus() {
-		return fDStatus;
-	}
+    public Integer getGrace() {
+        return grace;
+    }
 
-	public void setfDStatus(String fDStatus) {
-		this.fDStatus = fDStatus;
-	}
+    public void setGrace(Integer grace) {
+        this.grace = grace;
+    }
 
-	public String getFmonthfrom() {
-		return fmonthfrom;
-	}
+    public BigDecimal getLatefine() {
+        return latefine;
+    }
 
-	public void setFmonthfrom(String fmonthfrom) {
-		this.fmonthfrom = fmonthfrom;
-	}
+    public void setLatefine(BigDecimal latefine) {
+        this.latefine = latefine;
+    }
 
-	public String getFmonthto() {
-		return fmonthto;
-	}
+    public String getStatus() {
+        return status;
+    }
 
-	public void setFmonthto(String fmonthto) {
-		this.fmonthto = fmonthto;
-	}
-
-	public String getFroi() {
-		return froi;
-	}
-
-	public void setFroi(String froi) {
-		this.froi = froi;
-	}
-
-	public String getFdeduction() {
-		return fdeduction;
-	}
-
-	public void setFdeduction(String fdeduction) {
-		this.fdeduction = fdeduction;
-	}
-
-	public String getCreatedBy() {
-		return createdBy;
-	}
-
-	public void setCreatedBy(String createdBy) {
-		this.createdBy = createdBy;
-	}
-
-	public String getCreatedDt() {
-		return createdDt;
-	}
-
-	public void setCreatedDt(String createdDt) {
-		this.createdDt = createdDt;
-	}
-
+    public void setStatus(String status) {
+        this.status = status;
+    }
 }

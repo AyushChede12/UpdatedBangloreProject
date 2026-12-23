@@ -1,45 +1,105 @@
 /* MEMBER APPROVAL */
 function getMemberApproval() {
-    var input = {
-        branchName: document.getElementById("branchName").value,
-        fDate: document.getElementById("fDate").value,
-        tDate: document.getElementById("tDate").value,
-    };
-	console.log("Input:", input);
-    const myJson = JSON.stringify(input);
+    var branchName = document.getElementById("branchName").value;
+    var fromDate = document.getElementById("fDate").value;
+    var toDate = document.getElementById("tDate").value;
+
+    if (!branchName) {
+        alert("Please select branch.");
+        return;
+    }
+    if (!fromDate || !toDate) {
+        alert("Please select From Date and To Date.");
+        return;
+    }
+
+    $.ajax({
+        type: "GET",
+        url: "/api/customer/getCustomerByBranchAndDate",
+        data: {
+            branchName: branchName,
+            fromDate: fromDate,
+            toDate: toDate
+        },
+        success: function (data) {
+            var tableData = "";
+            var list = Array.isArray(data) ? data : [];
+
+            if (list.length === 0) {
+                tableData = '<tr><td colspan="13" class="text-center">No records found.</td></tr>';
+            } else {
+                for (var i = 0; i < list.length; i++) {
+                    var value = list[i] || {};
+                    var j = i + 1;
+                    var isApproved = value.approved === true || value.approved === 1 || value.approved === "1" || value.isApproved === true || value.isApproved === 1 || value.isApproved === "1";
+                    var checkboxCell = '';
+                    if (value.id && !isApproved) {
+                        checkboxCell = '<input type="checkbox" class="member-approve-checkbox" value="' + value.id + '">';
+                    } else if (isApproved) {
+                        checkboxCell = '<span class="label label-success">Approved</span>';
+                    } else {
+                        checkboxCell = '-';
+                    }
+
+                    tableData += '<tr>' +
+                        '<td class="text-center">' + checkboxCell + '</td>' +
+                        '<td>' + j + '</td>' +
+                        '<td>' + (value.customerName || value.memberName || '') + '</td>' +
+                        '<td>' + (value.dob || '') + '</td>' +
+                        '<td>' + (value.age || '') + '</td>' +
+                        '<td>' + (value.gender || '') + '</td>' +
+                        '<td>' + (value.address || '') + '</td>' +
+                        '<td>' + (value.education || '') + '</td>' +
+                        '<td>' + (value.aadharNo || '') + '</td>' +
+                        '<td>' + (value.panNo || value.pan || '') + '</td>' +
+                        '<td>' + (value.mobileNo || value.phoneno || '') + '</td>' +
+                        '<td>' + (value.emailId || value.emailid || '') + '</td>' +
+                        '<td>' + (value.branchName || '') + '</td>' +
+                    '</tr>';
+                }
+            }
+
+            document.querySelector("#tableBody").innerHTML = tableData;
+        },
+        error: function (xhr) {
+            console.error("Member approval search failed:", xhr && xhr.responseText ? xhr.responseText : xhr);
+            alert("Failed to retrieve data");
+        }
+    });
+}
+
+function approveSelectedMembers() {
+    var selectedIds = [];
+    $(".member-approve-checkbox:checked").each(function () {
+        selectedIds.push(parseInt($(this).val(), 10));
+    });
+
+    if (selectedIds.length === 0) {
+        alert("Please select at least one customer to approve.");
+        return;
+    }
+
+    if (!confirm("Approve selected customer(s)?")) {
+        return;
+    }
 
     $.ajax({
         type: "POST",
+        url: "/api/customer/approveMembers",
         contentType: "application/json",
-        data: myJson,
-        url: 'memberApproval',
-        async: false,
-        success: function (data) {
-            var tableData = "";
-            for (let i = 0; i < data.length; i++) {
-                const value = data[i];
-                var j = i + 1;
-                tableData += `<tr>
-                    <td>${j}</td>
-                    <td>${value.memberName}</td>
-                    <td>${value.dob}</td>
-                    <td>${value.age}</td>
-                    <td>${value.gender}</td>
-                    <td>${value.address}</td>
-                    <td>${value.education}</td>
-                    <td>${value.aadharNo}</td>
-                    <td>${value.pan}</td>
-                    <td>${value.phoneno}</td>
-                    <td>${value.emailid}</td>
-                    <td>${value.branchName}</td>
-                </tr>`;
+        data: JSON.stringify({ ids: selectedIds }),
+        success: function (response) {
+            alert((response && response.message) ? response.message : "Customer approved successfully.");
+            getMemberApproval();
+        },
+        error: function (xhr) {
+            console.error("Member approval failed:", xhr && xhr.responseText ? xhr.responseText : xhr);
+            var msg = "Failed to approve customer.";
+            if (xhr && xhr.responseJSON && xhr.responseJSON.message) {
+                msg = xhr.responseJSON.message;
             }
-            const tableBody = document.querySelector("#tableBody");
-            tableBody.innerHTML = tableData;
-        },
-        error: function () {
-            alert("Failed to retrieve data");
-        },
+            alert(msg);
+        }
     });
 }
 
@@ -300,8 +360,8 @@ var tDate = document.getElementById("tDate");
 function getTableBranchNameRebewalApproval(){
 
 var branchName = document.getElementById("branchName");
-var fromdate = document.getElementById("fromdate");
-var todate = document.getElementById("todate");
+var fromdate = document.getElementById("fromdate") || document.getElementById("fDate");
+var todate = document.getElementById("todate") || document.getElementById("tDate");
 		var input1 = {
                      "branchname": branchName.value,
 
@@ -388,8 +448,8 @@ var todate = document.getElementById("todate");
 function getTableBranchNamesavingTransactionl(){
 
 var branchName = document.getElementById("branchName");
-var fromdate = document.getElementById("fromdate");
-var todate = document.getElementById("todate");
+var fromdate = document.getElementById("fromdate") || document.getElementById("fDate");
+var todate = document.getElementById("todate") || document.getElementById("tDate");
 		var input1 = {
                      "branchName": branchName.value,
 

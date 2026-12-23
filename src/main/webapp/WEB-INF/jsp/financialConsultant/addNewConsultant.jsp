@@ -378,53 +378,46 @@ if (status != null && status.equals("success")) {
 
 										<div class="col-md-3">
 											<label>FINANCIAL STATUS *</label><br> <label
-												class="switch"> <input type="hidden"
-												name="financialStatus" value="false"> <input
-												type="checkbox" id="financialStatus" name="financialStatus"
-												value="true"> <span class="slider round"></span>
-											</label>
-
-										</div>
-
-										<div class="col-md-3">
-											<label>SMS SEND *</label><br> <label class="switch">
-												<input type="hidden" name="smsSend" value="false"> <input
-												type="checkbox" " id="smsSend" name="smsSend" value="true">
+												class="switch"> <input type="checkbox"
+												id="financialStatus" name="financialStatus" value="1">
 												<span class="slider round"></span>
 											</label>
 										</div>
 
-									</div>
-
-									<div class="row four-col-row" style="margin-top: 15px;">
-										<div class="col-md-6">
-											<label><b>REMARKS</b></label>
-											<textarea id="remarks" name="remarks" class="form-control"
-												style="text-transform: uppercase;"></textarea>
+										<div class="col-md-3">
+											<label>SMS SEND *</label><br> <label class="switch">
+												<input type="checkbox" id="smsSend" name="smsSend" value="1">
+												<span class="slider round"></span>
+											</label>
 										</div>
+
+										<div class="row four-col-row" style="margin-top: 15px;">
+											<div class="col-md-6">
+												<label><b>REMARKS</b></label>
+												<textarea id="remarks" name="remarks" class="form-control"
+													style="text-transform: uppercase;"></textarea>
+											</div>
+										</div>
+
 									</div>
 
+
+
+
+
+									<div class="box-footer text-right ">
+										<button type="button" class="btn btn-success pull-left"
+											onclick="backToInducerDetails()">PREVIOUS</button>
+
+										<button type="button" id="ContentPlaceHolder1_btnSave"
+											class="btn btn-success">SAVE</button>
+									</div>
+
+
+
 								</div>
-
-
-
-
-
-								<div class="box-footer text-right ">
-									<button type="button" class="btn btn-success pull-left"
-										onclick="backToInducerDetails()">PREVIOUS</button>
-
-									<button type="button" id="ContentPlaceHolder1_btnSave"
-										class="btn btn-success">SAVE</button>
-								</div>
-
-
-
 							</div>
 						</div>
-					</div>
-
-
 				</section>
 			</form>
 		</div>
