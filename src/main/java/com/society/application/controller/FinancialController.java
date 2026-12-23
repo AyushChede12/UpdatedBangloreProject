@@ -2,11 +2,13 @@ package com.society.application.controller;
 
 import java.io.File;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.List;
 
 import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -68,6 +70,9 @@ public class FinancialController {
 		consultant.setFinancialStatus(dto.getFinancialStatus());
 		consultant.setSmsSend(dto.getSmsSend());
 		consultant.setRemarks(dto.getRemarks());
+		consultant.setFinancialStatus(Boolean.TRUE.equals(dto.getFinancialStatus()));
+
+		consultant.setSmsSend(Boolean.TRUE.equals(dto.getSmsSend()));
 
 		// 🔹 File Upload Directory
 		String uploadDir = request.getServletContext().getRealPath("/upload/");
@@ -130,6 +135,28 @@ public class FinancialController {
 				"Consultant fetched successfully", consultant);
 
 		return ResponseEntity.ok(response);
+	}
+
+	@PostMapping("/updateThroughSelectedCode")
+	public ResponseEntity<?> updateThroughSelectedCode(
+
+			@RequestParam String financialCode, @RequestParam String branchName, @RequestParam String newPosition,
+
+			@RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate promotionDate,
+
+			@RequestParam String seniorCode, @RequestParam String seniorName, @RequestParam String seniorPosition) {
+
+		try {
+
+			AddFinancialConsultant updated = service.updatePromotion(financialCode, branchName, newPosition,
+					promotionDate, seniorCode, seniorName, seniorPosition);
+
+			return ResponseEntity.ok(updated);
+
+		} catch (RuntimeException e) {
+
+			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+		}
 	}
 
 }
