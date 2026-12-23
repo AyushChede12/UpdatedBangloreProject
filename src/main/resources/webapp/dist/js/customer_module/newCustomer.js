@@ -193,11 +193,14 @@ $(document).ready(function(){
 
 			success: function (response) {
 
-			    const isUpdate = $("#id").val();
+			const isUpdate = $("#id").val();
+			const savedId = (response && response.data && response.data.customerId)
+			    ? response.data.customerId : "";
 
-			    alert(isUpdate 
-			        ? "Customer updated successfully!"
-			        : "Customer saved successfully!");
+			alert((isUpdate
+			    ? "Customer updated successfully!"
+			    : "Customer saved successfully!")
+			    + (savedId ? "\nCustomer ID: " + savedId : ""));
 
 			    // Reset form
 				$("#customerForm")[0].reset();
