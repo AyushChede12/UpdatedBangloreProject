@@ -649,7 +649,7 @@ if (status != null && status.equals("saved")) {
 					</div>
 				</div> --%>
 
-				<div class="row">
+					<div class="row">
 					<div class="col-md-12">
 						<form id="customerForm" enctype="multipart/form-data">
 
@@ -661,18 +661,7 @@ if (status != null && status.equals("saved")) {
 
 								<div class="box-body form-horizontal">
 
-									<!-- Row 1 -->
-				<div class="row">
-					<div class="col-md-12">
-						<form id="customerForm" enctype="multipart/form-data">
-
-							<div id="clientSection" class="form-container">
-								<h3 class="box-title">
-									<b>CUSTOMER DETAILS</b>
-								</h3>
-
-
-								<div class="box-body form-horizontal">
+								
 
 									<!-- Row 1 -->
 
@@ -1104,7 +1093,7 @@ if (status != null && status.equals("saved")) {
 </div>    
 --%>
 		</div>				
-						</div>
+						
 								
 
 							<!-- ================= AADHAR IMAGES ================= -->
