@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -223,7 +224,7 @@ public class CustomerController
 		public ResponseEntity<List<ClientMaster>> getCustomer(
 		        @RequestParam(required = false) String customerName,
 		        @RequestParam(required = false) String customerId,
-		        @RequestParam(required = false) String branchName,  // ✅ correct
+		        @RequestParam(required = false) String branchName,  // correct
 		        @RequestParam(required = false) String fromDate,
 		        @RequestParam(required = false) String toDate) {
 
@@ -231,6 +232,34 @@ public class CustomerController
 		            customerService.getCustomers(customerId, customerName, branchName, fromDate, toDate);
 
 		    return ResponseEntity.ok(customers);
+		}
+
+
+
+
+		//------------------------APPROVE SELECTED CUSTOMERS (Add Member Approval)-----------------------
+		//------------------------APPROVE SELECTED CUSTOMERS (Add Member Approval)-----------------------
+		@PostMapping("/approveMembers")
+		public ResponseEntity<ApiResponse<Integer>> approveMembers(@RequestBody Map<String, List<Long>> request) {
+			try {
+				List<Long> ids = request != null ? request.get("ids") : null;
+				if (ids == null || ids.isEmpty()) {
+					return ResponseEntity.badRequest().body(
+						ApiResponse.error(HttpStatus.BAD_REQUEST, "Please select at least one customer to approve."));
+				}
+
+				int approvedCount = customerService.approveCustomers(ids);
+				if (approvedCount == 0) {
+					return ResponseEntity.ok(
+						new ApiResponse<>(HttpStatus.OK, "No pending customer found for approval.", 0));
+				}
+
+				return ResponseEntity.ok(
+					new ApiResponse<>(HttpStatus.OK, approvedCount + " customer(s) approved successfully.", approvedCount));
+			} catch (Exception e) {
+				return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+					ApiResponse.error(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to approve customer: " + e.getMessage()));
+			}
 		}
 		
 }

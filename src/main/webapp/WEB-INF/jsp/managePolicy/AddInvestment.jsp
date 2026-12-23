@@ -1,6 +1,5 @@
 <jsp:include page="../header.jsp" />
 <body class="skin-blue sidebar-mini"
-	onload="SelectClientCodeAddInvesrtment();SelectBranchAddInvesrtment();"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
 	<!--  onload="getAllBranchName() -->
@@ -37,7 +36,7 @@
 					<div class="step-title">PAYMENT DETAILS</div>
 				</div>
 			</div>
-			
+
 			<section class="content">
 
 				<div class="row">
@@ -600,7 +599,8 @@
 								<div class="clearfix">
 									<button type="button" class="btn btn-default"
 										onclick="backPolicy()">PREVIOUS</button>
-									<button class="btn btn-primary pull-right" onclick="saveData">SAVE</button>
+									<button type="button" class="btn btn-primary pull-right"
+										onclick="$('#myForm').trigger('submit');">SAVE</button>
 								</div>
 							</div>
 						</div>
@@ -644,25 +644,24 @@
 	<script src="dist/js/investmentSection .js"></script>
 	<!-- Select2 -->
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
-	
+
 	<script type="text/javascript">
-	function goPayment() {
+		function goPayment() {
 
-		$("#policySection").hide();
-		$("#paymentDetails").show();
+			$("#policySection").hide();
+			$("#paymentDetails").show();
 
-		$("#step1").removeClass("active").addClass("completed");
-		$("#step2").removeClass("inactive").addClass("active");
-	}
-	
-	function backPolicy() {
-		$("#paymentDetails").hide();
-		$("#policySection").show();
+			$("#step1").removeClass("active").addClass("completed");
+			$("#step2").removeClass("inactive").addClass("active");
+		}
 
-		$("#step2").removeClass("active").addClass("inactive");
-		$("#step1").removeClass("completed").addClass("active");
-	}
-	
+		function backPolicy() {
+			$("#paymentDetails").hide();
+			$("#policySection").show();
+
+			$("#step2").removeClass("active").addClass("inactive");
+			$("#step1").removeClass("completed").addClass("active");
+		}
 	</script>
 
 	<script type="text/javascript">

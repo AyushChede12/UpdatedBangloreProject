@@ -287,11 +287,11 @@
 										<div class="col-md-4" style="margin-top: 15px;">
 											<label>IFSC CODE </label> <input name="ifscCode" type="text"
 												id="ifscCode" class="form-control"
-												placeholder="ENTER IFSC CODE" autocomplete="off"
+												placeholder="ENTER IFSC CODE"
 												style="text-transform: uppercase;" /> <span
 												id="ifscCodeMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
-												IFSC CODE</span> <small id="vifsccode" style="color: red;"></small>
+												IFSC CODE</span> <!-- <small id="vifsccode" style="color: red;"></small> -->
 										</div>
 
 										<div class="col-md-4" style="margin-top: 15px;">

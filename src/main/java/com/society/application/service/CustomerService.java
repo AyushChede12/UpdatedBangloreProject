@@ -36,9 +36,50 @@ public class CustomerService
 	@Value("${upload.directory}")
 	private String uploadDirectory;
 
+	private boolean isEmptyValue(String value) {
+		if (value == null) {
+			return true;
+		}
+		String v = value.trim();
+		return v.isEmpty() || v.toUpperCase().startsWith("--SELECT") || v.toUpperCase().startsWith("SELECT ");
+	}
+
 	//------------------FOR SAVING AND UPDATING CLIENT DATA--------------------
 	public ApiResponse<ClientMaster> saveOrUpdateClient(ClientMasterDTO clientDTO, MultipartFile photo,
 			MultipartFile signature, MultipartFile panCardImage, MultipartFile aadharCardImage) {
+
+		if (clientDTO == null) {
+			return ApiResponse.error(HttpStatus.BAD_REQUEST, "Please fill customer details before saving.");
+		}
+
+		boolean isWithoutAadhar = "WITHOUT AADHAR".equalsIgnoreCase(
+				clientDTO.getAuthenticateFor() == null ? "" : clientDTO.getAuthenticateFor().trim());
+
+		if (isEmptyValue(clientDTO.getAuthenticateFor())
+				|| isEmptyValue(clientDTO.getCustomerId())
+				|| isEmptyValue(clientDTO.getCustomerNamePrefix())
+				|| isEmptyValue(clientDTO.getCustomerName())
+				|| isEmptyValue(clientDTO.getRegistrationDate())
+				|| isEmptyValue(clientDTO.getDob())
+				|| isEmptyValue(clientDTO.getAddress())
+				|| isEmptyValue(clientDTO.getState())
+				|| isEmptyValue(clientDTO.getDistrict())
+				|| isEmptyValue(clientDTO.getTaluka())
+				|| isEmptyValue(clientDTO.getPinCode())
+				|| (!isWithoutAadhar && isEmptyValue(clientDTO.getAadharNo()))
+				|| isEmptyValue(clientDTO.getBranchName())
+				|| isEmptyValue(clientDTO.getMobileNo())
+				|| isEmptyValue(clientDTO.getReligion())
+				|| isEmptyValue(clientDTO.getCategory())
+				|| isEmptyValue(clientDTO.getNationality())
+				|| isEmptyValue(clientDTO.getNomineeName())
+				|| isEmptyValue(clientDTO.getShareAllotedfrom())
+				|| isEmptyValue(clientDTO.getNoOfShares())
+				|| isEmptyValue(clientDTO.getShareAmount())
+				|| isEmptyValue(clientDTO.getPaymentMode())) {
+			return ApiResponse.error(HttpStatus.BAD_REQUEST, "Please fill all mandatory fields before saving.");
+		}
+
 		ClientMaster addClient = new ClientMaster();
 		boolean isNew = true;
 
@@ -157,7 +198,7 @@ public class CustomerService
 		return null;
 	}
 
-	//----------------------------ENSUREUPLOADDIRECTORYEXISTS METHOD------------------------
+	//----------------------------ENSUREUPLOADDIRECTORYEXISTS METHOD--------------------------------
 	private void ensureUploadDirectoryExists() {
 		File uploadDir = new File(uploadDirectory);
 		if (!uploadDir.exists()) {
@@ -253,7 +294,7 @@ public class CustomerService
             return response;
         }
 
-        // 🔹 Update status
+        // Update status
         customer.setVerified(true);
         clientRepo.save(customer);
 
@@ -282,4 +323,27 @@ public class CustomerService
 	    return clientRepo.searchCustomers(customerId, customerName, branchName, fromDate, toDate);
 	}
 	
+
+	//--------------------------APPROVE SELECTED CUSTOMERS (Add Member Approval)----------------------
+	public int approveCustomers(List<Long> ids) {
+		int approvedCount = 0;
+		if (ids == null) {
+			return 0;
+		}
+
+		for (Long id : ids) {
+			if (id == null) continue;
+			Optional<ClientMaster> optional = clientRepo.findById(id);
+			if (!optional.isPresent()) continue;
+
+			ClientMaster customer = optional.get();
+			if (customer.isApproved()) continue;
+
+			customer.setApproved(true);
+			clientRepo.save(customer);
+			approvedCount++;
+		}
+
+		return approvedCount;
+	}
 }

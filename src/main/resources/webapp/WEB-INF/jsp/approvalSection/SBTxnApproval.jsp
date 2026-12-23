@@ -93,7 +93,7 @@
 									<div class="form-group text-center">
 										<label></label> <a id="btnSearch"
 											class="btn btn-success margin-20"
-											href="javascript:getMemberApproval()"> <span
+											href="javascript:getTableBranchNamesavingTransactionl()"> <span
 											class="fa fa-search"></span> SEARCH
 										</a>
 									</div>

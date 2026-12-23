@@ -662,60 +662,80 @@ if (status != null && status.equals("saved")) {
 								<div class="box-body form-horizontal">
 
 									<!-- Row 1 -->
+				<div class="row">
+					<div class="col-md-12">
+						<form id="customerForm" enctype="multipart/form-data">
 
-									<div class="row four-field-row">
-                                         
-                                         <input type="hidden" id="id" name="id">
-                                         
-                                          <div class="col-md-3">
-											<label class="col-sm-4 control-label">AUTHENTICATE FOR* </label>
-											<div class="col-sm-8">
-												<select name="authenticateFor" id="authenticateFor" class="form-control">
-												    <option>--SELECT--</option>
-													<option>AADHAR</option>
-													<option>WITHOUT AADHAR</option>
-												</select>
-											</div>
-                                           </div>
+							<div id="clientSection" class="form-container">
+								<h3 class="box-title">
+									<b>CUSTOMER DETAILS</b>
+								</h3>
 
-										<div class="col-md-3">
 
-											<label class="col-sm-4 control-label">CUSTOMER ID*</label>
-											<div class="col-sm-8">
-												<input type="text" name="customerId" id="customerId"
-													value="${customerId}" class="form-control" readonly>
-											</div>
-										</div>
-										
-												<input type="hidden" name="customerNo" id="customerNo"
-													value="${customerNo}" class="form-control" >
-									
+								<div class="box-body form-horizontal">
 
-										<div class="col-md-3">
-											<label class="col-sm-4 control-label">PREFIX * </label>
-											<div class="col-sm-8">
-												<select name="customerNamePrefix" id="customerNamePrefix" class="form-control">
-													<option>MR.</option>
-													<option>MS.</option>
-													<option>MRS.</option>
-													<option>SMT.</option>
-												</select>
-											</div>
-										</div>
+									<!-- Row 1 -->
 
-										<div class="col-md-3">
-											<label class="col-sm-4 control-label">CUSTOMER NAME *</label>
-											<div class="col-sm-8">
-												<input type="text" id = "customerName" name="customerName" class="form-control"
-													placeholder="Enter CUSTOMER FULL NAME"
-													style="text-transform: uppercase;">
-											</div>
-										</div>
+			<!-- Row 1 -->
+<div class="row four-field-row">
 
-			
+    <input type="hidden" id="id" name="id">
 
-                               </div>
-                               
+    <div class="col-md-3">
+        <label class="col-sm-4 control-label">AUTHENTICATE FOR* </label>
+        <div class="col-sm-8">
+            <select name="authenticateFor" id="authenticateFor" class="form-control">
+                <option>--SELECT--</option>
+                <option>AADHAR</option>
+                <option>WITHOUT AADHAR</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="col-md-2" id="aadharField">
+        <label class="col-sm-4 control-label">AADHAR NO *</label>
+        <div class="col-sm-8">
+            <input name="aadharNo" type="text" maxlength="12"
+                id="aadharNo" class="form-control"
+                placeholder="ENTER AADHAR NO."
+                onkeypress="return isNumberOnlyKey(this, event);"
+                autocomplete="off" />
+        </div>
+    </div>
+
+    <div class="col-md-2">
+        <label class="col-sm-4 control-label">CUSTOMER ID*</label>
+        <div class="col-sm-8">
+            <input type="text" name="customerId" id="customerId"
+                value="${customerId}" class="form-control" readonly>
+        </div>
+    </div>
+
+    <input type="hidden" name="customerNo" id="customerNo"
+        value="${customerNo}" class="form-control">
+
+    <div class="col-md-2">
+        <label class="col-sm-4 control-label">PREFIX * </label>
+        <div class="col-sm-8">
+            <select name="customerNamePrefix" id="customerNamePrefix" class="form-control">
+                <option>MR.</option>
+                <option>MS.</option>
+                <option>MRS.</option>
+                <option>SMT.</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <label class="col-sm-4 control-label">CUSTOMER NAME *</label>
+        <div class="col-sm-8">
+            <input type="text" id="customerName" name="customerName" class="form-control"
+                placeholder="Enter CUSTOMER FULL NAME"
+                style="text-transform: uppercase;">
+        </div>
+    </div>
+
+</div>
 									<!-- Row 2 -->
 									<div class="row four-field-row">
 									
@@ -872,21 +892,6 @@ if (status != null && status.equals("saved")) {
 													<option value="">--SELECT RELATION--</option>
 													
 												</select>
-											</div>
-										</div>
-									
-									
-										<div class="col-md-3">
-											<label class="col-sm-4 control-label">AADHAR NO *</label>
-											<div class="col-sm-8">
-												<input name="aadharNo" type="text" maxlength="12"
-													id="aadharNo" class="form-control"
-													placeholder="ENTER AADHAR NO."
-													onkeypress="return isNumberOnlyKey(this, event);"
-													autocomplete="off" /> <span
-													id="ContentPlaceHolder1_RequiredFieldValidator9"
-													style="color: red; font-size: x-small; font-weight: bold; display: none;">
-													Enter Aadhar No </span>
 											</div>
 										</div>
 
@@ -1069,7 +1074,7 @@ if (status != null && status.equals("saved")) {
 
 
          
-    	<div class="form-container" id="customerTable">
+ <%--  	<div class="form-container" id="customerTable">
     <div class="box-body">
         <div class="table-responsive">
             <table class="table table-bordered table-hover table-striped custom-table datatable">
@@ -1097,7 +1102,7 @@ if (status != null && status.equals("saved")) {
         </div>
     </div>
 </div>    
-
+--%>
 		</div>				
 						</div>
 								
@@ -1481,7 +1486,7 @@ if (status != null && status.equals("saved")) {
 										<button type="button" class="btn btn-default"
 											onclick="backNominee()">PREVIOUS</button>
 										<button class="btn btn-primary pull-right" id="saveBtn"
-											onclick="saveData">SAVE</button>
+											type="submit">SAVE</button>
 									</div>
 
 								</div>

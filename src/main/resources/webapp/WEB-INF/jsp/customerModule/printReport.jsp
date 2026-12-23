@@ -112,7 +112,7 @@
 											<div class="input-group-addon">
 												<i class="fa fa-calendar"></i>
 											</div>
-											<input name="fDate" type="date" id="fDate"
+											<input name="fromDate" type="date" id="fromDate"
 												class="form-control"
 												data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
 												data-mask="" style="text-transform: uppercase;" />
@@ -128,7 +128,7 @@
 											<div class="input-group-addon">
 												<i class="fa fa-calendar"></i>
 											</div>
-											<input name="tDate" type="date" id="tDate"
+											<input name="toDate" type="date" id="toDate"
 												class="form-control"
 												data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
 												data-mask="" style="text-transform: uppercase;"/>
@@ -137,7 +137,7 @@
 									</div>
 							</div>
 							<div class="text-center">
-								<a id="ContentPlaceHolder1_btnSearch" class="btn btn-success"
+								<a id="btnSearch" class="btn btn-success"
 									href="javascript:searchThroughSearchBox123();"><span
 									class="fa fa-search"></span> SEARCH</a>
 							</div>
@@ -146,31 +146,45 @@
 						<div style="box-shadow: none; overflow: auto !important;">
 							<div class="box-header">
 								<h3 class="box-title">SEARCH RESULT</h3>
-								<div class="box-tools pull-right"></div>
+								<div class="box-tools pull-right">
+									<button type="button" id="customerPrintBtn" class="btn btn-primary">
+										<i class="fa fa-print"></i> PRINT REPORT
+									</button>
+								</div>
 							</div>
-							<div class="box-body">
-								<div class="clearfix margin-bottom-10"></div>
-								<table cellspacing="0" cellpadding="3" rules="all"
-									class="display nowrap table table-hover table-striped table-bordered"
-									border="1" style="width: 100%; border-collapse: collapse;">
-									<caption></caption>
-									<tr style="color: White; background-color: #008385;">
-										<th scope="col">SL NO</th>
-										<th scope="col">CUSTOMER NAME</th>
-										<!-- <th scope="col">MEMBER INCOME</th> -->
-										<!-- <th scope="col">BANK CODE</th> -->
-										<th scope="col">DOB</th>
-										<th scope="col">RELATIVE</th>
-										<th scope="col">ADDRESS</th>
-										<th scope="col">MOBILE NO</th>
-										<th scope="col">AADHAR NO</th>
-										<th scope="col">PAN</th>
-									</tr>
-									<tbody id="tableBody">
+							
+							
+							<div class="form-container table-responsive" id="branchTable">
+								<div class="box-body">
+									<!-- ONLY THIS AREA WILL BE PRINTED -->
+									<div id="printArea">
+										<h3 style="text-align:center; margin: 0 0 12px 0;">CUSTOMER REPORT</h3>
+										<table
+											class="table table-bordered table-hover table-striped custom-table datatable">
+											<thead>
+												<tr>
+													<th>SL No</th>
+													<th>CUSTOMER ID</th>
+													<th>CUSTOMER NAME</th>
+													<th>REGISTRATION DATE</th>
+													<th>ADDRESS</th>
+													<th>DOB</th>
+													<th>MOBILE NO.</th>
+													<th>AADHAR NO.</th>
+													<th>PAN NO.</th>
+													<th>PRINT</th>
+											
+												</tr>
+											</thead>
+											<tbody id="printReportTableBody">
+												<!-- dynamic rows -->
+											</tbody>
+										</table>
+									</div>
 
-									</tbody>
-								</table>
+								</div>
 							</div>
+							
 						</div>
 					</div>
 				</div>
@@ -214,6 +228,63 @@
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
 
     <script src="dist/js/customer_module/printReport.js"></script>
+
+	<script>
+	(function () {
+		function printCustomerReport() {
+			var printArea = document.getElementById('printArea');
+			if (!printArea) {
+				alert('Print area not found');
+				return;
+			}
+
+			// IMPORTANT: JSP file me ${...} template literal use mat karna (JSP EL conflict)
+			var printHtml = ''
+				+ '<html>'
+				+ '<head>'
+				+   '<title>Customer Report</title>'
+				+   '<style>'
+				+     'body { font-family: Arial, sans-serif; padding: 20px; margin: 0; }'
+				+     'h2, h3 { text-align: center; margin: 0 0 12px 0; }'
+				+     'table { width: 100%; border-collapse: collapse; }'
+				+     'th, td { border: 1px solid #000; padding: 6px; font-size: 12px; text-align: left; vertical-align: top; }'
+				+     'th { background: #f2f2f2; }'
+				+     '@page { size: landscape; margin: 10mm; }'
+				+   '</style>'
+				+ '</head>'
+				+ '<body>'
+				+   printArea.innerHTML
+				+ '</body>'
+				+ '</html>';
+
+			var printWindow = window.open('', '_blank');
+			if (!printWindow) {
+				alert('Popup blocked. Please allow popups for this site.');
+				return;
+			}
+
+			printWindow.document.open();
+			printWindow.document.write(printHtml);
+			printWindow.document.close();
+			printWindow.focus();
+
+			setTimeout(function () {
+				printWindow.print();
+			}, 500);
+		}
+
+		document.addEventListener('DOMContentLoaded', function () {
+			var btn = document.getElementById('customerPrintBtn');
+			if (!btn) return;
+
+			btn.addEventListener('click', function (e) {
+				e.preventDefault();
+				e.stopPropagation();
+				printCustomerReport();
+			});
+		});
+	})();
+	</script>
     
 </body>
 <!-- Dk/Admin/MemberDetailRpt.aspx EDB D 09:26:56 GMT -->
