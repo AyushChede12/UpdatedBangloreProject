@@ -257,10 +257,29 @@ public class PolicyController {
         return ResponseEntity.ok("Policy deleted successfully");
     }
     
- // FETCH ALL CLIENTS FOR MEMBER DROPDOWN
+ // FETCH ALL CLIENTS FOR MEMBER DROPDOWN --chetan--
     @GetMapping("/getAllClients")
     public ResponseEntity<List<ClientMaster>> getAllClients() {
         return ResponseEntity.ok(policyService.getAllClients());
+    }
+    @GetMapping("/getRDPlans")
+    public ResponseEntity<List<RecurringDeposit>> getRDPlans() {
+        return ResponseEntity.ok(policyService.getAllRDPlans());
+    }
+
+    @GetMapping("/getMISDPlans")
+    public ResponseEntity<List<MISDeposit>> getMISDPlans() {
+        return ResponseEntity.ok(policyService.getAllMISDPlans());
+    }
+
+    @GetMapping("/getFDPlans")
+    public ResponseEntity<List<FixedDeposit>> getFDPlans() {
+        return ResponseEntity.ok(policyService.getAllFDPlans());
+    }
+
+    @GetMapping("/getDDPlans")
+    public ResponseEntity<List<DailyDeposite>> getDDPlans() {
+        return ResponseEntity.ok(policyService.getAllDDPlans());
     }
 
 }
