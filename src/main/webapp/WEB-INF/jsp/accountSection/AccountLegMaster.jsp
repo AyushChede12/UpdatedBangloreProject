@@ -3,8 +3,7 @@
 
 	<body class="skin-blue sidebar-mini"
 		style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);" cz-shortcut-listen="true">
-		<form method="post" action="accountLegMaster1" id="ValidateLegerMaster" name="myForm"
-			modelAttribute="accountlegmodelattribute">
+		<div id="ValidateLegerMaster">
 
 			<div style="height: auto; min-height: 100%; background: url(dist/img/back.jpg);">
 
@@ -99,9 +98,6 @@
 										<div class="box-body">
 											<div id="ContentPlaceHolder1_pnllist"
 												style="height: 400px; overflow-y: scroll;">
-
-												<form action="accountLegMaster2" method="get">
-
 													<table cellspacing="0" rules="all"
 														class="display nowrap table table-hover table-striped table-bordered"
 														border="1" id="ContentPlaceHolder1_gvLedgers"
@@ -110,22 +106,19 @@
 														<tr style="color: White; background-color: #008385;">
 															<th scope="col">Ledger Name</th>
 															<th scope="col">Group Name</th>
-															<th scope="col">View</th>
+															<th scope="col">Action</th>
 														</tr>
 
 														<c:forEach items="${list}" var="row">
 															<tr>
-																<!-- <td>${row.id }</td>  -->
 																<td>${row.ledgername }</td>
 																<td>${row.selectgroup }</td>
-																<td><img src="https://cdn.pixabay.com/photo/2017/06/09/18/06/eye-2387853_640.png"
-																		height="30" width="30"></td>
+																<td>-</td>
 															</tr>
 														</c:forEach>
 													</table>
-												</form>
 
-												<button type="submit">Search All</button>
+												<button type="button" id="btnSearchLedgers" onclick="location.reload();" class="btn btn-default btn-sm">Refresh List</button>
 
 											</div>
 										</div>
@@ -137,7 +130,7 @@
 				</div>
 			</div>
 
-		</form>
+		</div>
 
 
 		<!-- </div>
@@ -157,7 +150,6 @@
 
 		<div class="control-sidebar-bg"></div>
 		</div>
-		</form>
 
 
 

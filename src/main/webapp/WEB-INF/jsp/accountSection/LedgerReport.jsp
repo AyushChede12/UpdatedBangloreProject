@@ -1,6 +1,6 @@
 <jsp:include page="../header.jsp" />
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
-<body class="skin-blue sidebar-mini" onload="GetLedgerMasterInTheDropDown()"
+<body class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
 	<!-- <form method="get" action="getAllLedgerReport" id="form1"
@@ -29,6 +29,7 @@
 				</section>
 
 				<section class="content">
+					<div id="accountsAlertBox" class="alert" style="display:none;margin:8px 0;"></div>
 					<div class="row">
 						<div class="col-xs-12">
 							<div class="box box-success">
@@ -104,8 +105,7 @@
 
 												<table cellspacing="0" cellpadding="3" rules="all" 
                               						class="display nowrap table table-hover table-striped table-bordered" 
-                              						border="1" id="ContentPlaceHolder1_gdvData" style="width:100%;border-collapse:collapse;"
-                              						id="shareCertificate">
+                              						border="1" id="ContentPlaceHolder1_gdvData" style="width:100%;border-collapse:collapse;">
 													<tr style="color:White;background-color:#008385;">
 
 														<th scope="col">Date</th>

@@ -32,7 +32,15 @@
 							</div>
 							<div class="box-body form-horizontal">
 								<div class="row four-field-row">
-									<div class="col-md-4">
+									<div class="col-md-3">
+										<label class="col-sm-4 control-label">Manage Team Member</label>
+										<div class="col-sm-8">
+											<select id="teamMemberSelect" class="form-control select2" style="width:100%;">
+												<option value="">-- Pick Team Member --</option>
+											</select>
+										</div>
+									</div>
+									<div class="col-md-3">
 										<label class="col-sm-4 control-label">Month Name</label>
 										<div class="col-sm-8">
 											<select name="searchMonth" id="searchMonth" class="form-control">
@@ -52,13 +60,13 @@
 											</select>
 										</div>
 									</div>
-									<div class="col-md-4">
-										<label class="col-sm-4 control-label">Advisor Code / Name</label>
+									<div class="col-md-3">
+										<label class="col-sm-4 control-label">Code / Name</label>
 										<div class="col-sm-8">
 											<input type="text" id="searchCode" class="form-control" placeholder="Search by Code or Name" />
 										</div>
 									</div>
-									<div class="col-md-4">
+									<div class="col-md-3">
 										<button type="button" id="btnSearchIncentive" class="btn btn-success pull-right">
 											<i class="fa fa-search"></i> Search
 										</button>
@@ -104,15 +112,15 @@
 										</div>
 									</div>
 									<div class="col-md-3">
-										<label class="col-sm-4 control-label">Advisor Code</label>
+										<label class="col-sm-4 control-label">Team Member Code</label>
 										<div class="col-sm-8">
-											<input name="code" type="text" id="code" class="form-control" placeholder="Type / Pick Advisor Code" />
+											<input name="code" type="text" id="code" class="form-control" placeholder="Team Member Code" />
 										</div>
 									</div>
 									<div class="col-md-3">
-										<label class="col-sm-4 control-label">Name <strong style="color: Red">*</strong></label>
+										<label class="col-sm-4 control-label">Member Name <strong style="color: Red">*</strong></label>
 										<div class="col-sm-8">
-											<input name="name" type="text" id="name" class="form-control" placeholder="Consultant Name" />
+											<input name="name" type="text" id="name" class="form-control" placeholder="Team Member Name" />
 										</div>
 									</div>
 								</div>

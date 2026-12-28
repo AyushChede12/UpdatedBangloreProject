@@ -27,6 +27,7 @@
 				</ol>
 			</section>
 			<section class="content">
+				<div id="accountsAlertBox" class="alert" style="display:none;margin:8px 0;"></div>
 				<div class="row">
 					<div class="col-xs-12">
 						<div class="box box-success">
@@ -91,8 +92,7 @@
 							<section id="table1">
 								<table cellspacing="0" cellpadding="3" rules="all" 
                               		class="display nowrap table table-hover table-striped table-bordered" 
-                              		border="1" id="ContentPlaceHolder1_gdvData" style="width:100%;border-collapse:collapse;"
-                              		id="shareCertificate">
+                              		border="1" id="ContentPlaceHolder1_gdvData" style="width:100%;border-collapse:collapse;">
                                  <caption>
                                  Share Data List
                                  </caption>
@@ -110,8 +110,7 @@
                           <section id="table2">
 								<table cellspacing="0" cellpadding="3" rules="all" 
                               		class="display nowrap table table-hover table-striped table-bordered" 
-                              		border="1" id="ContentPlaceHolder1_gdvData" style="width:100%;border-collapse:collapse;"
-                              		id="shareCertificate">
+                              		border="1" id="ContentPlaceHolder1_gdvData" style="width:100%;border-collapse:collapse;">
                                  <caption>
                                  Share Data List
                                  </caption>

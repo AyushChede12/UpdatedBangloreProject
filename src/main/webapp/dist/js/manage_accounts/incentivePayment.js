@@ -19,6 +19,7 @@
 	function resetForm() {
 		editingId = null;
 		$('#btnPayIncentive').text('Pay Incentive');
+		$('#teamMemberSelect').val('');
 		$('#code, #name, #position, #totalincentive, #accountNo, #remarks').val('');
 		$('#selfbusiness, #teambusiness, #tds, #servicecharge, #allowance').val('0');
 		$('#totalbusiness, #netpayable').val('0.00');
@@ -33,18 +34,41 @@
 		});
 	}
 
-	function loadAdvisorsDatalist() {
-		$.get('/api/accounts/advisors', function (res) {
+	function applyTeamMemberToForm(m) {
+		if (!m) return;
+		$('#code').val(m.code || m.empCode || '');
+		$('#name').val(m.name || m.empName || '');
+		$('#position').val(m.position || m.designation || '');
+		if (m.branch) $('#paybranch').val(m.branch);
+		if (m.bankAccount) $('#accountNo').val(m.bankAccount);
+	}
+
+	function loadTeamMembersFromManageTeam() {
+		$.get('/api/accounts/team-members', function (res) {
 			var list = (res && res.data) ? res.data : [];
-			var $dl = $('#advisorsDatalist');
-			if (!$dl.length) $dl = $('<datalist id="advisorsDatalist"></datalist>').appendTo('body');
+			var $dl = $('#teamMembersDatalist');
+			if (!$dl.length) $dl = $('<datalist id="teamMembersDatalist"></datalist>').appendTo('body');
 			$dl.empty();
-			$.each(list, function (_, a) {
-				if (a.financialCode) {
-					$dl.append('<option value="' + AccountsUI.escapeHtml(a.financialCode) + '">' + AccountsUI.escapeHtml(a.financialName) + ' (' + AccountsUI.escapeHtml(a.position || 'Advisor') + ')</option>');
-				}
+
+			var $sel = $('#teamMemberSelect');
+			$sel.empty().append('<option value="">-- Pick Team Member (' + list.length + ') --</option>');
+
+			$.each(list, function (_, m) {
+				var c = m.code || m.empCode || '';
+				var n = m.name || m.empName || '';
+				var pos = m.position || m.designation || '';
+				$dl.append('<option value="' + AccountsUI.escapeHtml(c) + '">' + AccountsUI.escapeHtml(n) + (pos ? ' (' + AccountsUI.escapeHtml(pos) + ')' : '') + '</option>');
+				$sel.append(
+					'<option value="' + AccountsUI.escapeHtml(c) + '" ' +
+					'data-name="' + AccountsUI.escapeHtml(n) + '" ' +
+					'data-pos="' + AccountsUI.escapeHtml(pos) + '" ' +
+					'data-branch="' + AccountsUI.escapeHtml(m.branch || '') + '" ' +
+					'data-acc="' + AccountsUI.escapeHtml(m.bankAccount || '') + '">' +
+					AccountsUI.escapeHtml(c + ' - ' + n + (pos ? ' [' + pos + ']' : '')) +
+					'</option>'
+				);
 			});
-			$('#code').attr('list', 'advisorsDatalist');
+			$('#code').attr('list', 'teamMembersDatalist');
 		});
 	}
 
@@ -89,21 +113,30 @@
 		AccountsUI.loadBranches($('#paybranch'), null, false);
 		AccountsUI.loadBanks($('#bankOrCash'), true);
 		AccountsUI.populateSavingsHolders(null, $('#accountNo'));
-		loadAdvisorsDatalist();
+		loadTeamMembersFromManageTeam();
 		refreshNumbers();
 		loadTable(false);
 
 		$('.inc-calc').on('input change', recalculateIncentive);
 
+		$('#teamMemberSelect').on('change', function () {
+			var $opt = $(this).find('option:selected');
+			var c = $(this).val();
+			if (!c) return;
+			applyTeamMemberToForm({
+				code: c,
+				name: $opt.attr('data-name') || '',
+				position: $opt.attr('data-pos') || '',
+				branch: $opt.attr('data-branch') || '',
+				bankAccount: $opt.attr('data-acc') || ''
+			});
+		});
+
 		$('#code').on('change blur', function () {
 			var code = $.trim($(this).val());
 			if (!code) return;
-			$.get('/api/accounts/lookup-advisor', { code: code }, function (res) {
-				var a = res && res.data;
-				if (!a) return;
-				$('#name').val(a.financialName || '');
-				$('#position').val(a.position || '');
-				if (a.branchName) $('#paybranch').val(a.branchName);
+			$.get('/api/accounts/lookup-team-member', { code: code }, function (res) {
+				if (res && res.data) applyTeamMemberToForm(res.data);
 			});
 		});
 
@@ -114,7 +147,7 @@
 			recalculateIncentive();
 			var name = $.trim($('#name').val() || '');
 			var net = parseFloat($('#netpayable').val()) || 0;
-			if (!name) { AccountsUI.notify('Please enter Name.', true); return; }
+			if (!name) { AccountsUI.notify('Please select/enter Team Member Name.', true); return; }
 			if (net <= 0) { AccountsUI.notify('Net Payable must be greater than 0.', true); return; }
 
 			var payload = {

@@ -492,7 +492,7 @@
 										<label class="col-sm-4 control-label">Voucher ID<strong style="color: Red"> *</strong></label>
 										<div class="col-sm-8">
 											<input name="voucherId" type="text" id="VoucherId"
-											 class="form-control" Placeholder="Enter VoucherId" readonly="readonly"/>
+											 class="form-control" Placeholder="Enter VoucherId" />
 										</div>
 									</div>
 									

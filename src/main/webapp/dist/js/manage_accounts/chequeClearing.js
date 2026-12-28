@@ -150,6 +150,7 @@
 	};
 
 	$(document).ready(function () {
+		AccountsUI.loadBranches($('#branch'), $('#branchCode'), false);
 		AccountsUI.loadBanks($('#selectBank'), true);
 		$.get('/api/accounts/ledgers', function (res) {
 			ledgersCache = (res && res.data) ? res.data : [];

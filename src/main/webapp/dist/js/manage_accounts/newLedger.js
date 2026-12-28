@@ -106,10 +106,18 @@
 				$dl = $('<datalist id="' + dlId + '"></datalist>').appendTo('body');
 			}
 			$dl.empty();
+			var dlNameId = 'glHeadNameDatalist';
+			var $dlName = $('#' + dlNameId);
+			if (!$dlName.length) {
+				$dlName = $('<datalist id="' + dlNameId + '"></datalist>').appendTo('body');
+			}
+			$dlName.empty();
 			$.each(ledgersCache, function (_, l) {
 				$dl.append('<option value="' + AccountsUI.escapeHtml(l.glHeadNo) + '">' + AccountsUI.escapeHtml(l.ledgername) + ' (' + AccountsUI.escapeHtml(l.selectgroup) + ')</option>');
+				$dlName.append('<option value="' + AccountsUI.escapeHtml(l.ledgername) + '">GL No: ' + AccountsUI.escapeHtml(l.glHeadNo) + '</option>');
 			});
 			$('#glHeadNo').attr('list', dlId);
+			$('#selectGlHead').attr('list', dlNameId);
 			if (ledgersCache.length && !$('#glHeadNo').val()) {
 				$('#glHeadNo').val(ledgersCache[0].glHeadNo);
 				$('#selectGlHead').val(ledgersCache[0].ledgername);
@@ -149,7 +157,7 @@
 			specialInstruction: $.trim($('#specialInstruction').val() || ''),
 			narration: $.trim($('#cashierNarration').val() || ''),
 			voucherNo: $('#voucherNo').val() || '',
-			paymentType: $('input[name="paymentType"]:checked').val() || $('#paymentType').val() || 'CREDIT'
+			paymentType: $('input[name="paymentType"]:checked').val() || 'CREDIT'
 		};
 
 		var url = editingEntryId

@@ -112,7 +112,7 @@
 												No.(Auto)<strong style="color: Red">*</strong>
 											</label>
 											<div class="col-sm-8">
-												<input name="receiptno" type="text" readonly="readonly"
+												<input name="receiptno" type="text"
 													id="receiptno" class="form-control" />
 											</div>
 										</div>
@@ -168,7 +168,7 @@
 													class="form-control" PlaceHolder="Enter Amount"
 													onpaste="return false"
 													onkeypress="return isNumberKey(this, event);"
-													autocomplete="off" /> <span id="amount"
+													autocomplete="off" /> <span id="amountMsg"
 													style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 													Amount</span>
 											</div>
@@ -178,14 +178,14 @@
 												(if any)</label>
 											<div class="col-sm-8">
 												<textarea name="remarks" rows="2" cols="20" id="remarks"
-													class="form-control">
-                                    </textarea>
+													class="form-control"></textarea>
 											</div>
 										</div>
 									</div>
 								</div>
 								<div class="box-footer">
 									<div class="row col-md-12">
+										<button type="button" id="btnResetContra" onclick="$('#form1')[0].reset();" class="btn btn-warning pull-right margin-r-5">Reset</button>
 										<input type="submit" name="save" value="Save" id="save" 
 										class="btn btn-success pull-right margin-r-5">
 									</div>
@@ -232,6 +232,10 @@
 		<div class="control-sidebar-bg"></div>
 	</div>
 	
+	<script src="bower_components/jquery/dist/jquery.min.js"></script>
+	<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
+	<script src="bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
+	<script src="bower_components/fastclick/lib/fastclick.js"></script>
 	<script src="dist/js/adminlte.min.js"></script>
 	<!-- AdminLTE for demo purposes -->
 	<script src="dist/js/demo.js"></script>
