@@ -69,19 +69,43 @@
 											<option value="RECEIPT">Incoming Receipt</option>
 											<option value="TRANSFER">Account Transfer</option>
 											<option value="MANUAL">Direct Account Txn</option>
+											<option value="MANUAL_BANK">Direct Bank Txn</option>
 											<option value="JOURNAL">Manual Journal</option>
 											<option value="CHEQUE">Cheque Clearing</option>
 											<option value="CONTRA">Contra Entry</option>
+											<option value="INCENTIVE">Incentive Payment</option>
+											<option value="MIS_INTEREST">MIS Interest Payment</option>
+											<option value="MANDATE">Mandate Deposit</option>
 										</select>
 									</div>
 								</div>
 								<div class="col-md-8" style="margin-top: 10px;">
 									<div class="row">
-										<label for="voucherNo" class="col-sm-3 control-label">Voucher No.</label>
-										<div class="col-sm-9">
+										<div class="col-md-6">
+											<label for="voucherNo" class="control-label">Voucher No.</label>
 											<input name="voucherNo" type="text" id="voucherNo"
-												class="form-control" placeholder="Enter Voucher No."
-												disabled="disabled" />
+												class="form-control" placeholder="Search by Voucher No." />
+										</div>
+										<div class="col-md-6">
+											<label for="accountOrBankFilter" class="control-label">Account / Bank / Party</label>
+											<input type="text" id="accountOrBankFilter"
+												class="form-control" placeholder="Search A/C No, Bank Name or Party" />
+										</div>
+									</div>
+									<div class="row" style="margin-top:8px;">
+										<div class="col-md-4">
+											<label for="branchFilter" class="control-label">Branch</label>
+											<select id="branchFilter" class="form-control">
+												<option value="ALL">All Branches</option>
+											</select>
+										</div>
+										<div class="col-md-4">
+											<label for="fromDateFilter" class="control-label">From Date</label>
+											<input type="date" id="fromDateFilter" class="form-control" />
+										</div>
+										<div class="col-md-4">
+											<label for="toDateFilter" class="control-label">To Date</label>
+											<input type="date" id="toDateFilter" class="form-control" />
 										</div>
 									</div>
 
@@ -170,29 +194,37 @@
 											<input type="hidden" id="crudTxnId" />
 											<input type="hidden" id="crudModeTarget" />
 											<div class="row">
-												<div class="col-md-4 form-group">
+												<div class="col-md-3 form-group">
+													<label>Voucher No. (Auto/Opt)</label>
+													<input type="text" id="crudVoucherNo" class="form-control" placeholder="Auto-generated if blank" />
+												</div>
+												<div class="col-md-3 form-group">
 													<label>Transaction Date</label>
 													<input type="date" id="crudTxnDate" class="form-control" />
 												</div>
-												<div class="col-md-4 form-group">
+												<div class="col-md-3 form-group">
 													<label>Branch Name</label>
 													<select id="crudBranchName" class="form-control"></select>
 												</div>
-												<div class="col-md-4 form-group">
-													<label>GL Head / Bank Name</label>
-													<input type="text" id="crudGlOrBank" class="form-control" placeholder="e.g. Cash in Hand or SBI" />
+												<div class="col-md-3 form-group">
+													<label id="lblCrudGlOrBank">GL Head / Bank Name *</label>
+													<input type="text" id="crudGlOrBank" class="form-control" placeholder="Select or type GL / Bank" />
 												</div>
 											</div>
 											<div class="row">
-												<div class="col-md-4 form-group">
-													<label>Account No (Optional)</label>
+												<div class="col-md-3 form-group">
+													<label id="lblCrudContraOrBankAcc">Contra GL / Bank A/C No.</label>
+													<input type="text" id="crudContraOrBankAcc" class="form-control" placeholder="Contra GL or Bank A/C No." />
+												</div>
+												<div class="col-md-3 form-group">
+													<label>Customer A/C No. (Opt)</label>
 													<input type="text" id="crudAccountNo" class="form-control" placeholder="Customer A/C No" />
 												</div>
-												<div class="col-md-4 form-group">
+												<div class="col-md-3 form-group">
 													<label>Account Holder / Party</label>
 													<input type="text" id="crudHolderName" class="form-control" placeholder="Account Holder Name" />
 												</div>
-												<div class="col-md-4 form-group">
+												<div class="col-md-3 form-group">
 													<label>Type (Cr / Dr) *</label>
 													<select id="crudTxnType" class="form-control">
 														<option value="CREDIT">CREDIT (+)</option>
@@ -201,11 +233,11 @@
 												</div>
 											</div>
 											<div class="row">
-												<div class="col-md-4 form-group">
+												<div class="col-md-3 form-group">
 													<label>Amount (Rs.) *</label>
 													<input type="number" step="0.01" id="crudAmount" class="form-control" placeholder="0.00" />
 												</div>
-												<div class="col-md-4 form-group">
+												<div class="col-md-3 form-group">
 													<label>Mode / Instrument</label>
 													<select id="crudInstMode" class="form-control">
 														<option value="CASH">CASH</option>
@@ -218,7 +250,11 @@
 														<option value="TRANSFER">TRANSFER</option>
 													</select>
 												</div>
-												<div class="col-md-4 form-group">
+												<div class="col-md-3 form-group">
+													<label>Cheque / UTR / Ref No.</label>
+													<input type="text" id="crudInstrumentNo" class="form-control" placeholder="Instrument / Ref No." />
+												</div>
+												<div class="col-md-3 form-group">
 													<label>Status</label>
 													<select id="crudStatus" class="form-control">
 														<option value="CLEARED">CLEARED</option>
@@ -229,7 +265,11 @@
 												</div>
 											</div>
 											<div class="row">
-												<div class="col-md-12 form-group">
+												<div class="col-md-3 form-group">
+													<label>Instrument Date</label>
+													<input type="date" id="crudInstrumentDate" class="form-control" />
+												</div>
+												<div class="col-md-9 form-group">
 													<label>Narration / Remarks</label>
 													<input type="text" id="crudNarration" class="form-control" placeholder="Transaction details" />
 												</div>

@@ -31,6 +31,40 @@
 		});
 	}
 
+	function loadMisPoliciesDatalist() {
+		$.get('/api/accounts/mis-policies', function (res) {
+			var list = (res && res.data) ? res.data : [];
+			var $dl = $('#misPoliciesDatalist');
+			if (!$dl.length) $dl = $('<datalist id="misPoliciesDatalist"></datalist>').appendTo('body');
+			$dl.empty();
+			$.each(list, function (_, p) {
+				$dl.append('<option value="' + AccountsUI.escapeHtml(p.policyno) + '">' + AccountsUI.escapeHtml(p.applicantname) + ' (Amt: ' + AccountsUI.formatAmount(p.policyamount) + ')</option>');
+			});
+			$('#policyno').attr('list', 'misPoliciesDatalist');
+		});
+	}
+
+	function applyPolicyToForm(p) {
+		if (!p) return;
+		$('#policyno').val(p.policyno || '');
+		$('#applicantname').val(p.applicantname || '');
+		if (p.policydate) $('#policydate').val(p.policydate);
+		if (p.policyamount !== undefined) $('#policyamount').val(p.policyamount);
+		if (p.interestRate > 0) $('#interestRate').val(p.interestRate);
+		if (p.intrestamount > 0) {
+			$('#intrestamount').val(parseFloat(p.intrestamount).toFixed(2));
+			$('#payamount').val(parseFloat(p.intrestamount).toFixed(2));
+		} else {
+			recalculateMisInterest();
+		}
+		if (p.schemename) $('#schemename').val(p.schemename);
+		if (p.policybranch) {
+			$('#policybranch').val(p.policybranch);
+			if (!$('#paybranch').val()) $('#paybranch').val(p.policybranch);
+		}
+		if (p.membercode) $('#membercode').val(p.membercode);
+	}
+
 	function loadTable() {
 		$.get('/api/accounts/mis-interests', function (res) {
 			var list = (res && res.data) ? res.data : [];
@@ -71,8 +105,17 @@
 			if (!$('#policybranch').val() && acc.branchName) $('#policybranch').val(acc.branchName);
 			if (!$('#paybranch').val() && acc.branchName) $('#paybranch').val(acc.branchName);
 		});
+		loadMisPoliciesDatalist();
 		refreshNumbers();
 		loadTable();
+
+		$('#policyno').on('change blur', function () {
+			var pNo = $.trim($(this).val());
+			if (!pNo) return;
+			$.get('/api/accounts/lookup-mis-policy', { policyno: pNo }, function (res) {
+				if (res && res.data) applyPolicyToForm(res.data);
+			});
+		});
 
 		$('.mis-calc').on('input change', recalculateMisInterest);
 		$('#btnResetMis').on('click', resetForm);

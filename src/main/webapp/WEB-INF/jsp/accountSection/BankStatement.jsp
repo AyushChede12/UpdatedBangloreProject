@@ -2,7 +2,7 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <script
 	src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
-<body class="skin-blue sidebar-mini" onload="DepositAccNoInDropdown();"
+<body class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
 
@@ -28,6 +28,7 @@
 				</ol>
 			</section>
 			<section class="content">
+				<div id="accountsAlertBox" class="alert" style="display:none;margin:8px 0;"></div>
 				<div class="row">
 					<div class="col-xs-12">
 						<div class="box box-success">

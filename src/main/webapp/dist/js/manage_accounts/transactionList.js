@@ -3,6 +3,30 @@
 
 	var activeTableMode = 'ACCOUNT'; // 'ACCOUNT' -> AccountTransaction, 'BANK' -> BankTransaction
 	var lastLoadedRows = [];
+	var banksCache = [];
+	var ledgersCache = [];
+
+	function loadCrudDatalists() {
+		$.get('/api/accounts/ledgers', function (res) {
+			ledgersCache = (res && res.data) ? res.data : [];
+			var $dl = $('#crudGlDatalist');
+			if (!$dl.length) $dl = $('<datalist id="crudGlDatalist"></datalist>').appendTo('body');
+			$dl.empty();
+			$.each(ledgersCache, function (_, l) {
+				$dl.append('<option value="' + AccountsUI.escapeHtml(l.ledgername) + '">GL: ' + AccountsUI.escapeHtml(l.glHeadNo) + ' (' + AccountsUI.escapeHtml(l.selectgroup) + ')</option>');
+			});
+		});
+		$.get('/api/accounts/banks', function (res) {
+			banksCache = (res && res.data) ? res.data : [];
+			var $dl = $('#crudBankDatalist');
+			if (!$dl.length) $dl = $('<datalist id="crudBankDatalist"></datalist>').appendTo('body');
+			$dl.empty();
+			$dl.append('<option value="Cash">Cash Counter</option>');
+			$.each(banksCache, function (_, b) {
+				$dl.append('<option value="' + AccountsUI.escapeHtml(b.bankName) + '">A/C: ' + AccountsUI.escapeHtml(b.accountNo || '-') + '</option>');
+			});
+		});
+	}
 
 	function updateSummaryTotals(rows) {
 		var totalCr = 0;
@@ -29,14 +53,21 @@
 	}
 
 	function loadCommonTable() {
-		var mode = $('input[name="transaction"]:checked').val() || 'all';
-		var voucherNo = mode === 'voucher' ? $.trim($('#voucherNo').val() || '') : '';
+		var voucherNo = $.trim($('#voucherNo').val() || '');
+		var branch = $('#branchFilter').val();
+		var fDt = $('#fromDateFilter').val();
+		var tDt = $('#toDateFilter').val();
+		var accBank = $.trim($('#accountOrBankFilter').val() || '');
 		var params = {};
 		if (voucherNo) params.voucherNo = voucherNo;
+		if (branch && branch !== 'ALL') params.branchName = branch;
+		if (fDt) params.fromDate = fDt;
+		if (tDt) params.toDate = tDt;
 
 		if (activeTableMode === 'ACCOUNT') {
 			var modFilter = $('#moduleFilter').val();
 			if (modFilter && modFilter !== 'ALL') params.moduleFilter = modFilter;
+			if (accBank) params.ledgerName = accBank;
 			$.get('/api/accounts/account-transactions', params, function (res) {
 				var list = (res && res.data) ? res.data : [];
 				lastLoadedRows = list;
@@ -70,6 +101,7 @@
 				});
 			});
 		} else {
+			if (accBank) params.accountOrBank = accBank;
 			$.get('/api/accounts/bank-transactions', params, function (res) {
 				var list = (res && res.data) ? res.data : [];
 				lastLoadedRows = list;
@@ -110,23 +142,31 @@
 
 	function openCrudModal(editData) {
 		var isEdit = !!(editData && editData.id);
+		var isAcc = activeTableMode === 'ACCOUNT';
 		$('#crudTxnId').val(isEdit ? editData.id : '');
 		$('#crudModeTarget').val(activeTableMode);
 		$('#crudModalTitle').text(
 			(isEdit ? 'Edit ' : 'Add New ') +
-			(activeTableMode === 'ACCOUNT' ? 'AccountTransaction Record' : 'BankTransaction Record')
+			(isAcc ? 'AccountTransaction Record' : 'BankTransaction Record')
 		);
+		$('#lblCrudGlOrBank').text(isAcc ? 'G.L. Head Name *' : 'Bank Name *');
+		$('#lblCrudContraOrBankAcc').text(isAcc ? 'Contra G.L. Head' : 'Bank Account No.');
+		$('#crudGlOrBank').attr('list', isAcc ? 'crudGlDatalist' : 'crudBankDatalist');
+		$('#crudVoucherNo').val(isEdit ? (editData.voucherNo || '') : '');
 		$('#crudTxnDate').val(isEdit ? (editData.txnDate || '') : new Date().toISOString().slice(0, 10));
 		$('#crudBranchName').val(isEdit ? (editData.branchName || '') : '');
-		$('#crudGlOrBank').val(isEdit ? (activeTableMode === 'ACCOUNT' ? (editData.glHeadName || '') : (editData.bankName || '')) : '');
-		$('#crudAccountNo').val(isEdit ? (activeTableMode === 'ACCOUNT' ? (editData.accountNo || '') : (editData.customerAccountNo || '')) : '');
-		$('#crudHolderName').val(isEdit ? (activeTableMode === 'ACCOUNT' ? (editData.accountHolder || '') : (editData.customerName || '')) : '');
+		$('#crudGlOrBank').val(isEdit ? (isAcc ? (editData.glHeadName || '') : (editData.bankName || '')) : '');
+		$('#crudContraOrBankAcc').val(isEdit ? (isAcc ? (editData.contraGlHeadName || '') : (editData.bankAccountNo || '')) : '');
+		$('#crudAccountNo').val(isEdit ? (isAcc ? (editData.accountNo || '') : (editData.customerAccountNo || '')) : '');
+		$('#crudHolderName').val(isEdit ? (isAcc ? (editData.accountHolder || '') : (editData.customerName || '')) : '');
 		$('#crudTxnType').val(isEdit ? (editData.transactionType || 'CREDIT') : 'CREDIT');
 		var amt = isEdit ? Math.max(editData.creditAmount || 0, editData.debitAmount || 0) : '';
 		$('#crudAmount').val(amt);
-		$('#crudInstMode').val(isEdit ? (activeTableMode === 'ACCOUNT' ? (editData.paymentMode || 'CASH') : (editData.instrumentType || 'NEFT')) : (activeTableMode === 'ACCOUNT' ? 'CASH' : 'NEFT'));
-		$('#crudStatus').val(isEdit ? (editData.status || 'CLEARED') : (activeTableMode === 'ACCOUNT' ? 'POSTED' : 'CLEARED'));
-		$('#crudNarration').val(isEdit ? (activeTableMode === 'ACCOUNT' ? (editData.narration || '') : (editData.remarks || '')) : '');
+		$('#crudInstMode').val(isEdit ? (isAcc ? (editData.paymentMode || 'CASH') : (editData.instrumentType || 'NEFT')) : (isAcc ? 'CASH' : 'NEFT'));
+		$('#crudInstrumentNo').val(isEdit ? (editData.instrumentNo || '') : '');
+		$('#crudInstrumentDate').val(isEdit ? (editData.instrumentDate || '') : '');
+		$('#crudStatus').val(isEdit ? (editData.status || 'CLEARED') : (isAcc ? 'POSTED' : 'CLEARED'));
+		$('#crudNarration').val(isEdit ? (isAcc ? (editData.narration || '') : (editData.remarks || '')) : '');
 		$('#txnCrudModal').modal('show');
 	}
 
@@ -141,9 +181,11 @@
 		var txType = $('#crudTxnType').val() || 'CREDIT';
 		if (target === 'ACCOUNT') {
 			var payload = {
+				voucherNo: $.trim($('#crudVoucherNo').val() || ''),
 				txnDate: $('#crudTxnDate').val(),
 				branchName: $('#crudBranchName').val(),
 				glHeadName: $('#crudGlOrBank').val(),
+				contraGlHeadName: $('#crudContraOrBankAcc').val(),
 				accountNo: $('#crudAccountNo').val(),
 				accountHolder: $('#crudHolderName').val(),
 				transactionType: txType,
@@ -162,15 +204,19 @@
 			});
 		} else {
 			var bPayload = {
+				voucherNo: $.trim($('#crudVoucherNo').val() || ''),
 				txnDate: $('#crudTxnDate').val(),
 				branchName: $('#crudBranchName').val(),
 				bankName: $('#crudGlOrBank').val(),
+				bankAccountNo: $('#crudContraOrBankAcc').val(),
 				customerAccountNo: $('#crudAccountNo').val(),
 				customerName: $('#crudHolderName').val(),
 				transactionType: txType,
 				debitAmount: txType === 'DEBIT' ? amt : 0,
 				creditAmount: txType === 'CREDIT' ? amt : 0,
 				instrumentType: $('#crudInstMode').val(),
+				instrumentNo: $.trim($('#crudInstrumentNo').val() || ''),
+				instrumentDate: $('#crudInstrumentDate').val() || '',
 				status: $('#crudStatus').val(),
 				remarks: $('#crudNarration').val()
 			};
@@ -212,12 +258,24 @@
 	};
 
 	$(document).ready(function () {
+		AccountsUI.loadBranches($('#branchFilter'), null, true);
 		AccountsUI.loadBranches($('#crudBranchName'), null, false);
+		loadCrudDatalists();
 		AccountsUI.populateSavingsHolders(null, $('#crudAccountNo'), function (acc) {
 			$('#crudHolderName').val(acc.customerName || '');
 			if (acc.branchName) $('#crudBranchName').val(acc.branchName);
 		});
+		$('#voucherNo').prop('disabled', false);
 		loadCommonTable();
+
+		$('#crudGlOrBank').on('change blur', function () {
+			if (activeTableMode !== 'BANK') return;
+			var val = $.trim($(this).val() || '').toLowerCase();
+			var match = banksCache.find(function (b) { return (b.bankName || '').toLowerCase() === val; });
+			if (match && match.accountNo && !$('#crudContraOrBankAcc').val()) {
+				$('#crudContraOrBankAcc').val(match.accountNo);
+			}
+		});
 
 		$('#tabAccountTxn').on('click', function () {
 			activeTableMode = 'ACCOUNT';
@@ -234,12 +292,21 @@
 		});
 
 		$('input[name="transaction"]').on('change', function () {
-			var isVoucher = $('#voucherTransaction').is(':checked');
-			$('#voucherNo').prop('disabled', !isVoucher);
-			if (!isVoucher) $('#voucherNo').val('');
+			if ($('#allTransaction').is(':checked')) {
+				$('#voucherNo').val('');
+				loadCommonTable();
+			} else {
+				$('#voucherNo').focus();
+			}
 		});
 
-		$('#btnShow, #moduleFilter').on('click change', function (e) {
+		$('#voucherNo').on('input', function () {
+			if ($.trim($(this).val())) {
+				$('#voucherTransaction').prop('checked', true);
+			}
+		});
+
+		$('#btnShow, #moduleFilter, #branchFilter').on('click change', function (e) {
 			if ($(this).is('#btnShow')) e.preventDefault();
 			loadCommonTable();
 		});

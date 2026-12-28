@@ -19,6 +19,7 @@
 			</section>
 
 			<section class="content">
+				<div id="accountsAlertBox" class="alert" style="display:none;margin:8px 0;"></div>
 				<div class="row">
 					<div class="col-xs-12">
 						<div class="box box-success">
