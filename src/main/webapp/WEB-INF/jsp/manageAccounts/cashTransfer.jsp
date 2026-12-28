@@ -4,8 +4,7 @@
 <jsp:include page="../header.jsp" />
 <body class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
-	cz-shortcut-listen="true"
-	onload="GetBranchNameInTheDropDown(); TransferDto();">
+	cz-shortcut-listen="true">
 	<div
 		style="height: auto; min-height: 100%;  background: url(dist/img/back.jpg);">
 		<!-- Header Start-->
@@ -37,25 +36,31 @@
 									<div class="col-md-6">
 
 										<div class="form-group row">
-											<label for="bankGLHead" class="col-sm-4 control-label">Voucher
+											<label for="voucherNo" class="col-sm-4 control-label">Voucher
 												No.</label>
-
 											<div class="col-sm-8">
 												<input name="voucherNo" type="text" id="voucherNo"
 													class="form-control" Placeholder="Enter Voucher No. " />
 											</div>
 										</div>
 
+										<div class="form-group row">
+											<label for="entryDate" class="col-sm-4 control-label">Entry Date</label>
+											<div class="col-sm-8">
+												<input name="entryDate" type="date" id="entryDate"
+													class="form-control" />
+											</div>
+										</div>
+
 										<h5 style="font-weight: bold; margin-left: 15px;">Debit
 											Account</h5>
 										<div class="form-group row">
-											<label for="txtRelativeName" class="col-sm-4 control-label">Branch
+											<label for="branchCode" class="col-sm-4 control-label">Branch
 												Code <strong style="color: Red">*</strong>
 											</label>
 											<div class="col-sm-8">
 												<input name="branchCode" type="text" id="branchCode"
-													class="form-control" Placeholder="Enter Branch Code"
-													readonly="readonly" />
+													class="form-control" Placeholder="Enter Branch Code" />
 											</div>
 										</div>
 
@@ -93,8 +98,7 @@
 												class="col-sm-4 control-label">Select G.L.Head</label>
 											<div class="col-sm-8">
 												<input name="selectGlHead" type="text" id="selectGlHead"
-													class="form-control" Placeholder="Enter Select G.L.Head"
-													readonly="readonly" />
+													class="form-control" Placeholder="Enter or Select G.L.Head" />
 											</div>
 										</div>
 
@@ -127,17 +131,13 @@
 										</div>
 
 										<div class="form-group row">
-											<label class="col-sm-4 control-label">Select Account
-												Holder<strong style="color: Red">*</strong>
+											<label class="col-sm-4 control-label">Account
+												Holder <strong style="color: Red">*</strong>
 											</label>
 											<div class="col-sm-8">
-												<select name="selectAccountHolder" id="selectAccountHolder"
-													class="form-control select2" style="width: 100%;">
-													<option selected="selected" value=""></option>
-												</select> <span
-													id="ContentPlaceHolder1_RequiredFieldValidatorddlMemberCode"
-													style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Select
-													Account Holder </span>
+												<input name="selectAccountHolder" type="text"
+													id="selectAccountHolder" class="form-control"
+													placeholder="Enter or Select Account Holder" />
 											</div>
 										</div>
 										<div class="form-group row">
@@ -176,6 +176,14 @@
 											<div class="col-sm-8">
 												<input name="toAccountNo" type="text" id="toAccountNo"
 													class="form-control" Placeholder="Enter Destination Account No." />
+											</div>
+										</div>
+
+										<div class="form-group row">
+											<label for="toGlHead" class="col-sm-4 control-label">Destination GL Head (Optional)</label>
+											<div class="col-sm-8">
+												<input name="toGlHead" type="text" id="toGlHead"
+													class="form-control" Placeholder="Enter Destination G.L. Head" />
 											</div>
 										</div>
 
@@ -241,48 +249,6 @@
 	</div>
 
 
-	<script type="text/javascript">
-
-	function TransferDto() {
-	    $.ajax({
-	        url: 'entities', // Replace with the URL of your API endpoint
-	        method: 'GET', // Use the appropriate HTTP method
-	        dataType: 'json', // Specify the expected data type
-	        success: function(data) {
-	            const numberDropdown = $('#numberDropdown'); // Assuming you have an HTML element with this ID
-	            const descriptionInput = $('#selectGlHead'); // Input field for description
-
-	            data.forEach(item => {
-	                numberDropdown.append($('<option>', {
-	                    value: item.number,
-	                    text: item.number
-	                }));
-	            });
-
-	            // Add event listener for dropdown selection
-	            numberDropdown.on('change', function() {
-	                const selectedNumber = $(this).val();
-	                const selectedData = data.find(item => item.number === selectedNumber);
-
-	                if (selectedData) {
-	                    // Set the description value to the input field
-	                    descriptionInput.val(selectedData.description);
-	                } else {
-	                    // Clear the input field if no data is selected
-	                    descriptionInput.val('');
-	                }
-	            });
-	        },
-	        error: function(jqXHR, textStatus, errorThrown) {
-	            // Handle any errors here
-	            console.error('AJAX Error:', textStatus, errorThrown);
-	        }
-	    });
-	}
-
-	</script>
-
-	<script src="path-to-icheck.min.js"></script>
 	<script src="bower_components/jquery/dist/jquery.min.js"></script>
 	<!-- Bootstrap 3.3.7 -->
 	<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>

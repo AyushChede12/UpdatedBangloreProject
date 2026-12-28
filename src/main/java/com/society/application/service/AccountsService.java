@@ -15,6 +15,8 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
 import javax.transaction.Transactional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,9 +32,11 @@ import com.society.application.model.AccountTransaction;
 import com.society.application.model.AccountTransfer;
 import com.society.application.model.AddBranch;
 import com.society.application.model.AddFinancialConsultant;
+import com.society.application.model.AddInvestment;
 import com.society.application.model.BankTransaction;
 import com.society.application.model.ClientMaster;
 import com.society.application.model.ContraEntry;
+import com.society.application.model.Employee;
 import com.society.application.model.JournalEntry;
 import com.society.application.model.ManageBank;
 import com.society.application.model.MandateDepositToBank;
@@ -120,6 +124,9 @@ public class AccountsService {
 
 	@Autowired
 	private FinancialConsultantRepo financialConsultantRepo;
+
+	@PersistenceContext
+	private EntityManager entityManager;
 
 	private volatile boolean backfillCompleted = false;
 
@@ -1891,7 +1898,162 @@ public class AccountsService {
 		}
 	}
 
-	// ==================== ADVISOR LOOKUP ====================
+	// ==================== MANAGE TEAM & ADVISOR LOOKUP ====================
+
+	public List<Map<String, Object>> getAllTeamMembers() {
+		List<Map<String, Object>> result = new ArrayList<>();
+		try {
+			List<Employee> employees = entityManager
+					.createQuery("SELECT e FROM Employee e ORDER BY e.id DESC", Employee.class)
+					.getResultList();
+			for (Employee e : employees) {
+				result.add(buildTeamMemberMap(e));
+			}
+		} catch (Exception ignored) {
+			// Employee table may not exist yet if Manage Team hasn't been initialized
+		}
+		return result;
+	}
+
+	public Map<String, Object> lookupTeamMember(String code) {
+		if (code == null || code.trim().isEmpty()) {
+			return null;
+		}
+		String needle = code.trim().toLowerCase();
+		try {
+			List<Employee> employees = entityManager
+					.createQuery("SELECT e FROM Employee e ORDER BY e.id DESC", Employee.class)
+					.getResultList();
+
+			Optional<Employee> match = employees.stream()
+					.filter(e -> safeStr(e.getEmpCode()).equalsIgnoreCase(needle)
+							|| ("emp-" + e.getId()).equalsIgnoreCase(needle)
+							|| String.valueOf(e.getId()).equals(needle))
+					.findFirst();
+
+			if (!match.isPresent()) {
+				match = employees.stream()
+						.filter(e -> safeStr(e.getEmpCode()).toLowerCase().contains(needle)
+								|| safeStr(e.getEmpName()).toLowerCase().contains(needle)
+								|| safeStr(e.getMemberName()).toLowerCase().contains(needle))
+						.findFirst();
+			}
+
+			if (match.isPresent()) {
+				return buildTeamMemberMap(match.get());
+			}
+		} catch (Exception ignored) {
+		}
+
+		AddFinancialConsultant adv = lookupAdvisor(code);
+		if (adv != null) {
+			Map<String, Object> map = new LinkedHashMap<>();
+			map.put("id", adv.getId());
+			map.put("code", safeStr(adv.getFinancialCode()));
+			map.put("name", safeStr(adv.getFinancialName()));
+			map.put("position", safeStr(adv.getPosition()));
+			map.put("department", "Consultant");
+			map.put("branch", safeStr(adv.getBranchName()));
+			map.put("bankAccount", "");
+			map.put("phoneNo", safeStr(adv.getContactNo()));
+			map.put("salary", 0.0);
+			map.put("source", "CONSULTANT");
+			return map;
+		}
+		return null;
+	}
+
+	private Map<String, Object> buildTeamMemberMap(Employee e) {
+		Map<String, Object> m = new LinkedHashMap<>();
+		String empCode = !safeStr(e.getEmpCode()).isEmpty() ? safeStr(e.getEmpCode()) : ("EMP-" + e.getId());
+		String name = !safeStr(e.getEmpName()).isEmpty() ? safeStr(e.getEmpName()) : safeStr(e.getMemberName());
+		String pos = !safeStr(e.getDesignation()).isEmpty() ? safeStr(e.getDesignation()) : safeStr(e.getPost());
+		String bankAc = !safeStr(e.getBankAc()).isEmpty() ? safeStr(e.getBankAc()) : safeStr(e.getBankAccount());
+		m.put("id", e.getId());
+		m.put("code", empCode);
+		m.put("empCode", empCode);
+		m.put("name", name);
+		m.put("empName", name);
+		m.put("position", pos);
+		m.put("designation", pos);
+		m.put("department", safeStr(e.getDepartment()));
+		m.put("branch", safeStr(e.getBranch()));
+		m.put("bankAccount", bankAc);
+		m.put("phoneNo", safeStr(e.getPhoneNo()));
+		m.put("salary", round2(parseDoubleSafe(e.getSalary())));
+		m.put("source", "MANAGE_TEAM");
+		return m;
+	}
+
+	// ==================== MIS POLICY LOOKUP (READ-ONLY) ====================
+
+	public List<Map<String, Object>> getAllMisPolicies() {
+		List<Map<String, Object>> list = new ArrayList<>();
+		try {
+			List<AddInvestment> all = entityManager
+					.createQuery("SELECT a FROM AddInvestment a ORDER BY a.id DESC", AddInvestment.class)
+					.getResultList();
+			for (AddInvestment a : all) {
+				String st = safeStr(a.getSchemeType()).toUpperCase();
+				String sn = safeStr(a.getSchemeName()).toUpperCase();
+				String pn = safeStr(a.getPlanName()).toUpperCase();
+				if (st.contains("MIS") || sn.contains("MIS") || pn.contains("MIS") || !safeStr(a.getMisMode()).isEmpty()
+						|| parseDoubleSafe(a.getmISInterest()) > 0) {
+					list.add(buildMisPolicyMap(a));
+				}
+			}
+			if (list.isEmpty()) {
+				for (AddInvestment a : all) {
+					list.add(buildMisPolicyMap(a));
+				}
+			}
+		} catch (Exception ignored) {
+			// AddInvestment table may not exist yet
+		}
+		return list;
+	}
+
+	public Map<String, Object> lookupMisPolicy(String policyno) {
+		if (policyno == null || policyno.trim().isEmpty()) {
+			return null;
+		}
+		String needle = policyno.trim().toLowerCase();
+		try {
+			List<AddInvestment> all = entityManager
+					.createQuery("SELECT a FROM AddInvestment a ORDER BY a.id DESC", AddInvestment.class)
+					.getResultList();
+			return all.stream()
+					.filter(a -> safeStr(a.getPolicyno()).equalsIgnoreCase(needle)
+							|| String.valueOf(a.getId()).equals(needle))
+					.findFirst()
+					.map(this::buildMisPolicyMap)
+					.orElse(null);
+		} catch (Exception ignored) {
+			return null;
+		}
+	}
+
+	private Map<String, Object> buildMisPolicyMap(AddInvestment a) {
+		Map<String, Object> m = new LinkedHashMap<>();
+		double pAmt = round2(parseDoubleSafe(a.getPolicyAmount()) > 0 ? parseDoubleSafe(a.getPolicyAmount()) : parseDoubleSafe(a.getAmount()));
+		double roi = round2(parseDoubleSafe(a.getRoi()));
+		double misInt = round2(parseDoubleSafe(a.getmISInterest()));
+		if (misInt <= 0 && pAmt > 0 && roi > 0) {
+			misInt = BigDecimal.valueOf(pAmt).multiply(BigDecimal.valueOf(roi))
+					.divide(BigDecimal.valueOf(1200), 2, RoundingMode.HALF_UP).doubleValue();
+		}
+		m.put("id", a.getId());
+		m.put("policyno", !safeStr(a.getPolicyno()).isEmpty() ? safeStr(a.getPolicyno()) : String.valueOf(a.getId()));
+		m.put("applicantname", !safeStr(a.getApplicantName()).isEmpty() ? safeStr(a.getApplicantName()) : safeStr(a.getMemberName()));
+		m.put("policydate", safeStr(a.getPolicyDate()));
+		m.put("policyamount", pAmt);
+		m.put("interestRate", roi);
+		m.put("intrestamount", misInt);
+		m.put("schemename", !safeStr(a.getSchemeName()).isEmpty() ? safeStr(a.getSchemeName()) : safeStr(a.getPlanName()));
+		m.put("policybranch", !safeStr(a.getBranchName()).isEmpty() ? safeStr(a.getBranchName()) : safeStr(a.getAppBranch()));
+		m.put("membercode", safeStr(a.getSearchMemberCode()));
+		return m;
+	}
 
 	public List<AddFinancialConsultant> getAllAdvisors() {
 		return financialConsultantRepo.findAll();

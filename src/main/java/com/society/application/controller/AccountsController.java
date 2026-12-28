@@ -637,7 +637,39 @@ public class AccountsController {
 				accountsService.getLedgerReport(ledgerName, branchName, fromDate, toDate)));
 	}
 
-	// ==================== ADVISOR LOOKUP ====================
+	// ==================== MANAGE TEAM, ADVISOR & MIS POLICY LOOKUPS ====================
+
+	@GetMapping("/team-members")
+	public ResponseEntity<ApiResponse<Object>> getTeamMembers() {
+		return ResponseEntity.ok(ApiResponse.success(HttpStatus.OK, "Team members fetched from Manage Team",
+				accountsService.getAllTeamMembers()));
+	}
+
+	@GetMapping("/lookup-team-member")
+	public ResponseEntity<ApiResponse<Object>> lookupTeamMember(@RequestParam String code) {
+		Map<String, Object> tm = accountsService.lookupTeamMember(code);
+		if (tm == null) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND)
+					.body(ApiResponse.error(HttpStatus.NOT_FOUND, "Team member not found."));
+		}
+		return ResponseEntity.ok(ApiResponse.success(HttpStatus.OK, "Team member found", tm));
+	}
+
+	@GetMapping("/mis-policies")
+	public ResponseEntity<ApiResponse<Object>> getMisPolicies() {
+		return ResponseEntity.ok(ApiResponse.success(HttpStatus.OK, "MIS policies fetched",
+				accountsService.getAllMisPolicies()));
+	}
+
+	@GetMapping("/lookup-mis-policy")
+	public ResponseEntity<ApiResponse<Object>> lookupMisPolicy(@RequestParam String policyno) {
+		Map<String, Object> pol = accountsService.lookupMisPolicy(policyno);
+		if (pol == null) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND)
+					.body(ApiResponse.error(HttpStatus.NOT_FOUND, "MIS policy not found."));
+		}
+		return ResponseEntity.ok(ApiResponse.success(HttpStatus.OK, "MIS policy found", pol));
+	}
 
 	@GetMapping("/advisors")
 	public ResponseEntity<ApiResponse<Object>> getAdvisors() {

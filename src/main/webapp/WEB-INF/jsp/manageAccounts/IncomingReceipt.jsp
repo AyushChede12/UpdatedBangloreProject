@@ -42,15 +42,14 @@
 													<div class="col-sm-8">
 														<input name="voucherNo" type="text" id="voucherNo"
 															value="${VoucherNo}" class="form-control"
-															Placeholder="Enter Voucher No. " readonly="readonly" />
+															Placeholder="Enter Voucher No. " />
 													</div>
 
 													<label for="txtJointMemberName" class="col-sm-4 control-label">Date
 													</label>
 													<div class="col-sm-8">
-														<input name="entryDate" type="text" id="entryDate"
-															value="${EntryDate}" class="form-control"
-															readonly="readonly" />
+														<input name="entryDate" type="date" id="entryDate"
+															value="${EntryDate}" class="form-control" />
 													</div>
 												</div>
 												<div class="form-group row">
@@ -77,8 +76,9 @@
 														Bank/Cash <strong style="color: Red">*</strong>
 													</label>
 													<div class="col-sm-8">
-														<select onchange="getTheValueInFields()" class="selectCashBank"
-															name="debitBank" id="debitBank" class="form-control select2"
+														<select onchange="getTheValueInFields()"
+															class="form-control select2 selectCashBank"
+															name="debitBank" id="debitBank"
 															style="width: 100%;">
 															<option selected="selected" value=""></option>
 														</select>
@@ -97,12 +97,12 @@
 													</label>
 													<div class="col-sm-8">
 														<input name="glHeadNodebit" type="text" id="glHeadNodebit"
-															readonly="readonly" class="form-control"
+															class="form-control"
 															Placeholder="Enter G.L.Head No." />
 													</div>
 													<div>
 														<input name="accountNoBank" type="hidden" id="accountNoBank"
-															readonly="readonly" class="form-control"
+															class="form-control"
 															Placeholder="Enter G.L.Head No." />
 													</div>
 												</div>
@@ -181,8 +181,8 @@
 														class="col-sm-4 control-label">Select G.L.Head</label>
 													<div class="col-sm-8">
 														<input name="selectGlHead" type="text" id="selectGlHead"
-															readonly="readonly" class="form-control"
-															Placeholder="Enter Select G.L.Head" />
+															class="form-control"
+															Placeholder="Enter or Select G.L.Head" />
 													</div>
 												</div>
 												<div class="form-group row">
@@ -212,12 +212,8 @@
 														Holder<strong style="color: Red">*</strong>
 													</label>
 													<div class="col-sm-8">
-														<!-- <select name="selectAccountHolder" id="selectAccountHolder"
-													class="form-control select2" style="width: 100%;" readonly="readonly">
-													<option selected="selected" value=""></option>
-												</select> -->
 														<input name="selectAccountHolder" type="text"
-															id="selectAccountHolder" readonly="readonly"
+															id="selectAccountHolder"
 															class="form-control" Placeholder="Enter Account Holder" />
 														<span
 															id="ContentPlaceHolder1_RequiredFieldValidatorddlMemberCode"
@@ -230,7 +226,7 @@
 													</label>
 													<div class="col-sm-8">
 														<input name="balance" type="text" value="" id="balance"
-															readonly="readonly" class="form-control"
+															class="form-control"
 															Placeholder="Enter Balance" />
 													</div>
 												</div>
@@ -239,7 +235,7 @@
 														Balance </label>
 													<div class="col-sm-8">
 														<input name="unclearBalance" type="text" value=""
-															id="unclearBalance" class="form-control" readonly="readonly"
+															id="unclearBalance" class="form-control"
 															Placeholder="Enter Unclear Balance" />
 													</div>
 												</div>
@@ -259,7 +255,7 @@
 												</label> <label> <input type="radio" name="transactionType"
 														id="transactionTypeCredit" value="credit" style="margin-left: 15px;"
 														checked="checked">
-													<label for="transactionTypeCredit">Credit</label>
+													Credit</label>
 													<!-- <div class="row col-md-12">
 											<input type="submit" name="btnSave" value="Credit"
 												id="btnSave" class="btn btn-success pull-right margin-r-5" />
@@ -292,8 +288,7 @@
 													Amount (Rs.)</label>
 												<div class="col-sm-8">
 													<input name="instrumentAmount" type="text" id="instrumentAmount"
-														class="form-control" Placeholder="Enter Instrument Amount"
-														readonly="readonly" />
+														class="form-control" Placeholder="Enter Instrument Amount" />
 												</div>
 											</div>
 											<div class="form-group row">
@@ -301,8 +296,7 @@
 													In Words </label>
 												<div class="col-sm-8">
 													<input name="amountInWords" type="text" id="amountInWords"
-														class="form-control" Placeholder="Enter Amount In Words"
-														readonly="readonly" />
+														class="form-control" Placeholder="Enter Amount In Words" />
 												</div>
 											</div>
 											<div class="form-group row">
@@ -332,8 +326,7 @@
 												</label>
 												<div class="col-sm-8">
 													<input name="inFavourOf" type="text" id="inFavourOf"
-														class="form-control" Placeholder="Enter In Favour Of"
-														readonly="readonly" />
+														class="form-control" Placeholder="Enter In Favour Of" />
 												</div>
 											</div>
 											<div class="form-group row">

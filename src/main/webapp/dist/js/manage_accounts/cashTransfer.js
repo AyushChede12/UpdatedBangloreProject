@@ -6,8 +6,7 @@
 	function resetTransferForm() {
 		editingTransferId = null;
 		$('#btnSave').val('Debit / Transfer');
-		$('#accountNo, #searchAccountHolder, #balanceDebit, #unclearBalance, #transAmount, #toAccountNo, #remarks').val('');
-		$('#selectAccountHolder').val('');
+		$('#accountNo, #searchAccountHolder, #selectAccountHolder, #balanceDebit, #unclearBalance, #transAmount, #toAccountNo, #toGlHead, #remarks').val('');
 		refreshVoucher();
 	}
 
@@ -15,6 +14,9 @@
 		$.get('/api/accounts/ledgers', function (res) {
 			var list = (res && res.data) ? res.data : [];
 			var $dd = $('#numberDropdown');
+			var $dl = $('#transferGlNameDatalist');
+			if (!$dl.length) $dl = $('<datalist id="transferGlNameDatalist"></datalist>').appendTo('body');
+			$dl.empty();
 			$dd.empty().append('<option value="">-- Select G.L. Head No --</option>');
 			$.each(list, function (_, l) {
 				$dd.append(
@@ -22,7 +24,9 @@
 					AccountsUI.escapeHtml(l.glHeadNo + ' - ' + l.ledgername) +
 					'</option>'
 				);
+				$dl.append('<option value="' + AccountsUI.escapeHtml(l.ledgername) + '">GL No: ' + AccountsUI.escapeHtml(l.glHeadNo) + '</option>');
 			});
+			$('#selectGlHead, #toGlHead').attr('list', 'transferGlNameDatalist');
 			$dd.off('change.trfGl').on('change.trfGl', function () {
 				var name = $(this).find('option:selected').attr('data-name') || '';
 				$('#selectGlHead').val(name);
@@ -63,6 +67,9 @@
 		if (editingTransferId) return;
 		AccountsUI.fetchNextNumbers(function (nums) {
 			$('#voucherNo').val(nums.transferVoucherNo || '');
+			if ($('#entryDate').length && !$('#entryDate').val()) {
+				$('#entryDate').val(nums.today || '');
+			}
 		});
 	}
 
@@ -74,6 +81,7 @@
 		}
 		var payload = {
 			voucherNo: $('#voucherNo').val() || '',
+			entryDate: $('#entryDate').val() || '',
 			branchCode: $('#branchCode').val() || '',
 			branchName: $('#selectBranch').val() || '',
 			glHeadNo: $('#numberDropdown').val() || '',
@@ -158,6 +166,7 @@
 				if (!t) return;
 				editingTransferId = t.id;
 				$('#voucherNo').val(t.voucherNo || '');
+				$('#entryDate').val(t.entryDate || '');
 				$('#branchCode').val(t.branchCode || '');
 				$('#selectBranch').val(t.branchName || '');
 				$('#numberDropdown').val(t.glHeadNo || '');
@@ -168,6 +177,7 @@
 				$('#unclearBalance').val(t.unclearBalance || 0);
 				$('#transAmount').val(t.transAmount || '');
 				$('#toAccountNo').val(t.toAccountNo || '');
+				$('#toGlHead').val(t.toGlHead || '');
 				$('#remarks').val(t.remarks || '');
 				$('#btnSave').val('Update Transfer');
 				$('html, body').animate({ scrollTop: 0 }, 200);

@@ -67,8 +67,7 @@
 										</label>
 										<div class="col-sm-8">
 											<input name="branchCode" type="text" id="branchCode"
-												value="1" class="form-control" Placeholder="Enter Branch No"
-												readonly="readonly" />
+												value="1" class="form-control" Placeholder="Enter Branch No" />
 										</div>
 									</div>
 
@@ -108,8 +107,7 @@
 											G.L.Head </label>
 										<div class="col-sm-8">
 											<input name="selectGlHead" type="text" id="selectGlHead"
-												class="form-control" Placeholder="Select G.L.Head"
-												readonly="readonly" />
+												class="form-control" Placeholder="Enter or Select G.L.Head" />
 										</div>
 									</div>
 
@@ -133,7 +131,7 @@
 										<div class="col-sm-8">
 											<input name="selectAccountHolder" type="text"
 												id="selectAccountHolder" class="form-control"
-												Placeholder="Select Account Holder" readonly="readonly" />
+												Placeholder="Enter or Select Account Holder" />
 										</div>
 									</div>
 
@@ -142,8 +140,7 @@
 										</label>
 										<div class="col-sm-8">
 											<input name="balance" type="text" id="balance"
-												class="form-control" Placeholder="Enter Balance"
-												readonly="readonly" />
+												class="form-control" Placeholder="Enter Balance" />
 										</div>
 									</div>
 
@@ -190,7 +187,7 @@
 										<div class="col-sm-8">
 											<input name="scroll" type="text" id="scroll"
 												value="${ScrollNumber}" class="form-control"
-												Placeholder="Enter Scroll" readonly="readonly" />
+												Placeholder="Enter Scroll" />
 										</div>
 									</div>
 								</div>
@@ -203,9 +200,8 @@
 										<label for="txtJointMemberName" class="col-sm-4 control-label">Date
 										</label>
 										<div class="col-sm-8">
-											<input name="entryDate" type="text" id="entryDate"
-												value="${EntryDate}" class="form-control"
-												readonly="readonly" />
+											<input name="entryDate" type="date" id="entryDate"
+												value="${EntryDate}" class="form-control" />
 										</div>
 									</div>
 
@@ -214,8 +210,7 @@
 											Instruction</label>
 										<div class="col-sm-8">
 											<textarea name="specialInstruction" id="specialInstruction"
-												class="form-control" Placeholder="Enter Special Instruction">
-                                        </textarea>
+												class="form-control" Placeholder="Enter Special Instruction"></textarea>
 										</div>
 									</div>
 
@@ -225,8 +220,7 @@
 											Narration</label>
 										<div class="col-sm-8">
 											<textarea name="cashierNarration" id="cashierNarration"
-												class="form-control" Placeholder="Enter Cashier's Narration">
-                                        </textarea>
+												class="form-control" Placeholder="Enter Cashier's Narration"></textarea>
 										</div>
 									</div>
 
@@ -235,7 +229,7 @@
 											No. </label>
 										<div class="col-sm-8">
 											<input name="voucherNo" type="text" id="voucherNo"
-												class="form-control" Placeholder="Enter Voucher No" readonly="readonly" />
+												class="form-control" Placeholder="Enter Voucher No" />
 										</div>
 									</div>
 								</div>

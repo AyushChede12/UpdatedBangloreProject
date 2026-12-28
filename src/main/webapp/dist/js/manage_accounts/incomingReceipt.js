@@ -16,6 +16,18 @@
 		}
 	}
 
+	function resolveGlByName(name) {
+		var q = $.trim(name).toLowerCase();
+		if (!q) return;
+		var match = ledgersCache.find(function (l) {
+			return (l.ledgername || '').toLowerCase() === q;
+		});
+		if (match) {
+			$('#glHeadNo').val(match.glHeadNo);
+			$('#selectGlHead').val(match.ledgername);
+		}
+	}
+
 	function resetReceiptForm() {
 		editingReceiptId = null;
 		$('#btnSave').val('Credit');
@@ -174,10 +186,16 @@
 			var $dl = $('#' + dlId);
 			if (!$dl.length) $dl = $('<datalist id="' + dlId + '"></datalist>').appendTo('body');
 			$dl.empty();
+			var dlNameId = 'receiptGlNameDatalist';
+			var $dlName = $('#' + dlNameId);
+			if (!$dlName.length) $dlName = $('<datalist id="' + dlNameId + '"></datalist>').appendTo('body');
+			$dlName.empty();
 			$.each(ledgersCache, function (_, l) {
 				$dl.append('<option value="' + AccountsUI.escapeHtml(l.glHeadNo) + '">' + AccountsUI.escapeHtml(l.ledgername) + '</option>');
+				$dlName.append('<option value="' + AccountsUI.escapeHtml(l.ledgername) + '">GL No: ' + AccountsUI.escapeHtml(l.glHeadNo) + '</option>');
 			});
 			$('#glHeadNo').attr('list', dlId);
+			$('#selectGlHead').attr('list', dlNameId);
 			if (ledgersCache.length && !$('#glHeadNo').val()) {
 				$('#glHeadNo').val(ledgersCache[0].glHeadNo);
 				$('#selectGlHead').val(ledgersCache[0].ledgername);
@@ -208,6 +226,21 @@
 
 		$('#glHeadNo').on('input change blur', function () {
 			resolveGlByNo($(this).val());
+		});
+		$('#selectGlHead').on('change blur', function () {
+			resolveGlByName($(this).val());
+		});
+		$('#searchAccountHolder').on('change blur', function () {
+			var q = $.trim($(this).val());
+			if (!q) return;
+			if (!$('#selectAccountHolder').val()) $('#selectAccountHolder').val(q);
+			AccountsUI.lookupAccount(null, q, function (acc) {
+				$('#accountNo').val(acc.accountNo || '');
+				$('#selectAccountHolder').val(acc.customerName || '');
+				$('#balance').val(acc.balance !== undefined ? acc.balance : 0);
+				$('#unclearBalance').val(acc.unclearBalance || 0);
+				$('#inFavourOf').val(acc.customerName || '');
+			});
 		});
 		$('#amount').on('input change blur', syncInstrumentFields);
 		$('input[name="typeCashBank"]').on('change', function () {

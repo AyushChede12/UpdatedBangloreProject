@@ -56,11 +56,11 @@
 									<div class="row">
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label for="voucherNo">Voucher No. <strong style="color: Red">*</strong></label>
-											<input name="voucherNo" type="text" id="voucherNo" class="form-control" placeholder="Auto Voucher No." readonly="readonly" />
+											<input name="voucherNo" type="text" id="voucherNo" class="form-control" placeholder="Auto Voucher No." />
 										</div>
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label for="entryDate">Date</label>
-											<input name="entryDate" type="text" id="entryDate" class="form-control" readonly="readonly" />
+											<input name="entryDate" type="date" id="entryDate" class="form-control" />
 										</div>
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label for="scroll">Scroll</label>
@@ -89,11 +89,11 @@
 										</div>
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label for="uniqueIdD">Bank / Source ID</label>
-											<input name="uniqueId" type="text" id="uniqueIdD" readonly="readonly" class="form-control" placeholder="Auto Source ID" />
+											<input name="uniqueId" type="text" id="uniqueIdD" class="form-control" placeholder="Auto Source ID" />
 										</div>
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label for="balanceDebit">Source Balance</label>
-											<input name="balanceDebit" type="text" id="balanceDebit" readonly="readonly" class="form-control" placeholder="0.00" />
+											<input name="balanceDebit" type="text" id="balanceDebit" class="form-control" placeholder="0.00" />
 										</div>
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label for="narration">Narration</label>
@@ -104,11 +104,11 @@
 									<div class="row">
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label for="branchCode">Branch Code <strong style="color: Red">*</strong></label>
-											<input name="branchCode" type="text" id="branchCode" value="1" readonly="readonly" class="form-control" />
+											<input name="branchCode" type="text" id="branchCode" value="1" class="form-control" />
 										</div>
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label for="branch">Select Branch <strong style="color: Red">*</strong></label>
-											<input name="branch" type="text" id="branch" value="H.O." readonly="readonly" class="form-control" />
+											<select name="branch" id="branch" class="form-control"></select>
 										</div>
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label for="glHeadNo">G.L.Head.No. <strong style="color: Red">*</strong></label>
@@ -116,7 +116,7 @@
 										</div>
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label for="uniqueId">GL Unique Id</label>
-											<input name="uniqueIdGl" type="text" id="uniqueId" readonly="readonly" class="form-control" placeholder="Auto GL ID" />
+											<input name="uniqueIdGl" type="text" id="uniqueId" class="form-control" placeholder="Auto GL ID" />
 										</div>
 									</div>
 
@@ -135,7 +135,7 @@
 										</div>
 										<div class="col-md-3" style="margin-top: 15px;">
 											<label for="balance">Account Balance</label>
-											<input name="balance" type="text" id="balance" class="form-control" readonly="readonly" placeholder="0.00" />
+											<input name="balance" type="text" id="balance" class="form-control" placeholder="0.00" />
 										</div>
 									</div>
 
