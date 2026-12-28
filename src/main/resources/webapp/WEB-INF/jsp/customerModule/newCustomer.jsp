@@ -648,7 +648,6 @@ if (status != null && status.equals("saved")) {
 						</div>
 					</div>
 				</div> --%>
-
 				<div class="row">
 					<div class="col-md-12">
 						<form id="customerForm" enctype="multipart/form-data">
@@ -663,54 +662,66 @@ if (status != null && status.equals("saved")) {
 
 									<!-- Row 1 -->
 
-									<div class="row four-field-row">
-                                         
-                                         <input type="hidden" id="id" name="id">
-                                         
-                                          <div class="col-md-3">
-											<label class="col-sm-4 control-label">AUTHENTICATE FOR* </label>
-											<div class="col-sm-8">
-												<select name="authenticateFor" id="authenticateFor" class="form-control">
-												    <option>--SELECT--</option>
-													<option>AADHAR</option>
-													<option>WITHOUT AADHAR</option>
-												</select>
-											</div>
-                                           </div>
+			<!-- Row 1 -->
+<div class="row four-field-row">
 
-										<div class="col-md-3">
+    <input type="hidden" id="id" name="id">
 
-											<label class="col-sm-4 control-label">CUSTOMER ID*</label>
-											<div class="col-sm-8">
-												<input type="text" name="customerId" id="customerId"
-													value="${customerId}" class="form-control" readonly>
-											</div>
-										</div>
+    <div class="col-md-3">
+        <label class="col-sm-4 control-label">AUTHENTICATE FOR* </label>
+        <div class="col-sm-8">
+            <select name="authenticateFor" id="authenticateFor" class="form-control">
+                <option>--SELECT--</option>
+                <option>AADHAR</option>
+                <option>WITHOUT AADHAR</option>
+            </select>
+        </div>
+    </div>
 
-										<div class="col-md-3">
-											<label class="col-sm-4 control-label">PREFIX * </label>
-											<div class="col-sm-8">
-												<select name="customerNamePrefix" id="customerNamePrefix" class="form-control">
-													<option>MR.</option>
-													<option>MS.</option>
-													<option>MRS.</option>
-													<option>SMT.</option>
-												</select>
-											</div>
-										</div>
+    <div class="col-md-2" id="aadharField">
+        <label class="col-sm-4 control-label">AADHAR NO *</label>
+        <div class="col-sm-8">
+            <input name="aadharNo" type="text" maxlength="12"
+                id="aadharNo" class="form-control"
+                placeholder="ENTER AADHAR NO."
+                onkeypress="return isNumberOnlyKey(this, event);"
+                autocomplete="off" />
+        </div>
+    </div>
 
-										<div class="col-md-3">
-											<label class="col-sm-4 control-label">CUSTOMER NAME *</label>
-											<div class="col-sm-8">
-												<input type="text" id = "customerName" name="customerName" class="form-control"
-													placeholder="Enter CUSTOMER FULL NAME"
-													style="text-transform: uppercase;">
-											</div>
-										</div>
+    <div class="col-md-2">
+        <label class="col-sm-4 control-label">CUSTOMER ID*</label>
+        <div class="col-sm-8">
+            <input type="text" name="customerId" id="customerId"
+                value="${customerId}" class="form-control" readonly>
+        </div>
+    </div>
 
-			
+    <input type="hidden" name="customerNo" id="customerNo"
+        value="${customerNo}" class="form-control">
 
-                               </div>
+    <div class="col-md-2">
+        <label class="col-sm-4 control-label">PREFIX * </label>
+        <div class="col-sm-8">
+            <select name="customerNamePrefix" id="customerNamePrefix" class="form-control">
+                <option>MR.</option>
+                <option>MS.</option>
+                <option>MRS.</option>
+                <option>SMT.</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <label class="col-sm-4 control-label">CUSTOMER NAME *</label>
+        <div class="col-sm-8">
+            <input type="text" id="customerName" name="customerName" class="form-control"
+                placeholder="Enter CUSTOMER FULL NAME"
+                style="text-transform: uppercase;">
+        </div>
+    </div>
+
+</div>
                                
 									<!-- Row 2 -->
 									<div class="row four-field-row">
@@ -868,21 +879,6 @@ if (status != null && status.equals("saved")) {
 													<option value="">--SELECT RELATION--</option>
 													
 												</select>
-											</div>
-										</div>
-									
-									
-										<div class="col-md-3">
-											<label class="col-sm-4 control-label">AADHAR NO *</label>
-											<div class="col-sm-8">
-												<input name="aadharNo" type="text" maxlength="12"
-													id="aadharNo" class="form-control"
-													placeholder="ENTER AADHAR NO."
-													onkeypress="return isNumberOnlyKey(this, event);"
-													autocomplete="off" /> <span
-													id="ContentPlaceHolder1_RequiredFieldValidator9"
-													style="color: red; font-size: x-small; font-weight: bold; display: none;">
-													Enter Aadhar No </span>
 											</div>
 										</div>
 

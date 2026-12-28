@@ -1,185 +1,165 @@
+
 package com.society.application.model;
+
+import java.math.BigDecimal;
 
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Table;
 
 @Entity
+@Table(name = "mis_deposit")
 public class MISDeposit {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO)
-	private int id;
-	private String mISDeposit;
-	private String mISPlanName;
-	private String mISMinimumAmount;
-	private String mISInterestRate;
-	private String mISTermType;
-	private String mISTerm;
-	private String mISROI;
-	private String mISIterval;
-	private String mISInterest;
-	private String mISMaturityAmount;
-	private String mISComN;
-	private String mISStatus;
-	private String misplancode;
-	private String mISmonthfrom;
-	private String mISmonthto;
-	private String mISdeduction;
-	private String createdBy;
-	private String createdDt;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	public int getId() {
-		return id;
-	}
+    private String planName;
+    private BigDecimal minimumAmount;
+    private BigDecimal interestRate;
+    private String termMode;
+    private Integer term;
+    private BigDecimal commNew;
+    private BigDecimal commRenew;
+    private String compoundInterval;
 
-	public void setId(int id) {
-		this.id = id;
-	}
+    // Additional Fields
+    private BigDecimal totalDeposit;
+    private BigDecimal interest;
+    private BigDecimal maturityAmount;
+    private Boolean flexi;
+    private Integer grace;
+    private BigDecimal latefine;
+    private String status;
 
-	public String getmISDeposit() {
-		return mISDeposit;
-	}
+    public Long getId() {
+        return id;
+    }
 
-	public void setmISDeposit(String mISDeposit) {
-		this.mISDeposit = mISDeposit;
-	}
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-	public String getmISPlanName() {
-		return mISPlanName;
-	}
+    public String getPlanName() {
+        return planName;
+    }
 
-	public void setmISPlanName(String mISPlanName) {
-		this.mISPlanName = mISPlanName;
-	}
+    public void setPlanName(String planName) {
+        this.planName = planName;
+    }
 
-	public String getmISMinimumAmount() {
-		return mISMinimumAmount;
-	}
+    public BigDecimal getMinimumAmount() {
+        return minimumAmount;
+    }
 
-	public void setmISMinimumAmount(String mISMinimumAmount) {
-		this.mISMinimumAmount = mISMinimumAmount;
-	}
+    public void setMinimumAmount(BigDecimal minimumAmount) {
+        this.minimumAmount = minimumAmount;
+    }
 
-	public String getmISInterestRate() {
-		return mISInterestRate;
-	}
+    public BigDecimal getInterestRate() {
+        return interestRate;
+    }
 
-	public void setmISInterestRate(String mISInterestRate) {
-		this.mISInterestRate = mISInterestRate;
-	}
+    public void setInterestRate(BigDecimal interestRate) {
+        this.interestRate = interestRate;
+    }
 
-	public String getmISTermType() {
-		return mISTermType;
-	}
+    public String getTermMode() {
+        return termMode;
+    }
 
-	public void setmISTermType(String mISTermType) {
-		this.mISTermType = mISTermType;
-	}
+    public void setTermMode(String termMode) {
+        this.termMode = termMode;
+    }
 
-	public String getmISTerm() {
-		return mISTerm;
-	}
+    public Integer getTerm() {
+        return term;
+    }
 
-	public void setmISTerm(String mISTerm) {
-		this.mISTerm = mISTerm;
-	}
+    public void setTerm(Integer term) {
+        this.term = term;
+    }
 
-	public String getmISROI() {
-		return mISROI;
-	}
+    public BigDecimal getCommNew() {
+        return commNew;
+    }
 
-	public void setmISROI(String mISROI) {
-		this.mISROI = mISROI;
-	}
+    public void setCommNew(BigDecimal commNew) {
+        this.commNew = commNew;
+    }
 
-	public String getmISIterval() {
-		return mISIterval;
-	}
+    public BigDecimal getCommRenew() {
+        return commRenew;
+    }
 
-	public void setmISIterval(String mISIterval) {
-		this.mISIterval = mISIterval;
-	}
+    public void setCommRenew(BigDecimal commRenew) {
+        this.commRenew = commRenew;
+    }
 
-	public String getmISInterest() {
-		return mISInterest;
-	}
+    public String getCompoundInterval() {
+        return compoundInterval;
+    }
 
-	public void setmISInterest(String mISInterest) {
-		this.mISInterest = mISInterest;
-	}
+    public void setCompoundInterval(String compoundInterval) {
+        this.compoundInterval = compoundInterval;
+    }
 
-	public String getmISMaturityAmount() {
-		return mISMaturityAmount;
-	}
+    public BigDecimal getTotalDeposit() {
+        return totalDeposit;
+    }
 
-	public void setmISMaturityAmount(String mISMaturityAmount) {
-		this.mISMaturityAmount = mISMaturityAmount;
-	}
+    public void setTotalDeposit(BigDecimal totalDeposit) {
+        this.totalDeposit = totalDeposit;
+    }
 
-	public String getmISComN() {
-		return mISComN;
-	}
+    public BigDecimal getInterest() {
+        return interest;
+    }
 
-	public void setmISComN(String mISComN) {
-		this.mISComN = mISComN;
-	}
+    public void setInterest(BigDecimal interest) {
+        this.interest = interest;
+    }
 
-	public String getmISStatus() {
-		return mISStatus;
-	}
+    public BigDecimal getMaturityAmount() {
+        return maturityAmount;
+    }
 
-	public void setmISStatus(String mISStatus) {
-		this.mISStatus = mISStatus;
-	}
+    public void setMaturityAmount(BigDecimal maturityAmount) {
+        this.maturityAmount = maturityAmount;
+    }
 
-	public String getmISmonthfrom() {
-		return mISmonthfrom;
-	}
+    public Boolean getFlexi() {
+        return flexi;
+    }
 
-	public void setmISmonthfrom(String mISmonthfrom) {
-		this.mISmonthfrom = mISmonthfrom;
-	}
+    public void setFlexi(Boolean flexi) {
+        this.flexi = flexi;
+    }
 
-	public String getmISmonthto() {
-		return mISmonthto;
-	}
+    public Integer getGrace() {
+        return grace;
+    }
 
-	public void setmISmonthto(String mISmonthto) {
-		this.mISmonthto = mISmonthto;
-	}
+    public void setGrace(Integer grace) {
+        this.grace = grace;
+    }
 
-	public String getmISdeduction() {
-		return mISdeduction;
-	}
+    public BigDecimal getLatefine() {
+        return latefine;
+    }
 
-	public void setmISdeduction(String mISdeduction) {
-		this.mISdeduction = mISdeduction;
-	}
+    public void setLatefine(BigDecimal latefine) {
+        this.latefine = latefine;
+    }
 
-	public String getMisplancode() {
-		return misplancode;
-	}
+    public String getStatus() {
+        return status;
+    }
 
-	public void setMisplancode(String misplancode) {
-		this.misplancode = misplancode;
-	}
-
-	public String getCreatedBy() {
-		return createdBy;
-	}
-
-	public void setCreatedBy(String createdBy) {
-		this.createdBy = createdBy;
-	}
-
-	public String getCreatedDt() {
-		return createdDt;
-	}
-
-	public void setCreatedDt(String createdDt) {
-		this.createdDt = createdDt;
-	}
-
+    public void setStatus(String status) {
+        this.status = status;
+    }
 }

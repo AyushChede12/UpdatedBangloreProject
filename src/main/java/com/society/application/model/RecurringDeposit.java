@@ -1,212 +1,171 @@
+
 package com.society.application.model;
+
+import java.math.BigDecimal;
 
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Table;
 
 @Entity
+@Table(name = "recurring_deposit")
 public class RecurringDeposit {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO)
-	private int id;
-	private String recurringDeposit;
-	private String rDPlanName;
-	private String eDMinimumAmount;
-	private String rDInterestRate;
-	private String rDTermType;
-	private String rDTerm;
-	private String rDComN;
-	private String rDComR;
-	private String rDCompoundIntrval;
-	private String rDTotalDeposit;
-	private String rDMaturityAmount;
-	private String rDGrace;
-	private String rDLatefine;
-	private String rDStatus;
-	private String rplancode;
-	private String rroi;
-	private String rinstfrom;
-	private String rinstto;
-	private String rdeduction;
-	private String createdBy;
-	private String createdDt;
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
 
-	public String getRroi() {
-		return rroi;
-	}
+	private String planName;
 
-	public void setRroi(String rroi) {
-		this.rroi = rroi;
-	}
+	private BigDecimal minimumAmount;
 
-	public String getRplancode() {
-		return rplancode;
-	}
+	private BigDecimal interestRate;
 
-	public void setRplancode(String rplancode) {
-		this.rplancode = rplancode;
-	}
+	private String termMode;
 
-	public int getId() {
+	private Integer term;
+
+	private BigDecimal commNew;
+
+	private BigDecimal commRenew;
+
+	private String compoundInterval;
+
+	// Additional Fields
+
+	private BigDecimal totalDeposit;
+
+	private BigDecimal maturityAmount;
+
+	private Boolean flexi;
+
+	private Integer grace;
+
+	private BigDecimal latefine;
+
+	private String status;
+
+	// Getters and Setters
+
+	public Long getId() {
 		return id;
 	}
 
-	public void setId(int id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 
-	public String getRecurringDeposit() {
-		return recurringDeposit;
+	public String getPlanName() {
+		return planName;
 	}
 
-	public void setRecurringDeposit(String recurringDeposit) {
-		this.recurringDeposit = recurringDeposit;
+	public void setPlanName(String planName) {
+		this.planName = planName;
 	}
 
-	public String getrDPlanName() {
-		return rDPlanName;
+	public BigDecimal getMinimumAmount() {
+		return minimumAmount;
 	}
 
-	public void setrDPlanName(String rDPlanName) {
-		this.rDPlanName = rDPlanName;
+	public void setMinimumAmount(BigDecimal minimumAmount) {
+		this.minimumAmount = minimumAmount;
 	}
 
-	public String geteDMinimumAmount() {
-		return eDMinimumAmount;
+	public BigDecimal getInterestRate() {
+		return interestRate;
 	}
 
-	public void seteDMinimumAmount(String eDMinimumAmount) {
-		this.eDMinimumAmount = eDMinimumAmount;
+	public void setInterestRate(BigDecimal interestRate) {
+		this.interestRate = interestRate;
 	}
 
-	public String getrDInterestRate() {
-		return rDInterestRate;
+	public String getTermMode() {
+		return termMode;
 	}
 
-	public void setrDInterestRate(String rDInterestRate) {
-		this.rDInterestRate = rDInterestRate;
+	public void setTermMode(String termMode) {
+		this.termMode = termMode;
 	}
 
-	public String getrDTermType() {
-		return rDTermType;
+	public Integer getTerm() {
+		return term;
 	}
 
-	public void setrDTermType(String rDTermType) {
-		this.rDTermType = rDTermType;
+	public void setTerm(Integer term) {
+		this.term = term;
 	}
 
-	public String getrDTerm() {
-		return rDTerm;
+	public BigDecimal getCommNew() {
+		return commNew;
 	}
 
-	public void setrDTerm(String rDTerm) {
-		this.rDTerm = rDTerm;
+	public void setCommNew(BigDecimal commNew) {
+		this.commNew = commNew;
 	}
 
-	public String getrDComN() {
-		return rDComN;
+	public BigDecimal getCommRenew() {
+		return commRenew;
 	}
 
-	public void setrDComN(String rDComN) {
-		this.rDComN = rDComN;
+	public void setCommRenew(BigDecimal commRenew) {
+		this.commRenew = commRenew;
 	}
 
-	public String getrDComR() {
-		return rDComR;
+	public String getCompoundInterval() {
+		return compoundInterval;
 	}
 
-	public void setrDComR(String rDComR) {
-		this.rDComR = rDComR;
+	public void setCompoundInterval(String compoundInterval) {
+		this.compoundInterval = compoundInterval;
 	}
 
-	public String getrDCompoundIntrval() {
-		return rDCompoundIntrval;
+	public BigDecimal getTotalDeposit() {
+		return totalDeposit;
 	}
 
-	public void setrDCompoundIntrval(String rDCompoundIntrval) {
-		this.rDCompoundIntrval = rDCompoundIntrval;
+	public void setTotalDeposit(BigDecimal totalDeposit) {
+		this.totalDeposit = totalDeposit;
 	}
 
-	public String getrDTotalDeposit() {
-		return rDTotalDeposit;
+	public BigDecimal getMaturityAmount() {
+		return maturityAmount;
 	}
 
-	public void setrDTotalDeposit(String rDTotalDeposit) {
-		this.rDTotalDeposit = rDTotalDeposit;
+	public void setMaturityAmount(BigDecimal maturityAmount) {
+		this.maturityAmount = maturityAmount;
 	}
 
-	public String getrDMaturityAmount() {
-		return rDMaturityAmount;
+	public Boolean getFlexi() {
+		return flexi;
 	}
 
-	public void setrDMaturityAmount(String rDMaturityAmount) {
-		this.rDMaturityAmount = rDMaturityAmount;
+	public void setFlexi(Boolean flexi) {
+		this.flexi = flexi;
 	}
 
-	public String getrDGrace() {
-		return rDGrace;
+	public Integer getGrace() {
+		return grace;
 	}
 
-	public void setrDGrace(String rDGrace) {
-		this.rDGrace = rDGrace;
+	public void setGrace(Integer grace) {
+		this.grace = grace;
 	}
 
-	public String getrDLatefine() {
-		return rDLatefine;
+	public BigDecimal getLatefine() {
+		return latefine;
 	}
 
-	public void setrDLatefine(String rDLatefine) {
-		this.rDLatefine = rDLatefine;
+	public void setLatefine(BigDecimal latefine) {
+		this.latefine = latefine;
 	}
 
-	public String getrDStatus() {
-		return rDStatus;
+	public String getStatus() {
+		return status;
 	}
 
-	public void setrDStatus(String rDStatus) {
-		this.rDStatus = rDStatus;
+	public void setStatus(String status) {
+		this.status = status;
 	}
-
-	public String getRinstfrom() {
-		return rinstfrom;
-	}
-
-	public void setRinstfrom(String rinstfrom) {
-		this.rinstfrom = rinstfrom;
-	}
-
-	public String getRinstto() {
-		return rinstto;
-	}
-
-	public void setRinstto(String rinstto) {
-		this.rinstto = rinstto;
-	}
-
-	public String getRdeduction() {
-		return rdeduction;
-	}
-
-	public void setRdeduction(String rdeduction) {
-		this.rdeduction = rdeduction;
-	}
-
-	public String getCreatedBy() {
-		return createdBy;
-	}
-
-	public void setCreatedBy(String createdBy) {
-		this.createdBy = createdBy;
-	}
-
-	public String getCreatedDt() {
-		return createdDt;
-	}
-
-	public void setCreatedDt(String createdDt) {
-		this.createdDt = createdDt;
-	}
-
 }

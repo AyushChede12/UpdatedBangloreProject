@@ -143,13 +143,15 @@ function populateSchemeTable(schemes) {
                 <td>${s.cardCharge || ""}</td>
                 <td>${s.cardLimitMonthly || ""}</td>
                 <td>${s.cardTotalLimitYearly || ""}</td>
-                <td>
-                    <button class="btn btn-xs btn-success editBtn"
-                        data-id="${s.id}">Edit</button>
+				<td style="white-space: nowrap;">
+				    <button type="button"
+				        class="btn btn-xs btn-success editBtn"
+				        data-id="${s.id}">Edit</button>
 
-                    <button class="btn btn-xs btn-danger deleteBtn"
-                        data-id="${s.id}">Delete</button>
-                </td>
+				    <button type="button"
+				        class="btn btn-xs btn-danger deleteBtn"
+				        data-id="${s.id}">Delete</button>
+				</td>
             </tr>
         `;
 
@@ -162,7 +164,7 @@ function populateSchemeTable(schemes) {
 // EDIT SCHEME
 // ============================
 function editScheme(id) {
-    alert("ID: " + id);
+    //alert("ID: " + id);
 
     $.ajax({
         type: "GET",
@@ -178,7 +180,7 @@ function editScheme(id) {
                 return;
             }
 
-            alert("Reached here: " + s.schemeName);
+           //  alert("Reached here: " + s.schemeName);
 
             // Fill form fields
             $("#id").val(s.id);
