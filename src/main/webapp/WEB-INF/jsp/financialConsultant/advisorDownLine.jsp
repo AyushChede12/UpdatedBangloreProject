@@ -41,7 +41,7 @@
 
 											<label>Financial Code :</label> <input
 												name="advisorSearchbyCode" type="text"
-												onkeyup="FetchDetail();" id="advisorSearchbyCode"
+												id="advisorSearchbyCode"
 												class="form-control" Placeholder="Enter Advisor Code"
 												autocomplete="off" style="text-transform: uppercase;" />
 
@@ -135,6 +135,11 @@
 		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 		<!-- AdminLTE App -->
 		<script src="dist/js/adminlte.min.js"></script>
+
+		<script>
+			var contextPath = "${pageContext.request.contextPath}";
+		</script>
+
 		<script src="dist/js/financialConsultant/AddNewConsultant.js"></script>
 
 
