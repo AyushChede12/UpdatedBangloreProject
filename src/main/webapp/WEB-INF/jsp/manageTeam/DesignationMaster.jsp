@@ -62,8 +62,8 @@
             function clearInput(){
                 var getValue= document.getElementById("designation");
                   if (getValue.value !="") {
-                      getValue.value = "";
-                  }
+                      getValue.valueï¿½=ï¿½"";
+            ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½}
             }
         </script>
 
@@ -178,4 +178,4 @@
 <script
 	src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
 
-<script src="dist/js/designationMaster.js"></script>
+<script src="${pageContext.request.contextPath}/js/designationMaster.js"></script>

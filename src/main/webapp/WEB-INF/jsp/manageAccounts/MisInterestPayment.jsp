@@ -211,10 +211,10 @@
 	<script src="bower_components/jquery/dist/jquery.min.js"></script>
 	<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
 	<script src="bower_components/fastclick/lib/fastclick.js"></script>
-	<script src="dist/js/adminlte.min.js"></script>
-	<script src="dist/js/demo.js"></script>
+	<script src="${pageContext.request.contextPath}/js/adminlte.min.js"></script>
+	<script src="${pageContext.request.contextPath}/js/demo.js"></script>
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
-	<script src="dist/js/manage_accounts/accountsCommon.js"></script>
-	<script src="dist/js/manage_accounts/misInterestPayment.js"></script>
+	<script src="${pageContext.request.contextPath}/js/manage_accounts/accountsCommon.js"></script>
+	<script src="${pageContext.request.contextPath}/js/manage_accounts/misInterestPayment.js"></script>
 </body>
 </html>

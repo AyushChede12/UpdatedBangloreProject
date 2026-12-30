@@ -430,10 +430,10 @@
 		<!-- FastClick -->
 		<script src="bower_components/fastclick/lib/fastclick.js"></script>
 		<!-- AdminLTE App -->
-		<script src="dist/js/adminlte.min.js"></script>
+		<script src="${pageContext.request.contextPath}/js/adminlte.min.js"></script>
 		<!-- AdminLTE for demo purposes -->
-		<script src="dist/js/demo.js"></script>
-	<!-- 	<script src="dist/js/SavingsAccount.js"></script> -->       <!--  js file old -->
+		<script src="${pageContext.request.contextPath}/js/demo.js"></script>
+	<!-- 	<script src="${pageContext.request.contextPath}/js/SavingsAccount.js"></script> -->       <!--  js file old -->
 		<!-- Select2 -->
 	<!-- 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
 		<script>
@@ -869,7 +869,7 @@
 		</script>
 	 -->
 	 
-	 <script src="dist/js/saving_opening/savingSchemeCatalog.js"></script>
+	 <script src="${pageContext.request.contextPath}/js/saving_opening/savingSchemeCatalog.js"></script>
 	 </form>
 	
 	

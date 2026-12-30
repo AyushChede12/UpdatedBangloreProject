@@ -100,13 +100,13 @@
 }
 </style>
 <script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
-<!-- <script src="dist/js/customJs.js"></script>
-<script src="dist/js/investmentSection.js"></script>
-<script src="dist/js/loanModule.js"></script>
-<script src="dist/js/goldLoanMaster.js"></script>
-<script src="dist/js/groupMasterUtilsJs.js"></script>
-<script src="dist/js/LoanModuleJs.js"></script>
-<script src="dist/js/payroll.js"></script>
-<script src="dist/js/config.js"></script>
-<script src="dist/js/dashboard.js"></script> -->
+<!-- <script src="${pageContext.request.contextPath}/js/customJs.js"></script>
+<script src="${pageContext.request.contextPath}/js/investmentSection.js"></script>
+<script src="${pageContext.request.contextPath}/js/loanModule.js"></script>
+<script src="${pageContext.request.contextPath}/js/goldLoanMaster.js"></script>
+<script src="${pageContext.request.contextPath}/js/groupMasterUtilsJs.js"></script>
+<script src="${pageContext.request.contextPath}/js/LoanModuleJs.js"></script>
+<script src="${pageContext.request.contextPath}/js/payroll.js"></script>
+<script src="${pageContext.request.contextPath}/js/config.js"></script>
+<script src="${pageContext.request.contextPath}/js/dashboard.js"></script> -->
 </head>

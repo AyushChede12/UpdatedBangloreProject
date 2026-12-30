@@ -52,7 +52,7 @@
 	href="../images/favicon.html" />
 <link rel="stylesheet" href="dist/css/lightbox.min.css" />
 <link rel="stylesheet" href="dist/css/qr.css" />
-<script src="dist/js/loanModule.js"></script>
+<script src="${pageContext.request.contextPath}/js/loanModule.js"></script>
 <!-- Google Font -->
 <link rel="stylesheet"
 	href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic" />
@@ -143,12 +143,12 @@ input:checked+.slider:before {
              return true;
          }
       </script>
-<script src="dist/js/customJs.js"></script>
-<script src="dist/js/investmentSection.js"></script>
-<script src="dist/js/loanModule.js"></script>
-<script src="dist/js/goldLoanMaster.js"></script>
-<script src="dist/js/groupMasterUtilsJs.js"></script>
-<script src="dist/js/LoanModuleJs.js"></script>
+<script src="${pageContext.request.contextPath}/js/customJs.js"></script>
+<script src="${pageContext.request.contextPath}/js/investmentSection.js"></script>
+<script src="${pageContext.request.contextPath}/js/loanModule.js"></script>
+<script src="${pageContext.request.contextPath}/js/goldLoanMaster.js"></script>
+<script src="${pageContext.request.contextPath}/js/groupMasterUtilsJs.js"></script>
+<script src="${pageContext.request.contextPath}/js/LoanModuleJs.js"></script>
 </head>
 <jsp:include page="../header.jsp" />
 <body
@@ -838,9 +838,9 @@ input:checked+.slider:before {
 		<!-- FastClick -->
 		<script src="bower_components/fastclick/lib/fastclick.js"></script>
 		<!-- AdminLTE App -->
-		<script src="dist/js/adminlte.min.js"></script>
+		<script src="${pageContext.request.contextPath}/js/adminlte.min.js"></script>
 		<!-- AdminLTE for demo purposes -->
-		<script src="dist/js/demo.js"></script>
+		<script src="${pageContext.request.contextPath}/js/demo.js"></script>
 		<!-- Select2 -->
 		<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
 
