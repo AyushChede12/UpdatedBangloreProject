@@ -40,7 +40,7 @@
 	font-size: 18px;
 }
 </style>
-<body onload="getAllFYDetails()" class="skin-blue sidebar-mini"
+<body class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
 	<form>
@@ -53,13 +53,6 @@
 			<!-- Aside Menu Start-->
 			<jsp:include page="../asideMenu.jsp" />
 			<!-- Aside Menu end -->
-			<script type="text/javascript">
-				//<![CDATA[
-				Sys.WebForms.PageRequestManager._initialize(
-						'ctl00$ScriptManager1', 'form1', [], [], [], 90,
-						'ctl00');
-				//]]>
-			</script>
 			<!-- Content Wrapper. Contains page content -->
 			<div class="content-wrapper" style="min-height: 1105.75px;">
 				<section class="content-header">
