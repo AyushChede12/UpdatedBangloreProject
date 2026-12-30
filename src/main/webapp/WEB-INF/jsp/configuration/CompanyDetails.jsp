@@ -327,8 +327,8 @@
 		<div class="control-sidebar-bg"></div>
 	</div>
 
-	<script src="dist/js/adminlte.min.js"></script>
-	<script src="dist/js/customization/companyDetails.js"></script>
+	<script src="${pageContext.request.contextPath}/js/adminlte.min.js"></script>
+	<script src="${pageContext.request.contextPath}/js/customization/companyDetails.js"></script>
 
 	<!-- <script src="bower_components/jquery/dist/jquery.min.js"></script>
 	Bootstrap 3.3.7
@@ -357,9 +357,9 @@
 	FastClick
 	<script src="bower_components/fastclick/lib/fastclick.js"></script>
 	AdminLTE App
-	<script src="dist/js/adminlte.min.js"></script>
+	<script src="${pageContext.request.contextPath}/js/adminlte.min.js"></script>
 	AdminLTE for demo purposes
-	<script src="dist/js/demo.js"></script>
+	<script src="${pageContext.request.contextPath}/js/demo.js"></script>
 	Select2
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script> -->
 

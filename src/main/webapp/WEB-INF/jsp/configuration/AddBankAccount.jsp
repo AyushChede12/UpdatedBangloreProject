@@ -309,8 +309,8 @@
 			<div class="control-sidebar-bg"></div>
 		</div>
 
-		<script src="dist/js/adminlte.min.js"></script>
-		<script src="dist/js/customization/bank.js"></script>
+		<script src="${pageContext.request.contextPath}/js/adminlte.min.js"></script>
+		<script src="${pageContext.request.contextPath}/js/customization/bank.js"></script>
 
 	</form>
 </body>

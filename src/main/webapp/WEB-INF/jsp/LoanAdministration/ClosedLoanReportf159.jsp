@@ -1,11 +1,11 @@
 
 <jsp:include page="../header.jsp" />
-<script src="dist/js/customJs.js"></script>
-<script src="dist/js/investmentSection.js"></script>
-<script src="dist/js/loanModule.js"></script>
-<script src="dist/js/goldLoanMaster.js"></script>
-<script src="dist/js/groupMasterUtilsJs.js"></script>
-<script src="dist/js/LoanModuleJs.js"></script>
+<script src="${pageContext.request.contextPath}/js/customJs.js"></script>
+<script src="${pageContext.request.contextPath}/js/investmentSection.js"></script>
+<script src="${pageContext.request.contextPath}/js/loanModule.js"></script>
+<script src="${pageContext.request.contextPath}/js/goldLoanMaster.js"></script>
+<script src="${pageContext.request.contextPath}/js/groupMasterUtilsJs.js"></script>
+<script src="${pageContext.request.contextPath}/js/LoanModuleJs.js"></script>
 <body class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
@@ -155,9 +155,9 @@
 		<!-- FastClick -->
 		<script src="bower_components/fastclick/lib/fastclick.js"></script>
 		<!-- AdminLTE App -->
-		<script src="dist/js/adminlte.min.js"></script>
+		<script src="${pageContext.request.contextPath}/js/adminlte.min.js"></script>
 		<!-- AdminLTE for demo purposes -->
-		<script src="dist/js/demo.js"></script>
+		<script src="${pageContext.request.contextPath}/js/demo.js"></script>
 		<!-- Select2 -->
 		<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
 		<script>

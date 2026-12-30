@@ -1695,16 +1695,16 @@
 
 	<script src="bower_components/fastclick/lib/fastclick.js"></script>
 
-	<script src="dist/js/adminlte.min.js"></script>
+	<script src="${pageContext.request.contextPath}/js/adminlte.min.js"></script>
 
-	<script src="dist/js/demo.js"></script>
+	<script src="${pageContext.request.contextPath}/js/demo.js"></script>
 
 	<!-- Keep this path only if this file exists in your project. -->
 
-	<script src="dist/js/investmentSection.js"></script>
+	<script src="${pageContext.request.contextPath}/js/investmentSection.js"></script>
 
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
-	<script src="/dist/js/managePolicy/investmentSection.js"></script>
+	<script src="${pageContext.request.contextPath}/js/managePolicy/investmentSection.js"></script>
 	<script>
 		window.showSection = function(type) {
 

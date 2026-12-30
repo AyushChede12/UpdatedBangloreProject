@@ -415,8 +415,8 @@
 
 	<!-- /.content-wrapper -->
 	<div class="control-sidebar-bg"></div>
-	<script src="dist/js/adminlte.min.js"></script>
-	<script src="dist/js/customization/ExecutiveFounder.js"></script>
+	<script src="${pageContext.request.contextPath}/js/adminlte.min.js"></script>
+	<script src="${pageContext.request.contextPath}/js/customization/ExecutiveFounder.js"></script>
 
 	<!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 	<script src="bower_components/jquery/dist/jquery.min.js"></script>
@@ -448,8 +448,8 @@
 	<!-- AdminLTE App -->
 
 	<!-- AdminLTE for demo purposes -->
-	<!-- 	<script src="dist/js/demo.js"></script>
-	<script src="dist/js/config.js"></script>
+	<!-- 	<script src="${pageContext.request.contextPath}/js/demo.js"></script>
+	<script src="${pageContext.request.contextPath}/js/config.js"></script>
 	Select2
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script> -->
 	<script>

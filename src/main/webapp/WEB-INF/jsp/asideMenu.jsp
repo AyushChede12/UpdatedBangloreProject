@@ -1,73 +1,3 @@
-<%@ page import="java.util.List"%>
-<aside class="main-sidebar">
-	<!-- sidebar: style can be found in sidebar.less -->
-	<section class="sidebar" style="height: auto;">
-		
-		<ul class="sidebar-menu tree" data-widget="tree">
-			<li class="active"><a href="dashboard"> <img
-					src="dist/img/icon/ico-1.png" style="margin-right: 5px;" /> <span>DASHBOARD</span>
-			</a></li>
-			<li class="treeview"><a href="#"> <i class="fa fa-cogs"></i>
-					<span>CUSTOMIZATION</span> <span class="pull-right-container">
-						<i class="fa fa-angle-left pull-right"></i>
-				</span>
-			</a>
-				<ul class="treeview-menu">
-					<li><a href="CompanyDetails"><i class="fa fa-circle-o"></i>
-							COMPANY MANAGE</a></li>
-					<li><a href="FYMater"><i class="fa fa-circle-o"></i>
-							FINANCIAL YEAR</a></li>
-					<li><a href="AddBankAccount"><i class="fa fa-circle-o"></i>
-							MANAGE BANK</a></li>
-					<li><a href="branchMaster"><i class="fa fa-circle-o"></i>
-							ADD BRANCH</a></li>
-					<li><a href="addTaluka"><i class="fa fa-circle-o"></i>
-							ADD TALUKA</a></li>
-					<li><a href="relativeMaster"><i class="fa fa-circle-o"></i>
-							ADD RELATIVES</a></li>
-					<li><a href="categoryMaster"><i class="fa fa-circle-o"></i>
-							CATEGORY/CASTE</a></li>
-					<li><a href="CodeSetting"><i class="fa fa-circle-o"></i>
-							CODE MODULE</a></li>
-					<li><a href="DirectorDetail"><i class="fa fa-circle-o"></i>
-							EXECUTIVE/FOUNDER</a></li>
-					<li><a href="UserCreate"><i class="fa fa-circle-o"></i>
-							USER CREATION</a></li>
-					<li><a href="UserMenuAccess"><i class="fa fa-circle-o"></i>
-							USER MENU ACCESS</a></li>
-				</ul></li>
-			<li class="treeview"><a href="#"> <i
-					class="fa fa-users sidebar-icon"></i> <span>CUSTOMER MODULE</span>
-					<span class="pull-right-container"> <i
-						class="fa fa-angle-left pull-right"></i>
-				</span>
-			</a>
-				<ul class="treeview-menu">
-					<li><a href="newCustomer"><i class="fa fa-circle-o"></i>
-							New Customer</a></li>
-					<li><a href="customerKyc"><i class="fa fa-circle-o"></i>
-							Customer KYC</a></li>
-					<li><a href="viewSummary"><i class="fa fa-circle-o"></i>
-							View Summary</a></li>
-					<li><a href="printReport"><i class="fa fa-circle-o"></i>
-							Print Report</a></li>
-					<li><a href="findCustomer"><i class="fa fa-circle-o"></i>
-							Find Customer</a></li>
-				</ul></li>
-			<li class="treeview"><a href="#"> <i class="fa fa-share-alt"></i>
-					<span>MANAGE SHARES</span> <span class="pull-right-container">
-						<i class="fa fa-angle-left pull-right"></i>
-				</span>
-			</a>
-				<ul class="treeview-menu">
-					<li><a href="transferShare"><i class="fa fa-circle-o"></i>
-							TRANSFER SHARE</a></li>
-					<li><a href="unallotedShareReport"><i
-							class="fa fa-circle-o"></i> UNALLOTED SHARES</a></li>
-					<li><a href="shareCertificate"><i class="fa fa-circle-o"></i>
-							SHARE CERTIFICATE</a></li>
-					<li><a href="generateDNO"><i class="fa fa-circle-o"></i>
-							GENERATE DNO</a></li>
 <%@ page import="java.util.List" %>
 	<% String sideUserName=(String) session.getAttribute("loggedInUserName"); String sideUserType=(String)
 		session.getAttribute("loggedInUserType"); String displaySideName=(sideUserName !=null &&
@@ -120,7 +50,7 @@
 									ADD RELATIVES</a></li>
 							<li><a href="categoryMaster"><i class="fa fa-circle-o"></i>
 									CATEGORY/CASTE</a></li>
-							<li><a hfref="CodeSetting"><i class="fa fa-circle-o"></i>
+							<li><a href="CodeSetting"><i class="fa fa-circle-o"></i>
 									CODE MODULE</a></li>
 							<li><a href="DirectorDetail"><i class="fa fa-circle-o"></i>
 									EXECUTIVE/FOUNDER</a></li>
