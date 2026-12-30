@@ -22,28 +22,30 @@ public class ApprovalsController {
 
 	
 	//Kunal
-	//------------------------APPROVE SELECTED CUSTOMERS (Add Member Approval)-----------------------
 	@PostMapping("/approveMembers")
-	public ResponseEntity<ApiResponse<Integer>> approveMembers(@RequestBody Map<String, List<Long>> request) {
-		try {
-			List<Long> ids = request != null ? request.get("ids") : null;
-			if (ids == null || ids.isEmpty()) {
-				return ResponseEntity.badRequest().body(
-					ApiResponse.error(HttpStatus.BAD_REQUEST, "Please select at least one customer to approve."));
-			}
+	public ResponseEntity<ApiResponse<Integer>> approveMembers(
+	        @RequestBody Map<String, List<Long>> request) {
 
-			int approvedCount = customerService.approveCustomers(ids);
-			if (approvedCount == 0) {
-				return ResponseEntity.ok(
-					new ApiResponse<>(HttpStatus.OK, "No pending customer found for approval.", 0));
-			}
+	    try {
+	        List<Long> ids = request.get("ids");
 
-			return ResponseEntity.ok(
-				new ApiResponse<>(HttpStatus.OK, approvedCount + " customer(s) approved successfully.", approvedCount));
-		} catch (Exception e) {
-			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
-				ApiResponse.error(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to approve customer: " + e.getMessage()));
-		}
+	        if (ids == null || ids.isEmpty()) {
+	            return ResponseEntity.badRequest().body(
+	                    ApiResponse.error(HttpStatus.BAD_REQUEST,
+	                            "Please select at least one customer to approve."));
+	        }
+
+	        int count = customerService.approveCustomers(ids);
+
+	        return ResponseEntity.ok(
+	                new ApiResponse<>(HttpStatus.OK,
+	                        count + " customer(s) approved successfully.", count));
+
+	    } catch (Exception e) {
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+	                ApiResponse.error(HttpStatus.INTERNAL_SERVER_ERROR,
+	                        "Failed to approve customer."));
+	    }
 	}
 	
 
