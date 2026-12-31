@@ -812,8 +812,8 @@ Sys.WebForms.PageRequestManager._initialize('ctl00$ScriptManager1', 'form1', [],
           printWindow.document.close();
           printWindow.focus();
           printWindow.print();
-        }
- </script>
+      ï¿½ï¿½}
+ï¿½</script>
 
 	<!--  Update Operation -->
 	<script>
@@ -900,11 +900,11 @@ Sys.WebForms.PageRequestManager._initialize('ctl00$ScriptManager1', 'form1', [],
 	<!-- FastClick -->
 	<script src="bower_components/fastclick/lib/fastclick.js"></script>
 	<!-- AdminLTE App -->
-	<script src="dist/js/adminlte.min.js"></script>
+	<script src="${pageContext.request.contextPath}/js/adminlte.min.js"></script>
 	<!-- AdminLTE for demo purposes -->
-	<script src="dist/js/demo.js"></script>
+	<script src="${pageContext.request.contextPath}/js/demo.js"></script>
 	<!-- Member Rectification JS -->
-	<script src="dist/js/MemberRectificationJs.js"></script>
+	<script src="${pageContext.request.contextPath}/js/MemberRectificationJs.js"></script>
 	<!-- Select2 -->
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
 	</form>

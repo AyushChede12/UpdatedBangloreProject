@@ -98,7 +98,7 @@
 		</div>
 	</div>
 
-	<script src="dist/js/EmpolyeeSection.js"></script>
+	<script src="${pageContext.request.contextPath}/js/EmpolyeeSection.js"></script>
 	<!-- /.content-wrapper -->
 	<script type="text/javascript">
 		

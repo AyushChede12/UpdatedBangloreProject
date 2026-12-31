@@ -1015,12 +1015,12 @@
 	<!-- FastClick -->
 	<script src="bower_components/fastclick/lib/fastclick.js"></script>
 	<!-- AdminLTE App -->
-	<script src="dist/js/adminlte.min.js"></script>
+	<script src="${pageContext.request.contextPath}/js/adminlte.min.js"></script>
 	<!-- AdminLTE for demo purposes -->
-	<script src="dist/js/demo.js"></script>
+	<script src="${pageContext.request.contextPath}/js/demo.js"></script>
 	<!-- Gold Loan Rectification JS -->
-	<script src="dist/js/GoldLoanRectificationJS.js"></script>
-	<script src="dist/js/rectificationSection.js"></script>
+	<script src="${pageContext.request.contextPath}/js/GoldLoanRectificationJS.js"></script>
+	<script src="${pageContext.request.contextPath}/js/rectificationSection.js"></script>
 
 	<script>
 		var fileTag = document.getElementById("filetag"), // this is for file 

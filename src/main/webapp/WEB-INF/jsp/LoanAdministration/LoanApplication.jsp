@@ -34,7 +34,7 @@
 	href="bower_components/bootstrap-datepicker/dist/css/bootstrap-datepicker.min.css" />
 <!-- iCheck for checkboxes and radio inputs -->
 <link rel="stylesheet" href="plugins/iCheck/all.css" />
-<script src="dist/js/customJs.js"></script>
+<script src="${pageContext.request.contextPath}/js/customJs.js"></script>
 <!-- Select2 -->
 <link rel="stylesheet"
 	href="bower_components/select2/dist/css/select2.min.css" />
@@ -146,12 +146,12 @@ canvas {
              return true;
          }
       </script>
-<script src="dist/js/customJs.js"></script>
-<script src="dist/js/investmentSection.js"></script>
-<script src="dist/js/loanModule.js"></script>
-<script src="dist/js/goldLoanMaster.js"></script>
-<script src="dist/js/groupMasterUtilsJs.js"></script>
-<script src="dist/js/LoanModuleJs.js"></script>
+<script src="${pageContext.request.contextPath}/js/customJs.js"></script>
+<script src="${pageContext.request.contextPath}/js/investmentSection.js"></script>
+<script src="${pageContext.request.contextPath}/js/loanModule.js"></script>
+<script src="${pageContext.request.contextPath}/js/goldLoanMaster.js"></script>
+<script src="${pageContext.request.contextPath}/js/groupMasterUtilsJs.js"></script>
+<script src="${pageContext.request.contextPath}/js/LoanModuleJs.js"></script>
 </head>
 <jsp:include page="../header.jsp" />
 <body class="skin-blue sidebar-mini"

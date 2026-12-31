@@ -1583,8 +1583,8 @@ function backNominee() {
 			}
 		}
 	</script>
-	<script src="dist/js/adminlte.min.js"></script>
-	<script src="dist/js/customer_module/newCustomer.js"></script>
+	<script src="${pageContext.request.contextPath}/js/adminlte.min.js"></script>
+	<script src="${pageContext.request.contextPath}/js/customer_module/newCustomer.js"></script>
 
 	<!-- /.content-wrapper -->
 	<%-- <script src="bower_components/jquery/dist/jquery.min.js"></script>
@@ -1614,16 +1614,16 @@ function backNominee() {
 	<!-- FastClick -->
 	<script src="bower_components/fastclick/lib/fastclick.js"></script>
 	<!-- AdminLTE App -->
-	<script src="dist/js/adminlte.min.js"></script>
+	<script src="${pageContext.request.contextPath}/js/adminlte.min.js"></script>
 	<!-- AdminLTE for demo purposes -->
-	<script src="dist/js/demo.js"></script>
+	<script src="${pageContext.request.contextPath}/js/demo.js"></script>
 	<!-- Select2 -->
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
-	<script src="dist/js/AddMember.js"></script>
-	<script src="dist/js/memberSection.js"></script>
-	<script src="dist/js/RelativeRelation.js"></script>
-	<script src="dist/js/GetAllBranch.js"></script>
-	<script src="dist/js/DistrictMaster.js"></script>
+	<script src="${pageContext.request.contextPath}/js/AddMember.js"></script>
+	<script src="${pageContext.request.contextPath}/js/memberSection.js"></script>
+	<script src="${pageContext.request.contextPath}/js/RelativeRelation.js"></script>
+	<script src="${pageContext.request.contextPath}/js/GetAllBranch.js"></script>
+	<script src="${pageContext.request.contextPath}/js/DistrictMaster.js"></script>
 	<script
 		src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
 		integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
