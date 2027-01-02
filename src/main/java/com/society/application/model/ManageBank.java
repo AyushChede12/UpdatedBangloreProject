@@ -26,6 +26,12 @@ public class ManageBank {
 
 	private String openingBalance;
 
+	private String currentBalance;
+
+	private String ifscCode;
+
+	private String branchName;
+
 	public Long getId() {
 		return id;
 	}
@@ -89,6 +95,30 @@ public class ManageBank {
 
 	public void setOpeningBalance(String openingBalance) {
 		this.openingBalance = openingBalance;
+	}
+
+	public String getCurrentBalance() {
+		return currentBalance;
+	}
+
+	public void setCurrentBalance(String currentBalance) {
+		this.currentBalance = currentBalance;
+	}
+
+	public String getIfscCode() {
+		return ifscCode;
+	}
+
+	public void setIfscCode(String ifscCode) {
+		this.ifscCode = ifscCode;
+	}
+
+	public String getBranchName() {
+		return branchName;
+	}
+
+	public void setBranchName(String branchName) {
+		this.branchName = branchName;
 	}
 
 }

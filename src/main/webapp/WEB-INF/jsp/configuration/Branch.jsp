@@ -1,21 +1,4 @@
 <jsp:include page="../header.jsp" />
-<script src="jquery-3.6.3.min.js"></script>
-<script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script>
-	$(document).ready(function() {
-		$("#hideshowtable").hide();
-
-		$("#hide").click(function() {
-			$("#hideshowtable").hide();
-		});
-
-		$("#show").click(function() {
-			$("#hideshowtable").show();
-		});
-	});
-</script>
 
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn"%>
@@ -56,30 +39,38 @@
 								</div>
 								<div class="box-body">
 									<div class="col-md-12" style="margin-top: 15px;">
-										<div class="col-md-4">
-											<label>BANK ID :</label> <select name="bankId" id="bankId"
-												class="form-control">
+										<div class="col-md-3">
+											<label>BANK ID : <strong style="color: Red">*</strong></label>
+											<select name="bankId" id="bankId" class="form-control">
 												<option value="">-- Select Bank ID --</option>
 											</select>
 											<small id="vbankId" style="color: red;"></small>
 										</div>
 
-										<div class="col-md-4">
+										<div class="col-md-3">
 											<label>BANK NAME :</label> <input name="bankName" type="text"
 												readonly="readonly" id="bankName" class="form-control"
-												Placeholder="BANK NAME " autocomplete="off" /> <span
-												id="bankName"
+												placeholder="BANK NAME" autocomplete="off" /> <span
+												id="bankNameMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">Enter
 												Bank Name</span>
 										</div>
 
-										<div class="col-md-4">
+										<div class="col-md-3">
 											<label>BANK ACCOUNT NO :</label> <input name="accountNo"
 												type="text" id="accountNo" class="form-control"
-												readonly="readonly" Placeholder="ENTER ACCOUNT NO"
+												readonly="readonly" placeholder="BANK ACCOUNT NO"
 												autocomplete="off" /> <span id="accountNoMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
 												ACCOUNT NO.</span>
+										</div>
+
+										<div class="col-md-3">
+											<label>BANK CURRENT BALANCE :</label> <input name="bankCurrentBalance"
+												type="text" id="bankCurrentBalance" class="form-control"
+												readonly="readonly" placeholder="0.00"
+												style="font-weight: 700; color: #0f4e59; background-color: #eef8f9;"
+												autocomplete="off" />
 										</div>
 									</div>
 
@@ -156,8 +147,7 @@
 
 											<textarea name="address" rows="2" cols="20" id="address"
 												style="text-transform: uppercase;" class="form-control"
-												placeholder="Enter Branch Address" autocomplete="off">
-                                    </textarea>
+												placeholder="Enter Branch Address" autocomplete="off"></textarea>
 											<span id="addressMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
 												ADDRESS</span> <small id="vaddress" style="color: red;"></small>
@@ -267,7 +257,7 @@
 										</div>
 
 										<div class="col-md-4" style="margin-top: 15px;">
-											<label>CONTACT PERSON</label> <input name="contactPerson"
+											<label>CONTACT PERSON <strong style="color: Red">*</strong></label> <input name="contactPerson"
 												type="text" id="contactPerson" class="form-control"
 												placeholder="ENTER CONTACT PERSON NAME" autocomplete="off"
 												style="text-transform: uppercase;" /> <small
@@ -275,7 +265,7 @@
 										</div>
 
 										<div class="col-md-4" style="margin-top: 15px;">
-											<label>CONTACT NO.</label> <input name="contactNo"
+											<label>CONTACT NO. <strong style="color: Red">*</strong></label> <input name="contactNo"
 												type="text" maxlength="10" id="contactNo"
 												class="form-control" placeholder="ENTER CONTACT NO"
 												onkeypress="return isNumberOnlyKey(this, event);"
@@ -286,39 +276,42 @@
 
 										<div class="col-md-4" style="margin-top: 15px;">
 											<label>IFSC CODE </label> <input name="ifscCode" type="text"
-												id="ifscCode" class="form-control"
+												id="ifscCode" class="form-control" maxlength="11"
 												placeholder="ENTER IFSC CODE"
 												style="text-transform: uppercase;" /> <span
 												id="ifscCodeMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
-												IFSC CODE</span> <!-- <small id="vifsccode" style="color: red;"></small> -->
+												IFSC CODE</span> <small id="vifsccode" style="color: red;"></small>
 										</div>
 
 										<div class="col-md-4" style="margin-top: 15px;">
-											<label>BALANCE </label> <input name="balance" type="text"
+											<label>BALANCE <strong style="color: Red">*</strong></label> <input name="balance" type="number" step="0.01" min="0"
 												id="balance" class="form-control" placeholder="0.00"
-												autocomplete="off" /> <span id="ifscCodeMsg"
+												autocomplete="off" /> <span id="balanceMsg"
 												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
 												BALANCE</span> <small id="vbalance" style="color: red;"></small>
 										</div>
 									</div>
 
-									<div class=" col-md-7 " style="margin-top: 20px;">
+									<div class="col-md-12 text-right" style="margin-top: 20px;">
 
 										<button type="button" id="saveBtn"
-											class="btn btn-success pull-right margin-r-5">SAVE</button>
+											class="btn btn-success margin-r-5">SAVE</button>
 
 										<button type="button" id="updateBtn"
-											style="margin-right: 50px;"
-											class="btn btn-warning pull-right margin-r-4"
-											onclick="updateBranch()">UPDATE</button>
+											class="btn btn-warning margin-r-5"
+											onclick="updateBranch()" style="display: none;">UPDATE</button>
+
+										<button type="button" id="cancelBtn"
+											class="btn btn-default margin-r-5"
+											onclick="cancelEditBranch()" style="display: none;">CANCEL</button>
 
 										<button type="button" id="hideBtn" onclick="hideBtnFunc()"
-											class="btn btn-success pull-right margin-r-5"
-											style="display: none;">HIDE</button>
+											class="btn btn-info margin-r-5">HIDE TABLE</button>
 
 										<button type="button" id="showBtn" onclick="showBtnFunc()"
-											class="btn btn-success pull-right margin-r-5">SHOW</button>
+											class="btn btn-info margin-r-5"
+											style="display: none;">SHOW TABLE</button>
 
 									</div>
 
@@ -359,6 +352,9 @@
 								</div>
 							</div> --%>
 							<div class="form-container table-responsive" id="branchTable">
+								<div class="box-header">
+									<h3 class="box-title">BRANCHES &amp; LINKED BANK ACCOUNTS</h3>
+								</div>
 								<div class="box-body">
 
 									<table
@@ -366,6 +362,10 @@
 										<thead>
 											<tr>
 												<th>SL No</th>
+												<th>BANK ID</th>
+												<th>BANK NAME</th>
+												<th>BANK A/C NO</th>
+												<th>BANK CUR. BAL</th>
 												<th>BRANCH CODE</th>
 												<th>BRANCH NAME</th>
 												<th>ADDRESS</th>

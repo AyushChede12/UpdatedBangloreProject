@@ -4,6 +4,7 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Transient;
 
 @Entity
 public class AddBranch {
@@ -29,6 +30,9 @@ public class AddBranch {
 	private String contactNo;
 	private String ifscCode;
 	private String balance;
+
+	@Transient
+	private String bankCurrentBalance;
 
 	public Long getId() {
 		return id;
@@ -156,6 +160,14 @@ public class AddBranch {
 
 	public void setBalance(String balance) {
 		this.balance = balance;
+	}
+
+	public String getBankCurrentBalance() {
+		return bankCurrentBalance;
+	}
+
+	public void setBankCurrentBalance(String bankCurrentBalance) {
+		this.bankCurrentBalance = bankCurrentBalance;
 	}
 
 }

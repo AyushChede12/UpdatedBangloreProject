@@ -4,7 +4,7 @@
 	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 	
 
-<body class="skin-blue sidebar-mini"
+<body onload="loadCompanyManageDetails()" class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
 	<!-- <form method="post" action="updateCompanyDetails" modelAttribute="updateCompanyDetails" id="form1"> -->
@@ -252,8 +252,8 @@
 										<!-- row 6  -->
 										<div class="col-md-12" style="margin-top: 15px;">
 
-											<div class=" col-md-3"
-												style="display: flex; margin: 15px 0 30px;">
+											<div class="col-md-6"
+												style="display: flex; gap: 36px; margin: 15px 0 30px;">
 												<div class="box-body">
 													<div>
 														<h4>
@@ -261,17 +261,17 @@
 														</h4>
 														<p class="help-block">MAXIMUM 10MB</p>
 													</div>
-													<div class="col-md-3">
-
-														<div class="text-center">
-															<img id="preview" class="profile-user-img"
-																src="upload_Files/${Logo}" alt="Image"
-																style="height: 110px; width: 110px;"> <input
-																type="file" name="filetag" id="filetag" />
-														</div>
-
+													<div class="text-center" style="position: relative; display: inline-block;">
+														<input type="file" name="filetag" id="filetag" accept="image/*"
+															style="position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; z-index: -1;" />
+														<img id="preview" class="profile-user-img"
+															src="${pageContext.request.contextPath}/images/upload/company-default-upload.jpg"
+															onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/images/upload/company-default-upload.jpg';"
+															onclick="document.getElementById('filetag').click();"
+															title="Click to select Logo image"
+															alt="Company Logo"
+															style="height: 110px; width: 110px; object-fit: cover; cursor: pointer; border-radius: 10px;">
 													</div>
-													<!-- <div class="clearfix"></div> -->
 												</div>
 
 
@@ -282,17 +282,17 @@
 														</h4>
 														<p class="help-block">MAXIMUM 10MB</p>
 													</div>
-													<div class="col-md-3">
-
-														<div class="text-center">
-															<img id="secondpreview" class="profile-user-img"
-																src="upload_Files/${Signature}" alt="Image"
-																style="height: 110px; width: 110px;"> <input
-																type="file" name="secondfiletag" id="secondfiletag" />
-														</div>
-
+													<div class="text-center" style="position: relative; display: inline-block;">
+														<input type="file" name="secondfiletag" id="secondfiletag" accept="image/*"
+															style="position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; z-index: -1;" />
+														<img id="secondpreview" class="profile-user-img"
+															src="${pageContext.request.contextPath}/images/upload/company-default-upload.jpg"
+															onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/images/upload/company-default-upload.jpg';"
+															onclick="document.getElementById('secondfiletag').click();"
+															title="Click to select Signature image"
+															alt="Company Signature"
+															style="height: 110px; width: 110px; object-fit: cover; cursor: pointer; border-radius: 10px;">
 													</div>
-													<!-- <div class="clearfix"></div> -->
 												</div>
 
 											</div>
@@ -328,6 +328,9 @@
 	</div>
 
 	<script src="${pageContext.request.contextPath}/js/adminlte.min.js"></script>
+	<script>
+		var companyContextPath = "${pageContext.request.contextPath}";
+	</script>
 	<script src="${pageContext.request.contextPath}/js/customization/companyDetails.js"></script>
 
 	<!-- <script src="bower_components/jquery/dist/jquery.min.js"></script>

@@ -208,7 +208,11 @@ public class SharesService {
 			bk.put("mobileNo", safe(b.getMobileNo()));
 			bk.put("address", safe(b.getAddress()));
 			bk.put("openingDate", safe(b.getOpeningDate()));
-			bk.put("openingBalance", fmt2(bd(b.getOpeningBalance())));
+			String effectiveCur = (b.getCurrentBalance() != null && !b.getCurrentBalance().trim().isEmpty())
+					? b.getCurrentBalance()
+					: b.getOpeningBalance();
+			bk.put("openingBalance", fmt2(bd(effectiveCur)));
+			bk.put("currentBalance", fmt2(bd(effectiveCur)));
 			banks.add(bk);
 		}
 		data.put("banks", banks);
@@ -373,8 +377,11 @@ public class SharesService {
 			return;
 		}
 		findBank(bankOrAcc).ifPresent(b -> {
-			BigDecimal open = bd(b.getOpeningBalance());
-			b.setOpeningBalance(fmt2(open.add(delta)));
+			String rawCur = (b.getCurrentBalance() != null && !b.getCurrentBalance().trim().isEmpty())
+					? b.getCurrentBalance()
+					: b.getOpeningBalance();
+			BigDecimal cur = bd(rawCur);
+			b.setCurrentBalance(fmt2(cur.add(delta)));
 			manageBankRepo.save(b);
 		});
 	}
@@ -530,7 +537,10 @@ public class SharesService {
 				req.setReamingShareAmount(fmt2(remFAmt));
 			} else if (bankSrcOpt.isPresent()) {
 				ManageBank bank = bankSrcOpt.get();
-				BigDecimal bankOpenBal = bd(bank.getOpeningBalance());
+				String rawBankBal = (bank.getCurrentBalance() != null && !bank.getCurrentBalance().trim().isEmpty())
+						? bank.getCurrentBalance()
+						: bank.getOpeningBalance();
+				BigDecimal bankOpenBal = bd(rawBankBal);
 				adjustCompanyPaidUp(transferAmt);
 
 				req.setSourceType("BANK");

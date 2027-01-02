@@ -75,7 +75,7 @@
 										<label>FINANCIAL YEAR NAME : <strong
 											style="color: Red">*</strong></label> <input name="fyName"
 											type="text" id="fyName" style="text-transform: uppercase;"
-											placeholder="Enter FY Name" class="form-control" /> <span
+											placeholder="e.g. 2021-2022" class="form-control" /> <span
 											id="fyNameMsg"
 											style="color: Red; font-size: X-Small; font-weight: bold; display: none;">ENTER
 											FY NAME</span> <small id="chkfyname" style="color: red;"></small>

@@ -1,54 +1,102 @@
-$(document).ready(function() {
+var companyBasePath = (typeof window.companyContextPath !== "undefined" && window.companyContextPath !== null)
+	? window.companyContextPath
+	: "";
+
+function getDefaultCompanyImageUrl() {
+	return companyBasePath + "/images/upload/company-default-upload.jpg?t=" + new Date().getTime();
+}
+
+function resetCompanyImagesToDefault() {
+	var defaultUrl = getDefaultCompanyImageUrl();
+	var previewEl = document.getElementById("preview");
+	var secondPreviewEl = document.getElementById("secondpreview");
+	var fileTagEl = document.getElementById("filetag");
+	var secondFileTagEl = document.getElementById("secondfiletag");
+
+	if (fileTagEl) {
+		fileTagEl.value = "";
+	}
+	if (secondFileTagEl) {
+		secondFileTagEl.value = "";
+	}
+	if (previewEl) {
+		previewEl.onerror = function() {
+			this.onerror = null;
+			this.src = defaultUrl;
+		};
+		previewEl.src = defaultUrl;
+	}
+	if (secondPreviewEl) {
+		secondPreviewEl.onerror = function() {
+			this.onerror = null;
+			this.src = defaultUrl;
+		};
+		secondPreviewEl.src = defaultUrl;
+	}
+}
+
+function loadCompanyManageDetails() {
+	resetCompanyImagesToDefault();
 
 	$.ajax({
 		type: "GET",
 		contentType: "application/json",
-		url: 'api/customization/getConmapnyDetails',
-		asynch: false,
+		url: companyBasePath + "/api/customization/getConmapnyDetails",
+		cache: false,
 		success: function(response) {
-
-			if (response.status == 'FOUND') {
+			if (response && response.status == 'FOUND' && Array.isArray(response.data) && response.data.length > 0 && response.data[0]) {
 				let company = response.data[0];
-				document.getElementById("id").value = 1;
-				document.getElementById("companyName").value = company.companyName;
-				document.getElementById("shortName").value = company.shortName;
-				document.getElementById("doj").value = company.doj;
-				document.getElementById("cin").value = company.cin;
-				document.getElementById("pan").value = company.pan;
-				document.getElementById("tan").value = company.tan;
-				document.getElementById("gst").value = company.gst;
-				document.getElementById("shareValue").value = company.shareValue;
-				document.getElementById("address").value = company.address;
-				document.getElementById("state").value = company.state;
-				document.getElementById("pinCode").value = company.pinCode;
-				document.getElementById("email").value = company.email;
-				document.getElementById("authorizedcapital").value = company.authorizedcapital;
-				document.getElementById("paidup").value = company.paidup;
-				document.getElementById("landLine").value = company.landLine;
-				document.getElementById("mobile").value = company.mobile;
-				document.getElementById("tDSWithPAN").value = company.tDSWithPAN;
-				document.getElementById("tDSWithoutPAN").value = company.tDSWithoutPAN;
-				document.getElementById("tax").value = company.tax;
-				document.getElementById("taxSr").value = company.taxSr;
+				document.getElementById("id").value = company.id || "";
+				document.getElementById("companyName").value = company.companyName || "";
+				document.getElementById("shortName").value = company.shortName || "";
+				document.getElementById("doj").value = company.doj || "";
+				document.getElementById("cin").value = company.cin || "";
+				document.getElementById("pan").value = company.pan || "";
+				document.getElementById("tan").value = company.tan || "";
+				document.getElementById("gst").value = company.gst || "";
+				document.getElementById("shareValue").value = company.shareValue || "";
+				document.getElementById("address").value = company.address || "";
+				document.getElementById("state").value = company.state || "";
+				document.getElementById("pinCode").value = company.pinCode || "";
+				document.getElementById("email").value = company.email || "";
+				document.getElementById("authorizedcapital").value = company.authorizedcapital || "";
+				document.getElementById("paidup").value = company.paidup || "";
+				document.getElementById("landLine").value = company.landLine || "";
+				document.getElementById("mobile").value = company.mobile || "";
+				document.getElementById("tDSWithPAN").value = company.tDSWithPAN || "";
+				document.getElementById("tDSWithoutPAN").value = company.tDSWithoutPAN || "";
+				document.getElementById("tax").value = company.tax || "";
+				document.getElementById("taxSr").value = company.taxSr || "";
 
-				var imgElement = document
-					.getElementById("preview");
-				imgElement.src = "data:image/png;base64,"
-					+ company.frontEndPhoto;
-				//imgElement.src ="data:image/png;base64,"+data[i].image;
+				var defaultUrl = getDefaultCompanyImageUrl();
+				var previewEl = document.getElementById("preview");
+				if (previewEl) {
+					if (company.frontEndPhoto && company.frontEndPhoto !== "null" && String(company.frontEndPhoto).trim() !== "") {
+						previewEl.src = "data:image/png;base64," + company.frontEndPhoto;
+					} else {
+						previewEl.src = defaultUrl;
+					}
+				}
 
-				var imgElement = document
-					.getElementById("secondpreview");
-				imgElement.src = "data:image/png;base64,"
-					+ company.frontEndSignature;
-				//imgElement.src ="data:image/png;base64,"+data[i].image;
+				var secondPreviewEl = document.getElementById("secondpreview");
+				if (secondPreviewEl) {
+					if (company.frontEndSignature && company.frontEndSignature !== "null" && String(company.frontEndSignature).trim() !== "") {
+						secondPreviewEl.src = "data:image/png;base64," + company.frontEndSignature;
+					} else {
+						secondPreviewEl.src = defaultUrl;
+					}
+				}
 			}
-
 		},
 		error: function() {
+			resetCompanyImagesToDefault();
 			alert("Device control failed");
 		}
 	});
+}
+
+$(document).ready(function() {
+	resetCompanyImagesToDefault();
 
 	$("#updateBtn").click(function(event) {
 		event.preventDefault();
@@ -201,46 +249,59 @@ $(document).ready(function() {
 			return false;
 		}
 
-		let formData = {
-			id: parseInt($("#id").val()),
-			companyName: $("#companyName").val(),
-			shortName: $("#shortName").val(),
-			doj: $("#doj").val(),
-			cin: $("#cin").val(),
-			pan: $("#pan").val(),
-			tan: $("#tan").val(),
-			gst: $("#gst").val(),
-			shareValue: $("#shareValue").val(),
-			address: $("#address").val(),
-			state: $("#state").val(),
-			pinCode: $("#pinCode").val(),
-			email: $("#email").val(),
-			authorizedcapital: $("#authorizedcapital").val(),
-			paidup: $("#paidup").val(),
-			landLine: $("#landLine").val(),
-			mobile: $("#mobile").val(),
-			tDSWithPAN: $("#tDSWithPAN").val(),
-			tDSWithoutPAN: $("#tDSWithoutPAN").val(),
-			tax: $("#tax").val(),
-			taxSr: $("#taxSr").val()
-		};
+		let idVal = parseInt($("#id").val(), 10);
+		let formData = new FormData();
+		formData.append("id", isNaN(idVal) ? 0 : idVal);
+		formData.append("companyName", $("#companyName").val());
+		formData.append("shortName", $("#shortName").val());
+		formData.append("doj", $("#doj").val());
+		formData.append("cin", $("#cin").val());
+		formData.append("pan", $("#pan").val());
+		formData.append("tan", $("#tan").val());
+		formData.append("gst", $("#gst").val());
+		formData.append("shareValue", $("#shareValue").val());
+		formData.append("address", $("#address").val());
+		formData.append("state", $("#state").val());
+		formData.append("pinCode", $("#pinCode").val());
+		formData.append("email", $("#email").val());
+		formData.append("authorizedcapital", $("#authorizedcapital").val());
+		formData.append("paidup", $("#paidup").val());
+		formData.append("landLine", $("#landLine").val());
+		formData.append("mobile", $("#mobile").val());
+		formData.append("tDSWithPAN", $("#tDSWithPAN").val());
+		formData.append("tDSWithoutPAN", $("#tDSWithoutPAN").val());
+		formData.append("tax", $("#tax").val());
+		formData.append("taxSr", $("#taxSr").val());
+
+		var logoInput = document.getElementById("filetag");
+		if (logoInput && logoInput.files && logoInput.files[0]) {
+			formData.append("filetag", logoInput.files[0]);
+		}
+		var sigInput = document.getElementById("secondfiletag");
+		if (sigInput && sigInput.files && sigInput.files[0]) {
+			formData.append("secondfiletag", sigInput.files[0]);
+		}
 
 		$.ajax({
-			url: "api/customization/updateCompanyDetails",
+			url: companyBasePath + "/api/customization/updateCompanyDetails",
 			type: "POST",
-			contentType: "application/json; charset=utf-8",
-			dataType: "json",
-			data: JSON.stringify(formData),
+			data: formData,
+			processData: false,
+			contentType: false,
 			success: function(response) {
-				if (response.status === "OK") {
-					alert(response.message);   // ✅ success message
+				if (response && response.status === "OK") {
+					alert(response.message || "Company Details data updated successfully.");
 					location.reload();
 				} else {
-					alert("Update failed: " + response.message);
+					alert("Update failed: " + (response && response.message ? response.message : "Unknown error"));
 				}
 			},
-			error: function() {
-				alert("Error updating company details");
+			error: function(xhr) {
+				var errMsg = "Error updating company details";
+				if (xhr && xhr.responseJSON && xhr.responseJSON.message) {
+					errMsg = xhr.responseJSON.message;
+				}
+				alert(errMsg);
 			}
 		});
 

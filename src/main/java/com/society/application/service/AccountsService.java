@@ -2630,8 +2630,12 @@ public class AccountsService {
 							|| (b.getBankName() != null && b.getBankName().toLowerCase().contains(needle)))
 					.findFirst();
 			if (bankOpt.isPresent()) {
-				currentMasterBalance = round2(parseDoubleSafe(bankOpt.get().getOpeningBalance()));
-				resolvedAccountName = safeStr(bankOpt.get().getBankName());
+				ManageBank bankObj = bankOpt.get();
+				String rawBal = (bankObj.getCurrentBalance() != null && !bankObj.getCurrentBalance().trim().isEmpty())
+						? bankObj.getCurrentBalance()
+						: bankObj.getOpeningBalance();
+				currentMasterBalance = round2(parseDoubleSafe(rawBal));
+				resolvedAccountName = safeStr(bankObj.getBankName());
 			} else {
 				Optional<SavingsAccountApplication> saOpt = savingAccountRepo.findAll().stream()
 						.filter(s -> s.getAccountNo() != null && s.getAccountNo().toLowerCase().contains(needle))
@@ -2837,9 +2841,12 @@ public class AccountsService {
 			return new BalanceChange(false, 0.0, 0.0, null, null);
 		}
 		ManageBank b = bankOpt.get();
-		double current = round2(parseDoubleSafe(b.getOpeningBalance()));
+		String rawCur = (b.getCurrentBalance() != null && !b.getCurrentBalance().trim().isEmpty())
+				? b.getCurrentBalance()
+				: b.getOpeningBalance();
+		double current = round2(parseDoubleSafe(rawCur));
 		double next = add2(current, delta);
-		b.setOpeningBalance(String.format(Locale.US, "%.2f", next));
+		b.setCurrentBalance(String.format(Locale.US, "%.2f", next));
 		manageBankRepo.save(b);
 		return new BalanceChange(true, current, next, null, b);
 	}

@@ -48,7 +48,36 @@ public class CustomizationController {
 		return ResponseEntity.ok(response);
 	}
 
-	@PostMapping("/updateCompanyDetails") // Arjun
+	@PostMapping(value = "/updateCompanyDetails", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+	@ResponseBody
+	public ResponseEntity<ApiResponse<String>> updateCompanyDetailsMultipart(
+			@ModelAttribute CompanyAdministration companyAdministration,
+			@RequestParam(value = "filetag", required = false) MultipartFile logoFile,
+			@RequestParam(value = "secondfiletag", required = false) MultipartFile signatureFile) {
+		try {
+			final long maxBytes = 10L * 1024L * 1024L;
+			if (logoFile != null && !logoFile.isEmpty()) {
+				if (logoFile.getSize() > maxBytes) {
+					return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+							.body(new ApiResponse<>(HttpStatus.BAD_REQUEST, "Logo file size exceeds 10MB limit.", "failure"));
+				}
+				companyAdministration.setLogo(logoFile.getBytes());
+			}
+			if (signatureFile != null && !signatureFile.isEmpty()) {
+				if (signatureFile.getSize() > maxBytes) {
+					return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+							.body(new ApiResponse<>(HttpStatus.BAD_REQUEST, "Signature file size exceeds 10MB limit.", "failure"));
+				}
+				companyAdministration.setSignature(signatureFile.getBytes());
+			}
+			return updateCompanyDetails(companyAdministration);
+		} catch (Exception e) {
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+					new ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR, "Error updating company details: " + e.getMessage(), "failure"));
+		}
+	}
+
+	@PostMapping(value = "/updateCompanyDetails", consumes = MediaType.APPLICATION_JSON_VALUE) // Arjun
 	@ResponseBody
 	public ResponseEntity<ApiResponse<String>> updateCompanyDetails(
 			@RequestBody CompanyAdministration companyAdministration) {
@@ -70,15 +99,20 @@ public class CustomizationController {
 
 	@PostMapping("/saveAndUpdateAllFinancialYear") // Ayush (without DTO)
 	public ResponseEntity<ApiResponse<FinancialYear>> saveFinancialYear(@RequestBody FinancialYear financialYear) {
-		boolean isCreate = (financialYear.getId() == null); // Check BEFORE saving
-		FinancialYear savedEntity = customizationService.saveFinancialYear(financialYear);
-		ApiResponse<FinancialYear> response;
-		if (isCreate) {
-			response = new ApiResponse<>(HttpStatus.CREATED, "Financial Year created successfully", savedEntity);
-			return new ResponseEntity<>(response, HttpStatus.CREATED);
-		} else {
-			response = new ApiResponse<>(HttpStatus.OK, "Financial Year updated successfully", savedEntity);
-			return new ResponseEntity<>(response, HttpStatus.OK);
+		try {
+			boolean isCreate = (financialYear.getId() == null); // Check BEFORE saving
+			FinancialYear savedEntity = customizationService.saveFinancialYear(financialYear);
+			ApiResponse<FinancialYear> response;
+			if (isCreate) {
+				response = new ApiResponse<>(HttpStatus.CREATED, "Financial Year created successfully", savedEntity);
+				return new ResponseEntity<>(response, HttpStatus.CREATED);
+			} else {
+				response = new ApiResponse<>(HttpStatus.OK, "Financial Year updated successfully", savedEntity);
+				return new ResponseEntity<>(response, HttpStatus.OK);
+			}
+		} catch (IllegalArgumentException e) {
+			return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+					.body(ApiResponse.error(HttpStatus.BAD_REQUEST, e.getMessage()));
 		}
 	}
 
@@ -124,18 +158,23 @@ public class CustomizationController {
 	@PostMapping("/saveAndUpdateAllBankModule") // Arjun
 	@ResponseBody
 	public ResponseEntity<ApiResponse<ManageBank>> saveBank(@RequestBody ManageBank manageBank) {
-		boolean isCreate = (manageBank.getId() == null); // Check BEFORE saving
+		try {
+			boolean isCreate = (manageBank.getId() == null); // Check BEFORE saving
 
-		ManageBank savedEntity = customizationService.saveBankModule(manageBank);
+			ManageBank savedEntity = customizationService.saveBankModule(manageBank);
 
-		ApiResponse<ManageBank> response;
+			ApiResponse<ManageBank> response;
 
-		if (isCreate) {
-			response = new ApiResponse<>(HttpStatus.CREATED, "Bank created successfully", savedEntity);
-			return new ResponseEntity<>(response, HttpStatus.CREATED);
-		} else {
-			response = new ApiResponse<>(HttpStatus.OK, "Bank updated successfully", savedEntity);
-			return new ResponseEntity<>(response, HttpStatus.OK);
+			if (isCreate) {
+				response = new ApiResponse<>(HttpStatus.CREATED, "Bank created successfully", savedEntity);
+				return new ResponseEntity<>(response, HttpStatus.CREATED);
+			} else {
+				response = new ApiResponse<>(HttpStatus.OK, "Bank updated successfully", savedEntity);
+				return new ResponseEntity<>(response, HttpStatus.OK);
+			}
+		} catch (IllegalArgumentException e) {
+			return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+					.body(ApiResponse.error(HttpStatus.BAD_REQUEST, e.getMessage()));
 		}
 	}
 
@@ -185,13 +224,17 @@ public class CustomizationController {
 
 	@PostMapping("/saveAllBranchMaster") // Arjun
 	public ResponseEntity<ApiResponse<AddBranch>> saveBranchMaster(@RequestBody AddBranch branch) {
+		try {
+			AddBranch savedBranch = customizationService.saveBranch(branch);
 
-		AddBranch savedBranch = customizationService.saveBranch(branch);
+			ApiResponse<AddBranch> response = new ApiResponse<>(HttpStatus.CREATED, "Branch saved successfully",
+					savedBranch);
 
-		ApiResponse<AddBranch> response = new ApiResponse<>(HttpStatus.CREATED, "Branch saved successfully",
-				savedBranch);
-
-		return ResponseEntity.status(HttpStatus.CREATED).body(response);
+			return ResponseEntity.status(HttpStatus.CREATED).body(response);
+		} catch (IllegalArgumentException e) {
+			return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+					.body(ApiResponse.error(HttpStatus.BAD_REQUEST, e.getMessage()));
+		}
 	}
 
 	@GetMapping("/getAllBranchMaster") // Arjun
@@ -239,24 +282,28 @@ public class CustomizationController {
 
 	@PostMapping("/updateBranchMaster") // Arjun
 	public ResponseEntity<ApiResponse<AddBranch>> updateBranchMaster(@RequestBody AddBranch branch) {
+		try {
+			Optional<AddBranch> existingBranch = customizationService.findBranchDataById(branch.getId());
 
-		Optional<AddBranch> existingBranch = customizationService.findBranchDataById(branch.getId());
+			if (existingBranch.isPresent()) {
 
-		if (existingBranch.isPresent()) {
+				AddBranch updatedBranch = customizationService.updateBranch(branch);
 
-			AddBranch updatedBranch = customizationService.updateBranch(branch);
+				ApiResponse<AddBranch> response = new ApiResponse<>(HttpStatus.OK, "Branch updated successfully",
+						updatedBranch);
 
-			ApiResponse<AddBranch> response = new ApiResponse<>(HttpStatus.OK, "Branch updated successfully",
-					updatedBranch);
+				return ResponseEntity.ok(response);
 
-			return ResponseEntity.ok(response);
+			} else {
 
-		} else {
+				ApiResponse<AddBranch> response = new ApiResponse<>(HttpStatus.NOT_FOUND,
+						"Branch not found for ID: " + branch.getId(), null);
 
-			ApiResponse<AddBranch> response = new ApiResponse<>(HttpStatus.NOT_FOUND,
-					"Branch not found for ID: " + branch.getId(), null);
-
-			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+				return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+			}
+		} catch (IllegalArgumentException e) {
+			return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+					.body(ApiResponse.error(HttpStatus.BAD_REQUEST, e.getMessage()));
 		}
 	}
 
@@ -498,6 +545,36 @@ public class CustomizationController {
 
 			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
 		}
+	}
+
+	@PostMapping("deleteExecutiveFounderById")
+	public ResponseEntity<ApiResponse<String>> deleteExecutiveFounderById(@RequestParam Long id) {
+		boolean deleted = customizationService.deleteExecutiveFounderById(id);
+		if (deleted) {
+			return ResponseEntity.ok(new ApiResponse<>(HttpStatus.OK,
+					"Executive Founder deleted successfully", "success"));
+		}
+		return ResponseEntity.status(HttpStatus.NOT_FOUND)
+				.body(new ApiResponse<>(HttpStatus.NOT_FOUND,
+						"Executive Founder Not Found By Id: " + id, "failure"));
+	}
+
+	@GetMapping("/executiveFounderImage")
+	public ResponseEntity<byte[]> getExecutiveFounderImage(
+			@RequestParam("type") String type,
+			@RequestParam("fileName") String fileName) {
+		byte[] bytes = customizationService.loadExecutiveFounderImageBytes(type, fileName);
+		if (bytes == null) {
+			return ResponseEntity.notFound().build();
+		}
+		String lower = fileName.toLowerCase();
+		MediaType mediaType = MediaType.IMAGE_JPEG;
+		if (lower.endsWith(".png")) {
+			mediaType = MediaType.IMAGE_PNG;
+		} else if (lower.endsWith(".webp")) {
+			mediaType = MediaType.parseMediaType("image/webp");
+		}
+		return ResponseEntity.ok().contentType(mediaType).body(bytes);
 	}
 
 }
