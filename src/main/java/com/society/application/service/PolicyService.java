@@ -167,4 +167,14 @@ public class PolicyService {
 	public List<DailyDeposite> getAllDDPlans() {
 		return dailyRepository.findAll();
 	}
+	
+	// =====================================
+	// FETCH CLIENT DETAILS BY CUSTOMER ID
+	// =====================================
+
+	public ClientMaster getClientByCustomerId(String customerId) {
+
+	    return clientMasterRepo.findByCustomerId(customerId)
+	            .orElse(null);
+	}
 }

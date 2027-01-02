@@ -1,21 +1,19 @@
 
 package com.society.application.controller;
 
-import java.awt.MediaTracker;
-
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.util.List;
 
-
 import org.springframework.http.MediaType;
-import org.springframework.web.multipart.MultipartFile;
-import org.springframework.boot.autoconfigure.web.servlet.MultipartAutoConfiguration;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.society.application.model.*;
 import com.society.application.service.PolicyService;
-import com.society.application.model.ClientMaster;
+
 @RestController
 @RequestMapping("/api/policies")
 @CrossOrigin
@@ -28,7 +26,7 @@ public class PolicyController {
     }
 
     // =====================================
-    // DAILY DEPOSIT  --chetan
+    // DAILY DEPOSIT
     // =====================================
 
     @PostMapping("/saveDD")
@@ -51,43 +49,44 @@ public class PolicyController {
 
     @DeleteMapping("/saveDD/{id}")
     public ResponseEntity<?> deleteDD(@PathVariable Long id) {
+
         policyService.deleteDD(id);
+
         return ResponseEntity.ok("Daily Deposit deleted successfully");
     }
 
+    // =====================================
+    // RECURRING DEPOSIT
+    // =====================================
 
+    @PostMapping("/saveRD")
+    public ResponseEntity<?> saveRD(@RequestBody RecurringDeposit rd) {
+        return ResponseEntity.ok(policyService.saveRD(rd));
+    }
 
- // =====================================
- // RECURRING DEPOSIT --chetan
- // =====================================
+    @GetMapping("/saveRD")
+    public ResponseEntity<List<RecurringDeposit>> getAllRD() {
+        return ResponseEntity.ok(policyService.getAllRD());
+    }
 
- @PostMapping("/saveRD")
- public ResponseEntity<?> saveRD(@RequestBody RecurringDeposit rd) {
-     return ResponseEntity.ok(policyService.saveRD(rd));
- }
+    @PutMapping("/saveRD/{id}")
+    public ResponseEntity<?> updateRD(
+            @PathVariable Long id,
+            @RequestBody RecurringDeposit rd) {
 
- @GetMapping("/saveRD")
- public ResponseEntity<List<RecurringDeposit>> getAllRD() {
-     return ResponseEntity.ok(policyService.getAllRD());
- }
+        return ResponseEntity.ok(policyService.updateRD(id, rd));
+    }
 
- @PutMapping("/saveRD/{id}")
- public ResponseEntity<?> updateRD(
-         @PathVariable Long id,
-         @RequestBody RecurringDeposit rd) {
+    @DeleteMapping("/saveRD/{id}")
+    public ResponseEntity<?> deleteRD(@PathVariable Long id) {
 
-     return ResponseEntity.ok(policyService.updateRD(id, rd));
- }
+        policyService.deleteRD(id);
 
- @DeleteMapping("/saveRD/{id}")
- public ResponseEntity<?> deleteRD(@PathVariable Long id) {
-     policyService.deleteRD(id);
-     return ResponseEntity.ok("Recurring Deposit deleted successfully");
- }
-
+        return ResponseEntity.ok("Recurring Deposit deleted successfully");
+    }
 
     // =====================================
-    // FIXED DEPOSIT -- chetan
+    // FIXED DEPOSIT
     // =====================================
 
     @PostMapping("/saveFD")
@@ -110,13 +109,14 @@ public class PolicyController {
 
     @DeleteMapping("/saveFD/{id}")
     public ResponseEntity<?> deleteFD(@PathVariable Long id) {
+
         policyService.deleteFD(id);
+
         return ResponseEntity.ok("Fixed Deposit deleted successfully");
     }
 
-
     // =====================================
-    // MONTHLY INCOME SCHEME  -- chetan
+    // MONTHLY INCOME SCHEME
     // =====================================
 
     @PostMapping("/saveMISD")
@@ -139,8 +139,28 @@ public class PolicyController {
 
     @DeleteMapping("/saveMISD/{id}")
     public ResponseEntity<?> deleteMISD(@PathVariable Long id) {
+
         policyService.deleteMISD(id);
+
         return ResponseEntity.ok("MIS Deposit deleted successfully");
+    }
+
+    // =====================================
+    // FETCH CLIENT DETAILS BY CUSTOMER ID
+    // =====================================
+
+    @GetMapping("/getClientByCustomerId/{customerId}")
+    public ResponseEntity<?> getClientByCustomerId(
+            @PathVariable String customerId) {
+
+        ClientMaster client =
+                policyService.getClientByCustomerId(customerId);
+
+        if (client == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(client);
     }
 
     // =====================================
@@ -151,30 +171,99 @@ public class PolicyController {
     @PostMapping(value = "/saveInvestment",
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> saveInvestment(
+
             @ModelAttribute AddInvestment investment,
-            @RequestParam(value = "filetag", required = false) MultipartFile photo,
-            @RequestParam(value = "secondfiletag", required = false) MultipartFile signature,
-            @RequestParam(value = "cSPName", required = false) String cspname)
-            throws IOException {
+
+            @RequestParam(value = "filetag", required = false)
+            MultipartFile photo,
+
+            @RequestParam(value = "secondfiletag", required = false)
+            MultipartFile signature,
+
+            @RequestParam(value = "cSPName", required = false)
+            String cspname) throws IOException {
+
+        // Selected member ki details fetch karo
+        ClientMaster client = policyService.getClientByCustomerId(
+                investment.getSearchMemberCode());
+
+        String projectPath = System.getProperty("user.dir");
+
+        // =====================================
+        // PHOTO SAVE
+        // =====================================
 
         if (photo != null && !photo.isEmpty()) {
+
+            // New photo upload hui hai
             investment.setPhoto(photo.getBytes());
+
+        } else if (client != null
+                && client.getPhoto() != null
+                && !client.getPhoto().isEmpty()) {
+
+            // New photo nahi hai toh existing photo lo
+            File photoFile = new File(
+                    projectPath + "/uploads/photos/" + client.getPhoto());
+
+            if (photoFile.exists()) {
+
+                byte[] photoBytes =
+                        Files.readAllBytes(photoFile.toPath());
+
+                investment.setPhoto(photoBytes);
+
+            } else {
+                System.out.println("Existing photo not found: "
+                        + photoFile.getAbsolutePath());
+            }
         }
+
+        // =====================================
+        // SIGNATURE SAVE
+        // =====================================
 
         if (signature != null && !signature.isEmpty()) {
+
+            // New signature upload hui hai
             investment.setSignature(signature.getBytes());
+
+        } else if (client != null
+                && client.getSignature() != null
+                && !client.getSignature().isEmpty()) {
+
+            // New signature nahi hai toh existing signature lo
+            File signatureFile = new File(
+                    projectPath + "/uploads/signature/"
+                            + client.getSignature());
+
+            if (signatureFile.exists()) {
+
+                byte[] signatureBytes =
+                        Files.readAllBytes(signatureFile.toPath());
+
+                investment.setSignature(signatureBytes);
+
+            } else {
+                System.out.println("Existing signature not found: "
+                        + signatureFile.getAbsolutePath());
+            }
         }
 
+        // Branch name save karo
         if (cspname != null) {
             investment.setCspname(cspname);
         }
 
+        // Policy save karo
         return ResponseEntity.ok(
                 policyService.saveInvestment(investment));
     }
 
-
+    // =====================================
     // GET ALL POLICIES
+    // =====================================
+
     @GetMapping("/getAllInvestments")
     public ResponseEntity<List<AddInvestment>> getAllInvestments() {
 
@@ -182,8 +271,10 @@ public class PolicyController {
                 policyService.getAllInvestments());
     }
 
-
+    // =====================================
     // GET POLICY BY ID
+    // =====================================
+
     @GetMapping("/getInvestment/{id}")
     public ResponseEntity<?> getInvestmentById(@PathVariable int id) {
 
@@ -197,17 +288,26 @@ public class PolicyController {
         return ResponseEntity.ok(investment);
     }
 
-
+    // =====================================
     // UPDATE POLICY
+    // =====================================
+
     @PutMapping(value = "/updateInvestment/{id}",
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> updateInvestment(
+
             @PathVariable int id,
+
             @ModelAttribute AddInvestment investment,
-            @RequestParam(value = "filetag", required = false) MultipartFile photo,
-            @RequestParam(value = "secondfiletag", required = false) MultipartFile signature,
-            @RequestParam(value = "cSPName", required = false) String cspname)
-            throws IOException {
+
+            @RequestParam(value = "filetag", required = false)
+            MultipartFile photo,
+
+            @RequestParam(value = "secondfiletag", required = false)
+            MultipartFile signature,
+
+            @RequestParam(value = "cSPName", required = false)
+            String cspname) throws IOException {
 
         AddInvestment oldInvestment =
                 policyService.getInvestmentById(id);
@@ -218,14 +318,14 @@ public class PolicyController {
 
         investment.setId(id);
 
-        // Keep old photo if new photo is not selected
+        // New photo hai toh new photo save karo
         if (photo != null && !photo.isEmpty()) {
             investment.setPhoto(photo.getBytes());
         } else {
             investment.setPhoto(oldInvestment.getPhoto());
         }
 
-        // Keep old signature if new signature is not selected
+        // New signature hai toh new signature save karo
         if (signature != null && !signature.isEmpty()) {
             investment.setSignature(signature.getBytes());
         } else {
@@ -240,8 +340,10 @@ public class PolicyController {
                 policyService.updateInvestment(id, investment));
     }
 
-
+    // =====================================
     // DELETE POLICY
+    // =====================================
+
     @DeleteMapping("/deleteInvestment/{id}")
     public ResponseEntity<?> deleteInvestment(@PathVariable int id) {
 
@@ -256,33 +358,100 @@ public class PolicyController {
 
         return ResponseEntity.ok("Policy deleted successfully");
     }
-    
- // FETCH ALL CLIENTS FOR MEMBER DROPDOWN --chetan--
+
+    // =====================================
+    // FETCH ALL CLIENTS
+    // =====================================
+
     @GetMapping("/getAllClients")
     public ResponseEntity<List<ClientMaster>> getAllClients() {
         return ResponseEntity.ok(policyService.getAllClients());
     }
+
+    // =====================================
+    // FETCH RD PLANS
+    // =====================================
+
     @GetMapping("/getRDPlans")
     public ResponseEntity<List<RecurringDeposit>> getRDPlans() {
         return ResponseEntity.ok(policyService.getAllRDPlans());
     }
+
+    // =====================================
+    // FETCH MISD PLANS
+    // =====================================
 
     @GetMapping("/getMISDPlans")
     public ResponseEntity<List<MISDeposit>> getMISDPlans() {
         return ResponseEntity.ok(policyService.getAllMISDPlans());
     }
 
+    // =====================================
+    // FETCH FD PLANS
+    // =====================================
+
     @GetMapping("/getFDPlans")
     public ResponseEntity<List<FixedDeposit>> getFDPlans() {
         return ResponseEntity.ok(policyService.getAllFDPlans());
     }
+
+    // =====================================
+    // FETCH DD PLANS
+    // =====================================
 
     @GetMapping("/getDDPlans")
     public ResponseEntity<List<DailyDeposite>> getDDPlans() {
         return ResponseEntity.ok(policyService.getAllDDPlans());
     }
 
+    // =====================================
+    // FETCH CLIENT PHOTO AND SIGNATURE
+    // =====================================
+
+
+@GetMapping("/getClientImage/{type}/{fileName:.+}")
+public ResponseEntity<byte[]> getClientImage(
+        @PathVariable String type,
+        @PathVariable String fileName) throws IOException {
+
+    // Get project path
+    String projectPath = System.getProperty("user.dir");
+
+    // Both photo and signature are in same upload folder
+    File file = new File(
+            projectPath,
+            "src/main/webapp/upload/" + fileName
+    );
+
+    System.out.println("Image Type: " + type);
+    System.out.println("Requested File: " + fileName);
+    System.out.println("Full Path: " + file.getAbsolutePath());
+    System.out.println("Exists: " + file.exists());
+
+    // Check image type
+    if (!"photo".equals(type) && !"signature".equals(type)) {
+        return ResponseEntity.badRequest().build();
+    }
+
+    // Check file exists
+    if (!file.exists()) {
+        return ResponseEntity.notFound().build();
+    }
+
+    // Read image
+    byte[] image = Files.readAllBytes(file.toPath());
+
+    // Detect image format
+    String contentType = Files.probeContentType(file.toPath());
+
+    if (contentType == null) {
+        contentType = MediaType.APPLICATION_OCTET_STREAM_VALUE;
+    }
+
+    return ResponseEntity.ok()
+            .contentType(MediaType.parseMediaType(contentType))
+            .body(image);
 }
-    
 
 
+}

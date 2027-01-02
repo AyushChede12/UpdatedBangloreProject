@@ -1,3 +1,4 @@
+
 <jsp:include page="../header.jsp" />
 <body class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
@@ -61,9 +62,8 @@
 														<i class="fa fa-calendar"></i>
 													</div>
 													<input name="policyDate" type="date" id="policyDate"
-														class="form-control"
-														data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
-														data-mask="" />
+														class="form-control" readonly>
+														
 												</div>
 												<span id="ContentPlaceHolder1_RequiredFieldValidator5"
 													style="color: Red; font-size: X-Small; font-weight: bold; display: none;">
@@ -76,16 +76,12 @@
 												<strong style="color: Red">*</strong>
 											</label>
 											<div class="col-sm-8">
-
 												<!-- UPDATED MEMBER DROPDOWN -->
 												<select name="searchMemberCode" id="searchMemberCode"
 													class="form-control select2" style="width: 100%;"
 													onchange="getByDataBySearchMemberCode();">
-
 													<option selected="selected" value="">Select Member</option>
-
 												</select>
-
 											</div>
 										</div>
 
@@ -266,10 +262,8 @@
 												Branch Name <strong style="color: Red">*</strong>
 											</label>
 											<div class="col-sm-8">
-												<select name="cSPName" id="branchName"
-													class="form-control select2" style="width: 100%;">
-													<option value="">Select</option>
-												</select>
+													<input type="text" id="branchName" name="cSPName"
+													class="form-control" >
 											</div>
 										</div>
 
@@ -309,10 +303,54 @@
 													class="form-control" />
 											</div>
 										</div>
+										<div class="col-md-3">
+											<label class="col-sm-4 control-label"> MIS Interest <strong
+												style="color: Red">*</strong>
+											</label>
+											<div class="col-sm-8">
+												<input name="mISInterest" type="text" id="mISInterest"
+													class="form-control" />
+											</div>
+										</div>
 
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label"> Maturity Date
-												<strong style="color: Red">*</strong>
+											<label class="col-sm-4 control-label"> Scheme Type <strong
+												style="color: Red">*</strong>
+											</label>
+											<div class="col-sm-8">
+												<select name="schemeType" id="schemeType"
+													class="form-control" onchange="loadSchemeNames()">
+													<option value="">Select</option>
+													<option value="DRD">DD</option>
+													<option value="RD">RD</option>
+													<option value="MIS">MIS</option>
+													<option value="FD">FD</option>
+												</select>
+											</div>
+										</div>
+
+										
+
+									</div>
+
+									<!-- Row 6 -->
+									<div class="row four-field-row">
+
+										<div class="col-md-3">
+											<label class="col-sm-4 control-label">Scheme Name <strong
+												style="color: Red">*</strong>
+											</label>
+											<div class="col-sm-8">
+												<select name="schemeName" id="schemeName"
+													class="form-control">
+													<option value="">Select Scheme</option>
+												</select>
+											</div>
+										</div>
+
+										<div class="col-md-3">
+											<label class="col-sm-4 control-label">Maturity Date <strong
+												style="color: Red">*</strong>
 											</label>
 											<div class="col-sm-8">
 												<div class="input-group date">
@@ -331,41 +369,6 @@
 										</div>
 
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label"> Scheme Type <strong
-												style="color: Red">*</strong>
-											</label>
-											<div class="col-sm-8">
-												<select name="schemeType" id="schemeType"
-													class="form-control" onchange="loadSchemeNames()">
-													<option value="">Select</option>
-													<option value="DRD">DD</option>
-													<option value="RD">RD</option>
-													<option value="MIS">MIS</option>	
-													<option value="FD">FD</option>
-
-
-												</select>
-											</div>
-										</div>
-
-									</div>
-
-									<!-- Row 6 -->
-									<div class="row four-field-row">
-
-										<div class="col-md-3">
-											<label class="col-sm-4 control-label"> Scheme Name <strong
-												style="color: Red">*</strong>
-											</label>
-											<div class="col-sm-8">
-												<select name="schemeName" id="schemeName"
-													class="form-control">
-													<option value="">Select Scheme</option>
-												</select>
-											</div>
-										</div>
-
-										<div class="col-md-3">
 											<label for="txtSchemeName" class="col-sm-4 control-label">
 												Scheme Term </label>
 											<div class="col-sm-8">
@@ -375,7 +378,7 @@
 										</div>
 
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label"> Scheme Mode <strong
+											<label class="col-sm-4 control-label">Scheme Mode <strong
 												style="color: Red">*</strong>
 											</label>
 											<div class="col-sm-8">
@@ -386,8 +389,13 @@
 											</div>
 										</div>
 
+									</div>
+
+									<!-- Row 7 -->
+									<div class="row four-field-row">
+
 										<div class="col-md-3">
-											<label class="col-sm-4 control-label"> MIS Mode <strong
+											<label class="col-sm-4 control-label">MIS Mode <strong
 												style="color: Red">*</strong>
 											</label>
 											<div class="col-sm-8">
@@ -399,11 +407,6 @@
 												</select>
 											</div>
 										</div>
-
-									</div>
-
-									<!-- Row 7 -->
-									<div class="row four-field-row">
 
 										<div class="col-md-3">
 											<label class="col-sm-4 control-label"> Policy Amount
@@ -441,20 +444,12 @@
 											</div>
 										</div>
 
-										<div class="col-md-3">
-											<label class="col-sm-4 control-label"> MIS Interest <strong
-												style="color: Red">*</strong>
-											</label>
-											<div class="col-sm-8">
-												<input name="mISInterest" type="text" id="mISInterest"
-													class="form-control" />
-											</div>
-										</div>
-
 									</div>
 
+									<!-- Row 8 -->
 									<div class="row four-field-row">
-										<div class=" col-md-3"
+
+										<div class="col-md-3"
 											style="display: flex; margin: 15px 0 30px;">
 
 											<div class="box-body">
@@ -492,6 +487,7 @@
 											</div>
 
 										</div>
+
 									</div>
 
 									<div class="clearfix">
@@ -501,97 +497,98 @@
 
 								</div>
 							</div>
-						
 
-						<div class="form-container" id="paymentDetails"
-							style="display: none;">
+							<div class="form-container" id="paymentDetails"
+								style="display: none;">
 
-							<div class="box-header">
-								<h3 class="box-title">Payment Details</h3>
-							</div>
-
-							<div class="box-body form-horizontal">
-
-								<!-- Row 1 -->
-								<div class="row four-field-row">
-
-									<div class="col-md-3">
-										<label for="drpPaymentBy" class="col-sm-4 control-label">
-											Payment By <strong style="color: Red">*</strong>
-										</label>
-										<div class="col-sm-8">
-											<select name="paymode" id="paymode" class="form-control"
-												style="width: 100%;">
-												<option selected="selected" value="">Select</option>
-												<option value="Cash">Cash</option>
-												<option value="Cheque">Cheque</option>
-												<option value="Online">Online</option>
-												<option value="NEFT">NEFT</option>
-												<option value="SBAccount">SBAccount</option>
-											</select>
-										</div>
-									</div>
-
-									<div class="col-md-3">
-										<label class="col-sm-4 control-label">
-											Advisor/Collector<strong style="color: Red">*</strong>
-										</label>
-										<div class="col-sm-8">
-											<input name="advisorCode" type="text" id="advisorCode"
-												class="form-control"
-												placeholder="Enter Advisor/Collector Code" /> <span
-												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">
-												Enter Advisor/Collector Code </span>
-										</div>
-									</div>
-
-									<div class="col-md-3">
-										<label class="col-sm-4 control-label"> Name <strong
-											style="color: Red">*</strong>
-										</label>
-										<div class="col-sm-8">
-											<input name="advisorName" type="text" id="advisorName"
-												class="form-control"
-												placeholder="Enter Advisor/Collector Name" /> <span
-												style="color: Red; font-size: X-Small; font-weight: bold; display: none;">
-												Enter Advisor/Collector Name </span>
-										</div>
-									</div>
-
-									<div class="col-md-3">
-										<label class="col-sm-4 control-label">Remarks</label>
-										<div class="col-sm-8">
-											<textarea name="remarks" rows="2" cols="20" id="remarks"
-												class="form-control" Placeholder="Enter Remarks if any"></textarea>
-										</div>
-									</div>
-
+								<div class="box-header">
+									<h3 class="box-title">Payment Details</h3>
 								</div>
 
-								<!-- Row 2 -->
-								<div class="row four-field-row">
-									<div class="col-md-3">
-										<label class="col-sm-5 control-label"> SMS Send <strong
-											style="color: Red">*</strong>
-										</label>
-										<div class="col-sm-7">
-											<label class="switch"> <input id="chkisSms"
-												type="checkbox" name="chkisSms" checked="checked" /> <span
-												class="slider round"></span>
+								<div class="box-body form-horizontal">
+
+									<!-- Row 1 -->
+									<div class="row four-field-row">
+
+										<div class="col-md-3">
+											<label for="drpPaymentBy" class="col-sm-4 control-label">
+												Payment By <strong style="color: Red">*</strong>
 											</label>
+											<div class="col-sm-8">
+												<select name="paymode" id="paymode" class="form-control"
+													style="width: 100%;">
+													<option selected="selected" value="">Select</option>
+													<option value="Cash">Cash</option>
+													<option value="Cheque">Cheque</option>
+													<option value="Online">Online</option>
+													<option value="NEFT">NEFT</option>
+													<option value="SBAccount">SBAccount</option>
+												</select>
+											</div>
+										</div>
+
+										<div class="col-md-3">
+											<label class="col-sm-4 control-label">
+												Advisor/Collector<strong style="color: Red">*</strong>
+											</label>
+											<div class="col-sm-8">
+												<input name="advisorCode" type="text" id="advisorCode"
+													class="form-control"
+													placeholder="Enter Advisor/Collector Code" /> <span
+													style="color: Red; font-size: X-Small; font-weight: bold; display: none;">
+													Enter Advisor/Collector Code </span>
+											</div>
+										</div>
+
+										<div class="col-md-3">
+											<label class="col-sm-4 control-label"> Name <strong
+												style="color: Red">*</strong>
+											</label>
+											<div class="col-sm-8">
+												<input name="advisorName" type="text" id="advisorName"
+													class="form-control"
+													placeholder="Enter Advisor/Collector Name" /> <span
+													style="color: Red; font-size: X-Small; font-weight: bold; display: none;">
+													Enter Advisor/Collector Name </span>
+											</div>
+										</div>
+
+										<div class="col-md-3">
+											<label class="col-sm-4 control-label">Remarks</label>
+											<div class="col-sm-8">
+												<textarea name="remarks" rows="2" cols="20" id="remarks"
+													class="form-control" Placeholder="Enter Remarks if any"></textarea>
+											</div>
+										</div>
+
+									</div>
+
+									<!-- Row 2 -->
+									<div class="row four-field-row">
+										<div class="col-md-3">
+											<label class="col-sm-5 control-label"> SMS Send <strong
+												style="color: Red">*</strong>
+											</label>
+											<div class="col-sm-7">
+												<label class="switch"> <input id="chkisSms"
+													type="checkbox" name="chkisSms" checked="checked" /> <span
+													class="slider round"></span>
+												</label>
+											</div>
 										</div>
 									</div>
-								</div>
 
-								<div class="clearfix">
-									<button type="button" class="btn btn-default"
-										onclick="backPolicy()">PREVIOUS</button>
-									<button type="button" class="btn btn-primary pull-right"
-										onclick="$('#myForm').trigger('submit');">SAVE</button>
-								</div>
+									<div class="clearfix">
+										<button type="button" class="btn btn-default"
+											onclick="backPolicy()">PREVIOUS</button>
+										<button type="button" class="btn btn-primary pull-right"
+											onclick="$('#myForm').trigger('submit');">SAVE</button>
+									</div>
 
+								</div>
 							</div>
-						</div>
+
+						</form>
 
 					</div>
 				</div>
@@ -600,8 +597,6 @@
 
 		<div class="control-sidebar-bg"></div>
 	</div>
-	
-</from>
 
 	<script src="bower_components/jquery/dist/jquery.min.js"></script>
 	<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
@@ -624,522 +619,7 @@
 	<script src="dist/js/demo.js"></script>
 	<script src="dist/js/investmentSection .js"></script>
 	<script src="bower_components/select2/dist/js/select2.full.min.js"></script>
-
-	<script type="text/javascript">
-		function goPayment() {
-			$("#policySection").hide();
-			$("#paymentDetails").show();
-
-			$("#step1").removeClass("active").addClass("completed");
-			$("#step2").removeClass("inactive").addClass("active");
-		}
-
-		function backPolicy() {
-			$("#paymentDetails").hide();
-			$("#policySection").show();
-
-			$("#step2").removeClass("active").addClass("inactive");
-			$("#step1").removeClass("completed").addClass("active");
-		}
-	</script>
-
-	<script type="text/javascript">
-		function getAllBranchName() {
-
-			$.ajax({
-				type : "get",
-				contentType : "application/json",
-				url : 'getAllBranch',
-				asynch : false,
-
-				success : function(data) {
-
-					var appenddata1 = "";
-
-					for (var i = 0; i < data.length; i++) {
-						appenddata1 += "<option value='" + data[i].name + "'>"
-								+ data[i].name + "</option>";
-					}
-
-					$("#CSPName").append(appenddata1);
-				},
-
-				error : function() {
-					alert("Device control failed");
-				}
-			});
-		}
-	</script>
-
-		
-<script>
-    function getAllClients() {
-        $.ajax({
-            type: "GET",
-            url: "/api/policies/getAllClients",
-            dataType: "json",
-
-            success: function(data) {
-                var dropdown = $("#searchMemberCode");
-
-                dropdown.empty();
-                dropdown.append('<option value="">Select Member</option>');
-
-                for (var i = 0; i < data.length; i++) {
-                    dropdown.append(
-                        $("<option></option>")
-                            .val(data[i].customerId)
-                            .text(data[i].customerId)
-                            .attr("data-name", data[i].customerName)
-                    );
-                }
-
-                dropdown.trigger("change.select2");
-
-                console.log("Members loaded:", data.length);
-            },
-
-            error: function(xhr) {
-                console.log("Error:", xhr.status, xhr.responseText);
-                alert("Unable to load customer list.");
-            }
-        });
-    }
-
-    function getByDataBySearchMemberCode() {
-        var selectedOption = $("#searchMemberCode option:selected");
-        var memberName = selectedOption.attr("data-name");
-
-        $("#memberName").val(memberName || "");
-    }
-
-    $(document).ready(function() {
-        getAllClients();
-    });
-</script>
-
-
-	<script>
-		$(document).rea	dy(function() {
-
-			// Load registered members from Spring Boot API
-			getAllClients();
-
-			$("#myForm").submit(function(e) {
-
-				e.preventDefault();
-
-				var formData = new FormData($(this)[0]);
-
-				if ($("#policyDate").val() == "") {
-					alert("Enter the Policy Date.");
-					return;
-				}
-
-				if ($("#searchMemberCode").val() == "") {
-					alert("Enter the Member Code.");
-					return;
-				}
-
-				if ($("#memberName").val() == "") {
-					alert("Enter the Member Name");
-					return;
-				}
-
-				if ($("#dob").val() == "") {
-					alert("Enter the DOB");
-					return;
-				}
-
-				if ($("#phoneno").val() == "") {
-					alert("Enter the Phone No");
-					return;
-				}
-
-				if ($("#address").val() == "") {
-					alert("Enter the Address");
-					return;
-				}
-
-				if ($("#district").val() == "") {
-					alert("Enter the District");
-					return;
-				}
-
-				if ($("#state").val() == "") {
-					alert("Enter the State");
-					return;
-				}
-
-				if ($("#pinCode").val() == "") {
-					alert("Enter the pin");
-					return;
-				}
-
-				if ($("#branchName").val() == "") {
-					alert("Enter the Branch Name");
-					return;
-				}
-
-				if ($("#modeOfOp").val() == "") {
-					alert("Enter the Mode of Operation");
-					return;
-				}
-
-				if ($("#mDate").val() == "") {
-					alert("Enter the Maturity Date");
-					return;
-				}
-
-				if ($("#schemeType").val() == "") {
-					alert("Enter the Scheme Type");
-					return;
-				}
-
-				if ($("#schemeName").val() == "") {
-					alert("Enter the Scheme Name");
-					return;
-				}
-
-				if ($("#mode").val() == "") {
-					alert("Enter the Mode");
-					return;
-				}
-
-				if ($("#misMode").val() == "") {
-					alert("Enter MIS Mode");
-					return;
-				}
-
-				if ($("#policyAmount").val() == "") {
-					alert("Enter the Policy Amount");
-					return;
-				}
-
-				if ($("#totalDeposit").val() == "") {
-					alert("Enter Deposit Amount");
-					return;
-				}
-
-				if ($("#maturityAmount").val() == "") {
-					alert("Maturity Amount");
-					return;
-				}
-
-				if ($("#mISInterest").val() == "") {
-					alert("Enter the MIS Interest");
-					return;
-				}
-
-				if ($("#filetag").val() == "") {
-					alert("Choose The Photo");
-					return;
-				}
-
-				if ($("#secondfiletag").val() == "") {
-					alert("Choose The Signature");
-					return;
-				}
-
-				if ($("#paymode").val() == "") {
-					alert("Enter the PayMode");
-					return;
-				}
-
-				if ($("#advisorCode").val() == "") {
-					alert("Enter the Advisor Code");
-					return;
-				}
-
-				if ($("#advisorName").val() == "") {
-					alert("Enter Advisor Name");
-					return;
-				}
-
-				$.ajax({
-
-				    url: "/api/policies/saveInvestment",
-
-				    type: "POST",
-
-				    data: formData,
-
-				    processData: false,
-
-				    contentType: false,
-
-				    success: function(data) {
-
-				        alert("Investment Saved Successfully!");
-
-				        window.location.href = "addInvestment";
-
-				    },
-
-				    error: function(xhr) {
-
-				        console.log(xhr.responseText);
-
-				        alert("Investment Save Failed! Check console.");
-
-				    }
-
-				});
-		});
-	</script>
-
-	<script>
-		var fileTag = document.getElementById("filetag"), preview = document
-				.getElementById("preview"), secondfiletag = document
-				.getElementById("secondfiletag"), secondpreview = document
-				.getElementById("secondpreview");
-
-		fileTag.addEventListener("change", function() {
-			changeImage(this);
-		});
-
-		secondfiletag.addEventListener("change", function() {
-			changeImage2(this);
-		});
-
-		function changeImage(input) {
-
-			var reader;
-
-			if (input.files && input.files[0]) {
-
-				reader = new FileReader();
-
-				reader.onload = function(e) {
-					preview.setAttribute('src', e.target.result);
-				}
-
-				reader.readAsDataURL(input.files[0]);
-			}
-		}
-
-		function changeImage2(input) {
-
-			var reader;
-
-			if (input.files && input.files[0]) {
-
-				reader = new FileReader();
-
-				reader.onload = function(e) {
-					secondpreview.setAttribute('src', e.target.result);
-				}
-
-				reader.readAsDataURL(input.files[0]);
-			}
-		}
-	</script>
-
-	<script>
-		function loadSchemeNames() {
-
-			var schemeType = $("#schemeType").val();
-			var dropdown = $("#schemeName");
-			var apiUrl = "";
-
-			dropdown.empty();
-			dropdown.append('<option value="">Select Scheme</option>');
-
-			if (schemeType === "") {
-				return;
-			}
-
-			if (schemeType === "RD") {
-				apiUrl = "/api/policies/getRDPlans";
-			} else if (schemeType === "MIS") {
-				apiUrl = "/api/policies/getMISDPlans";
-			} else if (schemeType === "FD") {
-				apiUrl = "/api/policies/getFDPlans";
-			} else if (schemeType === "DRD") {
-				apiUrl = "/api/policies/getDDPlans";
-			}
-
-			$
-					.ajax({
-
-						type : "GET",
-						url : apiUrl,
-						dataType : "json",
-
-						success : function(data) {
-
-							if (!data || data.length === 0) {
-								dropdown
-										.append('<option value="">No Plans Available</option>');
-								return;
-							}
-
-							$.each(data, function(index, plan) {
-
-								$("<option></option>").val(plan.planName).text(
-										plan.planName).data("plan", plan)
-										.appendTo(dropdown);
-
-							});
-
-							console.log("Plans loaded:", data);
-
-						},
-
-						error : function(xhr) {
-
-							console.log(xhr.responseText);
-							alert("Unable to load Scheme Names.");
-
-						}
-
-					});
-		}
-	</script>
-	<script>
-		function getPlanFrequency(interval) {
-
-			interval = (interval || "").toLowerCase();
-
-			if (interval.includes("daily"))
-				return 365;
-			if (interval.includes("monthly"))
-				return 12;
-			if (interval.includes("quarter") || interval.includes("quater"))
-				return 4;
-			if (interval.includes("half"))
-				return 2;
-			if (interval.includes("yearly"))
-				return 1;
-
-			return 12;
-		}
-
-		// Selected plan details
-
-		function getSelectedPlan() {
-
-			return $("#schemeName option:selected").data("plan");
-		}
-
-		// Plan select hone par term fill karo
-
-		$("#schemeName").on("change", function() {
-
-			var plan = getSelectedPlan();
-
-			if (!plan) {
-				$("#term").val("");
-				return;
-			}
-
-			$("#term").val(plan.term);
-
-			calculateInvestment();
-		});
-
-		// Amount ya term change hone par calculation
-
-		$("#policyAmount, #term").on("input", function() {
-			calculateInvestment();
-		});
-
-		function calculateInvestment() {
-
-			var plan = getSelectedPlan();
-
-			if (!plan)
-				return;
-
-			var type = $("#schemeType").val();
-			var amount = parseFloat($("#policyAmount").val()) || 0;
-			var term = parseInt($("#term").val()) || 0;
-
-			var rate = parseFloat(plan.interestRate) || 0;
-			var annualRate = rate / 100;
-
-			var frequency = getPlanFrequency(plan.compoundInterval);
-
-			var total = 0;
-			var maturity = 0;
-			var interest = 0;
-
-			if (amount <= 0 || term <= 0) {
-				$("#totalDeposit").val("");
-				$("#maturityAmount").val("");
-				$("#mISInterest").val("");
-				return;
-			}
-
-			// DAILY DEPOSIT
-
-			if (type === "DRD") {
-
-				total = amount * term;
-
-				for (var d = 1; d <= term; d++) {
-
-					maturity += amount
-							* Math.pow(1 + annualRate / frequency, frequency
-									* ((term - d + 1) / 365));
-				}
-			}
-
-			// RECURRING DEPOSIT
-
-			else if (type === "RD") {
-
-				total = amount * term;
-
-				for (var m = 1; m <= term; m++) {
-
-					maturity += amount
-							* Math.pow(1 + annualRate / frequency, frequency
-									* ((term - m + 1) / 12));
-				}
-			}
-
-			// FIXED DEPOSIT
-
-			else if (type === "FD") {
-
-				total = amount;
-
-				if ((plan.interestType || "").toLowerCase() === "simple") {
-
-					interest = amount * annualRate * term;
-					maturity = total + interest;
-
-				} else {
-
-					maturity = amount
-							* Math.pow(1 + annualRate / frequency, frequency
-									* term);
-				}
-			}
-
-			// MONTHLY INCOME SCHEME
-
-			else if (type === "MIS") {
-
-				total = amount * term;
-
-				interest = total * annualRate * (term / 12);
-
-				maturity = total + interest;
-			}
-
-			$("#totalDeposit").val(total.toFixed(2));
-
-			$("#maturityAmount").val(maturity.toFixed(2));
-
-			if (type === "MIS") {
-				$("#mISInterest").val(interest.toFixed(2));
-			} else {
-				$("#mISInterest").val("");
-			}
-		}
-	</script>
+	<script src="./dist/js/managePolicy/AddInvestment.js"></script>
 
 </body>
 </html>

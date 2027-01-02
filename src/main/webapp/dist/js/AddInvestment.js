@@ -1,5 +1,5 @@
 /* 1. Data Retrival */
- function AddInvestmentAjax()
+function AddInvestmentAjax()
 {	
  let searchMemberCode= document.getElementById("searchMemberCode").value;
  //alert(searchMemberCode)
