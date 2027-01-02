@@ -1,58 +1,116 @@
+var fyDatesManuallyChanged = false;
+
+function setDefaultFinancialDates() {
+	const now = new Date();
+	const currentYear = now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1;
+	$('#fDate').val(currentYear + '-04-01');
+	$('#tDate').val((currentYear + 1) + '-03-31');
+}
+
+function validateFinancialYearForm() {
+	$('#chkfyname').text('');
+	$('#chkdatefrom').text('');
+	$('#chkdateto').text('');
+
+	var fyName = $('#fyName').val().trim();
+	var dateFrom = $('#fDate').val().trim();
+	var dateTo = $('#tDate').val().trim();
+
+	let isValid = true;
+	let startYear = null;
+	let endYear = null;
+
+	// FY Name validation: YYYY-YYYY with exact 1-year gap (e.g., 2021-2022, 2022-2023)
+	if (fyName === '') {
+		$('#chkfyname').text('* This field is required');
+		isValid = false;
+	} else {
+		const fyPattern = /^[0-9]{4}-[0-9]{4}$/;
+		if (!fyPattern.test(fyName)) {
+			$('#chkfyname').text('* Format should be YYYY-YYYY (e.g., 2021-2022)');
+			isValid = false;
+		} else {
+			const parts = fyName.split('-');
+			startYear = parseInt(parts[0], 10);
+			endYear = parseInt(parts[1], 10);
+			if (endYear - startYear !== 1) {
+				$('#chkfyname').text('* Financial year must have a 1-year gap (e.g., 2021-2022, 2022-2023)');
+				isValid = false;
+			}
+		}
+	}
+
+	if (dateFrom === '') {
+		$('#chkdatefrom').text('* Required');
+		isValid = false;
+	}
+
+	if (dateTo === '') {
+		$('#chkdateto').text('* Required');
+		isValid = false;
+	}
+
+	if (dateFrom !== '' && dateTo !== '') {
+		const fromDate = new Date(dateFrom + 'T00:00:00');
+		const toDate = new Date(dateTo + 'T00:00:00');
+		const fromYear = fromDate.getFullYear();
+		const toYear = toDate.getFullYear();
+		const diffDays = Math.round((toDate - fromDate) / (1000 * 60 * 60 * 24));
+
+		if (toDate <= fromDate) {
+			$('#chkdateto').text('* To Date must be after From Date');
+			isValid = false;
+		} else if (toYear - fromYear !== 1) {
+			$('#chkdateto').text('* From Date and To Date must have a 1-year gap (e.g., 2021-04-01 to 2022-03-31)');
+			isValid = false;
+		} else if (diffDays > 366) {
+			$('#chkdateto').text('* Financial year date range cannot exceed 1 year');
+			isValid = false;
+		} else if (startYear !== null && endYear !== null && endYear - startYear === 1 && (fromYear !== startYear || toYear !== endYear)) {
+			$('#chkdateto').text('* Date years must match Financial Year (' + startYear + '-' + endYear + ')');
+			isValid = false;
+		}
+	}
+
+	return isValid;
+}
+
 $(document).ready(function() {
 
-	const today = new Date().toISOString().split('T')[0];
-	$('#fDate').val(today);
-	$('#tDate').val(today);
+	setDefaultFinancialDates();
+
+	$('#fDate, #tDate').on('change', function() {
+		fyDatesManuallyChanged = true;
+		if ($('#fyName').val().trim() !== '') {
+			validateFinancialYearForm();
+		}
+	});
+
+	$('#fyName').on('input blur', function() {
+		const fyVal = $(this).val().trim();
+		const match = /^([0-9]{4})-([0-9]{4})$/.exec(fyVal);
+		if (match) {
+			const sYear = parseInt(match[1], 10);
+			const eYear = parseInt(match[2], 10);
+			if (eYear - sYear === 1 && !$('#id').val().trim() && !fyDatesManuallyChanged) {
+				$('#fDate').val(sYear + '-04-01');
+				$('#tDate').val(eYear + '-03-31');
+			}
+		}
+		if (fyVal !== '' || $('#chkfyname').text() !== '') {
+			validateFinancialYearForm();
+		}
+	});
 
 	$("#addBtn").click(function() {
 
-		$('#chkfyname').text('');
-		$('#chkdatefrom').text('');
-		$('#chkdateto').text('');
+		if (!validateFinancialYearForm()) return;
 
-		var id = $("#id").val();   // 👈 IMPORTANT
 		var fyName = $('#fyName').val().trim();
 		var dateFrom = $('#fDate').val().trim();
 		var dateTo = $('#tDate').val().trim();
 
-		let isValid = true;
-
-		// FY validation
-		if (fyName === '') {
-			$('#chkfyname').text('* This field is required');
-			isValid = false;
-		} else {
-			const fyPattern = /^[0-9]{4}-[0-9]{4}$/;
-			if (!fyPattern.test(fyName)) {
-				$('#chkfyname').text('* Format should be 2023-2024');
-				isValid = false;
-			} else {
-				let parts = fyName.split("-");
-				if (parseInt(parts[1]) - parseInt(parts[0]) !== 1) {
-					$('#chkfyname').text('* Financial year must be consecutive');
-					isValid = false;
-				}
-			}
-		}
-
-		if (dateFrom === '') {
-			$('#chkdatefrom').text('* Required');
-			isValid = false;
-		}
-
-		if (dateTo === '') {
-			$('#chkdateto').text('* Required');
-			isValid = false;
-		}
-
-		if (dateFrom && dateTo && new Date(dateFrom) > new Date(dateTo)) {
-			$('#chkdateto').text('* Date To must be after Date From');
-			isValid = false;
-		}
-
-		if (!isValid) return;
-
-		// 👇 SAME object for SAVE & UPDATE
+		// SAME object for SAVE & UPDATE
 		const financialData = {
 			fyName: fyName,
 			fDate: dateFrom,
@@ -80,29 +138,48 @@ $(document).ready(function() {
 			},
 			error: function(xhr) {
 				console.error(xhr.responseText);
-				alert("Server error occurred");
+				let msg = "Server error occurred";
+				if (xhr.responseJSON && xhr.responseJSON.message) {
+					msg = xhr.responseJSON.message;
+				}
+				alert(msg);
 			}
 		});
 	});
 
 
 
+	loadFinancialYearTable();
+});
+
+function parseFyPartYear(fyName, index) {
+	if (!fyName) return Number.MIN_SAFE_INTEGER;
+	const parts = String(fyName).trim().split('-');
+	if (parts.length <= index) return Number.MIN_SAFE_INTEGER;
+	const parsed = parseInt(parts[index].trim(), 10);
+	return isNaN(parsed) ? Number.MIN_SAFE_INTEGER : parsed;
+}
+
+function loadFinancialYearTable() {
 	$.ajax({
 		type: "GET",
 		url: "api/customization/getAllFinancialYearDetails",
 		contentType: "application/json",
+		cache: false,
 		success: function(response) {
-			console.log("Full Response from API:", response);
+			let data = Array.isArray(response && response.data) ? response.data.slice() : [];
 
-			let data = response.data;
-
-			// Sort by first year numerically (DESCENDING)
+			// Sort descending by FY start year, then end year, then ID (e.g., 2023-2024, 2022-2023, 2021-2022)
 			data.sort((a, b) => {
-				if (!a.fyName || !b.fyName) return 0;
+				const aStart = parseFyPartYear(a && a.fyName, 0);
+				const bStart = parseFyPartYear(b && b.fyName, 0);
+				if (bStart !== aStart) return bStart - aStart;
 
-				const aYear = parseInt(a.fyName.split('-')[0]);
-				const bYear = parseInt(b.fyName.split('-')[0]);
-				return bYear - aYear;
+				const aEnd = parseFyPartYear(a && a.fyName, 1);
+				const bEnd = parseFyPartYear(b && b.fyName, 1);
+				if (bEnd !== aEnd) return bEnd - aEnd;
+
+				return (b && b.id ? b.id : 0) - (a && a.id ? a.id : 0);
 			});
 
 			let tableBody = $(".datatable tbody");
@@ -111,9 +188,9 @@ $(document).ready(function() {
 			data.forEach((item, index) => {
 				let row = `<tr>
 		                    <td>${index + 1}</td>
-		                    <td>${item.fyName}</td>
-		                    <td>${item.fDate}</td>
-		                    <td>${item.tDate}</td>
+		                    <td>${item.fyName || ''}</td>
+		                    <td>${item.fDate || ''}</td>
+		                    <td>${item.tDate || ''}</td>
 		                    <td>
 		                        <button type="button" style="background: none;" class="iconbutton" onclick="viewData(${item.id})" title="View">
 		                            <i class="fa-solid fa-pen-to-square text-success"></i>
@@ -122,30 +199,29 @@ $(document).ready(function() {
 									<i class="fa-solid fa-trash text-light"></i>
 								</button>
 		                    </td>
-							
 		                </tr>`;
 				tableBody.append(row);
 			});
-
 		},
 		error: function() {
 			alert("Error while calling the API.");
 		}
 	});
-});
+}
 
 
 
 $("#updateBtn").click(function() {
 
+	if (!validateFinancialYearForm()) return;
 
+	let rawId = $("#id").val().trim();
 	let financialData = {
-
-		id: $("#id").val().trim(),
+		id: rawId ? Number(rawId) : null,
 		fyName: $("#fyName").val().trim(),
 		fDate: $("#fDate").val().trim(),
 		tDate: $("#tDate").val().trim()
-	}
+	};
 	$.ajax({
 		url: "api/customization/saveAndUpdateAllFinancialYear",
 		type: "POST",
@@ -159,8 +235,12 @@ $("#updateBtn").click(function() {
 				alert(response.message);
 			}
 		},
-		error: function() {
-			alert("Update failed");
+		error: function(xhr) {
+			let msg = "Update failed";
+			if (xhr.responseJSON && xhr.responseJSON.message) {
+				msg = xhr.responseJSON.message;
+			}
+			alert(msg);
 		}
 	});
 });
@@ -168,6 +248,10 @@ $("#updateBtn").click(function() {
 function viewData(id) {
 	$("#addBtn").hide();
 	$("#updateBtn").show();
+	$('#chkfyname').text('');
+	$('#chkdatefrom').text('');
+	$('#chkdateto').text('');
+	fyDatesManuallyChanged = true;
 
 	$.ajax({
 		url: "api/customization/getFinancialYearById",

@@ -1,32 +1,9 @@
 <jsp:include page="../header.jsp" />
-<script src="jquery-3.6.3.min.js"></script>
 <script>
-	$(document).ready(function() {
-		$("#branchTable").hide();
-
-		$("#hide").click(function() {
-			$("#branchTable").hide();
-			$("#show").show();
-			$("#hide").hide();
-		});
-
-		$("#show").click(function() {
-			$("#branchTable").show();
-			$("#hide").show();
-			$("#show").hide();
-		});
-	});
-
-	function calculate() {
-		var FaceValue = document.getElementById('shareNominalValue').value;
-		var ShareAmount = document.getElementById('shareAmount').value;
-		var NoOfShare = document.getElementById('noOfShare');
-		var result = (10 * ShareAmount);
-		noOfShare.value = result;
-	}
+	var executiveContextPath = "${pageContext.request.contextPath}";
 </script>
 <body
-	onload="getAllDirectorMaster();setBranchInSelectOption();fetchDepositeAccount()"
+	onload="loadExecutiveFounderInit()"
 	class="skin-blue sidebar-mini"
 	style="height: auto; min-height: 100%; background-color: rgba(36, 105, 92, 0.15);"
 	cz-shortcut-listen="true">
@@ -73,6 +50,8 @@
 								</div>
 								<div class="box-body">
 									<input type="hidden" name="id" id="id">
+									<input type="hidden" id="existingPhotoName" value="">
+									<input type="hidden" id="existingSignatureName" value="">
 									<!-- row 1 -->
 									<div class="col-md-12" style="margin-top: 15px;">
 										<div class="col-md-3">
@@ -83,15 +62,14 @@
 												<option selected="selected" value="">--SELECT--</option>
 												<option value="Founder">FOUNDER</option>
 												<option value="CoFounder">COFOUNDER</option>
-											</select> <span id="typeMsg"
-												style="color: Red; font-size: X-Small; font-weight: bold; display: none;"></span>
+											</select> <small id="vtype" class="text-danger ef-err" style="font-weight: bold;"></small>
 										</div>
 
 										<div class="col-md-3">
-											<label>BRANCH NAME :</label> <select name="branchName"
+											<label>BRANCH NAME <strong style="color: Red">*</strong></label> <select name="branchName"
 												id="branchName" class="form-control">
 												<option value="">-- SELECT BRANCH NAME--</option>
-											</select> <small id="vbranchname" style="color: red;"></small>
+											</select> <small id="vbranchName" class="text-danger ef-err" style="font-weight: bold;"></small>
 										</div>
 
 										<div class="col-md-3">
@@ -104,17 +82,16 @@
 												<option value="Smt.">SMT.</option>
 												<option value="Md.">MD.</option>
 
-											</select> <span id="prefixMsg"
-												style="color: Red; font-size: X-Small; font-weight: bold; display: none;"></span>
+											</select> <small id="vprefix" class="text-danger ef-err" style="font-weight: bold;"></small>
 
 										</div>
 										<div class="col-md-3">
 											<label>FULL NAME <strong style="color: Red">*</strong></label>
-											<input name="directorName" type="text" id="fullName"
+											<input name="directorName" type="text" id="fullName" maxlength="100"
 												class="form-control" Placeholder="ENTER FULL NAME"
-												style="text-transform: uppercase;" /> <span
-												id="directorNameMsg"
-												style="color: Red; font-size: X-Small; font-weight: bold; display: none;"></span>
+												style="text-transform: uppercase;" /> <small
+												id="vfullName" class="text-danger ef-err"
+												style="font-weight: bold;"></small>
 										</div>
 
 									</div>
@@ -124,34 +101,31 @@
 
 									<div class="col-md-12" style="margin-top: 15px;">
 										<div class="col-md-3">
-											<label>DOB</label>
+											<label>DOB <strong style="color: Red">*</strong></label>
 
 											<div class="input-group date">
 												<div class="input-group-addon">
 													<i class="fa fa-calendar"></i>
 												</div>
 												<input name="dateOfBirth" type="date" id="dob"
-													class="form-control"
-													data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
-													data-mask="" style="text-transform: uppercase;" /> <span
-													id="dateOfBirthMsg"
-													style="color: Red; font-size: X-Small; font-weight: bold; display: none;"></span>
+													class="form-control" />
 											</div>
+											<small id="vdob" class="text-danger ef-err" style="font-weight: bold;"></small>
 
 										</div>
 
 										<div class="col-md-3">
-											<label>FOUNDER NO/ DIN/ PROMOTER NO</label> <input
-												name="dinNoPromoterNo" type="text" id="founderNo"
+											<label>FOUNDER NO/ DIN/ PROMOTER NO <strong style="color: Red">*</strong></label> <input
+												name="dinNoPromoterNo" type="text" id="founderNo" maxlength="20"
 												class="form-control"
 												Placeholder="ENTER FOUNDER NO/DIN No/PROMOTER NO"
-												style="text-transform: uppercase;" /> <span
-												id="dinNoPromoterNoMsg"
-												style="color: Red; font-size: X-Small; font-weight: bold; display: none;"></span>
+												style="text-transform: uppercase;" /> <small
+												id="vfounderNo" class="text-danger ef-err"
+												style="font-weight: bold;"></small>
 										</div>
 
 										<div class="col-md-3">
-											<label for="txtAppointmentDate">APPOINTMENT DATE <strong
+											<label for="appointmentDate">APPOINTMENT DATE <strong
 												style="color: Red">*</strong>
 											</label>
 
@@ -160,19 +134,17 @@
 													<i class="fa fa-calendar"></i>
 												</div>
 												<input name="appointmentDate" type="date"
-													id="appointmentDate" class="form-control"
-													data-inputmask="&#39;alias&#39;: &#39;dd/mm/yyyy&#39;"
-													data-mask="" style="text-transform: uppercase;" /> <span
-													id="appointmentDateMsg"
-													style="color: Red; font-size: X-Small; font-weight: bold; display: none;"></span>
+													id="appointmentDate" class="form-control" />
 											</div>
+											<small id="vappointmentDate" class="text-danger ef-err" style="font-weight: bold;"></small>
 										</div>
 
 										<div class="col-md-3">
-											<label>RELATIVE NAME</label> <input name="relativeName"
-												type="text" id="relativeName" class="form-control"
+											<label>RELATIVE NAME <strong style="color: Red">*</strong></label> <input name="relativeName"
+												type="text" id="relativeName" maxlength="100" class="form-control"
 												Placeholder="ENTER RELATIVE NAME"
 												style="text-transform: uppercase;" />
+											<small id="vrelativeName" class="text-danger ef-err" style="font-weight: bold;"></small>
 										</div>
 
 									</div>
@@ -181,30 +153,34 @@
 									<div class="col-md-12" style="margin-top: 15px;">
 
 										<div class="col-md-3">
-											<label>ADDRESS</label> <input name="address" type="text"
-												id="address" class="form-control"
+											<label>ADDRESS <strong style="color: Red">*</strong></label> <input name="address" type="text"
+												id="address" maxlength="200" class="form-control"
 												Placeholder="ENTER ADDRESS"
 												style="text-transform: uppercase;" />
+											<small id="vaddress" class="text-danger ef-err" style="font-weight: bold;"></small>
 										</div>
 
 										<div class="col-md-3">
 
-											<label>STATE</label> <input name="state" type="text"
-												id="state" class="form-control" Placeholder="ENTER STATE"
+											<label>STATE <strong style="color: Red">*</strong></label> <input name="state" type="text"
+												id="state" maxlength="50" class="form-control" Placeholder="ENTER STATE"
 												style="text-transform: uppercase;" />
+											<small id="vstate" class="text-danger ef-err" style="font-weight: bold;"></small>
 										</div>
 
 										<div class="col-md-3">
-											<label>DISTRICT</label> <input name="district" type="text"
-												id="district" class="form-control"
+											<label>DISTRICT <strong style="color: Red">*</strong></label> <input name="district" type="text"
+												id="district" maxlength="50" class="form-control"
 												Placeholder="ENTER DISTRICT"
 												style="text-transform: uppercase;" />
+											<small id="vdistrict" class="text-danger ef-err" style="font-weight: bold;"></small>
 										</div>
 
 										<div class="col-md-3">
-											<label for="txtPin">PIN CODE</label> <input name="pin"
-												type="text" maxlength="7" id="pin" class="form-control"
-												Placeholder="ENTER PIN" />
+											<label for="pin">PIN CODE <strong style="color: Red">*</strong></label> <input name="pin"
+												type="text" maxlength="6" id="pin" class="form-control"
+												Placeholder="ENTER 6-DIGIT PIN" inputmode="numeric" />
+											<small id="vpin" class="text-danger ef-err" style="font-weight: bold;"></small>
 
 										</div>
 									</div>
@@ -213,31 +189,34 @@
 									<div class="col-md-12" style="margin-top: 15px;">
 
 										<div class="col-md-3">
-											<label>AADHAR NO.</label> <input name="aadharno" type="text"
+											<label>AADHAR NO. <strong style="color: Red">*</strong></label> <input name="aadharno" type="text"
 												maxlength="12" id="aadharNo" class="form-control"
-												Placeholder="ENTER AADHAR NO" />
+												Placeholder="ENTER 12-DIGIT AADHAR NO" inputmode="numeric" />
+											<small id="vaadharNo" class="text-danger ef-err" style="font-weight: bold;"></small>
 										</div>
 
 										<div class="col-md-3">
-											<label>PAN NO.</label> <input name="panNo" type="text"
+											<label>PAN NO. <strong style="color: Red">*</strong></label> <input name="panNo" type="text"
 												maxlength="10" id="panNo" class="form-control"
-												Placeholder="ENTER PAN" style="text-transform: uppercase;" />
+												Placeholder="E.G. ABCDE1234F" style="text-transform: uppercase;" />
+											<small id="vpanNo" class="text-danger ef-err" style="font-weight: bold;"></small>
 
 										</div>
 										<div class="col-md-3">
-											<label for="txtMobileNo">MOBILE NO. <strong
+											<label for="mobileNo">MOBILE NO. <strong
 												style="color: Red">*</strong>
 											</label> <input name="mobileNo" type="text" maxlength="10"
 												id="mobileNo" class="form-control"
-												Placeholder="ENTER MOBILE NO" autocomplete="off" />
+												Placeholder="ENTER 10-DIGIT MOBILE NO" autocomplete="off" inputmode="numeric" />
+											<small id="vmobileNo" class="text-danger ef-err" style="font-weight: bold;"></small>
 
 										</div>
 
 										<div class="col-md-3">
-											<label for="txtEmailId">EAMIL ID</label> <input
-												name="emailId" type="text" id="emailId" class="form-control"
-												Placeholder="ENTER EAMIL ID"
-												style="text-transform: uppercase;" />
+											<label for="emailId">EMAIL ID <strong style="color: Red">*</strong></label> <input
+												name="emailId" type="email" id="emailId" maxlength="100" class="form-control"
+												Placeholder="ENTER EMAIL ID" autocomplete="off" />
+											<small id="vemailId" class="text-danger ef-err" style="font-weight: bold;"></small>
 
 										</div>
 
@@ -246,24 +225,27 @@
 									<div class="col-md-12" style="margin-top: 15px;">
 
 										<div class="col-md-3">
-											<label for="txtShareNominalValue">FACE VALUE</label> <input
-												name="shareNominalValue" type="text" oninput="calculate()"
+											<label for="faceValue">FACE VALUE <strong style="color: Red">*</strong></label> <input
+												name="shareNominalValue" type="text" oninput="calculateShares()"
 												Placeholder="ENTER FACE VALUE" id="faceValue"
-												class="form-control" style="text-transform: uppercase;" />
+												class="form-control" />
+											<small id="vfaceValue" class="text-danger ef-err" style="font-weight: bold;"></small>
 										</div>
 
 										<div class="col-md-3">
-											<label for="txtShareAmount">SHARE AMOUNT <strong
+											<label for="shareAmount">SHARE AMOUNT <strong
 												style="color: Red">*</strong>
 											</label> <input name="shareAmount" type="text" id="shareAmount"
-												onkeyup="calculate()" class="form-control"
+												oninput="calculateShares()" class="form-control"
 												Placeholder="ENTER SHARE AMOUNT" />
+											<small id="vshareAmount" class="text-danger ef-err" style="font-weight: bold;"></small>
 										</div>
 										<div class="col-md-3">
-											<label for="txtTotalShareValue">NO. OF SHARE</label> <input
+											<label for="noOfShare">NO. OF SHARE <strong style="color: Red">*</strong></label> <input
 												name="noOfShare" type="text" readonly="readonly"
 												id="noOfShare" class="form-control"
 												Placeholder="NO. OF SHARE" />
+											<small id="vnoOfShare" class="text-danger ef-err" style="font-weight: bold;"></small>
 
 										</div>
 									</div>
@@ -273,31 +255,42 @@
 								</div>
 								<!-- row 6 -->
 								<div class="documents">
-									<div class="col-md-12  text-center" style="margin-top: 25px;">
+									<div class="col-md-12 text-center" style="margin-top: 25px;">
 										<div class="col-md-6">
 											<div class="box-header with-border text-center">
-												<h3 class="box-title">PHOTO</h3>
-
+												<h3 class="box-title">PHOTO <strong style="color: Red">*</strong></h3>
+												<p style="font-size: 11px; color: #666; margin: 2px 0;">JPG, JPEG, PNG or WEBP (Max 2 MB)</p>
 											</div>
 											<input type="file" name="photo" id="photoImg"
-												accept="image/*" onchange="previewImage(this,'photo')"
-												style="display: none;"> <label for="photoImg">
-												<img id="photo" src="../images/upload/upload.png"
-												style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
-											</label> <span id="vphoto" class="text-danger"></span>
+												accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+												onchange="previewImage(this,'photo','vphoto')"
+												style="display: none;"> <label for="photoImg" style="cursor: pointer;">
+												<img id="photo"
+												src="${pageContext.request.contextPath}/images/upload/upload.png"
+												onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/images/upload/company-default-upload.jpg';"
+												style="width: 150px; height: 150px; object-fit: cover; border: 1px solid #ccc; cursor: pointer; border-radius: 6px;">
+											</label>
+											<div><small id="vphoto" class="text-danger ef-err" style="font-weight: bold;"></small></div>
+											<div><small id="photoFileStatus" class="text-success" style="font-weight: 600;"></small></div>
 										</div>
 
 
-										<div class="col-md-6 ">
+										<div class="col-md-6">
 											<div class="box-header with-border text-center">
-												<h3 class="box-title">SIGNATURE</h3>
+												<h3 class="box-title">SIGNATURE <strong style="color: Red">*</strong></h3>
+												<p style="font-size: 11px; color: #666; margin: 2px 0;">JPG, JPEG, PNG or WEBP (Max 2 MB)</p>
 											</div>
 											<input type="file" name="signature" id="signatureImg"
-												accept="image/*" onchange="previewImage(this,'signature')"
-												style="display: none;"> <label for="signatureImg">
-												<img id="signature" src="../images/upload/upload.png"
-												style="width: 150px; height: 150px; border: 1px solid #ccc; cursor: pointer;">
-											</label> <span id="vsingnature" class="text-danger"></span>
+												accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+												onchange="previewImage(this,'signature','vsignature')"
+												style="display: none;"> <label for="signatureImg" style="cursor: pointer;">
+												<img id="signature"
+												src="${pageContext.request.contextPath}/images/upload/upload.png"
+												onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/images/upload/company-default-upload.jpg';"
+												style="width: 150px; height: 150px; object-fit: cover; border: 1px solid #ccc; cursor: pointer; border-radius: 6px;">
+											</label>
+											<div><small id="vsignature" class="text-danger ef-err" style="font-weight: bold;"></small></div>
+											<div><small id="signatureFileStatus" class="text-success" style="font-weight: 600;"></small></div>
 										</div>
 									</div>
 								</div>
@@ -317,42 +310,48 @@
 								</div>
 								<div class="box-body">
 									<div class="col-md-6" style="margin-top: 15px;">
-										<label>PAYMENT BY<strong style="color: Red">*</strong></label>
+										<label>PAYMENT BY <strong style="color: Red">*</strong></label>
 										<select onchange="callthedepostnumber(this.value);"
 											name="paymode" id="paymentMode" class="form-control"
 											style="width: 100%;">
+											<option value="">--SELECT PAYMENT MODE--</option>
 											<option selected value="Cash">CASH</option>
 											<option value="Cheque">CHEQUE</option>
 											<option value="Online">ONLINE</option>
 											<option value="NEFT">NEFT</option>
 										</select>
+										<small id="vpaymentMode" class="text-danger ef-err" style="font-weight: bold;"></small>
 									</div>
 
 									<div id="chequeNoDiv" class="col-md-6"
 										style="margin-top: 15px; display: none;">
-										<label>CHEQUE NO</label> <input name="chequeNO" type="text"
-											id="chequeNO" class="form-control"
-											placeholder="ENTER CHEQUE NO" />
+										<label>CHEQUE NO <strong style="color: Red">*</strong></label> <input name="chequeNO" type="text"
+											id="chequeNO" maxlength="10" class="form-control"
+											placeholder="ENTER 6-10 DIGIT CHEQUE NO" inputmode="numeric" />
+										<small id="vchequeNO" class="text-danger ef-err" style="font-weight: bold;"></small>
 									</div>
 
 									<div id="chequeDateDiv" class="col-md-6"
 										style="margin-top: 15px; display: none;">
-										<label>CHEQUE DATE</label> <input name="chequeDate"
+										<label>CHEQUE DATE <strong style="color: Red">*</strong></label> <input name="chequeDate"
 											type="date" id="chequeDate" class="form-control" />
+										<small id="vchequeDate" class="text-danger ef-err" style="font-weight: bold;"></small>
 									</div>
 
 									<div id="depositDiv" class="col-md-6"
 										style="margin-top: 15px; display: none;">
-										<label>DEPOSIT A/C</label> <input name="deposite" type="text"
-											id="deposite" class="form-control"
+										<label>DEPOSIT A/C <strong style="color: Red">*</strong></label> <input name="deposite" type="text"
+											id="deposite" maxlength="30" class="form-control"
 											placeholder="ENTER DEPOSIT A/C" />
+										<small id="vdeposite" class="text-danger ef-err" style="font-weight: bold;"></small>
 									</div>
 
 									<div id="referenceDiv" class="col-md-6"
 										style="margin-top: 15px; display: none;">
-										<label>REFERENCE NO</label> <input name="referenceNo"
-											type="text" id="referenceNo" class="form-control"
+										<label>REFERENCE NO <strong style="color: Red">*</strong></label> <input name="referenceNo"
+											type="text" id="referenceNo" maxlength="35" class="form-control"
 											placeholder="ENTER REFERENCE NO" />
+										<small id="vreferenceNo" class="text-danger ef-err" style="font-weight: bold;"></small>
 									</div>
 								</div>
 								<div class="box-footer" style="margin-top: 15px;">
@@ -365,6 +364,10 @@
 										<button type="button" name="update" value="update" id="update"
 											onclick="updateExecutiveFounder()"
 											class="btn btn-success pull-right margin-r-5">Update</button>
+										<button type="button" id="cancelEdit"
+											onclick="resetExecutiveFounderForm()"
+											class="btn btn-default pull-right margin-r-5"
+											style="display: none;">Cancel Edit</button>
 										<button type="button" name="hide" value="hide" id="hide"
 											class="btn btn-success pull-right margin-r-5"
 											style="display: none;">Hide</button>
@@ -417,107 +420,6 @@
 	<div class="control-sidebar-bg"></div>
 	<script src="${pageContext.request.contextPath}/js/adminlte.min.js"></script>
 	<script src="${pageContext.request.contextPath}/js/customization/ExecutiveFounder.js"></script>
-
-	<!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-	<script src="bower_components/jquery/dist/jquery.min.js"></script>
-	Bootstrap 3.3.7
-	<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
-	InputMask
-	<script src="plugins/input-mask/jquery.inputmask.js"></script>
-	<script src="plugins/input-mask/jquery.inputmask.date.extensions.js"></script>
-	<script src="plugins/input-mask/jquery.inputmask.extensions.js"></script>
-	date-range-picker
-	<script src="bower_components/moment/min/moment.min.js"></script>
-	<script
-		src="bower_components/bootstrap-daterangepicker/daterangepicker.js"></script>
-	bootstrap datepicker
-	<script
-		src="bower_components/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
-	bootstrap color picker
-	<script
-		src="bower_components/bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js"></script>
-	bootstrap time picker
-	<script src="plugins/timepicker/bootstrap-timepicker.min.js"></script>
-	SlimScroll
-	<script
-		src="bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
-	iCheck 1.0.1
-	<script src="plugins/iCheck/icheck.min.js"></script>
-	FastClick
-	<script src="bower_components/fastclick/lib/fastclick.js"></script> -->
-	<!-- AdminLTE App -->
-
-	<!-- AdminLTE for demo purposes -->
-	<!-- 	<script src="${pageContext.request.contextPath}/js/demo.js"></script>
-	<script src="${pageContext.request.contextPath}/js/config.js"></script>
-	Select2
-	<script src="bower_components/select2/dist/js/select2.full.min.js"></script> -->
-	<script>
-		function previewImage(input, previewId) {
-
-			if (input.files && input.files[0]) {
-
-				let file = input.files[0];
-
-				// ✅ image validation
-				if (!file.type.startsWith("image/")) {
-					alert("Please select a valid image file");
-					input.value = "";
-					return;
-				}
-
-				let reader = new FileReader();
-
-				reader.onload = function(e) {
-					$("#" + previewId).attr("src", e.target.result);
-					alert("File uploaded successfully");
-				};
-
-				reader.readAsDataURL(file);
-			}
-		}
-	</script>
-
-	<script>
-		function goToPaymentDetails() {
-
-			$("#executiveForm").hide();
-			$("#paymentDetailsSection").show();
-
-			$("#step1").removeClass("active").addClass("completed");
-			$("#step2").removeClass("inactive").addClass("active");
-		}
-
-		function backToShareDetails() {
-			$("#paymentDetailsSection").hide();
-			$("#executiveForm").show();
-
-			$("#step2").removeClass("active").addClass("inactive");
-			$("#step1").removeClass("completed").addClass("active");
-		}
-	</script>
-
-	<script>
-		function callthedepostnumber(paymode) {
-
-			// first sagle hide
-			$("#chequeNoDiv").hide();
-			$("#chequeDateDiv").hide();
-			$("#depositDiv").hide();
-			$("#referenceDiv").hide();
-
-			if (paymode === "Cheque") {
-				$("#chequeNoDiv").show();
-				$("#chequeDateDiv").show();
-				$("#depositDiv").show();
-			} else if (paymode === "Online" || paymode === "NEFT") {
-				$("#depositDiv").show();
-				$("#referenceDiv").show();
-			}
-			// Cash sathi kahi pan show nahi
-		}
-	</script>
-
 
 	<!-- </form> -->
 </body>

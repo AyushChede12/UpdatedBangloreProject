@@ -1,9 +1,11 @@
 package com.society.application.model;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Lob;
 import javax.persistence.Transient;
 
 @Entity
@@ -33,7 +35,11 @@ public class CompanyAdministration {
 	private String tax;
 	private String taxSr;
 	private String iDcompany;
+	@Lob
+	@Column(columnDefinition = "LONGBLOB")
 	private byte[] logo;
+	@Lob
+	@Column(columnDefinition = "LONGBLOB")
 	private byte[] signature;
 	private String createdBy;
 	private String createdDt;
